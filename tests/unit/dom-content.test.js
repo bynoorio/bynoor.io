@@ -1036,6 +1036,7 @@ describe('Speaking Page (/speaking/)', () => {
     expect(speakingDoc.querySelector('main a[href="https://www.instagram.com/bynoor.io"]')).not.toBeNull();
     expect(speakingDoc.querySelector('main a[href="https://cal.com/mohammad-noor"]')).not.toBeNull();
     expect(speakingDoc.querySelector('main a[href="mailto:hi@bynoor.io"]')).not.toBeNull();
+    expect(speakingDoc.querySelector('main a[href="/connect/"]')).not.toBeNull();
 
     [
       'https://present.bynoor.io/ai-swe-2026/',
