@@ -47,25 +47,11 @@ export const moreSites = [
 
 export const moreGuides = [
   {
-    name: 'Speaking & Workshops',
-    badge: 'Speaker',
-    desc: 'AI talks for universities, student events & teams in Jordan',
-    href: '/speaking/',
-    external: false,
-    icon: 'mic',
-    activeKey: 'speaking',
-    ctaLabel: 'View speaker profile',
-    activeCtaLabel: 'Viewing profile',
-  },
-  {
     name: 'Technical Interview Prep Kit',
     badge: 'Guide',
     desc: 'Data structures, algorithms & system design playbook',
     href: '/technical-interview-preparation-kit/',
     external: false,
     icon: 'book',
-    activeKey: 'kit',
-    ctaLabel: 'Read guide',
-    activeCtaLabel: 'Viewing guide',
   },
 ];

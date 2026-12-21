@@ -2,6 +2,7 @@
 import { moreSites, moreGuides } from "../data/more-links.js";
 
 const { active = null, logoHref = "#hero" } = Astro.props;
+const isKitActive = active === "kit";
 ---
 <!-- Footer -->
   <footer class="footer" data-section-accent="primary">
@@ -90,14 +91,12 @@ const { active = null, logoHref = "#hero" } = Astro.props;
             <span class="footer__group-label">Guides &amp; Resources</span>
           </div>
           <ul class="footer__guides">
-            {moreGuides.map((guide) => {
-              const isGuideActive = active === guide.activeKey;
-              return (
+            {moreGuides.map((guide) => (
               <li class="footer__guide-item">
                 <a
                   href={guide.href}
-                  class={`footer__guide-card${isGuideActive ? ' footer__guide-card--active' : ''}`}
-                  aria-current={isGuideActive ? "page" : undefined}
+                  class={`footer__guide-card${isKitActive ? ' footer__guide-card--active' : ''}`}
+                  aria-current={isKitActive ? "page" : undefined}
                 >
                   <div class="footer__guide-body">
                     <div class="footer__guide-head">
@@ -107,7 +106,7 @@ const { active = null, logoHref = "#hero" } = Astro.props;
                     <p class="footer__guide-desc">{guide.desc}</p>
                   </div>
                   <span class="footer__guide-cta">
-                    <span>{isGuideActive ? guide.activeCtaLabel : guide.ctaLabel}</span>
+                    <span>{isKitActive ? "Viewing guide" : "Read guide"}</span>
                     <svg class="footer__guide-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M3.5 8h9" />
                       <path d="M8.5 4l4 4-4 4" />
@@ -115,8 +114,7 @@ const { active = null, logoHref = "#hero" } = Astro.props;
                   </span>
                 </a>
               </li>
-              );
-            })}
+            ))}
           </ul>
         </div>
       </nav>

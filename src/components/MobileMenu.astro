@@ -2,7 +2,7 @@
 import { moreSites, moreGuides } from "../data/more-links.js";
 
 const { prefix = "", active = null, logoHref = "#hero" } = Astro.props;
-const isMoreActive = active === "kit" || active === "speaking";
+const isKitActive = active === "kit";
 ---
 
   <!-- Full-screen mobile menu overlay -->
@@ -15,11 +15,11 @@ const isMoreActive = active === "kit" || active === "speaking";
         <li class="mobile-menu__item"><a href={prefix + "#teach"} class="mobile-menu__link">Teaching</a></li>
         <li class="mobile-menu__item"><a href={prefix + "#work-with-me"} class="mobile-menu__link">Work with me</a></li>
         <li class="mobile-menu__item"><a href={prefix + "#links"} class="mobile-menu__link">Connect</a></li>
-        <li class={`mobile-menu__item mobile-menu__item--accordion${isMoreActive ? ' is-open' : ''}`}>
+        <li class={`mobile-menu__item mobile-menu__item--accordion${isKitActive ? ' is-open' : ''}`}>
           <button
             type="button"
             class="mobile-menu__accordion-trigger"
-            aria-expanded={isMoreActive ? "true" : "false"}
+            aria-expanded={isKitActive ? "true" : "false"}
             aria-controls="mobile-more-drawer"
             id="mobile-more-trigger"
           >
@@ -110,26 +110,16 @@ const isMoreActive = active === "kit" || active === "speaking";
               <div class="mobile-menu__subgroup">
                 <span class="mobile-menu__subgroup-label">Guides & Resources</span>
                 <div class="mobile-menu__sublinks">
-                  {moreGuides.map((guide) => {
-                    const isGuideActive = active === guide.activeKey;
-                    return (
+                  {moreGuides.map((guide) => (
                     <a
                       href={guide.href}
-                      class={`mobile-menu__sublink${isGuideActive ? ' mobile-menu__sublink--active' : ''}`}
+                      class={`mobile-menu__sublink${isKitActive ? ' mobile-menu__sublink--active' : ''}`}
                     >
                       <span class="mobile-menu__sublink-icon" aria-hidden="true">
-                        {guide.icon === 'mic' ? (
-                          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="7" y="2.5" width="6" height="10" rx="3" />
-                            <path d="M4.5 9.5a5.5 5.5 0 0 0 11 0" />
-                            <path d="M10 15v2.5M7 17.5h6" />
-                          </svg>
-                        ) : (
-                          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H6.5a2.5 2.5 0 0 0-2.5 2.5Z" />
-                            <path d="M6 6h7M6 9h5" />
-                          </svg>
-                        )}
+                        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H6.5a2.5 2.5 0 0 0-2.5 2.5Z" />
+                          <path d="M6 6h7M6 9h5" />
+                        </svg>
                       </span>
                       <div class="mobile-menu__sublink-content">
                         <div class="mobile-menu__sublink-header">
@@ -142,8 +132,7 @@ const isMoreActive = active === "kit" || active === "speaking";
                         <path d="M6 12l4-4-4-4" />
                       </svg>
                     </a>
-                    );
-                  })}
+                  ))}
                 </div>
               </div>
             </div>
