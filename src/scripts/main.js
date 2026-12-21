@@ -9,6 +9,7 @@ import { initDisclosurePaintFix } from './disclosure-paint.js';
 import { initClipboard } from './clipboard.js';
 import { initWizardConsole } from './wizard-console.js';
 import { initCalModal } from './cal-modal.js';
+import { initHeroStage } from './hero-stage.js';
 
 // Initialize modules when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
@@ -24,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initClipboard();
   initWizardConsole();
   initCalModal();
+  initHeroStage();
 
   // Set current year in footer
   const yearEl = document.getElementById('year');

@@ -75,10 +75,19 @@ describe('Hero Section', () => {
     expect(document.documentElement.innerHTML).not.toMatch(/eg\s*wizard/i);
   });
 
-  it('has typography brass accent on other engineers build on', () => {
-    const brass = document.querySelector('#hero .hero__title .u-brass');
-    expect(brass).not.toBeNull();
-    expect(brass.textContent).toBe('other engineers build on');
+  it('renders the warm greeting, separate mantra, converging lines canvas, zero Arabic, and show-only proof strip', () => {
+    const hero = document.querySelector('#hero');
+    const h1 = hero.querySelector('h1');
+    expect(h1.textContent).toContain("Hi, I'm Noor.");
+
+    const tagline = hero.querySelector('.hero__tagline');
+    expect(tagline).not.toBeNull();
+    expect(tagline.tagName).toBe('P');
+    expect(hero.querySelector('canvas.hero__canvas')).not.toBeNull();
+    expect(hero.querySelector('[data-hero-stack]')).toBeNull();
+    expect(hero.querySelector('[data-hero-drop]')).toBeNull();
+    expect(hero.textContent).not.toMatch(/[\u0600-\u06FF]/);
+    expect(hero.querySelectorAll('.hero-proof__item').length).toBe(3);
   });
 });
 

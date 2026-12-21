@@ -10,44 +10,43 @@
     }
   }
 
+  @keyframes hero-line-rise {
+    from {
+      transform: translateY(105%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
   /* Every hidden starting state lives strictly inside no-preference */
   @media (prefers-reduced-motion: no-preference) {
-    .hero__byline,
-    #noor-name,
-    .hero__proof,
-    .hero__roles,
-    .hero__actions,
-    .hero__reassurance,
-    .hero__rail {
-      animation: hero-fade-up 0.55s var(--ease) both;
+    .hero__byline-role,
+    .hero__portrait-wrap,
+    .hero__thesis,
+    .hero-proof {
+      animation: hero-fade-up 0.52s var(--ease) both;
     }
 
-    .hero__byline {
-      animation-delay: 0ms;
+    .hero__line-inner {
+      animation: hero-line-rise 0.58s var(--ease) both;
+      animation-delay: 40ms;
     }
 
-    #noor-name {
-      animation-delay: 50ms;
-    }
-
-    .hero__proof {
+    .hero__portrait-wrap {
       animation-delay: 100ms;
     }
 
-    .hero__roles {
-      animation-delay: 130ms;
+    .hero__byline-role {
+      animation-delay: 150ms;
     }
 
-    .hero__actions {
-      animation-delay: 160ms;
+    .hero__thesis {
+      animation-delay: 200ms;
     }
 
-    .hero__reassurance {
-      animation-delay: 190ms;
-    }
-
-    .hero__rail {
-      animation-delay: 180ms;
+    .hero-proof {
+      animation-delay: 270ms;
     }
 
     html.js-loaded [data-animate="fade-up"] {
@@ -76,13 +75,21 @@
     }
 
     .hero__byline,
+    .hero__byline-role,
+    .hero__portrait-wrap,
     #noor-name,
+    .hero__line-inner,
+    .hero__thesis,
+    .hero__tagline,
     .hero__proof,
-    .hero__roles,
     .hero__actions,
     .hero__reassurance,
-    .hero__rail {
+    .hero-proof,
+    .hero-proof__item,
+    .hero-proof__arrow,
+    .hero__btn-arrow {
       animation: none !important;
+      transition: none !important;
       opacity: 1 !important;
       transform: none !important;
     }

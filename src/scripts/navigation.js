@@ -149,6 +149,8 @@ export function initNavigation() {
   if (header) {
     const SCROLL_DOWN_THRESHOLD = 80;
     const SCROLL_UP_THRESHOLD = 40;
+    const isDarkHeroHeader = header.classList.contains('header--hero-dark');
+    const heroEl = isDarkHeroHeader ? document.getElementById('hero') : null;
     let ticking = false;
     let isScrolled = false;
 
@@ -167,6 +169,12 @@ export function initNavigation() {
         header.classList.remove('nav--scrolled');
       }
 
+      // Transition deep-pine header to warm parchment once scrolled past #hero
+      if (isDarkHeroHeader && heroEl) {
+        const pastHero = heroEl.getBoundingClientRect().bottom <= (header.offsetHeight || 64) + 12;
+        header.classList.toggle('header--past-hero', pastHero);
+      }
+
       ticking = false;
     }
 
@@ -176,6 +184,15 @@ export function initNavigation() {
         ticking = true;
       }
     }, { passive: true });
+
+    if (isDarkHeroHeader && heroEl) {
+      window.addEventListener('resize', () => {
+        if (!ticking) {
+          requestAnimationFrame(updateScrollState);
+          ticking = true;
+        }
+      }, { passive: true });
+    }
 
     // Set initial state in case page is already scrolled
     updateScrollState();

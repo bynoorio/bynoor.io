@@ -2,8 +2,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import WorkWithMe from "../components/WorkWithMe.astro";
 import WizardShowcase from "../components/WizardShowcase.astro";
+import HeroSystemStage from "../components/HeroSystemStage.astro";
 ---
-<BaseLayout prefix="" active={null} logoHref="#hero">
+<BaseLayout prefix="" active={null} logoHref="#hero" darkHero={true}>
   <Fragment slot="head">
 
   <title>Mohammad Noor Abu Khlaif | Software Engineer &amp; AI Advocate</title>
@@ -483,36 +484,48 @@ import WizardShowcase from "../components/WizardShowcase.astro";
     </Fragment>
 <main id="main-content">
     <section id="hero" class="hero" aria-label="Introduction">
+      <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+      <div class="hero__studio-glow" aria-hidden="true"></div>
+
       <div class="hero__container">
-        <!-- Left Lead: Editorial Publication Masthead -->
-        <div class="hero__lead">
-          <div class="hero__byline">
-            <div class="hero__portrait-frame">
-              <picture class="hero__picture">
-                <source srcset="/profile-pic.webp" type="image/webp">
-                <img src="/profile-pic.png" alt="Mohammad Noor Abu Khlaif, Software Engineer, AI Advocate, and Tech Educator" width="400" height="400" fetchpriority="high" decoding="async" class="hero__photo">
-              </picture>
-            </div>
-            <div class="hero__byline-meta">
-              <span class="hero__byline-name">Mohammad Noor Abu Khlaif</span>
-              <span class="hero__byline-role">SDE III, Expedia Group · ex-Amazon <span class="hero__byline-loc">· Amman</span></span>
-            </div>
+        <!-- Upper Cover Masthead: Warm Human Greeting + Editorial Portrait Medallion -->
+        <div class="hero__masthead hero__byline">
+          <div class="hero__identity">
+            <h1 class="hero__title" id="noor-name">
+              <span class="hero__line"><span class="hero__line-inner">Hi, I'm Noor.</span></span>
+              <span class="sr-only"> (Mohammad Noor Abu Khlaif)</span>
+            </h1>
+            <p class="hero__byline-role">
+              Mohammad Noor Abu Khlaif · SDE III, Expedia Group · ex-Amazon <span class="hero__byline-loc">· Amman</span>
+            </p>
           </div>
 
-          <h1 class="hero__title hero__tagline" id="noor-name">
-            <span class="sr-only">Mohammad Noor Abu Khlaif: </span>
-            I build the systems <br aria-hidden="true"><em class="u-brass">other engineers build on</em>
-          </h1>
+          <div class="hero__portrait-wrap">
+            <div class="hero__portrait-ring">
+              <div class="hero__portrait-frame">
+                <picture class="hero__picture">
+                  <source srcset="/profile-pic.webp" type="image/webp">
+                  <img src="/profile-pic.png" alt="Mohammad Noor Abu Khlaif, Software Engineer, AI Advocate, and Tech Educator" width="400" height="400" fetchpriority="high" decoding="async" class="hero__photo">
+                </picture>
+              </div>
+            </div>
+          </div>
+        </div>
 
+        <!-- Middle Editorial Thesis & Direct Actions -->
+        <div class="hero__thesis">
+          <p class="hero__tagline">I build the systems other engineers build on.</p>
           <p class="hero__proof">
-            Software Engineer, platform inventor, and educator. Architecting AI-native systems that turn weeks of manual engineering into autonomous hours.
+            Software Engineer, platform inventor, and educator turning weeks of manual engineering into autonomous hours.
           </p>
-
-          <p class="hero__roles">Engineer · Builder · Teacher</p>
 
           <div class="hero__actions">
             <a href="https://cal.com/mohammad-noor" target="_blank" rel="noopener" class="hero__btn hero__btn--primary" aria-label="Book a conversation with Mohammad Noor on Cal.com">
               <span>Book a conversation</span>
+              <svg class="hero__btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
             </a>
             <a href="/mohammad-noor-abu-khlaif-software-engineer-resume.pdf" target="_blank" rel="noopener" class="hero__btn hero__btn--secondary hero__resume-link" aria-label="View Mohammad Noor Resume (PDF)">
               <span>View Resume</span>
@@ -529,33 +542,8 @@ import WizardShowcase from "../components/WizardShowcase.astro";
           </p>
         </div>
 
-        <!-- Right Column: Hairline Editorial Proof Rail -->
-        <div class="hero__rail">
-          <h2 class="sr-only">Selected track record</h2>
-          <dl class="hero__rail-list">
-            <div class="hero__rail-item">
-              <dt class="hero__rail-meta">AI-Native Systems · Velocity</dt>
-              <dd class="hero__rail-body">
-                <span class="hero__rail-value">Weeks → Hours</span>
-                <span class="hero__rail-detail">Autonomous agents &amp; MCP tooling</span>
-              </dd>
-            </div>
-            <div class="hero__rail-item">
-              <dt class="hero__rail-meta">AI Leadership · Multiplier</dt>
-              <dd class="hero__rail-body">
-                <span class="hero__rail-value">100s upskilled</span>
-                <span class="hero__rail-detail">AI-assisted engineering, agentic workflows &amp; MCP adoption across teams</span>
-              </dd>
-            </div>
-            <div class="hero__rail-item">
-              <dt class="hero__rail-meta">Code with Noor · Since 2013</dt>
-              <dd class="hero__rail-body">
-                <span class="hero__rail-value">18.7K learners</span>
-                <span class="hero__rail-detail">Arabic-first CS &amp; AI teaching · 14 years alongside engineering</span>
-              </dd>
-            </div>
-          </dl>
-        </div>
+        <!-- Bottom Open Show-Only 3-Column Proof Strip -->
+        <HeroSystemStage />
       </div>
     </section>
     <section id="highlights" class="highlights" aria-labelledby="highlights-heading" data-section-accent="primary">
