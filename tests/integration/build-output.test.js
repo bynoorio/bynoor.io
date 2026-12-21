@@ -73,4 +73,18 @@ describe('Build Output Validation', () => {
     const totalMB = totalSize / (1024 * 1024);
     expect(totalMB).toBeLessThan(1.5);
   });
+
+  it('ships AI-discovery files (llms.txt, llms-full.txt, robots.txt, sitemap.xml) with LinkedIn, @bynoor.io, and present.bynoor.io', () => {
+    ['llms.txt', 'llms-full.txt', 'robots.txt', 'sitemap.xml'].forEach((file) => {
+      expect(existsSync(join(DIST_DIR, file)), `Expected dist/${file} to exist`).toBe(true);
+    });
+
+    ['llms.txt', 'llms-full.txt'].forEach((file) => {
+      const content = readFileSync(join(DIST_DIR, file), 'utf-8');
+      expect(content).toContain('https://www.linkedin.com/in/mohnoor94');
+      expect(content).toContain('https://www.instagram.com/bynoor.io');
+      expect(content).toContain('@bynoor.io');
+      expect(content).toContain('https://present.bynoor.io');
+    });
+  });
 });
