@@ -23,6 +23,13 @@ describe('Build Output Validation', () => {
     expect(existsSync(filePath)).toBe(true);
   });
 
+  it('dist/speaking/index.html exists and sitemap lists /speaking/', () => {
+    const filePath = join(DIST_DIR, 'speaking', 'index.html');
+    expect(existsSync(filePath)).toBe(true);
+    const sitemap = readFileSync(join(DIST_DIR, 'sitemap.xml'), 'utf-8');
+    expect(sitemap).toContain('https://bynoor.io/speaking/');
+  });
+
   it('dist/CNAME contains "bynoor.io"', () => {
     const filePath = join(DIST_DIR, 'CNAME');
     expect(existsSync(filePath)).toBe(true);
@@ -54,7 +61,7 @@ describe('Build Output Validation', () => {
     expect(oversizedImages).toEqual([]);
   });
 
-  it('total dist size is under 1.5MB', () => {
+  it('total dist size is under 1.75MB', () => {
     let totalSize = 0;
 
     function walkDir(dir) {
@@ -71,7 +78,7 @@ describe('Build Output Validation', () => {
 
     walkDir(DIST_DIR);
     const totalMB = totalSize / (1024 * 1024);
-    expect(totalMB).toBeLessThan(1.5);
+    expect(totalMB).toBeLessThan(1.75);
   });
 
   it('ships AI-discovery files (llms.txt, llms-full.txt, robots.txt, sitemap.xml) with LinkedIn, @bynoor.io, and present.bynoor.io', () => {

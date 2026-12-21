@@ -32,6 +32,7 @@ export const engagements = [
     title: 'Speaking & AI workshops',
     summary: "Invite me to speak at your event or run a hands-on AI workshop on your team's real codebase.",
     examples: [
+      { label: 'Speaker profile', href: '/speaking/' },
       { label: 'Present', href: 'https://present.bynoor.io' },
       { label: '1st AI Champion', href: '#highlights' },
       { label: 'Code with Noor', href: '#teach' },
