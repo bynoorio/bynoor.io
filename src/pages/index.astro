@@ -763,10 +763,14 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
           <p class="hero__reassurance">
             <span>30-min call · Direct with Noor</span>
             <span class="hero__reassurance-sep" aria-hidden="true">·</span>
-            <button type="button" class="hero__copy-inline" data-copy-email="hi@bynoor.io" aria-label="Copy hi@bynoor.io to clipboard">
-              <span class="hero__copy-inline-email">hi@bynoor.io</span>
-              <span class="hero__copy-inline-hint">Copy</span>
-            </button>
+            <span class="hero__email-group">
+              <a href="mailto:hi@bynoor.io" class="hero__email-link" aria-label="Email Noor at hi@bynoor.io">
+                <span class="hero__copy-inline-email">hi@bynoor.io</span>
+              </a>
+              <button type="button" class="hero__copy-inline" data-copy-email="hi@bynoor.io" aria-label="Copy hi@bynoor.io to clipboard">
+                <span class="hero__copy-inline-hint">Copy</span>
+              </button>
+            </span>
           </p>
         </div>
 

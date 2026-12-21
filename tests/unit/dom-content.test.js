@@ -59,10 +59,15 @@ describe('Hero Section', () => {
     expect(img.getAttribute('src')).toBe('/profile-pic.png');
   });
 
-  it('has inline email copy reassurance in hero', () => {
+  it('has direct mailto link and inline email copy button in hero', () => {
+    const emailLink = document.querySelector('#hero a[href="mailto:hi@bynoor.io"]');
+    expect(emailLink).not.toBeNull();
+    expect(emailLink.hasAttribute('data-copy-email')).toBe(false);
+    expect(emailLink.textContent).toContain('hi@bynoor.io');
+
     const copyBtn = document.querySelector('#hero button[data-copy-email="hi@bynoor.io"]');
     expect(copyBtn).not.toBeNull();
-    expect(copyBtn.textContent).toContain('hi@bynoor.io');
+    expect(copyBtn.textContent).toContain('Copy');
   });
 
   it('renders the hairline editorial proof rail', () => {

@@ -29,6 +29,15 @@ test('hero renders converging lines canvas, warm greeting, mantra, portrait, zer
   const proofItems = page.locator('#hero .hero-proof__item');
   await expect(proofItems).toHaveCount(3);
 
+  const emailLink = page.locator('#hero a[href="mailto:hi@bynoor.io"]');
+  await expect(emailLink).toBeVisible();
+  expect(await emailLink.getAttribute('data-copy-email')).toBeNull();
+
+  const copyBtn = page.locator('#hero button[data-copy-email="hi@bynoor.io"]');
+  await expect(copyBtn).toBeVisible();
+  await copyBtn.click();
+  await expect(copyBtn.locator('.hero__copy-inline-hint')).toHaveText('Copied');
+
   await page.mouse.move(760, 380);
   await page.mouse.click(860, 320);
   await page.waitForTimeout(200);
@@ -46,6 +55,13 @@ test('tapping open hero background on 375px mobile works with zero page errors',
   await expect(page.locator('#hero [data-hero-drop]')).toHaveCount(0);
   const canvasBox = await page.locator('#hero canvas.hero__canvas').boundingBox();
   expect(canvasBox).not.toBeNull();
+
+  const emailBox = await page.locator('#hero a[href="mailto:hi@bynoor.io"]').boundingBox();
+  const copyBox = await page.locator('#hero button[data-copy-email="hi@bynoor.io"]').boundingBox();
+  expect(emailBox.width).toBeGreaterThanOrEqual(44);
+  expect(emailBox.height).toBeGreaterThanOrEqual(44);
+  expect(copyBox.width).toBeGreaterThanOrEqual(44);
+  expect(copyBox.height).toBeGreaterThanOrEqual(44);
 
   await page.mouse.click(310, 420);
   await page.waitForTimeout(200);

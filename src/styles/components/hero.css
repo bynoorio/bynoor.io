@@ -336,9 +336,29 @@
       display: none;
     }
 
-    .hero__copy-inline {
+    .hero__email-link {
       padding-left: 0;
     }
+  }
+
+  .hero__email-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .hero__email-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 0.25rem;
+    text-decoration: none;
+    font-family: var(--mono); /* taste-skill-ignore */
+    font-size: 0.8125rem;
+    color: var(--ink-on-pine-soft);
+    border-radius: 6px;
+    transition: color 160ms ease;
   }
 
   .hero__copy-inline {
@@ -350,9 +370,9 @@
     min-width: 44px;
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    justify-content: center;
     cursor: pointer;
-    font-family: var(--mono); /* taste-skill-ignore */
+    font-family: var(--body);
     font-size: 0.8125rem;
     color: var(--ink-on-pine-soft);
     border-radius: 6px;
@@ -377,11 +397,11 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .hero__copy-inline:hover {
+    .hero__email-link:hover {
       color: var(--ink-on-pine);
     }
 
-    .hero__copy-inline:hover .hero__copy-inline-email {
+    .hero__email-link:hover .hero__copy-inline-email {
       border-bottom-color: var(--hero-brass-text);
     }
 
@@ -510,6 +530,7 @@
 
   /* Focus Rings */
   .hero__btn:focus-visible,
+  .hero__email-link:focus-visible,
   .hero__copy-inline:focus-visible,
   .hero__resume-link:focus-visible,
   .hero-proof__item:focus-visible {
