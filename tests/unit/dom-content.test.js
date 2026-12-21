@@ -392,14 +392,19 @@ describe('Projects Section', () => {
     expect(featuredArticles[2]).toBe(nebula);
   });
 
-  it('has zero em dashes anywhere in built site HTML', () => {
+  it('has zero em dashes anywhere in built site HTML or llms files', () => {
     const indexHtml = readFileSync(resolve(__dirname, '../../dist/index.html'), 'utf-8');
+    const connectHtml = readFileSync(resolve(__dirname, '../../dist/connect/index.html'), 'utf-8');
     const kitHtml = readFileSync(
       resolve(__dirname, '../../dist/technical-interview-preparation-kit/index.html'),
       'utf-8'
     );
-    expect(indexHtml).not.toMatch(/—|&mdash;|&#8212;/);
-    expect(kitHtml).not.toMatch(/—|&mdash;|&#8212;/);
+    const llmsTxt = readFileSync(resolve(__dirname, '../../dist/llms.txt'), 'utf-8');
+    const llmsFullTxt = readFileSync(resolve(__dirname, '../../dist/llms-full.txt'), 'utf-8');
+    [indexHtml, connectHtml, kitHtml, llmsTxt, llmsFullTxt].forEach((content) => {
+      expect(content).not.toMatch(/—|&mdash;|&#8212;/);
+      expect(content).not.toMatch(/eg\s*wizard/i);
+    });
   });
 });
 
@@ -576,6 +581,78 @@ describe('SEO', () => {
     const content = desc.getAttribute('content');
     expect(content.length).toBeGreaterThanOrEqual(50);
     expect(content.length).toBeLessThanOrEqual(160);
+  });
+
+  it('has valid JSON-LD across all pages with speaker, talks, LinkedIn, and @bynoor.io schema', () => {
+    const indexScripts = Array.from(document.querySelectorAll('script[type="application/ld+json"]'));
+    expect(indexScripts.length).toBeGreaterThanOrEqual(7);
+    const indexSchemas = indexScripts.map((s) => JSON.parse(s.textContent));
+
+    const person = indexSchemas[0];
+    expect(person['@type']).toBe('Person');
+    expect(person.sameAs).toContain('https://www.linkedin.com/in/mohnoor94');
+    expect(person.sameAs).toContain('https://www.instagram.com/bynoor.io');
+    expect(person.sameAs).toContain('https://present.bynoor.io');
+    expect(person.alternateName).toContain('Mohammad Noor AbuKhleif');
+    expect(person.alternateName).toContain('@bynoor.io');
+    expect(person.contactPoint.length).toBeGreaterThanOrEqual(3);
+    expect(person.seeks.map((s) => s.name)).toContain('Keynote Speaker');
+
+    const talks = indexSchemas.find((s) => s['@type'] === 'ItemList' && s['@id'] === 'https://bynoor.io/#talks');
+    expect(talks).toBeDefined();
+    const talkUrls = talks.itemListElement.map((el) => el.item.url);
+    expect(talkUrls).toEqual([
+      'https://present.bynoor.io/ai-swe-2026/',
+      'https://present.bynoor.io/market/',
+      'https://present.bynoor.io/interview/',
+      'https://present.bynoor.io/java/',
+    ]);
+
+    const faq = indexSchemas.find((s) => s['@type'] === 'FAQPage');
+    expect(faq).toBeDefined();
+    const faqText = JSON.stringify(faq);
+    expect(faqText).toContain('https://www.linkedin.com/in/mohnoor94');
+    expect(faqText).toContain('https://www.instagram.com/bynoor.io');
+    expect(faqText).toContain('@bynoor.io');
+    expect(faqText).toContain('https://present.bynoor.io');
+
+    const connectDoc = new JSDOM(
+      readFileSync(resolve(__dirname, '../../dist/connect/index.html'), 'utf-8')
+    ).window.document;
+    const connectTitle = connectDoc.querySelector('title').textContent;
+    const connectDesc = connectDoc.querySelector('meta[name="description"]').getAttribute('content');
+    expect(connectTitle.length).toBeLessThanOrEqual(60);
+    expect(connectDesc.length).toBeGreaterThanOrEqual(50);
+    expect(connectDesc.length).toBeLessThanOrEqual(160);
+    const connectTypes = Array.from(connectDoc.querySelectorAll('script[type="application/ld+json"]')).map(
+      (s) => JSON.parse(s.textContent)['@type']
+    );
+    expect(connectTypes).toContain('ContactPage');
+    expect(connectTypes).toContain('BreadcrumbList');
+    expect(connectTypes).toContain('FAQPage');
+
+    const kitDoc = new JSDOM(
+      readFileSync(resolve(__dirname, '../../dist/technical-interview-preparation-kit/index.html'), 'utf-8')
+    ).window.document;
+    const kitSchemas = Array.from(kitDoc.querySelectorAll('script[type="application/ld+json"]')).map(
+      (s) => JSON.parse(s.textContent)
+    );
+    const techArticle = kitSchemas.find((s) => s['@type'] === 'TechArticle');
+    expect(techArticle).toBeDefined();
+    expect(techArticle.isRelatedTo).toContain('https://present.bynoor.io/interview/');
+  });
+
+  it('includes rel="me" identity links and markdown llms alternates', () => {
+    const relMe = Array.from(document.querySelectorAll('link[rel="me"]')).map((l) => l.getAttribute('href'));
+    expect(relMe).toContain('https://www.linkedin.com/in/mohnoor94');
+    expect(relMe).toContain('https://www.instagram.com/bynoor.io');
+    expect(relMe).toContain('https://present.bynoor.io');
+
+    const alternates = Array.from(document.querySelectorAll('link[rel="alternate"][type="text/markdown"]')).map(
+      (l) => l.getAttribute('href')
+    );
+    expect(alternates).toContain('https://bynoor.io/llms.txt');
+    expect(alternates).toContain('https://bynoor.io/llms-full.txt');
   });
 });
 
