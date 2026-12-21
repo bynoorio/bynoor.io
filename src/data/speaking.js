@@ -191,4 +191,4 @@ export const speakerFaqs = [
 ];
 
 export const shortBio =
-  'Mohammad Noor Abu Khlaif is a Software Development Engineer III at Expedia Group (ex-Amazon), creator of The Wizard AI migration platform, and Expedia Group\'s first GitHub Copilot Champion (2024) and AI Champion (2026). A bilingual speaker and educator (Code with Noor, 18.7K YouTube subscribers), he delivers AI talks for universities, student events, and engineering teams. Connect on LinkedIn (linkedin.com/in/mohnoor94) and Instagram (@bynoor.io).';
+  "Mohammad Noor Abu Khlaif is an SDE III and Expedia Group's first AI Champion, formerly at Amazon. Based in Amman, he builds AI-powered engineering platforms, teaches 18.7K+ learners on Code with Noor, and speaks on practical AI and software careers.";
