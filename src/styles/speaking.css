@@ -1,0 +1,472 @@
+@layer reset, tokens, chapters, components, motion;
+
+@layer components {
+  .speaking {
+    padding-top: calc(var(--header-h) + clamp(1.5rem, 3.5vw, 2.75rem));
+    padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  }
+
+  .speaking__container {
+    width: 100%;
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    box-sizing: border-box;
+  }
+
+  .speaking__back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0 0 0.75rem;
+    font-size: var(--step-small);
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+
+  .speaking__back:hover {
+    color: var(--pine);
+  }
+
+  .speaking__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 960px) {
+    .speaking__grid {
+      grid-template-columns: minmax(290px, 0.84fr) minmax(0, 1.36fr);
+      gap: clamp(2rem, 4.5vw, 3.75rem);
+      align-items: start;
+    }
+
+    .speaking__aside {
+      position: sticky;
+      top: calc(var(--header-h) + 2.25rem);
+    }
+  }
+
+  .speaking__eyebrow {
+    margin: 0 0 0.55rem;
+    font-size: var(--step-small);
+    font-weight: 600;
+    color: var(--pine);
+    letter-spacing: 0.01em;
+  }
+
+  .speaking__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 2.95rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .speaking__lede {
+    margin: 0.9rem 0 0;
+    font-size: var(--step-body);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 40ch;
+  }
+
+  .speaking__connect {
+    margin-top: 1.5rem;
+    background: var(--surface-parchment);
+    border-radius: 18px;
+    padding: 1.5rem;
+  }
+
+  .speaking__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 48px;
+    min-width: 44px;
+    padding: 0.8rem 1.25rem;
+    box-sizing: border-box;
+    border-radius: 999px;
+    background: var(--pine);
+    color: var(--surface-stone);
+    font-weight: 600;
+    font-size: var(--step-body);
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  .speaking__cta:hover {
+    background: var(--surface-pine);
+    color: var(--surface-stone);
+    transform: translateY(-1px);
+  }
+
+  .speaking__cta:focus-visible,
+  .speaking__channel-link:focus-visible,
+  .speaking__talk-link:focus-visible,
+  .speaking__bio-btn:focus-visible,
+  .speaking__back:focus-visible {
+    outline: 2px solid var(--pine);
+    outline-offset: 2px;
+  }
+
+  .speaking__cta-note {
+    margin: 0.65rem 0 0;
+    text-align: center;
+    font-size: var(--step-small);
+    color: var(--muted);
+  }
+
+  .speaking__channels {
+    list-style: none;
+    margin: 1.15rem 0 0;
+    padding: 0.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .speaking__channel-link {
+    min-width: 44px;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 12px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 0.18s var(--ease), color 0.18s ease;
+  }
+
+  .speaking__channel-link:hover {
+    background: var(--surface-stone);
+    color: var(--pine);
+  }
+
+  .speaking__channel-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--surface-stone);
+    color: var(--pine);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+  }
+
+  .speaking__channel-link:hover .speaking__channel-icon {
+    background: var(--pine);
+    color: var(--surface-stone);
+  }
+
+  .speaking__channel-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+  }
+
+  .speaking__channel-label {
+    font-size: var(--step-small);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .speaking__channel-link:hover .speaking__channel-label {
+    color: var(--pine);
+  }
+
+  .speaking__channel-handle {
+    font-size: var(--step-small);
+    line-height: 1.3;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .speaking__channel-arrow {
+    color: var(--pine);
+    font-weight: 600;
+    font-size: var(--step-body);
+    flex-shrink: 0;
+  }
+
+  .speaking__facts {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+  }
+
+  .speaking__fact {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--step-small);
+    line-height: 1.45;
+  }
+
+  .speaking__fact dt {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .speaking__fact dd {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  /* Right column editorial blocks */
+  .speaking__main {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    min-width: 0;
+  }
+
+  .speaking__section-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .speaking__section-intro {
+    margin: 0.75rem 0 0;
+    font-size: var(--step-body);
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  .speaking__list {
+    list-style: none;
+    margin: 1.35rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .speaking__item {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .speaking__item-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-statement);
+    letter-spacing: -0.015em;
+    line-height: 1.28;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .speaking__item-desc {
+    margin: 0;
+    font-size: var(--step-body);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  /* Published talks */
+  .speaking__talk-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.75rem;
+    font-size: var(--step-small);
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .speaking__talk-date {
+    color: var(--pine);
+    font-weight: 600;
+  }
+
+  .speaking__talk-link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 0.25rem 0;
+    font-size: var(--step-small);
+    font-weight: 600;
+    color: var(--pine);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklch, var(--pine) 45%, transparent);
+  }
+
+  .speaking__talk-link:hover {
+    color: var(--ink);
+    text-decoration-color: var(--ink);
+  }
+
+  /* Arabic summary block */
+  .speaking__arabic {
+    background: var(--surface-parchment);
+    border-radius: 16px;
+    padding: 1.75rem;
+    font-family: var(--font-arabic);
+    text-align: right;
+  }
+
+  .speaking__arabic-title {
+    font-family: var(--font-arabic);
+    font-weight: 700;
+    font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .speaking__arabic-body {
+    margin: 0.75rem 0 0;
+    font-size: var(--step-body);
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+
+  .speaking__arabic-links {
+    margin: 1rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .speaking__arabic-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-arabic);
+    font-size: var(--step-small);
+    font-weight: 600;
+    color: var(--pine);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Visible FAQ */
+  .speaking__faq-list {
+    margin: 1.35rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .speaking__faq-item {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .speaking__faq-q {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-statement);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .speaking__faq-a {
+    margin: 0.5rem 0 0;
+    font-size: var(--step-body);
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 62ch;
+    overflow-wrap: anywhere;
+  }
+
+  /* Ready-to-use bio card (solid pine) */
+  .speaking__bio {
+    background: var(--surface-pine);
+    color: var(--ink-on-pine);
+    border-radius: 16px;
+    padding: 1.75rem;
+  }
+
+  .speaking__bio-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-statement);
+    line-height: 1.25;
+    color: var(--ink-on-pine);
+    margin: 0;
+  }
+
+  .speaking__bio-text {
+    margin: 0.7rem 0 0;
+    font-size: var(--step-body);
+    line-height: 1.65;
+    color: var(--ink-on-pine-soft);
+    max-width: 60ch;
+  }
+
+  .speaking__bio-actions {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .speaking__bio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.6rem 1.35rem;
+    border-radius: 999px;
+    font-size: var(--step-small);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+  }
+
+  .speaking__bio-btn--primary {
+    background: var(--surface-stone);
+    color: var(--ink);
+  }
+
+  .speaking__bio-btn--primary:hover {
+    background: var(--surface-parchment);
+    color: var(--ink);
+  }
+
+  .speaking__bio-btn--secondary {
+    background: var(--surface-pine-deep);
+    color: var(--ink-on-pine);
+  }
+
+  .speaking__bio-btn--secondary:hover {
+    background: var(--surface-pine-abyss);
+    color: var(--ink-on-pine);
+  }
+
+  .speaking__bio-btn:focus-visible {
+    outline-color: var(--surface-stone);
+  }
+}

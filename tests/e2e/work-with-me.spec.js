@@ -91,3 +91,39 @@ test('standalone /connect page renders cleanly and passes WCAG AA at 1200px and 
     expect(violations, `Accessibility violations on /connect/ at ${vp.width}px: ${JSON.stringify(violations, null, 2)}`).toHaveLength(0);
   }
 });
+
+test('standalone /speaking/ page renders cleanly with zero overflow and passes WCAG AA at 1200px and 375px', async ({ page }) => {
+  for (const vp of [
+    { width: 1200, height: 900 },
+    { width: 375, height: 667 },
+  ]) {
+    await page.setViewportSize(vp);
+    await page.goto('/speaking/');
+    await page.waitForLoadState('domcontentloaded');
+    await page.waitForTimeout(800);
+
+    const heading = page.locator('h1#speaking-heading');
+    await expect(heading).toBeVisible();
+    await expect(heading).toContainText('Jordan');
+    await expect(page.locator('.speaking__back[href="/"]')).toBeVisible();
+    await expect(page.locator('section[lang="ar"][dir="rtl"]')).toBeVisible();
+
+    const docOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    expect(docOverflow, `Horizontal overflow on /speaking/ at ${vp.width}px`).toBe(false);
+
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa'])
+      .analyze();
+
+    const violations = results.violations.map((v) => ({
+      id: v.id,
+      impact: v.impact,
+      description: v.description,
+      nodes: v.nodes.length,
+    }));
+
+    expect(violations, `Accessibility violations on /speaking/ at ${vp.width}px: ${JSON.stringify(violations, null, 2)}`).toHaveLength(0);
+  }
+});

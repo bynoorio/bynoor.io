@@ -1,0 +1,420 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/speaking.css";
+import {
+  SPEAKER_URL,
+  CAL_BASE,
+  EMAIL,
+  RESUME_HREF,
+  LINKEDIN_URL,
+  INSTAGRAM_URL,
+  PRESENT_URL,
+  organizerChannels,
+  quickFacts,
+  studentTopics,
+  teamTopics,
+  publishedTalks,
+  speakerFaqs,
+  shortBio,
+} from "../../data/speaking.js";
+
+const pageTitle = "AI & Tech Speaker in Jordan | Mohammad Noor | bynoor.io";
+const pageDesc =
+  "AI & software engineering speaker in Amman, Jordan. Invite Mohammad Noor for student events, university AI talks, keynotes & workshops. LinkedIn & @bynoor.io.";
+
+const profilePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${SPEAKER_URL}#profile`,
+  url: SPEAKER_URL,
+  name: pageTitle,
+  description: pageDesc,
+  dateModified: "2026-12-21T00:00:00+00:00",
+  significantLink: [
+    LINKEDIN_URL,
+    INSTAGRAM_URL,
+    PRESENT_URL,
+    CAL_BASE,
+    "https://bynoor.io/connect/",
+    "https://www.youtube.com/c/CodeWithNoor",
+  ],
+  mainEntity: {
+    "@type": "Person",
+    "@id": "https://bynoor.io/#person",
+    name: "Mohammad Noor Abu Khlaif",
+    alternateName: [
+      "Noor Abu Khlaif",
+      "Mohammad Noor AbuKhleif",
+      "Noor AbuKhleif",
+      "Code with Noor",
+      "bynoor.io",
+      "@bynoor.io",
+    ],
+    url: "https://bynoor.io/",
+    jobTitle: "Software Development Engineer III | AI & Tech Speaker in Jordan",
+    homeLocation: {
+      "@type": "City",
+      name: "Amman, Jordan",
+    },
+    knowsLanguage: ["en", "ar"],
+    sameAs: [
+      LINKEDIN_URL,
+      INSTAGRAM_URL,
+      PRESENT_URL,
+      "https://www.youtube.com/c/CodeWithNoor",
+      "https://github.com/mohnoor94",
+      "https://x.com/mohnoor94",
+    ],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "Speaking, University Talks & AI Workshop Inquiries",
+        email: EMAIL,
+        url: SPEAKER_URL,
+        availableLanguage: ["en", "ar"],
+        areaServed: ["JO", "AE", "SA", "QA", "BH", "KW", "OM", "EU", "US", "CA", "AU", "Worldwide"],
+      },
+      {
+        "@type": "ContactPoint",
+        contactType: "LinkedIn Profile",
+        url: LINKEDIN_URL,
+        availableLanguage: ["en", "ar"],
+      },
+      {
+        "@type": "ContactPoint",
+        contactType: "Professional Instagram (@bynoor.io)",
+        url: INSTAGRAM_URL,
+        availableLanguage: ["en", "ar"],
+      },
+    ],
+  },
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${SPEAKER_URL}#service`,
+  name: "AI & Software Engineering Speaking and Workshops",
+  serviceType: [
+    "AI Speaker for University & Student Events",
+    "Keynote & Tech Conference Speaking",
+    "Hands-On Corporate AI Engineering Workshops",
+    "Technical Interview & Career Talks",
+    "Podcast Guest & Technical Panelist",
+  ],
+  description:
+    "Bilingual (English and Arabic) AI and software engineering talks for university student events in Amman and across Jordan, IEEE chapters, developer clubs, hackathons, tech conferences, and hands-on corporate AI workshops.",
+  url: SPEAKER_URL,
+  provider: { "@id": "https://bynoor.io/#person" },
+  audience: [
+    { "@type": "Audience", audienceType: "University and Computer Science Students in Jordan" },
+    { "@type": "Audience", audienceType: "IEEE Student Branches and Tech Clubs" },
+    { "@type": "Audience", audienceType: "Software Engineers and Engineering Leaders" },
+  ],
+  areaServed: [
+    { "@type": "City", name: "Amman" },
+    { "@type": "Country", name: "Jordan" },
+    { "@type": "Country", name: "United Arab Emirates" },
+    { "@type": "Country", name: "Saudi Arabia" },
+    { "@type": "Country", name: "Qatar" },
+    { "@type": "Place", name: "MENA & GCC" },
+    { "@type": "Place", name: "Europe" },
+    { "@type": "Place", name: "Worldwide (Virtual)" },
+  ],
+  availableLanguage: ["en", "ar"],
+};
+
+const talksListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": `${SPEAKER_URL}#talks`,
+  name: "Published Talks by Mohammad Noor Abu Khlaif",
+  url: PRESENT_URL,
+  numberOfItems: publishedTalks.length,
+  itemListElement: publishedTalks.map((talk, idx) => ({
+    "@type": "ListItem",
+    position: idx + 1,
+    item: {
+      "@type": "PresentationDigitalDocument",
+      name: talk.title,
+      url: talk.url,
+      datePublished: talk.datePublished,
+      inLanguage: "en",
+      description: talk.summary,
+      author: { "@id": "https://bynoor.io/#person" },
+      about: talk.about,
+    },
+  })),
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: speakerFaqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://bynoor.io/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Speaking & AI Workshops",
+      item: SPEAKER_URL,
+    },
+  ],
+};
+---
+<BaseLayout prefix="/" active="speaking" logoHref="/">
+  <Fragment slot="head">
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <meta name="author" content="Mohammad Noor Abu Khlaif" />
+    <meta name="keywords" content="AI speaker Jordan, speaker in Jordan for students AI, university AI speaker Amman, tech speaker Jordan, student event speaker Jordan, IEEE student branch speaker Jordan, hackathon speaker Amman, GDG Amman speaker, Arabic AI speaker, bilingual tech speaker MENA, AI keynote speaker Jordan, corporate AI workshop Jordan, AI-augmented software engineering, Model Context Protocol speaker, MCP speaker, GitHub Copilot workshop, Mohammad Noor Abu Khlaif, Mohammad Noor AbuKhleif, present.bynoor.io, bynoor.io, @bynoor.io, linkedin.com/in/mohnoor94, متحدث ذكاء اصطناعي الأردن, متحدث تقني عمان, محاضر ضيف جامعات الأردن, ورش عمل ذكاء اصطناعي" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- Dublin Core Metadata -->
+    <meta name="DC.title" content={pageTitle} />
+    <meta name="DC.creator" content="Mohammad Noor Abu Khlaif" />
+    <meta name="DC.subject" content="AI Speaker Jordan, University & Student Events, Keynotes, Corporate AI Workshops, LinkedIn, Professional Instagram @bynoor.io" />
+    <meta name="DC.description" content={pageDesc} />
+    <meta name="DC.type" content="WebPage" />
+    <meta name="DC.language" content="en" />
+
+    <!-- Local SEO: Geo Tags -->
+    <meta name="geo.region" content="JO-AM" />
+    <meta name="geo.placename" content="Amman, Jordan" />
+    <meta name="geo.position" content="31.9454;35.9284" />
+    <meta name="ICBM" content="31.9454, 35.9284" />
+
+    <link rel="canonical" href={SPEAKER_URL} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Mohammad Noor Abu Khlaif" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:image" content="https://bynoor.io/og-image.png" />
+    <meta property="og:image:secure_url" content="https://bynoor.io/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mohammad Noor Abu Khlaif: AI & Tech Speaker in Amman, Jordan" />
+    <meta property="og:url" content={SPEAKER_URL} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:see_also" content={LINKEDIN_URL} />
+    <meta property="og:see_also" content={INSTAGRAM_URL} />
+    <meta property="og:see_also" content={PRESENT_URL} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={SPEAKER_URL} />
+    <meta name="twitter:site" content="@mohnoor94" />
+    <meta name="twitter:creator" content="@mohnoor94" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDesc} />
+    <meta name="twitter:image" content="https://bynoor.io/og-image.png" />
+    <meta name="twitter:image:alt" content="Mohammad Noor Abu Khlaif: AI & Tech Speaker in Amman, Jordan" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(profilePageSchema)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(serviceSchema)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(talksListSchema)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <Fragment slot="pre">
+    <a href="#main-content" class="skip-nav">Skip to main content</a>
+  </Fragment>
+
+  <main id="main-content">
+    <section class="speaking" aria-labelledby="speaking-heading" data-section-accent="primary">
+      <div class="speaking__container">
+        <a href="/" class="speaking__back">← Back to bynoor.io</a>
+
+        <div class="speaking__grid">
+          <aside class="speaking__aside">
+            <p class="speaking__eyebrow">Amman, Jordan · English &amp; Arabic</p>
+            <h1 id="speaking-heading" class="speaking__title">AI &amp; Software Engineering Speaker in Jordan</h1>
+            <p class="speaking__lede">
+              Practical talks on AI-augmented engineering, agents, and tech careers for university student events, conferences, and hands-on team workshops.
+            </p>
+
+            <div class="speaking__connect">
+              <a href={CAL_BASE} target="_blank" rel="noopener" class="speaking__cta">
+                <span>Book a 30-min intro call</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <p class="speaking__cta-note">Free organizer chat, direct with Noor</p>
+
+              <ul class="speaking__channels" aria-label="Organizer contact channels">
+                {organizerChannels.map((ch) => (
+                  <li>
+                    <a
+                      href={ch.href}
+                      class="speaking__channel-link"
+                      {...(ch.external ? { target: "_blank", rel: "noopener" } : {})}
+                    >
+                      <span class="speaking__channel-icon" aria-hidden="true">
+                        {ch.id === "email" && (
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="m22 7-10 7L2 7" />
+                          </svg>
+                        )}
+                        {ch.id === "linkedin" && (
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect x="2" y="9" width="4" height="12" />
+                            <circle cx="4" cy="4" r="2" />
+                          </svg>
+                        )}
+                        {ch.id === "instagram" && (
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                          </svg>
+                        )}
+                        {ch.id === "talks" && (
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="12" rx="2" />
+                            <path d="M8 20l4-4 4 4" />
+                          </svg>
+                        )}
+                      </span>
+                      <span class="speaking__channel-text">
+                        <span class="speaking__channel-label">{ch.label}</span>
+                        <span class="speaking__channel-handle">{ch.handle}</span>
+                      </span>
+                      <span class="speaking__channel-arrow" aria-hidden="true">{ch.arrow}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <dl class="speaking__facts" aria-label="Speaker quick facts">
+              {quickFacts.map((fact) => (
+                <div class="speaking__fact">
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+
+          <div class="speaking__main">
+            <section aria-labelledby="students-heading">
+              <h2 id="students-heading" class="speaking__section-title">For University &amp; Student Events in Jordan</h2>
+              <p class="speaking__section-intro">
+                If you are organizing an AI talk, career day, IEEE student branch event, hackathon, or developer club meetup in Amman or anywhere in Jordan, this track is built for students. As a University of Jordan Computer Engineering alumnus, SDE III at Expedia Group (ex-Amazon), first AI Champion at Expedia Group, and founder of Code with Noor (18.7K subscribers teaching programming since 2013), I turn real industry AI experience into honest, clear lessons students can apply tonight.
+              </p>
+              <ul class="speaking__list">
+                {studentTopics.map((topic) => (
+                  <li class="speaking__item">
+                    <h3 class="speaking__item-title">{topic.title}</h3>
+                    <p class="speaking__item-desc">{topic.summary}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section aria-labelledby="teams-heading">
+              <h2 id="teams-heading" class="speaking__section-title">For Conferences &amp; Engineering Teams</h2>
+              <p class="speaking__section-intro">
+                Grounded in shipping The Wizard (an AI migration platform across five major versions and ~2,000 commits) and training hundreds of engineers on AI-assisted development as Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026). Every session focuses on engineering patterns teams can ship on Monday.
+              </p>
+              <ul class="speaking__list">
+                {teamTopics.map((topic) => (
+                  <li class="speaking__item">
+                    <h3 class="speaking__item-title">{topic.title}</h3>
+                    <p class="speaking__item-desc">{topic.summary}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section aria-labelledby="talks-heading">
+              <h2 id="talks-heading" class="speaking__section-title">Published Talks &amp; Slide Decks</h2>
+              <p class="speaking__section-intro">
+                Browse live, interactive decks hosted on present.bynoor.io to preview my speaking style and technical depth.
+              </p>
+              <ul class="speaking__list">
+                {publishedTalks.map((talk) => (
+                  <li class="speaking__item">
+                    <div class="speaking__talk-meta">
+                      <span class="speaking__talk-date">{talk.dateLabel}</span>
+                      <span>{talk.audience}</span>
+                    </div>
+                    <h3 class="speaking__item-title">{talk.title}</h3>
+                    <p class="speaking__item-desc">{talk.summary}</p>
+                    <a href={talk.url} target="_blank" rel="noopener" class="speaking__talk-link">
+                      <span>View slides on present.bynoor.io</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section lang="ar" dir="rtl" class="speaking__arabic" aria-labelledby="arabic-speaker-heading">
+              <h2 id="arabic-speaker-heading" class="speaking__arabic-title">متحدث في الذكاء الاصطناعي وهندسة البرمجيات في الأردن</h2>
+              <p class="speaking__arabic-body">
+                محمد نور أبو خليف مهندس برمجيات أول (SDE III) في شركة Expedia Group ومهندس سابق في Amazon، مقيم في عمّان، الأردن. متاح للمشاركة كمتحدث رئيسي في فعاليات الجامعات والطلاب في الأردن، فروع IEEE، أندية المطورين، الهاكاثونات، المؤتمرات التقنية، وورش العمل التطبيقية للفرق الهندسية باللغتين العربية والإنجليزية. حاصل على لقب أول GitHub Copilot Champion وAI Champion في Expedia Group، ومؤسس قناة Code with Noor لتعليم البرمجة على يوتيوب (18.7 ألف مشترك).
+              </p>
+              <div class="speaking__arabic-links">
+                <a href={LINKEDIN_URL} target="_blank" rel="noopener" class="speaking__arabic-link">حساب LinkedIn</a>
+                <a href={INSTAGRAM_URL} target="_blank" rel="noopener" class="speaking__arabic-link">إنستغرام المهني @bynoor.io</a>
+                <a href={PRESENT_URL} target="_blank" rel="noopener" class="speaking__arabic-link">العروض التقديمية</a>
+                <a href={CAL_BASE} target="_blank" rel="noopener" class="speaking__arabic-link">احجز مكالمة للتنسيق</a>
+              </div>
+            </section>
+
+            <section aria-labelledby="faq-heading">
+              <h2 id="faq-heading" class="speaking__section-title">Organizer FAQ</h2>
+              <dl class="speaking__faq-list">
+                {speakerFaqs.map((faq) => (
+                  <div class="speaking__faq-item">
+                    <dt class="speaking__faq-q">{faq.question}</dt>
+                    <dd class="speaking__faq-a">{faq.answer}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+
+            <article class="speaking__bio" aria-labelledby="bio-heading">
+              <h2 id="bio-heading" class="speaking__bio-title">Ready-to-Use Speaker Bio (50 words)</h2>
+              <p class="speaking__bio-text">{shortBio}</p>
+              <div class="speaking__bio-actions">
+                <a href={RESUME_HREF} target="_blank" rel="noopener" class="speaking__bio-btn speaking__bio-btn--primary">
+                  <span>View Resume</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href={PRESENT_URL} target="_blank" rel="noopener" class="speaking__bio-btn speaking__bio-btn--secondary">
+                  <span>All Slide Decks</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
