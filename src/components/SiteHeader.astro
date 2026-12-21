@@ -1,11 +1,11 @@
 ---
 import { moreSites, moreGuides } from "../data/more-links.js";
 
-const { prefix = "", active = null, logoHref = "#hero" } = Astro.props;
+const { prefix = "", active = null, logoHref = "#hero", darkHero = false } = Astro.props;
 const isKitActive = active === "kit";
 ---
 <!-- Header / Navigation -->
-  <header class="header">
+  <header class={`header${darkHero ? ' header--hero-dark' : ''}`}>
     <nav class="nav" aria-label="Main navigation">
       <a href={logoHref} class="nav__logo">bynoor.io</a>
       <button
