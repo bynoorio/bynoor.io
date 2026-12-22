@@ -277,6 +277,7 @@ describe('Projects Section', () => {
 
   it('has zero em dashes anywhere in built site HTML or llms files', () => {
     const indexHtml = readFileSync(resolve(__dirname, '../../dist/index.html'), 'utf-8');
+    const speakingHtml = readFileSync(resolve(__dirname, '../../dist/speaking/index.html'), 'utf-8');
     const connectHtml = readFileSync(resolve(__dirname, '../../dist/connect/index.html'), 'utf-8');
     const kitHtml = readFileSync(
       resolve(__dirname, '../../dist/technical-interview-preparation-kit/index.html'),
@@ -284,7 +285,7 @@ describe('Projects Section', () => {
     );
     const llmsTxt = readFileSync(resolve(__dirname, '../../dist/llms.txt'), 'utf-8');
     const llmsFullTxt = readFileSync(resolve(__dirname, '../../dist/llms-full.txt'), 'utf-8');
-    [indexHtml, connectHtml, kitHtml, llmsTxt, llmsFullTxt].forEach((content) => {
+    [indexHtml, speakingHtml, connectHtml, kitHtml, llmsTxt, llmsFullTxt].forEach((content) => {
       expect(content).not.toMatch(/—|&mdash;|&#8212;/);
       expect(content).not.toMatch(/eg\s*wizard/i);
     });
@@ -756,6 +757,57 @@ describe('Standalone Connect Page & Shortlinks', () => {
     expect(redirects).toContain('/cv');
     expect(redirects).toContain('/resume');
     expect(redirects).toContain('/mohammad-noor-abu-khlaif-software-engineer-resume.pdf');
+  });
+});
+
+describe('Speaking Page (/speaking/)', () => {
+  it('builds /speaking/ with single h1, canonical URL, valid SEO bounds, 5 JSON-LD blocks, Arabic section, and social/talk links', () => {
+    const speakingHtml = readFileSync(resolve(__dirname, '../../dist/speaking/index.html'), 'utf-8');
+    const speakingDoc = new JSDOM(speakingHtml).window.document;
+
+    const h1s = speakingDoc.querySelectorAll('h1');
+    expect(h1s.length).toBe(1);
+    expect(h1s[0].textContent).toContain('Jordan');
+
+    const canonical = speakingDoc.querySelector('link[rel="canonical"]');
+    expect(canonical?.getAttribute('href')).toBe('https://bynoor.io/speaking/');
+
+    const title = speakingDoc.querySelector('title').textContent;
+    const desc = speakingDoc.querySelector('meta[name="description"]').getAttribute('content');
+    expect(title.length).toBeLessThanOrEqual(60);
+    expect(desc.length).toBeGreaterThanOrEqual(50);
+    expect(desc.length).toBeLessThanOrEqual(160);
+
+    const schemas = Array.from(speakingDoc.querySelectorAll('script[type="application/ld+json"]')).map(
+      (s) => JSON.parse(s.textContent)
+    );
+    expect(schemas.length).toBe(5);
+    expect(schemas.map((s) => s['@type'])).toEqual([
+      'ProfilePage',
+      'Service',
+      'ItemList',
+      'FAQPage',
+      'BreadcrumbList',
+    ]);
+
+    expect(speakingDoc.querySelector('section[lang="ar"][dir="rtl"]')).not.toBeNull();
+    expect(speakingDoc.querySelector('main a[href="https://www.linkedin.com/in/mohnoor94"]')).not.toBeNull();
+    expect(speakingDoc.querySelector('main a[href="https://www.instagram.com/bynoor.io"]')).not.toBeNull();
+    expect(speakingDoc.querySelector('main a[href="https://cal.com/mohammad-noor"]')).not.toBeNull();
+    expect(speakingDoc.querySelector('main a[href="mailto:hi@bynoor.io"]')).not.toBeNull();
+    expect(speakingDoc.querySelector('main a[href="/connect/"]')).not.toBeNull();
+
+    [
+      'https://present.bynoor.io/ai-swe-2026/',
+      'https://present.bynoor.io/market/',
+      'https://present.bynoor.io/interview/',
+      'https://present.bynoor.io/java/',
+    ].forEach((url) => {
+      expect(speakingDoc.querySelector(`main a[href="${url}"]`)).not.toBeNull();
+    });
+
+    const redirects = readFileSync(resolve(__dirname, '../../dist/_redirects'), 'utf-8');
+    expect(redirects).not.toMatch(/^\/speaking\s+/m);
   });
 });
 
