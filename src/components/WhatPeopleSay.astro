@@ -1,13 +1,15 @@
 ---
 // Real recommendations from LinkedIn. Every word is theirs, in full and in
 // their order: change the size or [[light up]] a phrase, never the text.
+// The first is told at night, where the light rises to be its full stop; the
+// second comes after the horizon, in daylight.
 const quotes = [
   {
     id: 'nagarajan',
     name: 'Nagarajan Raju',
     title: 'Engineering Leader at Amazon',
     context: 'My manager at Amazon, 2020',
-    rising: true,
+    time: 'night',
     parts: [
       { large: true, text: 'Noor is a rising star.' },
       { text: 'He was [[less than a month old in the company]] when he took ownership of a time sensitive, business critical emerging market solution implementation for Amazon MENA customers. The solution was not only well defined but also involved making changes in multiple platform teams code base across Amazon. With little supervision and guidance he was able to work with different code bases and single handedly code completed, drove code reviews with remote teams and [[successfully executed the deployment on time]]. His passion for continuous learning and sharing knowledge are commendable. [[He is an asset to any team]] and will have him in the team anytime, anywhere.' },
@@ -18,7 +20,7 @@ const quotes = [
     name: 'Aamer Abbas',
     title: 'Software Engineering Management',
     context: 'My manager at Amazon, 2021',
-    rising: false,
+    time: 'day',
     parts: [
       { text: 'Noor was part of my team for about a year.' },
       { large: true, text: 'I was impressed with his ability to learn quickly and deliver under tight deadlines.' },
@@ -29,35 +31,38 @@ const quotes = [
 
 // Odd pieces are the lit phrases
 const pieces = (text) => text.split(/\[\[|\]\]/);
+const withoutStop = (text) => text.replace(/\.$/, '');
 ---
 <section id="recommendations" class="recommendations" aria-labelledby="recommendations-heading" data-section-accent="tertiary">
-  <div class="recommendations__container">
-    <h2 id="recommendations-heading" class="recommendations__heading">What People Say</h2>
-    <p class="recommendations__sub">Two of my managers at Amazon, in their own words.</p>
-
-    {quotes.map(({ id, name, title, context, rising, parts }) => (
-      <figure class:list={['quote', `quote--${id}`]} data-animate="light">
-        <blockquote class="quote__words">
-          {parts.map(({ large, text }, i) => (
-            <p class:list={[large ? 'quote__large' : 'quote__text', { 'is-first': i === 0, 'is-last': i === parts.length - 1 }]}>{pieces(text).map((piece, n) => n % 2 ? <mark class="quote__lit">{piece}</mark> : piece)}</p>
-          ))}
-        </blockquote>
-        <figcaption class="quote__by">
-          <span class="quote__name">{name}</span>
-          <span class="quote__role">{title}</span>
-          <span class="quote__role">{context}</span>
-        </figcaption>
-        {rising && (
-          <div class="star" aria-hidden="true">
-            <span class="star__trail"></span>
-            <span class="star__carrier"><span class="star__light"></span></span>
-          </div>
+  {quotes.map(({ id, name, title, context, time, parts }) => (
+    <div class={time}>
+      <div class="recommendations__container">
+        {time === 'night' && (
+          <>
+            <h2 id="recommendations-heading" class="recommendations__heading">What People Say</h2>
+            <p class="recommendations__sub">Two of my managers at Amazon, in their own words.</p>
+          </>
         )}
-      </figure>
-    ))}
-
-    <p class="recommendations__source">
-      <a class="text-link" href="https://www.linkedin.com/in/mohnoor94/details/recommendations" target="_blank" rel="noopener">Read both on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-    </p>
-  </div>
+        <figure class:list={['quote', `quote--${id}`]} data-animate="light">
+          <blockquote class="quote__words">
+            {parts.map(({ large, text }, i) => (
+              <p class:list={[large ? 'quote__large' : 'quote__text', { 'is-first': i === 0, 'is-last': i === parts.length - 1 }]}>{large && time === 'night'
+                ? <>{withoutStop(text).split(' ').slice(0, -1).join(' ')} <span class="quote__end">{withoutStop(text).split(' ').at(-1)}<span class="rise"><span class="sr-only">.</span><span class="rise__across" aria-hidden="true"><span class="rise__light"></span></span></span></span></>
+                : pieces(text).map((piece, n) => n % 2 ? <mark class="quote__lit">{piece}</mark> : piece)}</p>
+            ))}
+          </blockquote>
+          <figcaption class="quote__by">
+            <span class="quote__name">{name}</span>
+            <span class="quote__role">{title}</span>
+            <span class="quote__role">{context}</span>
+          </figcaption>
+        </figure>
+        {time === 'day' && (
+          <p class="recommendations__source">
+            <a class="text-link" href="https://www.linkedin.com/in/mohnoor94/details/recommendations" target="_blank" rel="noopener">Read both on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+          </p>
+        )}
+      </div>
+    </div>
+  ))}
 </section>

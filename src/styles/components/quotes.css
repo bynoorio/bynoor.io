@@ -1,25 +1,59 @@
 @layer components {
-  /* === What people say: their own words, in full, with one rising star === */
+  /* === What people say: their own words, in full. Night, then day === */
+  #recommendations.recommendations {
+    padding: 0;
+  }
+
+  .night {
+    --lit: #ecd495;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: clamp(4rem, 8vw, 6.5rem) 0 clamp(11rem, 20vw, 17rem);
+    background: linear-gradient(var(--surface-pine-abyss) 45%, var(--surface-pine-deep) 78%, #4c4a22);
+    color: var(--ink-on-pine);
+  }
+
+  /* The horizon: the next quote's daylight, just coming over the edge */
+  .night::after {
+    content: '';
+    position: absolute;
+    inset: auto -12% 0;
+    height: clamp(3.5rem, 9vw, 8rem);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: var(--surface-stone);
+    box-shadow: 0 -2px 0 #fff3d2, 0 -14px 50px 6px rgba(255, 226, 150, 0.6), 0 -40px 150px 40px rgba(236, 200, 102, 0.38);
+  }
+
+  .night .recommendations__heading {
+    color: var(--lit);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
   .recommendations__sub {
-    margin: 0.75rem 0 0;
-    font-size: var(--step-statement);
+    margin: 0.4rem 0 0;
     line-height: 1.5;
-    color: var(--ink-soft);
+    color: var(--ink-on-pine-soft);
+  }
+
+  .day {
+    padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(3.5rem, 7vw, 5.5rem);
+    background: var(--surface-stone);
   }
 
   .quote {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 1.5rem;
-    gap: 1.5rem 1rem;
-    margin: clamp(2.75rem, 6vw, 4.5rem) 0 0;
-  }
-
-  .quote__words,
-  .quote__by {
-    grid-column: 1;
+    gap: 1.75rem;
     margin: 0;
   }
 
+  .night .quote {
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .quote__words,
   .quote__words p {
     margin: 0;
   }
@@ -28,22 +62,17 @@
     margin-top: 1.25rem;
   }
 
-  .quote__words .quote__large + p {
-    margin-top: 1.6rem;
-  }
-
   .quote__large {
     font-family: var(--font-display);
     font-weight: 600;
     font-size: clamp(1.9rem, 3.9vw, 3.1rem);
     line-height: 1.08;
     letter-spacing: -0.03em;
-    color: var(--ink);
     text-wrap: balance;
   }
 
-  .quote--nagarajan .quote__large {
-    font-size: clamp(3.25rem, 9.4vw, 7.25rem);
+  .night .quote__large {
+    font-size: clamp(3.4rem, 10.6vw, 8.6rem);
     line-height: 0.95;
     letter-spacing: -0.045em;
   }
@@ -51,8 +80,7 @@
   .quote__text {
     max-width: 62ch;
     font-size: clamp(1.05rem, 1.4vw, 1.2rem);
-    line-height: 1.65;
-    color: var(--ink);
+    line-height: 1.7;
     text-wrap: pretty;
   }
 
@@ -65,22 +93,32 @@
     content: '”';
   }
 
-  /* A highlighter, not an underline: underlined means a link on this site */
+  /* By night the phrases glow; by day they are highlighted. Never underlined:
+     underlined means a link on this site */
   .quote__lit {
-    --light: color-mix(in oklch, var(--brass) 34%, var(--surface-stone));
-    background: linear-gradient(var(--light), var(--light)) left / 100% 100% no-repeat;
+    background: none;
     color: inherit;
+  }
+
+  .night .quote__lit {
+    color: var(--lit);
+    font-weight: 600;
+    text-shadow: 0 0 22px rgba(236, 212, 149, 0.45);
+  }
+
+  .day .quote__lit {
+    background: linear-gradient(#f5dc97, #f5dc97) left / 100% 100% no-repeat;
   }
 
   .quote__by {
     display: grid;
+    align-content: start;
     gap: 0.1rem;
     line-height: 1.5;
   }
 
   .quote__name {
     font-weight: 700;
-    color: var(--ink);
   }
 
   .quote__role {
@@ -88,42 +126,58 @@
     color: var(--muted);
   }
 
-  /* The light that left How I Work, rising beside the words */
-  .star {
+  .night .quote__role {
+    color: var(--ink-on-pine-soft);
+  }
+
+  /* --- The light. It rests as the full stop; motion.css makes it rise there --- */
+  .quote__end {
+    white-space: nowrap;
+  }
+
+  .rise {
     position: relative;
-    grid-area: 1 / 2 / span 2 / auto;
-    margin-top: 1rem;
+    display: inline-block;
+    width: 0.17em;
+    height: 0.17em;
+    margin-left: 0.07em;
   }
 
-  .star__trail {
-    position: absolute;
-    inset: 0;
-    left: calc(50% - 1px);
-    right: auto;
-    width: 2px;
-    background: linear-gradient(var(--brass), transparent);
-    transform-origin: bottom;
-  }
-
-  /* As tall as the trail, so moving it by its own height covers the whole climb */
-  .star__carrier {
+  .rise__across,
+  .rise__light {
     position: absolute;
     inset: 0;
   }
 
-  .star__light {
-    position: absolute;
-    top: -11px;
-    left: calc(50% - 11px);
-    width: 22px;
-    height: 22px;
+  .rise__across {
+    z-index: -1;
+  }
+
+  .rise__light {
     border-radius: 50%;
-    background: var(--brass);
-    box-shadow: 0 0 0 4px var(--surface-stone), 0 0 34px 14px rgba(214, 168, 52, 0.5);
+    background: #fff3d2;
+    box-shadow: 0 0 0.14em 0.05em rgba(255, 232, 170, 0.95);
+  }
+
+  /* A gradient, not a wide shadow: browsers paint those with visible corners */
+  .rise__light::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -1.7em;
+    background: radial-gradient(
+      closest-side,
+      #fff3d2 4.5%,
+      rgba(236, 212, 149, 0.62) 5.5%,
+      rgba(236, 212, 149, 0.3) 16%,
+      rgba(236, 205, 120, 0.13) 38%,
+      rgba(236, 200, 102, 0.04) 68%,
+      transparent
+    );
   }
 
   .recommendations__source {
-    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
   }
 
   .recommendations__source .text-link {
@@ -132,29 +186,46 @@
     min-height: 44px;
   }
 
+  /* Who on the left, what they said on the right, for both */
   @media (min-width: 900px) {
-    .quote {
-      grid-template-columns: minmax(0, 9fr) minmax(0, 3fr);
-      gap: 1.75rem 2rem;
+    .quote,
+    .night .quote__words {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      column-gap: 2rem;
     }
 
-    .quote--nagarajan .quote__large {
+    .night .quote {
+      position: relative;
+      display: block;
+    }
+
+    .night .quote__words {
+      display: grid;
+      row-gap: 2.75rem;
+    }
+
+    .night .quote__large {
+      grid-column: 1 / -1;
       text-indent: -0.29em; /* hang the mark, so the words line up */
     }
 
-    /* The second voice answers from the other side */
-    .quote--aamer {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-      margin-top: 6rem;
+    .night .quote__text {
+      grid-column: 2;
+      margin: 0;
     }
 
-    .quote--aamer .quote__words {
+    .night .quote__by {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+    }
+
+    .day .quote__words {
       grid-area: 1 / 2;
     }
 
-    .quote--aamer .quote__by {
+    .day .quote__by {
       grid-area: 1 / 1;
-      align-content: start;
     }
 
     .recommendations__source {

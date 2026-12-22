@@ -1,37 +1,44 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+/** Put "Noor is a rising star" at a share of the screen's height */
 const place = (page, share) =>
-  page.locator('.quote--nagarajan').evaluate((el, s) => {
+  page.locator('.night .quote__large').evaluate((el, s) => {
     window.scrollBy({ top: el.getBoundingClientRect().top - window.innerHeight * s, behavior: 'instant' });
   }, share);
 
-/** 0 at the bottom of the climb, 100 at the top */
-const starHeight = (page) =>
+/** How far the light still is from its place at the end of the sentence */
+const toGo = (page) =>
   page.evaluate(() => {
-    const climb = document.querySelector('.star').getBoundingClientRect();
-    const light = document.querySelector('.star__light').getBoundingClientRect();
-    return Math.round((100 * (climb.bottom - light.top - light.height / 2)) / climb.height);
+    const middle = (selector) => {
+      const box = document.querySelector(selector).getBoundingClientRect();
+      return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+    };
+    const light = middle('.rise__light');
+    const place = middle('.rise');
+    return { left: Math.round(place.x - light.x), below: Math.round(light.y - place.y) };
   });
 
 for (const [width, height] of [[1440, 900], [390, 844]]) {
-  test(`the star rises as the visitor reads, at ${width}px`, async ({ page }) => {
+  test(`the light rises to be the full stop, at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/');
-    await place(page, 0.8);
-    await expect.poll(() => starHeight(page)).toBeLessThan(15);
-    await place(page, 0.3);
-    await expect.poll(() => starHeight(page)).toBeGreaterThan(35);
-    await place(page, -0.3);
-    await expect.poll(() => starHeight(page)).toBe(100);
+    await place(page, 0.92);
+    await expect.poll(async () => (await toGo(page)).below).toBeGreaterThan(height * 0.4);
+    const start = await toGo(page);
+    expect(start.left).toBeGreaterThan(width * 0.25);
+    await place(page, 0.65);
+    await expect.poll(async () => (await toGo(page)).below).toBeLessThan(start.below / 2);
+    await place(page, 0.2);
+    await expect.poll(() => toGo(page)).toEqual({ left: 0, below: 0 });
   });
 }
 
-test('reduced motion shows the star at the top', async ({ page }) => {
+test('reduced motion shows the light in its place', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await place(page, 0.8);
-  expect(await starHeight(page)).toBe(100);
+  expect(await toGo(page)).toEqual({ left: 0, below: 0 });
 });
 
 for (const [width, height] of [[1200, 900], [375, 667], [320, 568]]) {
