@@ -1,13 +1,17 @@
 @layer components {
-  /* === Hero: Deep Pine Green with calm tonal depth === */
+  /* === Hero: a dark wall, the name, and one lamp ===
+     "Noor" means light. The full stop after the name is the lamp; hero-stage.js
+     lets visitors carry it, and the letters throw their shadows from it. */
   #hero.hero {
-    --hero-brass-text: #ecd495;
+    --hero-brass-text: #ffeebf;
+    --lamp: #ffe7ab;
+    /* "Noor." is 2.1em wide: this fills a phone edge to edge, or its height on its side */
+    --word: min((100vw - 2 * var(--gutter)) / 2.12, 62svh, 27rem);
 
     max-width: 100%;
     width: 100%;
-    padding-inline: 0;
-    padding-top: clamp(1.5rem, 4vh, 3rem);
-    padding-bottom: clamp(2.25rem, 4.5vh, 3.5rem);
+    margin-top: calc(var(--header-h) * -1);
+    padding: calc(var(--header-h) + clamp(1.25rem, 3.5vh, 2.5rem)) 0 clamp(1.75rem, 4vh, 2.75rem);
     position: relative;
     overflow: hidden;
     overflow: clip;
@@ -17,39 +21,61 @@
 
   @media (min-width: 1024px) {
     #hero.hero {
-      min-height: calc(100svh - var(--header-h));
+      /* On desktop the word takes whatever height the rest of the fold leaves */
+      --word: clamp(16rem, (100svh - 37rem) * 1.16, 30rem);
+
+      min-height: 100svh;
       display: flex;
       align-items: stretch;
-      padding-top: clamp(2rem, 5.5vh, 4rem);
-      padding-bottom: clamp(2rem, 4.5vh, 3.25rem);
     }
   }
 
-  /* Full-bleed converging light-field canvas */
+  /* Without WebGL the lamp still glows, it just throws no shadows */
+  .hero:not(.hero--painted)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 72% 46%, var(--surface-pine), transparent 60%);
+  }
+
   .hero__canvas {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 1;
+  }
+
+  /* Both are placed over the full stop by hero-stage.js, once it can be moved */
+  .hero__lamp,
+  .hero__socket {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero--lit .hero__lamp,
+  .hero--lit .hero__socket {
     display: block;
   }
 
-  /* Quiet tonal depth vignette */
-  .hero__studio-glow {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background:
-      radial-gradient(ellipse 72% 62% at 14% 92%, color-mix(in oklch, var(--surface-pine-abyss) 55%, transparent), transparent 72%),
-      radial-gradient(ellipse 58% 48% at 86% 12%, color-mix(in oklch, var(--surface-pine) 24%, transparent), transparent 70%);
+  .hero__lamp {
+    background: radial-gradient(circle, #fffaf0 0 30%, var(--lamp) 72%);
+    box-shadow: 0 0 1.5rem 0.25rem rgba(255, 220, 140, 0.45);
+    will-change: transform;
+    transition: opacity 200ms ease-out;
+  }
+
+  .hero__socket {
+    border: 1px solid rgba(236, 212, 149, 0.4);
+    box-sizing: border-box;
   }
 
   .hero__container {
     position: relative;
-    z-index: 2;
     max-width: var(--measure);
     margin-inline: auto;
     padding-inline: var(--gutter);
@@ -58,167 +84,165 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: clamp(2rem, 4.5vh, 3.25rem);
-    pointer-events: none;
+    gap: clamp(1.5rem, 3.5vh, 2.5rem);
   }
 
-  .hero__container a,
-  .hero__container button {
-    pointer-events: auto;
+  /* --- The name --- */
+  .hero__meaning {
+    margin: 0.75rem 0 0;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--ink-on-pine);
   }
 
-  /* --- Upper Cover Masthead: Warm Greeting + Editorial Portrait Medallion --- */
-  .hero__masthead {
-    display: flex;
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 1.15rem;
-    min-width: 0;
-  }
-
-  @media (min-width: 768px) {
-    .hero__masthead {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: clamp(1.5rem, 4vw, 3.5rem);
+  /* Shares the greeting's line, on the same left edge as the pitch below */
+  @media (min-width: 860px) {
+    .hero__meaning {
+      position: absolute;
+      top: clamp(0.6rem, 0.045 * var(--word), 1.4rem);
+      left: calc(50% + clamp(1rem, 2.5vw, 2rem));
+      margin: 0;
     }
   }
 
-  .hero__identity {
-    min-width: 0;
+  /* The invitation only appears once the lamp can really be moved */
+  .hero__invite {
+    display: none;
+    white-space: nowrap;
+    color: var(--hero-brass-text);
+  }
+
+  .hero--lit .hero__invite--mouse {
+    display: inline;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .hero--lit .hero__invite--mouse {
+      display: none;
+    }
+
+    .hero--lit .hero__invite--touch {
+      display: inline;
+    }
+  }
+
+  .hero__name {
+    position: relative;
+  }
+
+  .hero__mark {
+    position: relative;
+    font-size: var(--word);
+    line-height: 1;
   }
 
   .hero__title {
     margin: 0;
     font-family: var(--display);
     font-weight: 600;
-    font-size: clamp(2.65rem, 6.8vw, 5.65rem);
-    line-height: 0.98;
+    font-size: inherit;
+    line-height: inherit;
     letter-spacing: -0.035em;
     color: var(--ink-on-pine);
     font-optical-sizing: auto;
-    overflow-wrap: break-word;
-    max-width: none;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .hero__line {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.14em;
-    margin-bottom: -0.14em;
-  }
-
-  .hero__line-inner {
-    display: inline-block;
-  }
-
-  .hero__byline-role {
-    margin: 0.85rem 0 0;
-    font-family: var(--body);
-    font-size: 0.95rem;
-    line-height: 1.45;
-    color: var(--ink-on-pine-soft);
-  }
-
-  .hero__byline-loc {
     white-space: nowrap;
   }
 
-  /* Clean circular portrait medallion with quiet stone-tinted ring */
-  .hero__portrait-wrap {
-    flex-shrink: 0;
-  }
-
-  .hero__portrait-ring {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px;
-    border-radius: 50%;
-    border: 1px solid rgba(245, 244, 240, 0.22);
-    background: var(--surface-pine-abyss);
-  }
-
-  @media (min-width: 768px) {
-    .hero__portrait-ring {
-      padding: 8px;
-    }
-  }
-
-  .hero__portrait-frame {
-    position: relative;
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    background: var(--surface-pine-abyss);
-    overflow: hidden;
-    flex-shrink: 0;
-  }
-
-  @media (min-width: 768px) {
-    .hero__portrait-frame {
-      width: 120px;
-      height: 120px;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .hero__portrait-frame {
-      width: 144px;
-      height: 144px;
-    }
-  }
-
-  .hero__picture {
+  .hero__hi {
     display: block;
-    width: 100%;
-    height: 100%;
+    font-size: clamp(2rem, 0.2em, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  .hero__word {
+    display: block;
+    height: 0.86em;
+    line-height: 0.86em;
+    margin-left: -0.03em;
+  }
+
+  .hero__o {
+    color: transparent;
+    margin-inline: 0.03em;
+  }
+
+  .hero__stop {
+    color: var(--lamp);
+  }
+
+  .hero--lit .hero__stop {
+    color: transparent;
+  }
+
+  /* Sits exactly on the second "o": offsets are in ems of the word itself */
+  .hero__portrait {
+    position: absolute;
+    left: 1.112em;
+    bottom: 0.056em;
+    width: 0.472em;
+    height: 0.472em;
     border-radius: 50%;
     overflow: hidden;
+    background: var(--surface-pine-abyss);
   }
 
   .hero__photo {
     display: block;
     width: 100%;
     height: 100%;
-    border-radius: 50%;
     object-fit: cover;
-    object-position: 50% 24%;
-    transform: scale(1.06);
   }
 
-  /* --- Middle Editorial Thesis & Direct Actions --- */
+  /* --- The pitch --- */
   .hero__thesis {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.15rem;
-    min-width: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 860px) {
+    .hero__thesis {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 4rem);
+    }
   }
 
   .hero__tagline {
     margin: 0;
     font-family: var(--display);
     font-weight: 400;
-    font-size: clamp(1.28rem, 2.2vw, 1.85rem);
-    line-height: 1.28;
-    letter-spacing: -0.018em;
-    color: var(--hero-brass-text);
-    max-width: 36ch;
-    font-optical-sizing: auto;
+    font-size: clamp(1.7rem, 3.1vw, 2.6rem);
+    line-height: 1.14;
+    letter-spacing: -0.022em;
+    color: var(--ink-on-pine);
+    max-width: 17ch;
+    text-wrap: balance;
   }
 
-  .hero__proof {
-    margin: -0.25rem 0 0;
-    font-family: var(--body);
-    font-size: clamp(1rem, 1.25vw, 1.12rem);
+  .hero__pitch {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .hero__bio {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 1rem;
     line-height: 1.55;
-    color: var(--ink-on-pine-soft);
-    max-width: 54ch;
-    overflow-wrap: break-word;
+    color: var(--ink-on-pine);
+    max-width: 56ch;
+    text-wrap: pretty;
+  }
+
+  .hero__bio p {
+    margin: 0;
+  }
+
+  .hero__byline-role {
+    font-weight: 600;
   }
 
   .hero__actions {
@@ -226,14 +250,12 @@
     align-items: center;
     gap: 0.7rem 0.9rem;
     flex-wrap: wrap;
-    margin-top: 0.25rem;
   }
 
   .hero__btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
     border-radius: 6px;
     font-family: var(--body);
     font-size: 0.95rem;
@@ -242,11 +264,6 @@
     min-width: 44px;
     box-sizing: border-box;
     transition: transform 200ms var(--ease), background-color 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
-  }
-
-  .hero__btn-arrow {
-    flex-shrink: 0;
-    transition: transform 200ms var(--ease);
   }
 
   .hero__btn--primary {
@@ -261,10 +278,6 @@
       background: var(--accent-brass);
       color: var(--ink);
       transform: translateY(-1px);
-    }
-
-    .hero__btn--primary:hover .hero__btn-arrow {
-      transform: translateX(3px);
     }
 
     .hero__btn--primary:active {
@@ -314,31 +327,10 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 0.1rem 0.55rem;
-    margin: -0.35rem 0 0;
+    margin: 0;
     font-size: 0.875rem;
-    color: var(--ink-on-pine-muted);
+    color: var(--ink-on-pine);
     line-height: 1.4;
-  }
-
-  .hero__reassurance-sep {
-    color: rgba(245, 244, 240, 0.32);
-    user-select: none;
-  }
-
-  @media (max-width: 520px) {
-    .hero__reassurance {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.05rem;
-    }
-
-    .hero__reassurance-sep {
-      display: none;
-    }
-
-    .hero__email-link {
-      padding-left: 0;
-    }
   }
 
   .hero__email-group {
@@ -352,11 +344,9 @@
     align-items: center;
     min-height: 44px;
     min-width: 44px;
-    padding: 0 0.25rem;
     text-decoration: none;
-    font-family: var(--mono); /* taste-skill-ignore */
-    font-size: 0.8125rem;
-    color: var(--ink-on-pine-soft);
+    font-size: 0.875rem;
+    color: var(--ink-on-pine);
     border-radius: 6px;
     transition: color 160ms ease;
   }
@@ -374,7 +364,7 @@
     cursor: pointer;
     font-family: var(--body);
     font-size: 0.8125rem;
-    color: var(--ink-on-pine-soft);
+    color: var(--ink-on-pine);
     border-radius: 6px;
     transition: color 160ms ease;
   }
@@ -390,7 +380,7 @@
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--hero-brass-text);
-    background: rgba(236, 212, 149, 0.14);
+    background: rgba(6, 18, 11, 0.35);
     padding: 0.16rem 0.5rem;
     border-radius: 4px;
     transition: background-color 160ms ease, color 160ms ease;
@@ -411,18 +401,10 @@
     }
   }
 
-  /* --- Bottom Open Show-Only 3-Column Proof Strip --- */
-  .hero-proof {
-    width: 100%;
-    min-width: 0;
-  }
-
+  /* --- Proof strip --- */
   .hero-proof__grid {
-    border-top: 1px solid rgba(245, 244, 240, 0.14);
-    padding-top: clamp(1rem, 2.2vh, 1.45rem);
+    border-top: 1px solid rgba(245, 244, 240, 0.18);
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.35rem;
   }
 
   @media (min-width: 768px) {
@@ -433,108 +415,43 @@
   }
 
   .hero-proof__item {
-    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.28rem;
-    text-decoration: none;
-    color: inherit;
+    gap: 0.2rem;
+    padding: 0.9rem 0 0;
     min-height: 44px;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid rgba(245, 244, 240, 0.1);
-    transition: color 180ms ease;
-  }
-
-  .hero-proof__item:last-child {
-    border-bottom: 0;
-  }
-
-  @media (min-width: 768px) {
-    .hero-proof__item {
-      border-bottom: 0;
-      padding: 0.65rem 0 0.25rem;
-    }
-  }
-
-  .hero-proof__item::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: -1px;
-    width: 100%;
-    height: 2px;
-    background: var(--accent-brass);
-    opacity: 0;
-    transform: scaleX(0.35);
-    transform-origin: left center;
-    transition: opacity 220ms var(--ease), transform 260ms var(--ease);
-  }
-
-  @media (max-width: 767px) {
-    .hero-proof__item::before {
-      display: none;
-    }
-  }
-
-  .hero-proof__head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem;
   }
 
   .hero-proof__value {
     font-family: var(--display);
     font-weight: 600;
-    font-size: clamp(1.18rem, 1.65vw, 1.42rem);
+    font-size: clamp(1.25rem, 1.8vw, 1.55rem);
     letter-spacing: -0.02em;
     line-height: 1.2;
     color: var(--ink-on-pine);
-    font-variant-numeric: tabular-nums;
+    text-decoration: underline transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 160ms ease;
   }
 
-  .hero-proof__arrow {
-    font-size: 0.95rem;
-    color: var(--hero-brass-text);
-    opacity: 0.8;
-    transition: transform 200ms var(--ease), opacity 180ms ease;
-  }
-
-  .hero-proof__label {
-    font-family: var(--body);
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--hero-brass-text);
-    line-height: 1.3;
+  .hero-proof__item:hover .hero-proof__value {
+    text-decoration-color: var(--hero-brass-text);
   }
 
   .hero-proof__detail {
-    font-family: var(--body);
     font-size: 0.875rem;
     line-height: 1.45;
-    color: var(--ink-on-pine-soft);
-  }
-
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .hero-proof__item:hover::before,
-    .hero-proof__item:focus-visible::before {
-      opacity: 1;
-      transform: scaleX(1);
-    }
-
-    .hero-proof__item:hover .hero-proof__arrow {
-      opacity: 1;
-      transform: translateY(3px);
-    }
+    color: var(--ink-on-pine);
+    max-width: 38ch;
   }
 
   /* Focus Rings */
   .hero__btn:focus-visible,
   .hero__email-link:focus-visible,
   .hero__copy-inline:focus-visible,
-  .hero__resume-link:focus-visible,
   .hero-proof__item:focus-visible {
-    outline: 2px solid var(--accent-brass);
+    outline: 2px solid var(--hero-brass-text);
     outline-offset: 3px;
     border-radius: 4px;
   }

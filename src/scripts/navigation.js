@@ -142,14 +142,16 @@ export function initNavigation() {
     });
   }
 
-  // Glassmorphism scroll toggle. Class flips are hysteresis-gated (80/40)
+  // Glassmorphism scroll toggle. Class flips are hysteresis-gated
   // so the pill never flaps near the threshold; no per-scroll animation:
   // retriggering one on every upward scroll kept the header animating
   // (and compositing) for the whole gesture.
   if (header) {
-    const SCROLL_DOWN_THRESHOLD = 80;
-    const SCROLL_UP_THRESHOLD = 40;
     const isDarkHeroHeader = header.classList.contains('header--hero-dark');
+    // Over the hero the header is see-through at rest, so it must turn solid
+    // before the greeting scrolls up underneath it
+    const SCROLL_DOWN_THRESHOLD = isDarkHeroHeader ? 16 : 80;
+    const SCROLL_UP_THRESHOLD = isDarkHeroHeader ? 8 : 40;
     const heroEl = isDarkHeroHeader ? document.getElementById('hero') : null;
     let ticking = false;
     let isScrolled = false;

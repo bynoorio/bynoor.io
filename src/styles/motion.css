@@ -1,54 +1,6 @@
 @layer motion {
-  @keyframes hero-fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @keyframes hero-line-rise {
-    from {
-      transform: translateY(105%);
-    }
-    to {
-      transform: translateY(0);
-    }
-  }
-
   /* Every hidden starting state lives strictly inside no-preference */
   @media (prefers-reduced-motion: no-preference) {
-    .hero__byline-role,
-    .hero__portrait-wrap,
-    .hero__thesis,
-    .hero-proof {
-      animation: hero-fade-up 0.52s var(--ease) both;
-    }
-
-    .hero__line-inner {
-      animation: hero-line-rise 0.58s var(--ease) both;
-      animation-delay: 40ms;
-    }
-
-    .hero__portrait-wrap {
-      animation-delay: 100ms;
-    }
-
-    .hero__byline-role {
-      animation-delay: 150ms;
-    }
-
-    .hero__thesis {
-      animation-delay: 200ms;
-    }
-
-    .hero-proof {
-      animation-delay: 270ms;
-    }
-
     html.js-loaded [data-animate="fade-up"] {
       opacity: 0;
       transform: translateY(16px);
@@ -72,26 +24,6 @@
     *::after {
       transition: none !important;
       animation: none !important;
-    }
-
-    .hero__byline,
-    .hero__byline-role,
-    .hero__portrait-wrap,
-    #noor-name,
-    .hero__line-inner,
-    .hero__thesis,
-    .hero__tagline,
-    .hero__proof,
-    .hero__actions,
-    .hero__reassurance,
-    .hero-proof,
-    .hero-proof__item,
-    .hero-proof__arrow,
-    .hero__btn-arrow {
-      animation: none !important;
-      transition: none !important;
-      opacity: 1 !important;
-      transform: none !important;
     }
 
     html.js-loaded [data-animate],

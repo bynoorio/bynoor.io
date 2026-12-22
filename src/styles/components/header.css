@@ -19,12 +19,13 @@
     transition: background-color 0.28s var(--ease), color 0.25s var(--ease), box-shadow 0.25s var(--ease);
   }
 
+  /* Transparent at rest so the hero's light carries on up behind the nav */
   .header.header--hero-dark:not(.header--past-hero) {
-    background: var(--surface-pine-deep);
+    background: transparent;
   }
 
   .header.header--hero-dark:not(.header--past-hero).nav--scrolled {
-    background: color-mix(in oklch, var(--surface-pine-deep) 96%, transparent);
+    background: var(--surface-pine-deep);
     box-shadow: 0 1px 0 rgba(245, 244, 240, 0.12);
   }
 
@@ -34,7 +35,7 @@
 
   .header.header--hero-dark:not(.header--past-hero) .nav__link,
   .header.header--hero-dark:not(.header--past-hero) .nav__dropdown-trigger {
-    color: var(--ink-on-pine-soft);
+    color: var(--ink-on-pine);
   }
 
   .header.header--hero-dark:not(.header--past-hero) .nav__link:hover,

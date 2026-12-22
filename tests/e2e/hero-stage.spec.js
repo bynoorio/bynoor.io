@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('hero renders converging lines canvas, warm greeting, mantra, portrait, zero Arabic, and show-only proof strip', async ({ page }) => {
+test('hero renders light canvas, greeting, mantra, portrait, zero Arabic, and show-only proof strip', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(err.message));
 
@@ -17,7 +17,7 @@ test('hero renders converging lines canvas, warm greeting, mantra, portrait, zer
   const heroText = await page.locator('#hero').textContent();
   expect(heroText).not.toMatch(/[\u0600-\u06FF]/);
 
-  const portraitBox = await page.locator('#hero .hero__portrait-frame').boundingBox();
+  const portraitBox = await page.locator('#hero .hero__portrait').boundingBox();
   expect(portraitBox).not.toBeNull();
   expect(portraitBox.width).toBeGreaterThanOrEqual(120);
 
@@ -66,6 +66,70 @@ test('tapping open hero background on 375px mobile works with zero page errors',
   await page.mouse.click(310, 420);
   await page.waitForTimeout(200);
   expect(errors).toEqual([]);
+});
+
+const lampCentre = (page) =>
+  page.locator('#hero [data-hero-lamp]').evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  });
+const near = async (page, x, y) => {
+  const at = await lampCentre(page);
+  return Math.hypot(at.x - x, at.y - y);
+};
+
+test('lamp rests as the full stop, follows the mouse, and goes home when it leaves', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('#hero')).toHaveClass(/hero--lit/);
+
+  const stop = await page.locator('#hero [data-hero-socket]').boundingBox();
+  const home = { x: stop.x + stop.width / 2, y: stop.y + stop.height / 2 };
+  await expect.poll(() => near(page, home.x, home.y)).toBeLessThan(2);
+
+  await page.mouse.move(700, 200);
+  await expect.poll(() => near(page, 700, 200)).toBeLessThan(2);
+
+  await page.mouse.move(700, 20); // onto the header
+  await expect.poll(() => near(page, home.x, home.y)).toBeLessThan(2);
+});
+
+test('lamp dims when scrolling carries it behind text', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('#hero')).toHaveClass(/hero--lit/);
+  const lamp = page.locator('#hero [data-hero-lamp]');
+  await expect(lamp).toHaveCSS('opacity', '1');
+
+  await page.evaluate(() => window.scrollTo({ top: 330, behavior: 'instant' }));
+  await expect(lamp).toHaveCSS('opacity', '0.25');
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(lamp).toHaveCSS('opacity', '1');
+});
+
+test('portrait lines up with the letter it replaces at every size', async ({ page }) => {
+  for (const [width, height] of [[1440, 900], [1024, 768], [375, 667], [320, 568]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const offset = await page.evaluate(() => {
+      const o = document.querySelector('.hero__o').getBoundingClientRect();
+      const face = document.querySelector('.hero__portrait').getBoundingClientRect();
+      return Math.abs(o.x + o.width / 2 - (face.x + face.width / 2)) / face.width;
+    });
+    expect(offset, `${width}x${height}`).toBeLessThan(0.08);
+  }
+});
+
+test('reduced motion keeps the lamp still and hides the invitation to move it', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1200, height: 900 } });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('#hero')).toHaveClass(/hero--painted/);
+  await expect(page.locator('#hero')).not.toHaveClass(/hero--lit/);
+  await expect(page.locator('#hero .hero__invite--mouse')).toBeHidden();
+  await expect(page.locator('#hero .hero__invite--touch')).toBeHidden();
+  await context.close();
 });
 
 test('header transitions from pine green over hero to warm parchment after scrolling past hero', async ({ page }) => {

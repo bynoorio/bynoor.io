@@ -46,15 +46,13 @@ describe('Hero Section', () => {
   });
 
   it('has the editorial byline with name, pedigree, and portrait photo', () => {
-    const byline = document.querySelector('#hero .hero__byline');
+    const byline = document.querySelector('#hero .hero__byline-role');
     expect(byline).not.toBeNull();
     expect(byline.textContent).toContain('Mohammad Noor Abu Khlaif');
     expect(byline.textContent).toContain('Expedia Group');
     expect(byline.textContent).toContain('Amazon');
 
-    const frame = byline.querySelector('.hero__portrait-frame');
-    expect(frame).not.toBeNull();
-    const img = frame.querySelector('img');
+    const img = document.querySelector('#hero .hero__portrait img');
     expect(img).not.toBeNull();
     expect(img.getAttribute('src')).toBe('/profile-pic.png');
   });
@@ -80,10 +78,13 @@ describe('Hero Section', () => {
     expect(document.documentElement.innerHTML).not.toMatch(/eg\s*wizard/i);
   });
 
-  it('renders the warm greeting, separate mantra, converging lines canvas, zero Arabic, and show-only proof strip', () => {
+  it('renders the greeting, separate mantra, light canvas, zero Arabic, and show-only proof strip', () => {
     const hero = document.querySelector('#hero');
     const h1 = hero.querySelector('h1');
     expect(h1.textContent).toContain("Hi, I'm Noor.");
+    // The portrait only covers a letter visually: it must not add its alt text to the heading
+    expect(h1.querySelector('img')).toBeNull();
+    expect(hero.querySelector('.hero__meaning').textContent).toContain('Noor is Arabic for light.');
 
     const tagline = hero.querySelector('.hero__tagline');
     expect(tagline).not.toBeNull();
