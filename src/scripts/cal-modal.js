@@ -30,56 +30,26 @@ const CSS_VARS_LIGHT = {
   'cal-border-booker-width': '0px',
 };
 
-/**
- * Format Noor's local time in Amman (GMT+3) for the modal editorial rail.
- * @param {Date} [date]
- * @returns {{ timeLabel: string, periodLabel: string }}
- */
-export function formatAmmanTime(date = new Date()) {
-  try {
-    const time = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'Asia/Amman',
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true,
-    }).format(date);
-    return {
-      timeLabel: `Amman · ${time}`,
-      periodLabel: 'GMT+3',
-    };
-  } catch {
-    return {
-      timeLabel: 'Amman · GMT+3',
-      periodLabel: '',
-    };
-  }
+const DEFAULT_LENGTH = '30min';
+const NO_TOPIC = 'your idea';
+
+/** The time in Amman: as words, and as an hour from 0 to 24 */
+export function ammanTime(date = new Date()) {
+  const part = (options) => new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Amman', ...options }).format(date);
+  const [hours, minutes] = part({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).split(':').map(Number);
+  return { label: part({ hour: 'numeric', minute: '2-digit', hour12: true }), hour: hours + minutes / 60 };
 }
 
-/**
- * Parse a Cal.com URL into an SDK calLink, external URL, and display label.
- * @param {string | null | undefined} href
- * @returns {{ calLink: string, externalUrl: string, displayLabel: string }}
- */
-export function extractCalLink(href) {
-  let calLink = CAL_USERNAME;
+/** Where that hour sits on the wave drawn in CalBookingModal.astro */
+export const onTheWave = (hour) => ({ x: hour * 10, y: 32 + 24 * Math.cos((hour / 12) * Math.PI) });
 
-  if (typeof href === 'string' && href.trim()) {
-    try {
-      const parsed = new URL(href, 'https://cal.com');
-      const cleaned = parsed.pathname.replace(/^\/+|\/+$/g, '');
-      if (cleaned === CAL_USERNAME || cleaned.startsWith(`${CAL_USERNAME}/`)) {
-        calLink = cleaned;
-      }
-    } catch {
-      // Keep default username
-    }
-  }
+/** "my next interview" is the visitor's; seen from Noor's side it is "your" */
+export const titleFor = (topic) => `Let\u2019s talk about ${topic ? topic.replace(/\bmy\b/g, 'your') : NO_TOPIC}`;
 
-  return {
-    calLink,
-    externalUrl: `https://cal.com/${calLink}`,
-    displayLabel: `cal.com/${calLink}`,
-  };
+/** Which of Noor's meetings a Cal.com address means, 30 minutes unless it says */
+export function lengthFrom(href) {
+  const [, length] = String(href ?? '').match(/cal\.com\/mohammad-noor\/([\w-]+)/) ?? [];
+  return length ?? DEFAULT_LENGTH;
 }
 
 function prefersReducedMotion() {
@@ -118,437 +88,215 @@ async function writeClipboard(text) {
 }
 
 /**
- * Initialize the editorial Cal.com booking modal and progressive link interception.
+ * Booking links open the calendar on the page, in a <dialog>. The Cal.com
+ * script only loads the first time someone opens it.
  * @param {{ embedLoader?: Function, slowTimeoutMs?: number }} [options]
  */
 export function initCalModal({ embedLoader = EmbedSnippet, slowTimeoutMs = 8000 } = {}) {
   const dialog = document.getElementById('cal-booking-modal');
   if (!dialog) return null;
 
-  const shell = dialog.querySelector('.cal-modal__shell');
-  const embedEl = dialog.querySelector('[data-cal-embed]');
-  const embedScrollEl = dialog.querySelector('.cal-modal__embed-scroll');
-  const fallbackEl = dialog.querySelector('[data-cal-fallback]');
-  const slowHintEl = dialog.querySelector('[data-cal-slow-hint]');
-  const urlLabelEl = dialog.querySelector('[data-cal-url-label]');
-  const externalLinks = Array.from(dialog.querySelectorAll('[data-cal-external]'));
-  const backBtn = dialog.querySelector('[data-cal-back]');
-  const closeBtn = dialog.querySelector('[data-cal-close]');
-  const retryBtn = dialog.querySelector('[data-cal-retry]');
-  const copyBtn = dialog.querySelector('[data-cal-copy-email]');
-  const copyHintEl = dialog.querySelector('[data-cal-copy-hint]');
-  const statusPillEl = dialog.querySelector('[data-cal-status-pill]');
-  const sdkTitleEl = dialog.querySelector('[data-cal-sdk-title]');
-  const sdkNoteEl = dialog.querySelector('[data-cal-sdk-note]');
-  const liveEl = dialog.querySelector('[data-cal-live]');
-  const ammanTimeEl = dialog.querySelector('[data-cal-amman-time]');
-  const ammanPeriodEl = dialog.querySelector('[data-cal-amman-period]');
+  const $ = (name) => dialog.querySelector(`[data-cal-${name}]`);
+  const [title, text, embed, fallback, slowHint, live] = ['title', 'text', 'embed', 'fallback', 'slow-hint', 'live'].map($);
+  const [sun, clock, zone, copy, copyHint] = ['sun', 'clock', 'zone', 'copy-email', 'copy-hint'].map($);
+  const lengths = Array.from(dialog.querySelectorAll('input[name="cal-length"]'));
+  const plainText = text.textContent;
 
-  let currentState = 'idle';
-  let mountedCalLink = null;
-  let listenersAttached = false;
+  let state = 'idle';
+  let mounted = null;
+  let length = DEFAULT_LENGTH;
+  let topic = '';
+  let listening = false;
   let lastTrigger = null;
-  let clockTimer = null;
-  let slowTimer = null;
-  let closeTimer = null;
-  let copyTimer = null;
+  let clockTimer = 0;
+  let slowTimer = 0;
+  let closeTimer = 0;
+  let copyTimer = 0;
 
-  function setState(nextState) {
-    currentState = nextState;
-    dialog.setAttribute('data-cal-state', nextState);
+  function setState(next) {
+    state = next;
+    dialog.dataset.calState = next;
+    if (next !== 'loading') clearTimeout(slowTimer);
+    slowHint.hidden = true;
+    fallback.hidden = next !== 'error';
   }
 
-  function setView(view) {
-    dialog.setAttribute('data-cal-view', view);
-    if (backBtn) {
-      backBtn.hidden = view !== 'event';
-    }
-  }
-
-  function announce(text) {
-    if (liveEl) {
-      liveEl.textContent = text;
-    }
-  }
-
-  function updateExternalTarget(externalUrl, displayLabel) {
-    externalLinks.forEach((el) => {
-      el.setAttribute('href', externalUrl);
-    });
-    if (urlLabelEl) {
-      urlLabelEl.textContent = displayLabel;
-    }
-  }
-
-  function updateClock() {
-    const { timeLabel, periodLabel } = formatAmmanTime();
-    if (ammanTimeEl) ammanTimeEl.textContent = timeLabel;
-    if (ammanPeriodEl) ammanPeriodEl.textContent = periodLabel;
-  }
-
-  function clearSlowTimer() {
-    if (slowTimer) {
-      clearTimeout(slowTimer);
-      slowTimer = null;
-    }
-  }
+  const announce = (words) => (live.textContent = words);
 
   function showFallback() {
-    clearSlowTimer();
     setState('error');
-    if (slowHintEl) slowHintEl.hidden = true;
-    if (fallbackEl) fallbackEl.hidden = false;
-    if (statusPillEl) statusPillEl.textContent = 'Direct';
-    if (sdkTitleEl) sdkTitleEl.textContent = 'Open in new tab';
-    if (sdkNoteEl) sdkNoteEl.textContent = 'Inline embed unavailable in this context';
-    announce('Inline schedule could not load. Use Open in new tab.');
+    announce('The calendar did not open here. You can book on Cal.com or write an email.');
   }
 
-  function attachNamespaceListeners(ns) {
-    if (listenersAttached) return;
-    listenersAttached = true;
-
-    ns('on', {
-      action: 'linkReady',
-      callback: () => {
-        clearSlowTimer();
-        setState('ready');
-        if (slowHintEl) slowHintEl.hidden = true;
-        if (fallbackEl) fallbackEl.hidden = true;
-        if (statusPillEl) statusPillEl.textContent = 'Live';
-        announce('Schedule loaded');
-      },
-    });
-
-    ns('on', {
-      action: 'linkFailed',
-      callback: () => {
-        showFallback();
-      },
-    });
-
-    ns('on', {
-      action: 'eventTypeSelected',
-      callback: (event) => {
-        setView('event');
-        const eventType = event?.detail?.data?.eventType;
-        if (eventType?.title && sdkTitleEl) {
-          sdkTitleEl.textContent = eventType.title;
-        }
-        if (sdkNoteEl) {
-          sdkNoteEl.textContent = 'Pick a date and time';
-        }
-        const rawSlug = typeof eventType?.slug === 'string' ? eventType.slug.trim() : '';
-        const safeSlug = rawSlug.replace(/[^a-zA-Z0-9_-]/g, '');
-        if (safeSlug) {
-          updateExternalTarget(
-            `${CAL_BASE}/${safeSlug}`,
-            `cal.com/${CAL_USERNAME}/${safeSlug}`
-          );
-        }
-      },
-    });
-
-    ns('on', {
-      action: 'navigatedToBooker',
-      callback: () => {
-        setView('event');
-      },
-    });
-
-    ns('on', {
-      action: 'bookingSuccessfulV2',
-      callback: (event) => {
-        clearSlowTimer();
-        setState('confirmed');
-        if (statusPillEl) statusPillEl.textContent = 'Confirmed';
-        const title = event?.detail?.data?.title;
-        if (sdkTitleEl) sdkTitleEl.textContent = title || 'Session booked';
-        if (sdkNoteEl) sdkNoteEl.textContent = 'Calendar invite sent to your email';
-        announce('Booking confirmed');
-        if (typeof window.gtag === 'function') {
-          window.gtag('event', 'cal_booking_confirmed', {
-            event_category: 'engagement',
-          });
-        }
-      },
-    });
-
-    ns('on', {
-      action: '__closeIframe',
-      callback: () => {
-        close();
-      },
-    });
+  function showBooked() {
+    setState('confirmed');
+    title.textContent = 'It\u2019s booked';
+    text.textContent = 'The invite is on its way to your email. Talk soon!';
+    announce('It\u2019s booked. The invite is on its way to your email.');
+    window.gtag?.('event', 'cal_booking_confirmed', { event_category: 'engagement' });
   }
 
-  function mountCalEmbed(calLink) {
-    if (!embedEl) return;
+  function tellTime() {
+    const { label, hour } = ammanTime();
+    const { x, y } = onTheWave(hour);
+    sun.setAttribute('cx', x.toFixed(1));
+    sun.setAttribute('cy', y.toFixed(1));
+    clock.textContent = `It\u2019s ${label} here in Amman.`;
+    const yours = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (yours) zone.textContent = `The calendar is in your own time (${yours.replaceAll('_', ' ')}).`;
+  }
+
+  function listen(ns) {
+    if (listening) return;
+    listening = true;
+    const on = (action, callback) => ns('on', { action, callback });
+    on('linkReady', () => {
+      if (state === 'confirmed') return;
+      setState('ready');
+      announce('The calendar is open');
+    });
+    on('linkFailed', showFallback);
+    on('bookingSuccessfulV2', showBooked);
+    on('__closeIframe', close);
+  }
+
+  function mount() {
+    const calLink = `${CAL_USERNAME}/${length}`;
+    mounted = `${calLink} ${topic}`;
+    embed.innerHTML = '';
+    title.textContent = titleFor(topic);
+    text.textContent = plainText;
+    lengths.forEach((input) => (input.checked = input.value === length));
+    dialog.querySelectorAll('[data-cal-external]').forEach((link) => (link.href = `https://cal.com/${calLink}`));
 
     setState('loading');
-    if (fallbackEl) fallbackEl.hidden = true;
-    if (slowHintEl) slowHintEl.hidden = true;
-    if (statusPillEl) statusPillEl.textContent = 'Live';
-    if (sdkTitleEl) sdkTitleEl.textContent = 'Powered by Cal.com';
-    if (sdkNoteEl) sdkNoteEl.textContent = 'Choose a time in your timezone';
-
-    clearSlowTimer();
-    slowTimer = setTimeout(() => {
-      if (currentState === 'loading' && slowHintEl) {
-        slowHintEl.hidden = false;
-      }
-    }, slowTimeoutMs);
+    clearTimeout(slowTimer);
+    slowTimer = setTimeout(() => (slowHint.hidden = state !== 'loading'), slowTimeoutMs);
 
     try {
       const Cal = embedLoader(CAL_SCRIPT_URL);
-      if (typeof Cal !== 'function') {
-        showFallback();
-        return;
-      }
-
       Cal('init', CAL_NAMESPACE, { origin: CAL_ORIGIN });
       const ns = Cal.ns?.[CAL_NAMESPACE] || Cal;
+      document.querySelector('script[src*="app.cal.com/embed/embed.js"]')?.addEventListener(
+        'error',
+        () => {
+          if (state === 'loading') showFallback();
+        },
+        { once: true }
+      );
 
-      const scriptEl = document.querySelector('script[src*="app.cal.com/embed/embed.js"]');
-      if (scriptEl) {
-        scriptEl.addEventListener(
-          'error',
-          () => {
-            if (currentState !== 'ready' && currentState !== 'confirmed') {
-              showFallback();
-            }
-          },
-          { once: true }
-        );
-      }
-
+      // The dark side already says who, how long and where
       ns('ui', {
         theme: 'light',
-        hideEventTypeDetails: false,
+        hideEventTypeDetails: true,
         layout: 'month_view',
-        styles: {
-          branding: { brandColor: '#265138' },
-        },
-        cssVarsPerTheme: {
-          light: CSS_VARS_LIGHT,
-        },
+        cssVarsPerTheme: { light: CSS_VARS_LIGHT },
       });
-
-      attachNamespaceListeners(ns);
-
+      listen(ns);
       ns('inline', {
-        elementOrSelector: embedEl,
+        elementOrSelector: embed,
         calLink,
         config: {
           layout: 'month_view',
           theme: 'light',
+          ...(topic && { notes: `Hi Noor, I'd like to talk about ${topic}.` }),
         },
       });
-
-      mountedCalLink = calLink;
     } catch {
       showFallback();
     }
   }
 
   function open({ href = CAL_BASE, trigger = null } = {}) {
-    if (closeTimer) {
-      clearTimeout(closeTimer);
-      closeTimer = null;
-    }
-
+    clearTimeout(closeTimer);
     lastTrigger = trigger || document.activeElement;
-    const { calLink, externalUrl, displayLabel } = extractCalLink(href);
+    topic = trigger?.dataset?.about ?? '';
+    length = lengthFrom(href);
 
-    updateClock();
-    if (clockTimer) clearInterval(clockTimer);
-    clockTimer = setInterval(updateClock, 30000);
+    tellTime();
+    clearInterval(clockTimer);
+    clockTimer = setInterval(tellTime, 30000);
 
     document.documentElement.classList.add('cal-modal-open');
     dialog.classList.remove('is-closing');
+    if (!dialog.open) dialog.showModal();
+    if (prefersReducedMotion()) dialog.classList.add('is-open');
+    else requestAnimationFrame(() => dialog.classList.add('is-open'));
 
-    if (!dialog.hasAttribute('open')) {
-      if (typeof dialog.showModal === 'function') {
-        dialog.showModal();
-      } else {
-        dialog.setAttribute('open', '');
-      }
-    }
-
-    if (prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
-      dialog.classList.add('is-open');
-    } else {
-      requestAnimationFrame(() => {
-        dialog.classList.add('is-open');
-      });
-    }
-
-    if (!mountedCalLink || mountedCalLink !== calLink || currentState === 'error') {
-      updateExternalTarget(externalUrl, displayLabel);
-      setView(calLink === CAL_USERNAME ? 'profile' : 'event');
-      if (mountedCalLink && mountedCalLink !== calLink && embedEl) {
-        embedEl.innerHTML = '';
-      }
-      mountCalEmbed(calLink);
-    }
+    const wanted = `${CAL_USERNAME}/${length} ${topic}`;
+    if (mounted !== wanted || state === 'error' || state === 'confirmed') mount();
   }
 
   function finishClose() {
-    if (closeTimer) {
-      clearTimeout(closeTimer);
-      closeTimer = null;
-    }
-
+    clearTimeout(closeTimer);
     dialog.classList.remove('is-open', 'is-closing');
-
-    if (dialog.hasAttribute('open')) {
-      if (typeof dialog.close === 'function') {
-        dialog.close();
-      } else {
-        dialog.removeAttribute('open');
-      }
-    }
-
+    if (dialog.open) dialog.close();
     document.documentElement.classList.remove('cal-modal-open');
-
-    if (
-      lastTrigger &&
-      lastTrigger.isConnected &&
-      typeof lastTrigger.focus === 'function'
-    ) {
-      lastTrigger.focus({ preventScroll: true });
-    }
+    if (lastTrigger?.isConnected) lastTrigger.focus({ preventScroll: true });
   }
 
   function close() {
-    if (!dialog.hasAttribute('open')) return;
-
-    if (clockTimer) {
-      clearInterval(clockTimer);
-      clockTimer = null;
-    }
-    clearSlowTimer();
-
-    if (prefersReducedMotion() || typeof dialog.close !== 'function' || !shell) {
+    if (!dialog.open || dialog.classList.contains('is-closing')) return;
+    clearInterval(clockTimer);
+    if (prefersReducedMotion()) {
       finishClose();
       return;
     }
-
     dialog.classList.remove('is-open');
     dialog.classList.add('is-closing');
-
-    const onEnd = (e) => {
-      if (e.target !== shell) return;
-      shell.removeEventListener('transitionend', onEnd);
-      finishClose();
-    };
-
-    shell.addEventListener('transitionend', onEnd);
-    closeTimer = setTimeout(() => {
-      shell.removeEventListener('transitionend', onEnd);
-      finishClose();
-    }, 220);
+    closeTimer = setTimeout(finishClose, 200);
   }
 
-  function handleDocumentClick(e) {
-    const link = e.target?.closest?.(
-      `a[href^="https://cal.com/${CAL_USERNAME}"]:not([data-cal-external])`
-    );
-    if (!link) return;
-
-    if (
-      e.metaKey ||
-      e.ctrlKey ||
-      e.shiftKey ||
-      e.altKey ||
-      e.button !== 0 ||
-      e.defaultPrevented
-    ) {
-      return;
-    }
-
-    e.preventDefault();
+  function handleDocumentClick(event) {
+    const link = event.target?.closest?.(`a[href^="https://cal.com/${CAL_USERNAME}"]:not([data-cal-external])`);
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0 || event.defaultPrevented) return;
+    event.preventDefault();
     open({ href: link.getAttribute('href'), trigger: link });
   }
 
   document.addEventListener('click', handleDocumentClick);
-
-  if (backBtn) {
-    backBtn.addEventListener('click', () => {
-      setView('profile');
-      updateExternalTarget(CAL_BASE, `cal.com/${CAL_USERNAME}`);
-      if (embedEl) {
-        embedEl.innerHTML = '';
-      }
-      if (embedScrollEl) {
-        embedScrollEl.scrollTop = 0;
-      }
-      mountCalEmbed(CAL_USERNAME);
-      if (closeBtn && typeof closeBtn.focus === 'function') {
-        closeBtn.focus({ preventScroll: true });
-      }
-      announce('Showing all meeting types');
-    });
-  }
-
-  if (closeBtn) {
-    closeBtn.addEventListener('click', () => close());
-  }
-
-  dialog.addEventListener('click', (e) => {
-    if (e.target === dialog) {
-      close();
-    }
+  $('close').addEventListener('click', close);
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) close();
   });
-
-  dialog.addEventListener('cancel', (e) => {
-    e.preventDefault();
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
     close();
   });
 
-  if (retryBtn) {
-    retryBtn.addEventListener('click', () => {
-      if (embedEl) {
-        embedEl.innerHTML = '';
-      }
-      if (window.Cal && !window.Cal.instance) {
-        window.Cal.loaded = false;
-        const failedScript = document.querySelector('script[src*="app.cal.com/embed/embed.js"]');
-        if (failedScript) {
-          failedScript.remove();
-        }
-      }
-      mountCalEmbed(mountedCalLink || CAL_USERNAME);
-    });
-  }
+  lengths.forEach((input) =>
+    input.addEventListener('change', () => {
+      length = input.value;
+      mount();
+    })
+  );
 
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      const address = copyBtn.getAttribute('data-cal-copy-email') || EMAIL;
-      const ok = await writeClipboard(address);
-      if (!ok) return;
+  $('retry').addEventListener('click', () => {
+    // A blocked script stays blocked until it is asked for again, and the
+    // new one has not heard what to report back
+    if (window.Cal && !window.Cal.instance) {
+      window.Cal.loaded = false;
+      listening = false;
+      document.querySelector('script[src*="app.cal.com/embed/embed.js"]')?.remove();
+    }
+    mount();
+  });
 
-      copyBtn.dataset.copied = 'true';
-      if (copyHintEl) copyHintEl.textContent = 'Copied';
-      announce(`${address} copied to clipboard`);
-
-      if (copyTimer) clearTimeout(copyTimer);
-      copyTimer = setTimeout(() => {
-        delete copyBtn.dataset.copied;
-        if (copyHintEl) copyHintEl.textContent = 'Copy';
-      }, 2000);
-    });
-  }
+  copy.addEventListener('click', async () => {
+    if (!(await writeClipboard(copy.dataset.calCopyEmail || EMAIL))) return;
+    copyHint.textContent = 'Copied';
+    announce('Email address copied');
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => (copyHint.textContent = 'Copy'), 2000);
+  });
 
   return {
     open,
     close,
     destroy() {
       document.removeEventListener('click', handleDocumentClick);
-      if (clockTimer) clearInterval(clockTimer);
-      clearSlowTimer();
-      if (closeTimer) clearTimeout(closeTimer);
-      if (copyTimer) clearTimeout(copyTimer);
+      clearInterval(clockTimer);
+      [slowTimer, closeTimer, copyTimer].forEach(clearTimeout);
     },
   };
 }

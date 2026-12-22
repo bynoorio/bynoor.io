@@ -86,6 +86,24 @@
       opacity: 0.2;
     }
 
+    /* Booking: the light passes over a month while the calendar opens */
+    [data-cal-state='loading'] .cal-modal__days span {
+      animation: day-lit 1.8s ease-in-out calc(var(--d) * 0.11s) infinite;
+    }
+
+    @keyframes day-lit {
+      0%,
+      45%,
+      100% {
+        background-color: var(--surface-parchment);
+      }
+
+      18% {
+        background-color: #e0aa35;
+        box-shadow: 0 0 12px 3px rgba(224, 170, 53, 0.45);
+      }
+    }
+
     /* Interview kit: the sheets are dealt out once, then lift when pointed at */
     .sheet {
       transition: transform 0.6s var(--ease), opacity 0.3s ease-out, box-shadow 0.25s ease;

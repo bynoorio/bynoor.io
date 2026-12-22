@@ -15,6 +15,7 @@ export function initWorkWithMe(root = document) {
   const phrase = section.querySelector('[data-phrase]');
   const lamp = section.querySelector('[data-lamp]');
   const email = section.querySelector('[data-email]');
+  const call = section.querySelector('.workwith__cta');
   const needs = Array.from(section.querySelectorAll('[data-need]'));
   const reduced = prefersReducedMotion();
   let picked = NOTHING_PICKED;
@@ -38,6 +39,9 @@ export function initWorkWithMe(root = document) {
     picked = words;
     say(words);
     email.href = messageLink(words);
+    // The booking window picks the subject up from here
+    if (words === NOTHING_PICKED) delete call.dataset.about;
+    else call.dataset.about = words;
     needs.forEach((need) => {
       const on = need.dataset.need === words;
       need.classList.toggle('is-picked', on);
