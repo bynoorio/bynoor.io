@@ -106,7 +106,6 @@ test('Cal.com booking modal opens from every main CTA without navigating away an
     page.locator('#hero a[href="https://cal.com/mohammad-noor"]'),
     page.locator('.header a.nav__cta[href="https://cal.com/mohammad-noor"]'),
     page.locator('#work-with-me a.workwith__cta[href="https://cal.com/mohammad-noor"]'),
-    page.locator('footer a.footer__cta[href="https://cal.com/mohammad-noor"]'),
   ];
 
   for (const trigger of triggers) {

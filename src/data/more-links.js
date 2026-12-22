@@ -49,7 +49,7 @@ export const moreGuides = [
   {
     name: 'Technical Interview Prep Kit',
     badge: 'Guide',
-    desc: 'Data structures, algorithms & system design playbook',
+    desc: 'Data structures, algorithms & problem-solving notes',
     href: '/technical-interview-preparation-kit/',
     external: false,
     icon: 'book',

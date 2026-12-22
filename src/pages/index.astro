@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PrepKit from "../components/PrepKit.astro";
 import WorkWithMe from "../components/WorkWithMe.astro";
 import LearnWithMe from '../components/LearnWithMe.astro';
 import WhatPeopleSay from '../components/WhatPeopleSay.astro';
@@ -801,43 +802,7 @@ import ValueShowcase from "../components/ValueShowcase.astro";
     <HowIWork />
     <WhatPeopleSay />
     <LearnWithMe />
-    <section id="prep-kit" class="prep-kit" aria-labelledby="prep-kit-heading" data-section-accent="septenary">
-      <div class="prep-kit__container">
-        <div class="prep-kit__card" data-animate="fade-up">
-          <div class="prep-kit__main">
-            <h2 id="prep-kit-heading" class="prep-kit__heading">Technical Interview Preparation Kit</h2>
-            <p class="prep-kit__desc">My personal collection of cheat sheets and notes for coding interviews. A practical refresher covering core data structures, sorting and searching algorithms, Big O complexities, and SOLID design principles.</p>
-            <div class="prep-kit__actions">
-              <a href="/technical-interview-preparation-kit/" class="prep-kit__link">
-                <span>Open Technical Interview Prep Kit</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-              <span class="prep-kit__free-tag">Free &amp; Open Access</span>
-            </div>
-          </div>
-          <div class="prep-kit__preview-panel" aria-hidden="true">
-            <div class="prep-kit__panel-header">
-              <span class="prep-kit__panel-dot"></span>
-              <span class="prep-kit__panel-title">Topics Covered</span>
-            </div>
-            <ol class="prep-kit__topic-list">
-              <li class="prep-kit__topic-item">
-                <span class="prep-kit__topic-name">Data Structures (Lists, Trees, Graphs)</span>
-              </li>
-              <li class="prep-kit__topic-item">
-                <span class="prep-kit__topic-name">Sort &amp; Search Algorithms</span>
-              </li>
-              <li class="prep-kit__topic-item">
-                <span class="prep-kit__topic-name">Big O, Bit Manipulation &amp; B.U.D.</span>
-              </li>
-              <li class="prep-kit__topic-item">
-                <span class="prep-kit__topic-name">SOLID Design Principles in OOP</span>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
+    <PrepKit />
     <WorkWithMe />
   </main>
 </BaseLayout>

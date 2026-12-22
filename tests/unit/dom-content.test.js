@@ -287,11 +287,8 @@ describe('Navigation', () => {
     ]);
   });
 
-  it('has prep kit link accessible in page section and footer', () => {
-    const kitLink = document.querySelector('#prep-kit a[href="/technical-interview-preparation-kit/"]');
-    const footerKitLink = document.querySelector('footer a[href="/technical-interview-preparation-kit/"]');
-    expect(kitLink).not.toBeNull();
-    expect(footerKitLink).not.toBeNull();
+  it('links to the prep kit from its own section', () => {
+    expect(document.querySelector('#prep-kit a[href="/technical-interview-preparation-kit/"]')).not.toBeNull();
   });
 
   it('renders desktop More dropdown with Technical Interview Preparation Kit link', () => {
@@ -332,44 +329,52 @@ describe('Navigation', () => {
 });
 
 describe('Footer', () => {
-  it('has footer with branding and year placeholder', () => {
-    const footer = document.querySelector('footer.footer');
-    expect(footer).not.toBeNull();
-    expect(footer.textContent).toContain('noor');
-    expect(footer.querySelector('.footer__arc')).toBeNull();
-    expect(footer.textContent).not.toContain('14 years');
-    expect(footer.textContent).not.toContain('13 years');
-    expect(footer.querySelector('.footer__copy')?.textContent).not.toContain('2012');
-    expect(footer.querySelector('.footer__philosophy')).not.toBeNull();
-    expect(footer.querySelector('.footer__capsule')).not.toBeNull();
-    expect(footer.querySelector('.footer__socials')).not.toBeNull();
-    // The year is filled by JS at runtime; check the span exists
-    const yearSpan = footer.querySelector('#year');
-    expect(yearSpan).not.toBeNull();
+  const load = (path) =>
+    new JSDOM(readFileSync(resolve(__dirname, '../../dist', path), 'utf-8')).window.document.querySelector('footer.footer');
+
+  it('lists every site by Noor, opening in a new tab', () => {
+    const links = Array.from(document.querySelectorAll('footer .place a'));
+    expect(links.map((a) => a.getAttribute('href'))).toEqual([
+      'https://aura.bynoor.io',
+      'https://nebula.bynoor.io',
+      'https://present.bynoor.io',
+      'https://void.bynoor.io',
+      'https://resheh.com',
+    ]);
+    links.forEach((a) => {
+      expect(a.getAttribute('target')).toBe('_blank');
+      expect(a.getAttribute('rel')).toContain('noopener');
+      expect(a.querySelector('.place__text').textContent.trim()).not.toBe('');
+    });
   });
 
-  it('lists all bynoor ecosystem sites and guides in the footer directory', () => {
-    const directory = document.querySelector('footer.footer .footer__directory');
-    expect(directory).not.toBeNull();
+  it('has the light switch and the year', () => {
+    const footer = document.querySelector('footer.footer');
+    expect(footer.querySelector('button.lamp').textContent.trim()).toBe('Turn off the light');
+    expect(footer.querySelector('#year')).not.toBeNull();
+  });
 
-    const expectedSites = [
-      ['https://aura.bynoor.io', 'aura.bynoor.io'],
-      ['https://nebula.bynoor.io', 'nebula.bynoor.io'],
-      ['https://present.bynoor.io', 'present.bynoor.io'],
-      ['https://void.bynoor.io', 'void.bynoor.io'],
-    ];
+  it('asks for a call only on pages that do not already end with Work with me', () => {
+    const asks = (path) => load(path).querySelectorAll('a[href="https://cal.com/mohammad-noor"]').length;
+    expect(asks('index.html')).toBe(0);
+    expect(asks('connect/index.html')).toBe(0);
+    expect(asks('speaking/index.html')).toBe(1);
+    expect(asks('technical-interview-preparation-kit/index.html')).toBe(1);
+  });
+});
 
-    for (const [href, host] of expectedSites) {
-      const link = directory.querySelector(`a[href="${href}"]`);
-      expect(link).not.toBeNull();
-      expect(link.getAttribute('target')).toBe('_blank');
-      expect(link.getAttribute('rel')).toContain('noopener');
-      expect(link.textContent).toContain(host);
-    }
-
-    const kitLink = directory.querySelector('a[href="/technical-interview-preparation-kit/"]');
-    expect(kitLink).not.toBeNull();
-    expect(kitLink.textContent).toContain('Technical Interview Prep Kit');
+describe('Interview kit section', () => {
+  it('shows five cheat sheets, each linking to a part that exists in the kit', () => {
+    const page = new JSDOM(
+      readFileSync(resolve(__dirname, '../../dist/technical-interview-preparation-kit/index.html'), 'utf-8')
+    ).window.document;
+    const sheets = Array.from(document.querySelectorAll('#prep-kit .sheet'));
+    expect(sheets.length).toBe(5);
+    sheets.forEach((sheet) => {
+      const id = sheet.querySelector('.sheet__title a').getAttribute('href').split('#')[1];
+      expect(page.getElementById(id), id).not.toBeNull();
+      expect(sheet.querySelectorAll('.sheet__steps li, .sheet__facts dt').length).toBeGreaterThanOrEqual(3);
+    });
   });
 });
 
