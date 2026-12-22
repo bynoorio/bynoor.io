@@ -46,6 +46,14 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
 - **Venue / Audience:** IEEE SIGHT at ASU, Amman
 - **Language:** English
 - **Subtitle:** Use AI like an engineer. Build skills and solutions that actually matter.
+- **Key Sections & Takeaways:**
+  - What a junior engineer needs in 2026: the same foundation as before, plus using AI on purpose, explaining the result and proving it is right.
+  - Three basics university skips: Git and pull requests, APIs, and one language learned deeply with SQL.
+  - LLMs, MCP, skills, agents and autonomous agents in plain words, following one bug to one pull request.
+  - Why AI multiplies the habits you already have, good or bad.
+  - A sign-up site that breaks on day one, then the right way to build it: before, during and after the code.
+  - Ten habits the room votes on: wrong thing, or right thing?
+  - AI beyond code: learning faster, brainstorming, mock interviews and checking your own project for security holes.
 
 ### 2. The AI-Augmented Software Engineer: Beyond Code Generation
 - **URL:** https://present.bynoor.io/ai-swe-2026/

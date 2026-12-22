@@ -14,6 +14,7 @@ import {
   studentTopics,
   teamTopics,
   publishedTalks,
+  habits,
   speakerFaqs,
   shortBio,
 } from "../../data/speaking.js";
@@ -29,7 +30,7 @@ const profilePageSchema = {
   url: SPEAKER_URL,
   name: pageTitle,
   description: pageDesc,
-  dateModified: "2026-12-21T00:00:00+00:00",
+  dateModified: "2026-12-23T00:00:00+00:00",
   significantLink: [
     LINKEDIN_URL,
     INSTAGRAM_URL,
@@ -141,6 +142,8 @@ const talksListSchema = {
       datePublished: talk.datePublished,
       inLanguage: "en",
       description: talk.summary,
+      abstract: `${talk.covers.join(". ")}.`,
+      audience: { "@type": "Audience", audienceType: talk.audience },
       author: { "@id": "https://bynoor.io/#person" },
       about: talk.about,
     },
@@ -178,6 +181,9 @@ const breadcrumbSchema = {
     },
   ],
 };
+
+// A year is enough to see at a glance which talks are new
+const newest = publishedTalks[0];
 ---
 <BaseLayout prefix="/" active="speaking" logoHref="/">
   <Fragment slot="head">
@@ -242,188 +248,186 @@ const breadcrumbSchema = {
     <a href="#main-content" class="skip-nav">Skip to main content</a>
   </Fragment>
 
-  <main id="main-content">
-    <section class="speaking" aria-labelledby="speaking-heading" data-section-accent="primary">
-      <div class="speaking__container">
-        <a href="/" class="speaking__back">← Back to bynoor.io</a>
+  <main id="main-content" class="speaking">
+    <!-- The hall: a spotlight follows the visitor over the audience -->
+    <header class="hall" data-hall>
+      <div class="hall__beam" aria-hidden="true"></div>
+      <div class="speaking__container hall__inner">
+        <a href="/" class="speaking__back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+          Back to bynoor.io
+        </a>
+        <h1 id="speaking-heading" class="speaking__title">AI &amp; Software Engineering Speaker in Jordan</h1>
+        <p class="speaking__lede">
+          Practical talks on AI-augmented engineering, agents, and tech careers for university student events, conferences, and hands-on team workshops.
+        </p>
+        <p class="speaking__where">Amman, Jordan, in English &amp; Arabic</p>
+        <div class="speaking__actions">
+          <a href={CAL_BASE} target="_blank" rel="noopener" class="speaking__cta" data-about="a talk or workshop">Book a 30-min intro call</a>
+          <a href="/connect/" class="speaking__cta speaking__cta--quiet">All ways to connect</a>
+        </div>
+      </div>
+      <div class="hall__crowd" aria-hidden="true"><span></span><span></span></div>
+    </header>
 
-        <header class="speaking__hero">
-          <div class="speaking__hero-copy">
-            <p class="speaking__eyebrow">Amman, Jordan · English &amp; Arabic</p>
-            <h1 id="speaking-heading" class="speaking__title">AI &amp; Software Engineering Speaker in Jordan</h1>
-            <p class="speaking__lede">
-              Practical talks on AI-augmented engineering, agents, and tech careers for university student events, conferences, and hands-on team workshops.
-            </p>
-            <div class="speaking__hero-actions">
-              <a href={CAL_BASE} target="_blank" rel="noopener" class="speaking__cta">
-                <span>Book a 30-min intro call</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a href="/connect/" class="speaking__cta-secondary">
-                <span>All ways to connect</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
+    <div class="speaking__container speaking__about">
+      <dl class="speaking__facts" aria-label="Speaker quick facts">
+        {quickFacts.map((fact) => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
           </div>
-
-          <div class="speaking__connect">
-            <p class="speaking__connect-label">Direct organizer channels</p>
-            <ul class="speaking__channels" aria-label="Organizer contact channels">
-              {organizerChannels.map((ch) => (
-                <li>
-                  <a
-                    href={ch.href}
-                    class="speaking__channel-link"
-                    {...(ch.external ? { target: "_blank", rel: "noopener" } : {})}
-                  >
-                    <span class="speaking__channel-icon" aria-hidden="true">
-                      {ch.id === "email" && (
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <rect x="2" y="4" width="20" height="16" rx="2" />
-                          <path d="m22 7-10 7L2 7" />
-                        </svg>
-                      )}
-                      {ch.id === "linkedin" && (
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-                          <rect x="2" y="9" width="4" height="12" />
-                          <circle cx="4" cy="4" r="2" />
-                        </svg>
-                      )}
-                      {ch.id === "instagram" && (
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <rect x="2" y="2" width="20" height="20" rx="5" />
-                          <circle cx="12" cy="12" r="4" />
-                          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                        </svg>
-                      )}
-                      {ch.id === "talks" && (
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <rect x="3" y="4" width="18" height="12" rx="2" />
-                          <path d="M8 20l4-4 4 4" />
-                        </svg>
-                      )}
-                    </span>
-                    <span class="speaking__channel-text">
-                      <span class="speaking__channel-label">{ch.label}</span>
-                      <span class="speaking__channel-handle">{ch.handle}</span>
-                    </span>
-                    <span class="speaking__channel-arrow" aria-hidden="true">{ch.arrow}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </header>
-
-        <dl class="speaking__facts" aria-label="Speaker quick facts">
-          {quickFacts.map((fact) => (
-            <div class="speaking__fact">
-              <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
+        ))}
+      </dl>
+      <div class="speaking__reach">
+        <h2>Direct organizer channels</h2>
+        <ul aria-label="Organizer contact channels">
+          {organizerChannels.map((ch) => (
+            <li>
+              <a href={ch.href} {...(ch.external ? { target: "_blank", rel: "noopener" } : {})}>
+                <span>{ch.label}</span> <strong>{ch.handle}</strong>
+              </a>
+            </li>
           ))}
-        </dl>
+        </ul>
+      </div>
+    </div>
 
-        <div class="speaking__chapters">
-          <section aria-labelledby="students-heading">
-            <h2 id="students-heading" class="speaking__section-title">For University &amp; Student Events in Jordan</h2>
-            <p class="speaking__section-intro">
-              If you are organizing an AI talk, career day, IEEE student branch event, hackathon, or developer club meetup in Amman or anywhere in Jordan, this track is built for students. As a University of Jordan Computer Engineering alumnus, SDE III at Expedia Group (ex-Amazon), first AI Champion at Expedia Group, and founder of Code with Noor (18.7K subscribers teaching programming since 2013), I turn real industry AI experience into honest, clear lessons students can apply tonight.
-            </p>
-            <ul class="speaking__topic-grid">
-              {studentTopics.map((topic) => (
-                <li class="speaking__topic-item">
-                  <h3 class="speaking__item-title">{topic.title}</h3>
-                  <p class="speaking__item-desc">{topic.summary}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
+    <section class="vote" aria-labelledby="vote-heading">
+      <div class="speaking__container vote__inner">
+        <div class="vote__intro">
+          <h2 id="vote-heading" class="speaking__heading">Try a minute of my newest talk</h2>
+          <p>In <a href={newest.url} target="_blank" rel="noopener">{newest.title}</a> the whole room votes on ten habits. Here are four of them. What would you shout?</p>
+          <p class="sr-only" role="status" data-vote-live></p>
+        </div>
+        <ol class="vote__habits" data-vote>
+          {habits.map(({ claim, right, why }) => (
+            <li class="habit" data-right={String(right)}>
+              <p class="habit__claim">“{claim}”</p>
+              <div class="habit__pick" data-pick hidden>
+                <button type="button" data-says="false">Wrong thing</button>
+                <button type="button" data-says="true">Right thing</button>
+              </div>
+              <p class="habit__why" data-why><strong>{right ? "It’s the right thing." : "It’s the wrong thing."}</strong> {why}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="vote__score" data-vote-score hidden></p>
+      </div>
+    </section>
 
-          <section aria-labelledby="teams-heading">
-            <h2 id="teams-heading" class="speaking__section-title">For Conferences &amp; Engineering Teams</h2>
-            <p class="speaking__section-intro">
-              Grounded in shipping The Wizard (an AI migration platform across five major versions and ~2,000 commits) and training hundreds of engineers on AI-assisted development as Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026). Every session focuses on engineering patterns teams can ship on Monday.
-            </p>
-            <ul class="speaking__topic-grid">
-              {teamTopics.map((topic) => (
-                <li class="speaking__topic-item">
-                  <h3 class="speaking__item-title">{topic.title}</h3>
-                  <p class="speaking__item-desc">{topic.summary}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
+    <section class="speaking__part" aria-labelledby="students-heading">
+      <div class="speaking__container speaking__split">
+        <div class="speaking__intro">
+          <h2 id="students-heading" class="speaking__heading">For University &amp; Student Events in Jordan</h2>
+          <p>
+            If you are organizing an AI talk, career day, IEEE student branch event, hackathon, or developer club meetup in Amman or anywhere in Jordan, this track is built for students. As a University of Jordan Computer Engineering alumnus, SDE III at Expedia Group (ex-Amazon), first AI Champion at Expedia Group, and founder of Code with Noor (18.7K subscribers teaching programming since 2013), I turn real industry AI experience into honest, clear lessons students can apply tonight.
+          </p>
+        </div>
+          <ul class="speaking__topics">
+            {studentTopics.map((topic) => (
+              <li>
+                <h3>{topic.title}</h3>
+                <p>{topic.summary}</p>
+              </li>
+            ))}
+          </ul>
+      </div>
+    </section>
 
-          <section aria-labelledby="talks-heading">
-            <h2 id="talks-heading" class="speaking__section-title">Published Talks &amp; Slide Decks</h2>
-            <p class="speaking__section-intro">
-              Browse live, interactive decks hosted on present.bynoor.io to preview my speaking style and technical depth.
-            </p>
-            <ul class="speaking__talk-grid">
-              {publishedTalks.map((talk) => (
-                <li class="speaking__talk-card">
-                  <div class="speaking__talk-meta">
-                    <span class="speaking__talk-date">{talk.dateLabel}</span>
-                    <span>{talk.audience}</span>
-                  </div>
-                  <h3 class="speaking__item-title">{talk.title}</h3>
-                  <p class="speaking__item-desc">{talk.summary}</p>
-                  <a href={talk.url} target="_blank" rel="noopener" class="speaking__talk-link">
-                    <span>View slides on present.bynoor.io</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
+    <section class="speaking__part speaking__part--pine" aria-labelledby="teams-heading">
+      <div class="speaking__container speaking__split">
+        <div class="speaking__intro">
+          <h2 id="teams-heading" class="speaking__heading">For Conferences &amp; Engineering Teams</h2>
+          <p>
+            Grounded in shipping The Wizard (an AI migration platform across five major versions and ~2,000 commits) and training hundreds of engineers on AI-assisted development as Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026). Every session focuses on engineering patterns teams can ship on Monday.
+          </p>
+        </div>
+          <ul class="speaking__topics">
+            {teamTopics.map((topic) => (
+              <li>
+                <h3>{topic.title}</h3>
+                <p>{topic.summary}</p>
+              </li>
+            ))}
+          </ul>
+      </div>
+    </section>
 
-          <section lang="ar" dir="rtl" class="speaking__arabic" aria-labelledby="arabic-speaker-heading">
-            <h2 id="arabic-speaker-heading" class="speaking__arabic-title">متحدث في الذكاء الاصطناعي وهندسة البرمجيات في الأردن</h2>
-            <p class="speaking__arabic-body">
-              محمد نور أبو خليف مهندس برمجيات أول (SDE III) في شركة Expedia Group ومهندس سابق في Amazon، مقيم في عمّان، الأردن. متاح للمشاركة كمتحدث رئيسي في فعاليات الجامعات والطلاب في الأردن، فروع IEEE، أندية المطورين، الهاكاثونات، المؤتمرات التقنية، وورش العمل التطبيقية للفرق الهندسية باللغتين العربية والإنجليزية. حاصل على لقب أول GitHub Copilot Champion وAI Champion في Expedia Group، ومؤسس قناة Code with Noor لتعليم البرمجة على يوتيوب (18.7 ألف مشترك).
-            </p>
-            <div class="speaking__arabic-links">
-              <a href={LINKEDIN_URL} target="_blank" rel="noopener" class="speaking__arabic-link">حساب LinkedIn</a>
-              <a href={INSTAGRAM_URL} target="_blank" rel="noopener" class="speaking__arabic-link">إنستغرام المهني @bynoor.io</a>
-              <a href={PRESENT_URL} target="_blank" rel="noopener" class="speaking__arabic-link">العروض التقديمية</a>
-              <a href={CAL_BASE} target="_blank" rel="noopener" class="speaking__arabic-link">احجز مكالمة للتنسيق</a>
-            </div>
-          </section>
+    <section class="speaking__part" aria-labelledby="talks-heading">
+      <div class="speaking__container">
+        <h2 id="talks-heading" class="speaking__heading">Published Talks &amp; Slide Decks</h2>
+        <p class="speaking__sub">
+          Browse live, interactive decks hosted on present.bynoor.io to preview my speaking style and technical depth.
+        </p>
+        <ol class="decks" reversed>
+          {publishedTalks.map((talk) => (
+            <li class="deck">
+              <div class="deck__about">
+                <h3 class="deck__title"><a href={talk.url} target="_blank" rel="noopener">{talk.title}</a></h3>
+                <p class="deck__facts"><time datetime={talk.datePublished}>{talk.dateLabel}</time>{talk.place && <span>{talk.place}</span>}<span>{talk.audience}</span></p>
+                <p class="deck__summary">{talk.summary}</p>
+                <a href={talk.url} target="_blank" rel="noopener" class="deck__link text-link" aria-label={`View slides on present.bynoor.io: ${talk.title}`}>View slides on present.bynoor.io</a>
+              </div>
+              <div class="deck__covers">
+                <h4>What it covers</h4>
+                <ul>{talk.covers.map((line) => <li>{line}</li>)}</ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
 
-          <section aria-labelledby="faq-heading">
-            <h2 id="faq-heading" class="speaking__section-title">Organizer FAQ</h2>
-            <dl class="speaking__faq-list">
-              {speakerFaqs.map((faq) => (
-                <div class="speaking__faq-item">
-                  <dt class="speaking__faq-q">{faq.question}</dt>
-                  <dd class="speaking__faq-a">{faq.answer}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-
-          <article class="speaking__bio" aria-labelledby="bio-heading">
-            <h2 id="bio-heading" class="speaking__bio-title">Ready-to-Use Speaker Bio</h2>
-            <p class="speaking__bio-text">{shortBio}</p>
-            <div class="speaking__bio-actions">
-              <a href={RESUME_HREF} target="_blank" rel="noopener" class="speaking__bio-btn speaking__bio-btn--primary">
-                <span>View Resume</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a href={PRESENT_URL} target="_blank" rel="noopener" class="speaking__bio-btn speaking__bio-btn--secondary">
-                <span>All Slide Decks</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a href="/connect/" class="speaking__bio-btn speaking__bio-btn--secondary">
-                <span>All ways to connect</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
+    <section lang="ar" dir="rtl" class="speaking__arabic" aria-labelledby="arabic-speaker-heading">
+      <div class="speaking__container">
+        <h2 id="arabic-speaker-heading" class="speaking__arabic-title">متحدث في الذكاء الاصطناعي وهندسة البرمجيات في الأردن</h2>
+        <p class="speaking__arabic-body">
+          محمد نور أبو خليف مهندس برمجيات أول (SDE III) في شركة Expedia Group ومهندس سابق في Amazon، مقيم في عمّان، الأردن. متاح للمشاركة كمتحدث رئيسي في فعاليات الجامعات والطلاب في الأردن، فروع IEEE، أندية المطورين، الهاكاثونات، المؤتمرات التقنية، وورش العمل التطبيقية للفرق الهندسية باللغتين العربية والإنجليزية. حاصل على لقب أول GitHub Copilot Champion وAI Champion في Expedia Group، ومؤسس قناة Code with Noor لتعليم البرمجة على يوتيوب (18.7 ألف مشترك).
+        </p>
+        <div class="speaking__arabic-links">
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener">حساب LinkedIn</a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener">إنستغرام المهني @bynoor.io</a>
+          <a href={PRESENT_URL} target="_blank" rel="noopener">العروض التقديمية</a>
+          <a href={CAL_BASE} target="_blank" rel="noopener">احجز مكالمة للتنسيق</a>
         </div>
       </div>
     </section>
+
+    <section class="speaking__part" aria-labelledby="faq-heading">
+      <div class="speaking__container speaking__split">
+        <div class="speaking__intro">
+          <h2 id="faq-heading" class="speaking__heading">Organizer FAQ</h2>
+        </div>
+        <dl class="speaking__faq">
+          {speakerFaqs.map((faq) => (
+            <div>
+              <dt>{faq.question}</dt>
+              <dd>{faq.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <article class="speaking__bio" aria-labelledby="bio-heading">
+      <div class="speaking__container">
+        <h2 id="bio-heading">Ready-to-Use Speaker Bio</h2>
+        <p class="speaking__bio-text" data-bio>{shortBio}</p>
+        <div class="speaking__actions">
+          <button type="button" class="speaking__cta speaking__cta--ink" data-copy-bio hidden>Copy the bio</button>
+          <a href={RESUME_HREF} target="_blank" rel="noopener" class="speaking__cta speaking__cta--quiet">View Resume</a>
+          <a href={PRESENT_URL} target="_blank" rel="noopener" class="speaking__cta speaking__cta--quiet">All Slide Decks</a>
+          <a href="/connect/" class="speaking__cta speaking__cta--quiet">All ways to connect</a>
+        </div>
+      </div>
+    </article>
   </main>
+
+  <Fragment slot="post">
+    <script>
+      import { initSpeaking } from "../../scripts/speaking.js";
+      initSpeaking();
+    </script>
+  </Fragment>
 </BaseLayout>

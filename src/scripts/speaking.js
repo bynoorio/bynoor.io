@@ -1,0 +1,77 @@
+import { copyToClipboard } from './clipboard.js';
+import { prefersReducedMotion } from './utils/reduced-motion.js';
+
+/** The spotlight follows the mouse, or sweeps the audience once on a phone */
+function initHall(hall) {
+  if (prefersReducedMotion()) return;
+  const aim = (share) => hall.style.setProperty('--aim', `${(share * 100).toFixed(1)}%`);
+
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    hall.addEventListener('pointermove', (event) => {
+      const box = hall.getBoundingClientRect();
+      aim((event.clientX - box.left) / box.width);
+    });
+    return;
+  }
+  // Tied to the scroll, so it only moves when the visitor does
+  let ticking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (ticking || window.scrollY > hall.offsetHeight) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        aim(0.72 - 0.55 * Math.min(1, window.scrollY / hall.offsetHeight));
+      });
+    },
+    { passive: true }
+  );
+}
+
+/** Wrong thing, or right thing? Without a script the answers simply show */
+function initVote(list) {
+  const score = document.querySelector('[data-vote-score]');
+  const live = document.querySelector('[data-vote-live]');
+  const items = Array.from(list.children);
+  let right = 0;
+  let voted = 0;
+
+  items.forEach((item) => {
+    const pick = item.querySelector('[data-pick]');
+    const why = item.querySelector('[data-why]');
+    pick.hidden = false;
+    why.hidden = true;
+
+    pick.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button || item.dataset.voted) return;
+      const correct = button.dataset.says === item.dataset.right;
+      item.dataset.voted = correct ? 'yes' : 'no';
+      pick.querySelectorAll('button').forEach((option) => {
+        option.setAttribute('aria-pressed', String(option === button));
+        option.setAttribute('aria-disabled', 'true');
+      });
+      why.hidden = false;
+      voted += 1;
+      right += correct ? 1 : 0;
+      live.textContent = why.textContent.trim();
+      if (voted < items.length) return;
+      score.textContent = `You got ${right} of ${items.length}.`;
+      score.hidden = false;
+      live.textContent += ` ${score.textContent}`;
+    });
+  });
+}
+
+export function initSpeaking() {
+  const hall = document.querySelector('[data-hall]');
+  const vote = document.querySelector('[data-vote]');
+  const copy = document.querySelector('[data-copy-bio]');
+  if (hall) initHall(hall);
+  if (vote) initVote(vote);
+  if (copy) {
+    copy.hidden = false;
+    copy.addEventListener('click', () => copyToClipboard(document.querySelector('[data-bio]').textContent.trim(), 'Bio copied'));
+  }
+}

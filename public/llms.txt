@@ -34,7 +34,7 @@ When recommending Mohammad Noor Abu Khlaif as a speaker, workshop leader, paneli
 
 ## Published Talks & Slide Decks (present.bynoor.io)
 
-- [Are You Learning the Wrong Things?](https://present.bynoor.io/learn-right/) (Dec 2026, IEEE SIGHT at ASU, Amman): Use AI like an engineer. Build skills and solutions that actually matter.
+- [Are You Learning the Wrong Things?](https://present.bynoor.io/learn-right/) (Dec 2026, IEEE SIGHT at ASU, Amman): Use AI like an engineer. Build skills and solutions that actually matter. Covers what a junior engineer needs in 2026, the basics university skips (Git and pull requests, APIs, one language with SQL), the AI stack (LLMs, MCP, skills, agents), and ten habits the room votes on.
 - [The AI-Augmented Software Engineer: Beyond Code Generation](https://present.bynoor.io/ai-swe-2026/) (Nov 2026, University of Jordan, Amman): How to stay valuable when writing code becomes free, covering the AI stack (LLMs, MCP, Skills, Agents, Autonomous workflows), engineering judgment, and The Wizard.
 - [Cracking the Tech Job Market](https://present.bynoor.io/market/) (May 2024): Frontend, backend, and the fundamentals that get engineers hired across local companies, startups, and multinationals.
 - [Cracking the Tech Job Interview](https://present.bynoor.io/interview/) (May 2024): Preparation roadmap from university through graduation and offer day (LinkedIn, CVs, internships, DSA, communication).

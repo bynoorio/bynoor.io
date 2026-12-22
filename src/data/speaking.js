@@ -13,7 +13,6 @@ export const organizerChannels = [
     handle: EMAIL,
     href: `mailto:${EMAIL}`,
     external: false,
-    arrow: '↗',
   },
   {
     id: 'linkedin',
@@ -21,7 +20,6 @@ export const organizerChannels = [
     handle: 'in/mohnoor94',
     href: LINKEDIN_URL,
     external: true,
-    arrow: '↗',
   },
   {
     id: 'instagram',
@@ -29,7 +27,6 @@ export const organizerChannels = [
     handle: '@bynoor.io',
     href: INSTAGRAM_URL,
     external: true,
-    arrow: '↗',
   },
   {
     id: 'talks',
@@ -37,7 +34,6 @@ export const organizerChannels = [
     handle: 'present.bynoor.io',
     href: PRESENT_URL,
     external: true,
-    arrow: '↗',
   },
 ];
 
@@ -94,22 +90,34 @@ export const teamTopics = [
   },
 ];
 
+// `covers` comes from the slides themselves
 export const publishedTalks = [
   {
     title: 'Are You Learning the Wrong Things?',
     url: 'https://present.bynoor.io/learn-right/',
     datePublished: '2026-12',
     dateLabel: 'Dec 2026',
-    audience: 'IEEE SIGHT, ASU, Amman · Students',
+    audience: 'Students',
+    place: 'IEEE SIGHT, ASU, Amman',
     summary: 'Use AI like an engineer. Build skills and solutions that actually matter.',
     about: ['AI-Augmented Software Engineering', 'Learning to Code with AI', 'Software Engineering Careers'],
+    covers: [
+      'What a junior engineer needs in 2026: the same foundation as before, plus using AI on purpose, explaining the result and proving it is right',
+      'Three basics university skips: Git and pull requests, APIs, and one language learned deeply with SQL',
+      'LLMs, MCP, skills, agents and autonomous agents in plain words, following one bug to one pull request',
+      'Why AI multiplies the habits you already have, good or bad',
+      'A sign-up site that breaks on day one, then the right way to build it: before, during and after the code',
+      'Ten habits the room votes on: wrong thing, or right thing?',
+      'AI beyond code: learning faster, brainstorming, mock interviews and checking your own project for security holes',
+    ],
   },
   {
     title: 'The AI-Augmented Software Engineer: Beyond Code Generation',
     url: 'https://present.bynoor.io/ai-swe-2026/',
     datePublished: '2026-11-21',
     dateLabel: 'Nov 2026',
-    audience: 'University of Jordan, Amman · Students & Engineers',
+    audience: 'Students & Engineers',
+    place: 'University of Jordan, Amman',
     summary:
       'How to stay valuable when writing code becomes free. Covers the shifted 2026 junior engineering bar, the AI stack in plain words (LLMs, MCP, Skills, Agents), engineering judgment, and The Wizard.',
     about: [
@@ -119,6 +127,14 @@ export const publishedTalks = [
       'Agent Skills',
       'AI Developer Platforms',
       'Software Engineering Fundamentals',
+    ],
+    covers: [
+      'How the junior engineering bar moved from 2017 to 2026, and which skills stayed the foundation',
+      'Three job basics that AI made essential: Git and GitHub, APIs, and one language with SQL',
+      'The AI stack step by step: LLMs, MCP, skills, agents and autonomous agents in one bug fix',
+      'How AGENTS.md keeps a team’s rules where AI follows them every time',
+      'Why reading code matters more when AI writes ten times as much of it',
+      'The story of The Wizard, from a real production platform',
     ],
   },
   {
@@ -136,6 +152,13 @@ export const publishedTalks = [
       'Software Engineering Careers',
       'Soft Skills',
     ],
+    covers: [
+      'The basics for every path: Git and GitHub, problem solving, one programming language and SQL',
+      'Frontend: HTML, CSS, JavaScript and one framework, such as React, Angular or Vue',
+      'Backend: Java, JavaScript, Go, PHP, Python, C# or Ruby, with the framework each is known for',
+      'Other paths: mobile, DevOps, QA automation, AI, low code, product and program management',
+      'Career tips, from learning the shell to soft skills and changing jobs',
+    ],
   },
   {
     title: 'Cracking the Tech Job Interview',
@@ -151,6 +174,13 @@ export const publishedTalks = [
       'Coding Interviews',
       'Internships',
       'Career Strategy',
+    ],
+    covers: [
+      'Right now: LinkedIn, a one-page CV, team projects and internships',
+      'Graduation year: choosing a specialization, and how big companies and startups differ',
+      'The last few months: a study plan, mock interviews and several real ones',
+      'The interview day: ask questions and think out loud',
+      'The offer: know your value and learn to negotiate',
     ],
   },
   {
@@ -168,6 +198,37 @@ export const publishedTalks = [
       'Java Platform Module System (JPMS)',
       'JVM',
     ],
+    covers: [
+      'How Java releases changed: a new version every six months, with long-term support versions',
+      'JShell, for trying Java line by line',
+      'Modules with the Java Platform Module System (JPMS)',
+      'Local variable type inference with var, and when not to use it',
+      'Container awareness, so the JVM respects Docker limits',
+    ],
+  },
+];
+
+// Four of the ten habits the room votes on in the newest talk, word for word
+export const habits = [
+  {
+    claim: 'Let AI write code for your graduation project.',
+    right: true,
+    why: 'Using AI is not cheating. Shipping code you cannot explain is.',
+  },
+  {
+    claim: 'Finish the full course first. Then start a real project.',
+    right: false,
+    why: 'Courses teach syntax. Real problems teach engineering. Do both at once.',
+  },
+  {
+    claim: 'Give the agent access to everything. More context, better code.',
+    right: false,
+    why: 'More context, yes. More access, no. Give it only what the task needs.',
+  },
+  {
+    claim: 'Your first prompt should not ask for code.',
+    right: true,
+    why: 'First ask how it can fail. Planning is cheaper than Day-1 firefighting.',
   },
 ];
 
@@ -175,7 +236,12 @@ export const speakerFaqs = [
   {
     question: 'Do you speak at university and student events in Jordan on AI and software engineering?',
     answer:
-      'Yes. Based in Amman, Jordan and a University of Jordan Computer Engineering alumnus, Mohammad Noor regularly speaks at university events, IEEE student branches, developer clubs, hackathons, and bootcamps across Jordan. He recently delivered "The AI-Augmented Software Engineer: Beyond Code Generation" at the University of Jordan in Amman, and has been teaching students programming since 2013.',
+      'Yes. Based in Amman, Jordan and a University of Jordan Computer Engineering alumnus, Mohammad Noor regularly speaks at university events, IEEE student branches, developer clubs, hackathons, and bootcamps across Jordan. He recently delivered "The AI-Augmented Software Engineer: Beyond Code Generation" at the University of Jordan in Amman, and has been teaching students programming since 2013. His newest student talk is "Are You Learning the Wrong Things?", for IEEE SIGHT at ASU in Amman.',
+  },
+  {
+    question: 'What is your newest talk, "Are You Learning the Wrong Things?", about?',
+    answer:
+      'It is a talk for students on how to use AI like an engineer. It covers what a junior engineer needs in 2026, three basics university often skips (Git and pull requests, APIs, and one language with SQL), and the AI stack in plain words: LLMs, Model Context Protocol (MCP), skills, agents, and autonomous agents. The room votes on ten habits, wrong thing or right thing, and sees how to plan, build, and check a project with AI. The slides are at https://present.bynoor.io/learn-right/.',
   },
   {
     question: 'What AI and software engineering topics can you present or run workshops on?',
