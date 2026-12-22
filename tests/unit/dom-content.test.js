@@ -622,7 +622,7 @@ describe('Journey Section', () => {
   });
 
   it('links the names in the story to the sections about them', () => {
-    const links = Array.from(document.querySelectorAll('.text-link'), (a) => [a.textContent, a.getAttribute('href')]);
+    const links = Array.from(document.querySelectorAll('.text-link[href^="#"]'), (a) => [a.textContent, a.getAttribute('href')]);
     expect(links).toEqual([
       ['The Wizard', '#room-wizard'],
       ['YouTube channel', '#teach'],
@@ -635,6 +635,34 @@ describe('Journey Section', () => {
 
   it('says nothing about internal plans', () => {
     expect(document.querySelector('#journey').textContent).not.toMatch(/invent|roadmap|senior leadership|L8|requests/i);
+  });
+});
+
+describe('What People Say Section', () => {
+  // Exactly as written on LinkedIn. If a test fails here, fix the page, not the quote.
+  const originals = {
+    nagarajan: 'Noor is a rising star. He was less than a month old in the company when he took ownership of a time sensitive, business critical emerging market solution implementation for Amazon MENA customers. The solution was not only well defined but also involved making changes in multiple platform teams code base across Amazon. With little supervision and guidance he was able to work with different code bases and single handedly code completed, drove code reviews with remote teams and successfully executed the deployment on time. His passion for continuous learning and sharing knowledge are commendable. He is an asset to any team and will have him in the team anytime, anywhere.',
+    aamer: "Noor was part of my team for about a year. I was impressed with his ability to learn quickly and deliver under tight deadlines. He always came across as an organized professional and I could always rely on him to give a clear picture of his progress on a weekly basis. I'd happily recommend him as a motivated software engineer.",
+  };
+
+  it.each(Object.entries(originals))('quotes %s word for word, in full, with nothing hidden', (id, original) => {
+    const quote = document.querySelector(`#recommendations .quote--${id}`);
+    const words = Array.from(quote.querySelectorAll('.quote__words p'), (p) => p.textContent.trim()).join(' ');
+    expect(words).toBe(original);
+    expect(quote.querySelector('.quote__name').textContent).toBeTruthy();
+    expect(document.querySelector('#recommendations').querySelector('button, details')).toBeNull();
+  });
+
+  it('puts no other sentence in quotation marks', () => {
+    expect(document.querySelectorAll('#recommendations blockquote')).toHaveLength(2);
+    expect(document.querySelector('#recommendations').textContent).not.toMatch(/["“”]/);
+  });
+
+  it('links to the originals', () => {
+    const link = document.querySelector('#recommendations a');
+    expect(link.getAttribute('href')).toBe('https://www.linkedin.com/in/mohnoor94/details/recommendations');
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toContain('noopener');
   });
 });
 

@@ -3,7 +3,6 @@ import { initNavigation } from './navigation.js';
 import { initScrollSpy } from './scroll-spy.js';
 import { initAnimationEngine, initParallax, initSectionAccentReveal } from './animation-engine.js';
 import { initScrollProgress } from './scroll-progress.js';
-import { initRecommendations } from './recommendations.js';
 import { initTeachFacade } from './teach-facade.js';
 import { initClipboard } from './clipboard.js';
 import { initWizardStory } from './wizard-story.js';
@@ -22,7 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // Critical UI: initialize immediately
   initNavigation();
   initScrollSpy();
-  initRecommendations();
   initTeachFacade();
   initClipboard();
   initWizardStory();

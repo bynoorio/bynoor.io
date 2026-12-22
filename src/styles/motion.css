@@ -5,6 +5,18 @@
     }
   }
 
+  @keyframes star-rise {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes trail-grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
   @keyframes light-up {
     from {
       opacity: 0.2;
@@ -101,6 +113,46 @@
 
     html.js-loaded .moves:not(.animate-visible) .moves__line--tall {
       clip-path: inset(0 -100vw 100% -100vw);
+    }
+
+    /* What people say: the phrases worth keeping light up one after another */
+    .quote__lit {
+      transition: background-size 0.7s var(--ease) 0.35s;
+    }
+
+    .quote__lit ~ .quote__lit {
+      transition-delay: 0.65s;
+    }
+
+    .quote__lit ~ .quote__lit ~ .quote__lit {
+      transition-delay: 0.95s;
+    }
+
+    html.js-loaded .quote:not(.animate-visible) .quote__lit {
+      background-size: 0 100%;
+    }
+
+    /* and the star climbs as the visitor reads. Longhands, as below */
+    @supports (animation-timeline: view()) {
+      .quote--nagarajan {
+        view-timeline-name: --quote;
+      }
+
+      .star__carrier,
+      .star__trail {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --quote;
+        animation-range: cover 18% cover 55%;
+      }
+
+      .star__carrier {
+        animation-name: star-rise;
+      }
+
+      .star__trail {
+        animation-name: trail-grow;
+      }
     }
 
     /* A product's page scrolls in its window as the visitor scrolls past. It

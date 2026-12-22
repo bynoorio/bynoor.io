@@ -1,0 +1,164 @@
+@layer components {
+  /* === What people say: their own words, in full, with one rising star === */
+  .recommendations__sub {
+    margin: 0.75rem 0 0;
+    font-size: var(--step-statement);
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .quote {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1.5rem;
+    gap: 1.5rem 1rem;
+    margin: clamp(2.75rem, 6vw, 4.5rem) 0 0;
+  }
+
+  .quote__words,
+  .quote__by {
+    grid-column: 1;
+    margin: 0;
+  }
+
+  .quote__words p {
+    margin: 0;
+  }
+
+  .quote__words p + p {
+    margin-top: 1.25rem;
+  }
+
+  .quote__words .quote__large + p {
+    margin-top: 1.6rem;
+  }
+
+  .quote__large {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 3.9vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .quote--nagarajan .quote__large {
+    font-size: clamp(3.25rem, 9.4vw, 7.25rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+
+  .quote__text {
+    max-width: 62ch;
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+    line-height: 1.65;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  /* Marks belong to the page, not to the words they wrote */
+  .quote__words .is-first::before {
+    content: '“';
+  }
+
+  .quote__words .is-last::after {
+    content: '”';
+  }
+
+  /* A highlighter, not an underline: underlined means a link on this site */
+  .quote__lit {
+    --light: color-mix(in oklch, var(--brass) 34%, var(--surface-stone));
+    background: linear-gradient(var(--light), var(--light)) left / 100% 100% no-repeat;
+    color: inherit;
+  }
+
+  .quote__by {
+    display: grid;
+    gap: 0.1rem;
+    line-height: 1.5;
+  }
+
+  .quote__name {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .quote__role {
+    font-size: var(--step-small);
+    color: var(--muted);
+  }
+
+  /* The light that left How I Work, rising beside the words */
+  .star {
+    position: relative;
+    grid-area: 1 / 2 / span 2 / auto;
+    margin-top: 1rem;
+  }
+
+  .star__trail {
+    position: absolute;
+    inset: 0;
+    left: calc(50% - 1px);
+    right: auto;
+    width: 2px;
+    background: linear-gradient(var(--brass), transparent);
+    transform-origin: bottom;
+  }
+
+  /* As tall as the trail, so moving it by its own height covers the whole climb */
+  .star__carrier {
+    position: absolute;
+    inset: 0;
+  }
+
+  .star__light {
+    position: absolute;
+    top: -11px;
+    left: calc(50% - 11px);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--brass);
+    box-shadow: 0 0 0 4px var(--surface-stone), 0 0 34px 14px rgba(214, 168, 52, 0.5);
+  }
+
+  .recommendations__source {
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+  }
+
+  .recommendations__source .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (min-width: 900px) {
+    .quote {
+      grid-template-columns: minmax(0, 9fr) minmax(0, 3fr);
+      gap: 1.75rem 2rem;
+    }
+
+    .quote--nagarajan .quote__large {
+      text-indent: -0.29em; /* hang the mark, so the words line up */
+    }
+
+    /* The second voice answers from the other side */
+    .quote--aamer {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      margin-top: 6rem;
+    }
+
+    .quote--aamer .quote__words {
+      grid-area: 1 / 2;
+    }
+
+    .quote--aamer .quote__by {
+      grid-area: 1 / 1;
+      align-content: start;
+    }
+
+    .recommendations__source {
+      margin-left: calc((100% - 2rem) / 3 + 2rem);
+    }
+  }
+}
