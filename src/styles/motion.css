@@ -83,6 +83,26 @@
       color: color-mix(in oklch, var(--ink) 58%, var(--surface-stone));
     }
 
+    /* How I work: the line draws itself once, and the light follows it, then
+       leaves. After that the light goes wherever the visitor is */
+    .moves__carrier {
+      transition: transform 0.8s var(--ease);
+    }
+
+    .moves__line {
+      --drawn: inset(-30% -100vw);
+      clip-path: var(--drawn);
+      transition: clip-path 1.8s cubic-bezier(0.77, 0, 0.175, 1) 0.2s;
+    }
+
+    html.js-loaded .moves:not(.animate-visible) .moves__line--wide {
+      clip-path: inset(-30% 100% -30% -100vw);
+    }
+
+    html.js-loaded .moves:not(.animate-visible) .moves__line--tall {
+      clip-path: inset(0 -100vw 100% -100vw);
+    }
+
     /* A product's page scrolls in its window as the visitor scrolls past. It
        waits until the window is well in view, so its headline is seen first */
     @supports (animation-timeline: view()) {

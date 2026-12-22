@@ -129,32 +129,30 @@ describe('Highlights Section', () => {
   });
 });
 
-describe('Skills Section', () => {
-  it('has all 3 skill layers', () => {
-    const labels = document.querySelectorAll('#skills .skills__layer-label');
-    expect(labels.length).toBe(3);
+describe('How I Work Section', () => {
+  const texts = (selector) => Array.from(document.querySelectorAll(`#skills ${selector}`), (el) => el.textContent.trim());
 
-    const expectedLabels = ['build', 'architect', 'lead'];
-    const actualLabels = Array.from(labels).map((l) => l.textContent);
-    expectedLabels.forEach((label) => {
-      expect(actualLabels).toContain(label);
+  it('describes how, in four moves', () => {
+    expect(texts('.move__title')).toEqual(['I untangle it.', 'I make it simple.', 'I teach it.', 'Then I step away.']);
+    expect(document.querySelector('#skills .moves__list').tagName).toBe('OL');
+  });
+
+  it('keeps the tools in plain text people can scan', () => {
+    const tools = texts('.tools__list').join(', ');
+    ['Kotlin', 'Java', 'Python', 'TypeScript', 'JavaScript', 'Scala', 'Spring Boot', 'GraphQL', 'gRPC', 'OpenAPI', 'React', 'Node.js', 'AWS', 'Google Cloud', 'MCP servers']
+      .forEach((tool) => expect(tools).toContain(tool));
+  });
+
+  it('draws the line as a knot that becomes seven, and hides it from screen readers', () => {
+    document.querySelectorAll('#skills .moves__line').forEach((svg) => {
+      expect(svg.querySelectorAll('[data-knot]')).toHaveLength(1);
+      expect(svg.querySelectorAll('path:not([data-knot])')).toHaveLength(7);
+      expect(svg.closest('[aria-hidden="true"]')).not.toBeNull();
     });
   });
 
-  it('has all skill tokens present', () => {
-    const tokens = document.querySelectorAll('#skills .skills__token');
-    const allSkills = Array.from(tokens).map((t) => t.textContent);
-
-    const expectedSkills = [
-      'Kotlin', 'Java', 'Python', 'TypeScript', 'JavaScript', 'Scala',
-      'Spring Boot', 'GraphQL', 'gRPC', 'AWS', 'React', 'Node.js', 'OpenAPI',
-      'SDKs', 'Platform Engineering', 'AI-native Architectures', 'MCP Servers', 'Agent Frameworks', 'Microservices', 'Backend', 'Full-Stack',
-      'Engineering Leadership', 'Mentoring & Coaching', 'Hiring & Bar Raising', 'AI Advocacy',
-    ];
-
-    expectedSkills.forEach((skill) => {
-      expect(allSkills).toContain(skill);
-    });
+  it('does not repeat internal numbers', () => {
+    expect(document.querySelector('#skills').textContent).not.toMatch(/500M|requests|repositories/i);
   });
 });
 

@@ -161,3 +161,18 @@ for (const [width, height] of [[1200, 900], [375, 667]]) {
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
   });
 }
+
+for (const [width, height] of [[1200, 900], [375, 667]]) {
+  test(`axe audit scoped to #skills passes with color-contrast enabled at ${width}px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height });
+    await page.goto('/#skills');
+    await expect(page.locator('#skills .moves')).toBeVisible();
+
+    const results = await new AxeBuilder({ page })
+      .include('#skills')
+      .withTags(['wcag2a', 'wcag2aa'])
+      .analyze();
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+  });
+}

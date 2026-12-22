@@ -1,0 +1,58 @@
+---
+// How Noor works, as four moves along one line: a knot, a straight line, many
+// lines, and a light that is free to leave because they carry on without it.
+import { knotPath, sharedPaths } from '../scripts/utils/work-line.js';
+
+const moves = [
+  { title: 'I untangle it.', text: 'I start with the mess, not the tool. If the problem needs a language or a layer I haven’t used, I learn it.' },
+  { title: 'I make it simple.', text: 'The best platform work is invisible. Teams should build products, not fight frameworks.' },
+  { title: 'I teach it.', text: 'The best way to master something is to teach it. So what I learn never stays only with me.' },
+  { title: 'Then I step away.', text: 'I want what I build, and the teams I build it with, to outlast any one person. That includes me.' },
+];
+
+const tools = [
+  { name: 'Languages', list: 'Kotlin, Java, Python, TypeScript, JavaScript and Scala' },
+  { name: 'Platforms', list: 'Spring Boot, GraphQL, gRPC, OpenAPI, React, Node.js, AWS and Google Cloud' },
+  { name: 'AI', list: 'Agents, MCP servers, skills, hooks and evals' },
+];
+
+const pictures = [
+  { layout: 'wide', vertical: false, viewBox: '0 0 1200 260' },
+  { layout: 'tall', vertical: true, viewBox: '0 0 260 1200' },
+];
+---
+<section id="skills" class="skills" aria-labelledby="skills-heading" data-section-accent="secondary">
+  <div class="skills__container">
+    <h2 id="skills-heading" class="skills__heading">How I Work</h2>
+    <p class="skills__sub">The same four moves, whether it’s a platform, a product or a classroom.</p>
+
+    <div class="moves" data-moves data-animate="light">
+      <div class="moves__picture" aria-hidden="true">
+        {pictures.map(({ layout, vertical, viewBox }) => (
+          <svg class={`moves__line moves__line--${layout}`} viewBox={viewBox} preserveAspectRatio="none" focusable="false">
+            <path data-knot={layout} d={knotPath(1, vertical)} />
+            {sharedPaths(vertical).map((d) => <path d={d} />)}
+          </svg>
+        ))}
+        <span class="moves__carrier" data-moves-lamp data-at="4"><span class="moves__lamp"></span></span>
+      </div>
+      <ol class="moves__list">
+        {moves.map(({ title, text }) => (
+          <li class="move" data-move>
+            <h3 class="move__title">{title}</h3>
+            <p class="move__text">{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <dl class="tools">
+      {tools.map(({ name, list }) => (
+        <div class="tools__row">
+          <dt class="tools__name">{name}</dt>
+          <dd class="tools__list">{list}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

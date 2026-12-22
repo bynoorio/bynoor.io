@@ -9,6 +9,7 @@ import { initClipboard } from './clipboard.js';
 import { initWizardStory } from './wizard-story.js';
 import { initValueMarks } from './value-marks.js';
 import { initJourneyTime } from './journey-time.js';
+import { initHowIWork } from './how-i-work.js';
 import { initRoomPeek } from './room-peek.js';
 import { initCalModal } from './cal-modal.js';
 import { initHeroStage } from './hero-stage.js';
@@ -42,6 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSectionAccentReveal();
     initScrollProgress();
     initValueMarks();
+    initHowIWork();
     initRoomPeek();
   });
 });
