@@ -1,13 +1,14 @@
 // Main application module
 import { initNavigation } from './navigation.js';
 import { initScrollSpy } from './scroll-spy.js';
-import { initAnimationEngine, initParallax, initSectionAccentReveal, initJourneyRail } from './animation-engine.js';
+import { initAnimationEngine, initParallax, initSectionAccentReveal } from './animation-engine.js';
 import { initScrollProgress } from './scroll-progress.js';
 import { initRecommendations } from './recommendations.js';
 import { initTeachFacade } from './teach-facade.js';
 import { initClipboard } from './clipboard.js';
 import { initWizardStory } from './wizard-story.js';
 import { initValueMarks } from './value-marks.js';
+import { initJourneyTime } from './journey-time.js';
 import { initRoomPeek } from './room-peek.js';
 import { initCalModal } from './cal-modal.js';
 import { initHeroStage } from './hero-stage.js';
@@ -36,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Defer animation/creative modules until after first paint (one frame)
   requestAnimationFrame(() => {
     initAnimationEngine();
-    initJourneyRail();
+    initJourneyTime();
     initParallax();
     initSectionAccentReveal();
     initScrollProgress();

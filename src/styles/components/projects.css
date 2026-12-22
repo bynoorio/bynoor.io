@@ -30,6 +30,7 @@
 
   .room__name {
     margin: 0;
+    scroll-margin-top: 1.5rem; /* on top of the page's own scroll-padding */
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 1.5rem;

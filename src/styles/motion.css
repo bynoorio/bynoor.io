@@ -74,6 +74,15 @@
       opacity: 0.2;
     }
 
+    /* Journey: each year lights up when the visitor reaches it */
+    .chapter__year {
+      transition: color 0.6s ease;
+    }
+
+    .chapter.is-ahead .chapter__year {
+      color: color-mix(in oklch, var(--ink) 58%, var(--surface-stone));
+    }
+
     /* A product's page scrolls in its window as the visitor scrolls past. It
        waits until the window is well in view, so its headline is seen first */
     @supports (animation-timeline: view()) {
@@ -207,21 +216,6 @@
       transform: none !important;
       animation: none !important;
       transition: none !important;
-    }
-
-    .journey__entries::after {
-      transform: scaleY(1);
-      background: var(--pine);
-    }
-
-    .journey__node {
-      background: var(--pine);
-      border-color: var(--pine-deep);
-    }
-
-    .journey__entry--featured .journey__node {
-      background: var(--brass-deep);
-      border-color: var(--brass-deep);
     }
   }
 }

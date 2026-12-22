@@ -1,4 +1,6 @@
 ---
+import LinkedText from './LinkedText.astro';
+
 // What people get from working with Noor, with every proof in the open.
 // Each value leads with a picture made of countable marks, so the drawing is
 // the evidence: change a number here and its picture must change with it.
@@ -19,7 +21,7 @@ const values = [
       key: 'Each square is one engineer-week.',
     },
     proofs: [
-      { figure: 'Weeks → hours', text: 'for major Java service upgrades, with The Wizard, the AI platform I created.', where: 'Expedia Group' },
+      { figure: 'Weeks → hours', text: 'for major Java service upgrades, with The Wizard, the AI platform I created.', link: { phrase: 'The Wizard', href: '#room-wizard' }, where: 'Expedia Group' },
       { figure: 'Under 1 month', text: 'into the job, I took on a business-critical project across several teams’ codebases and delivered it on time.', where: 'Amazon' },
     ],
   },
@@ -91,10 +93,10 @@ const values = [
       </div>
 
       <ul class="value__proofs">
-        {proofs.map(({ figure, text, where }) => (
+        {proofs.map(({ figure, text, link, where }) => (
           <li class="value__proof">
             <p class="value__figure">{figure}</p>
-            <p class="value__text">{text}</p>
+            <p class="value__text"><LinkedText text={text} link={link} /></p>
             <p class="value__where">{where}</p>
           </li>
         ))}

@@ -1,0 +1,113 @@
+---
+import LinkedText from './LinkedText.astro';
+
+// The career as one story, oldest first. The bar on top is to scale: every
+// chapter's width is its real length, and teaching runs under all of them.
+const month = (year, m) => year * 12 + m - 1;
+const today = new Date();
+const START = month(2013, 2);
+const END = month(today.getFullYear(), today.getMonth() + 1);
+const share = (from, to) => Number((((to - from) / (END - START)) * 100).toFixed(2));
+
+const chapters = [
+  {
+    year: '2013',
+    from: START,
+    short: 'Student',
+    place: 'Code with Noor',
+    dates: 'Feb 2013 to today',
+    title: 'I started by teaching.',
+    text: 'I was still a computer engineering student when I opened a YouTube channel to explain programming. That was four years before my first software job, and I never stopped. It’s the line that runs under everything else here.',
+    link: { phrase: 'YouTube channel', href: '#teach' },
+    roles: [],
+    stack: 'Taught with Python, Java and C++.',
+  },
+  {
+    year: '2017',
+    from: month(2017, 2),
+    short: 'Wiley',
+    place: 'Wiley (Atypon)',
+    dates: 'Feb 2017 to Sep 2019',
+    title: 'I met the problem I’d come back to.',
+    text: 'I started on Atypon Insights, an analytics platform for academic publishers, and built it from the middle layer to the screen. Then I led an automation framework for moving very large systems. Making hard moves easy is still what I work on.',
+    roles: [{ title: 'Software Engineer' }, { title: 'Software Engineer, Mid Level' }],
+    stack: 'Worked with Java, Jakarta EE, Selenium, Python and AWS.',
+  },
+  {
+    year: '2019',
+    from: month(2019, 9),
+    short: 'Amazon',
+    place: 'Amazon',
+    dates: 'Sep 2019 to Dec 2021',
+    title: 'I learned to build for everyone.',
+    text: 'Amazon’s sellers list their products in many languages. I led projects that improved that across the US, UAE, Saudi Arabia, Egypt, China and more. I also picked up React in weeks to lead a frontend project, and began mentoring and hiring engineers.',
+    roles: [{ title: 'Software Development Engineer' }],
+    stack: 'Worked with Java, React, TypeScript, AWS and distributed systems.',
+  },
+  {
+    year: '2021',
+    from: month(2021, 12),
+    short: 'Expedia',
+    place: 'Expedia Group',
+    dates: 'Dec 2021 to today',
+    title: 'Now I build for the builders.',
+    text: 'I began with insurance products and took on leadership early. Then I owned the SDK platform our partners build on, and made it self-service so teams could move without waiting. Today I create AI platforms that help engineers do their best work, like The Wizard.',
+    link: { phrase: 'The Wizard', href: '#room-wizard' },
+    roles: [
+      { title: 'SDE III, InsurTech', dates: 'Dec 2021 to Jul 2022' },
+      { title: 'SDE III, Partner Developer Experience', dates: 'Jul 2022 to Jun 2025' },
+      { title: 'SDE III, Edge & API Platform', dates: 'Jul 2025 to today' },
+    ],
+    stack: 'Working with Kotlin, Spring Boot, GraphQL, AWS, AI agents and MCP.',
+  },
+].map((chapter, i, all) => {
+  const to = all[i + 1]?.from ?? END;
+  return { ...chapter, start: share(START, chapter.from), length: share(chapter.from, to) };
+});
+---
+<section id="journey" class="journey" aria-labelledby="journey-heading" data-section-accent="quinary">
+  <div class="journey__container">
+    <h2 id="journey-heading" class="journey__heading">The Journey</h2>
+    <p class="journey__sub">Three companies, and one habit that never stopped.</p>
+
+    <nav class="timeline" aria-label="Journey by year" data-timeline style={`--spans: ${chapters.map(({ length }) => `${length}fr`).join(' ')}`}>
+      <ol class="timeline__chapters">
+        {chapters.map(({ year, short, start, length }) => (
+          <li>
+            <a class="timeline__chapter" href={`#journey-${year}`} data-start={start} data-length={length}>
+              <span class="timeline__name">{short}</span>
+              <span class="timeline__year">{year}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <div class="timeline__line" aria-hidden="true">
+        <span class="timeline__lit" data-timeline-lit></span>
+        <span class="timeline__carrier" data-timeline-lamp><span class="timeline__lamp"></span></span>
+      </div>
+      <p class="timeline__key">Teaching, all the way through</p>
+    </nav>
+
+    {chapters.map(({ year, place, dates, title, text, link, roles, stack }) => (
+      <article class="chapter" id={`journey-${year}`} aria-labelledby={`journey-${year}-title`} data-chapter>
+        <div class="chapter__when">
+          <p class="chapter__year">{year}</p>
+          <p class="chapter__place">{place}</p>
+          <p class="chapter__dates">{dates}</p>
+        </div>
+        <div class="chapter__what">
+          <h3 class="chapter__title" id={`journey-${year}-title`}>{title}</h3>
+          <p class="chapter__text"><LinkedText text={text} link={link} /></p>
+          {roles.length > 0 && (
+            <ul class="chapter__roles" aria-label={`Roles at ${place}`}>
+              {roles.map(({ title: role, dates: when }) => (
+                <li class="chapter__role"><span class="chapter__role-title">{role}</span>{when && <span class="chapter__role-dates">{when}</span>}</li>
+              ))}
+            </ul>
+          )}
+          <p class="chapter__stack">{stack}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

@@ -576,205 +576,67 @@ describe('Accessibility', () => {
 });
 
 describe('Journey Section', () => {
-  it('renders 3 acts and 1 throughline in order', () => {
-    const acts = document.querySelectorAll('#journey .journey__act');
-    expect(acts.length).toBe(3);
+  const texts = (selector) => Array.from(document.querySelectorAll(`#journey ${selector}`), (el) => el.textContent.trim());
 
-    const companies = Array.from(
-      document.querySelectorAll('#journey .journey__company')
-    ).map((el) => el.textContent.trim());
-
-    expect(companies).toEqual([
-      'Expedia Group',
-      'Amazon',
-      'Wiley (Atypon)',
-      'Code with Noor',
+  it('tells the story oldest first, with a place and dates for every chapter', () => {
+    expect(texts('.chapter__year')).toEqual(['2013', '2017', '2019', '2021']);
+    expect(texts('.chapter__place')).toEqual(['Code with Noor', 'Wiley (Atypon)', 'Amazon', 'Expedia Group']);
+    expect(texts('.chapter__dates')).toEqual([
+      'Feb 2013 to today',
+      'Feb 2017 to Sep 2019',
+      'Sep 2019 to Dec 2021',
+      'Dec 2021 to today',
     ]);
   });
 
-  it('has exactly one featured entry and it is the Edge & API Platform role', () => {
-    const featured = document.querySelectorAll(
-      '#journey .journey__entry--featured'
-    );
-    expect(featured.length).toBe(1);
-
-    const title = featured[0].querySelector('.journey__role-title');
-    expect(title).not.toBeNull();
-    expect(title.textContent.trim()).toBe('SDE III, Edge & API Platform');
-
-    const status = featured[0].querySelector('.journey__role-status');
-    expect(status).not.toBeNull();
-    expect(status.textContent.trim()).toBe('Current Role');
-  });
-
-  it('preserves all role titles and periods verbatim', () => {
-    const roleTitles = Array.from(
-      document.querySelectorAll(
-        '#journey .journey__role-title, #journey .journey__index-title'
-      )
-    ).map((el) => el.textContent.trim());
-
-    expect(roleTitles).toEqual([
-      'SDE III, Edge & API Platform',
-      'SDE III, Partner Developer Experience',
-      'SDE III, InsurTech',
-      'Software Development Engineer',
-      'Software Engineer, Mid Level',
+  it('keeps every role title, and the dates of the Expedia roles', () => {
+    expect(texts('.chapter__role-title')).toEqual([
       'Software Engineer',
+      'Software Engineer, Mid Level',
+      'Software Development Engineer',
+      'SDE III, InsurTech',
+      'SDE III, Partner Developer Experience',
+      'SDE III, Edge & API Platform',
     ]);
-
-    const rolePeriods = Array.from(
-      document.querySelectorAll('#journey .journey__role-period')
-    ).map((el) => el.textContent.trim());
-
-    expect(rolePeriods).toEqual([
-      'Jul 2025 – Present',
-      'Jul 2022 – Jun 2025',
-      'Dec 2021 – Jul 2022',
-    ]);
-
-    const employerPeriods = Array.from(
-      document.querySelectorAll('#journey .journey__chapter-meta .journey__period')
-    ).map((el) => el.textContent.trim());
-
-    expect(employerPeriods).toEqual([
-      'Dec 2021 – Present',
-      'Sep 2019 – Dec 2021',
-      'Feb 2017 – Sep 2019',
-      'Feb 2013 – Present',
-    ]);
-
-    const durations = Array.from(
-      document.querySelectorAll('#journey .journey__duration')
-    ).map((el) => el.textContent.trim());
-
-    expect(durations).toEqual(['2 years 4 months', '2 years 8 months']);
+    expect(texts('.chapter__role-dates')).toEqual(['Dec 2021 to Jul 2022', 'Jul 2022 to Jun 2025', 'Jul 2025 to today']);
   });
 
-  it('preserves all descriptions and highlights verbatim', () => {
-    const expediaDescs = Array.from(
-      document.querySelectorAll(
-        '#journey [data-company="expedia"] .journey__role-desc'
-      )
-    ).map((el) => el.textContent.trim());
-
-    expect(expediaDescs).toEqual([
-      "Architecting AI-powered infrastructure and core platforms. Invented an internal AI migration platform that became the team's 3-year strategic roadmap. Co-shaping platform vision with senior leadership.",
-      'Owned the SDK platform powering partner integrations, serving millions of daily requests. Transformed the architecture from centralized bottleneck to self-service model across business lines.',
-      'Built modern insurance products across the full stack. Took on engineering leadership early: mentoring engineers, participating in hiring, and raising team standards.',
-    ]);
-
-    const amazonHighlights = Array.from(
-      document.querySelectorAll('#journey .journey__highlight p')
-    ).map((el) => el.textContent.trim());
-
-    expect(amazonHighlights).toEqual([
-      'Architected "Kayl," a pluggable TypeScript library for recording user experience events on Seller Central. Led the full design with L8 to L6 engineers. Started as a temp solution, outlived my tenure by 3+ years.',
-      'Picked up React in weeks to lead a frontend project in Seller Central. Quickly became a go-to reference despite a backend focus.',
-      'Led projects enhancing multi-language listing experience for Amazon sellers across US, UAE, KSA, Egypt, China, and more.',
-      "Trained and mentored engineers while leading multiple projects. Interviewed and hired tens of engineers through Amazon's bar-raising process.",
-    ]);
-
-    const wileyDescs = Array.from(
-      document.querySelectorAll('#journey .journey__index-desc')
-    ).map((el) => el.textContent.trim());
-
-    expect(wileyDescs).toEqual([
-      'Led the creation of a standalone automation framework for large-scale system migration using Java, Selenium Grid, and AWS.',
-      'Designed and developed mid-tier and front-end layers of Atypon Insights, a web analytics platform for academic publishers.',
-    ]);
-
-    const throughlineNote = document
-      .querySelector('#journey .journey__throughline-note')
-      ?.textContent.trim();
-    expect(throughlineNote).toBe(
-      'Teaching programming on YouTube since 2013. The throughline that predates and outlasts every role.'
-    );
-  });
-
-  it('brass figures match existing facts only', () => {
-    const figures = Array.from(
-      document.querySelectorAll('#journey .journey__figure-value')
-    ).map((el) => el.textContent.trim());
-
-    expect(figures).toEqual(['3-year', 'Millions', '< 1', '5+', '3+']);
-
-    const throughlineFigures = Array.from(
-      document.querySelectorAll('#journey .journey__throughline-stat-value')
-    ).map((el) => el.textContent.trim());
-
-    expect(throughlineFigures).toEqual(['18.7K', '760K+']);
-
-    const wileyFigure = document.querySelector(
-      '#journey [data-company="wiley"] .journey__figure'
-    );
-    expect(wileyFigure).toBeNull();
-  });
-
-  it('heading outline is h2 then h3 companies then h4 roles', () => {
-    const headings = Array.from(
-      document.querySelectorAll(
-        '#journey h1, #journey h2, #journey h3, #journey h4, #journey h5, #journey h6'
-      )
-    );
-    const headingTags = headings.map((h) => h.tagName);
-
-    expect(headingTags).toEqual([
-      'H2',
-      'H3',
-      'H4',
-      'H4',
-      'H4',
-      'H3',
-      'H4',
-      'H3',
-      'H4',
-      'H4',
-      'H3',
-    ]);
-
-    const h2s = document.querySelectorAll('#journey h2');
-    expect(h2s.length).toBe(1);
-    expect(h2s[0].id).toBe('journey-heading');
-  });
-
-  it('no interactive or focusable elements inside journey', () => {
-    const interactive = document.querySelectorAll(
-      '#journey a, #journey button, #journey [tabindex]'
-    );
-    expect(interactive.length).toBe(0);
-  });
-
-  it('decorative nodes and highlight icons are aria-hidden', () => {
-    const nodes = document.querySelectorAll('#journey .journey__node');
-    expect(nodes.length).toBeGreaterThan(0);
-    nodes.forEach((node) => {
-      expect(node.getAttribute('aria-hidden')).toBe('true');
+  it('draws the timeline to scale, with no gaps', () => {
+    const links = Array.from(document.querySelectorAll('#journey .timeline__chapter'));
+    const spans = links.map((link) => ({ start: Number(link.dataset.start), length: Number(link.dataset.length) }));
+    spans.forEach((span, i) => {
+      const end = spans[i + 1]?.start ?? 100;
+      expect(span.start + span.length).toBeCloseTo(end, 1);
     });
+    // 48 months of teaching before the first job, 31 at Wiley, 27 at Amazon
+    expect(spans[0].length / spans[1].length).toBeCloseTo(48 / 31, 2);
+    expect(spans[1].length / spans[2].length).toBeCloseTo(31 / 27, 2);
 
-    const highlightIcons = document.querySelectorAll(
-      '#journey .journey__highlight-icon'
-    );
-    expect(highlightIcons.length).toBe(4);
-    highlightIcons.forEach((icon) => {
-      expect(icon.getAttribute('aria-hidden')).toBe('true');
+    links.forEach((link) => {
+      const chapter = document.querySelector(link.getAttribute('href'));
+      expect(chapter?.matches('[data-chapter]')).toBe(true);
     });
   });
 
-  it('tags are list items with an accessible label', () => {
-    const tagLists = document.querySelectorAll('#journey .journey__tags');
-    expect(tagLists.length).toBe(4);
+  it('has an h2, then one h3 per chapter', () => {
+    const headings = Array.from(document.querySelectorAll('#journey :is(h1, h2, h3, h4, h5, h6)'), (h) => h.tagName);
+    expect(headings).toEqual(['H2', 'H3', 'H3', 'H3', 'H3']);
+  });
 
-    tagLists.forEach((list) => {
-      expect(list.tagName).toBe('UL');
-      expect(list.getAttribute('aria-label')).toBeTruthy();
-    });
+  it('links the names in the story to the sections about them', () => {
+    const links = Array.from(document.querySelectorAll('.text-link'), (a) => [a.textContent, a.getAttribute('href')]);
+    expect(links).toEqual([
+      ['The Wizard', '#room-wizard'],
+      ['YouTube channel', '#teach'],
+      ['The Wizard', '#room-wizard'],
+    ]);
+    links.forEach(([, href]) => expect(document.querySelector(href)).not.toBeNull());
+    // No stray space between a linked name and the punctuation after it
+    expect(document.querySelector('#journey-2021 .chapter__text').textContent).toMatch(/like The Wizard\.$/);
+  });
 
-    const tags = document.querySelectorAll('#journey .journey__tag');
-    expect(tags.length).toBe(20);
-    tags.forEach((tag) => {
-      expect(tag.tagName).toBe('LI');
-    });
+  it('says nothing about internal plans', () => {
+    expect(document.querySelector('#journey').textContent).not.toMatch(/invent|roadmap|senior leadership|L8|requests/i);
   });
 });
 

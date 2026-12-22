@@ -1,469 +1,268 @@
 @layer components {
-  /* === Journey: lit rail, three acts, one throughline === */
+  /* === Journey: four chapters under a to-scale timeline you travel along === */
   .journey {
     padding-inline: 0;
+    overflow-x: clip; /* the lamp's carrier slides past the edge */
   }
 
   .journey__container {
     width: 100%;
-    min-width: 0;
     max-width: var(--measure);
     margin-inline: auto;
-    padding-inline: 2rem;
+    padding-inline: var(--gutter);
     box-sizing: border-box;
   }
 
+  .journey__sub {
+    margin: 0.75rem 0 0;
+    max-width: 48ch;
+    font-size: var(--step-statement);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+
+  /* --- The timeline: stays in view, one column per chapter, widths to scale --- */
+  .timeline {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 10;
+    margin: clamp(1.75rem, 4vw, 2.75rem) calc(var(--gutter) * -1) 0;
+    padding: 0.85rem var(--gutter) 0.7rem;
+    background: var(--surface-stone);
+  }
+
+  .timeline__chapters {
+    display: grid;
+    grid-template-columns: var(--spans);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .timeline__chapters li {
+    min-width: 0;
+  }
+
+  .timeline__chapter {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    align-items: baseline;
+    column-gap: 0.6rem;
+    min-height: 48px;
+    margin-right: 3px;
+    padding: 0.3rem clamp(0.2rem, 1vw, 0.9rem);
+    border-radius: 5px;
+    background: color-mix(in oklch, var(--pine) 12%, var(--surface-stone));
+    color: var(--ink);
+    font-size: var(--step-small);
+    line-height: 1.3;
+    text-decoration: none;
+    transition: background-color 250ms ease, color 250ms ease;
+  }
+
   @media (max-width: 480px) {
-    .journey__container {
-      padding-inline: 1.25rem;
+    .timeline__chapter {
+      padding-inline: 1px;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.8125rem;
+    }
+
+    .timeline__chapters li:first-child .timeline__chapter {
+      justify-content: flex-start;
+    }
+
+    .timeline__name {
+      font-weight: 600;
+      letter-spacing: -0.035em;
     }
   }
 
-  .journey__act {
-    margin-top: 3.5rem;
+  /* Too narrow for names at true scale: the years alone still fit */
+  @media (max-width: 370px) {
+    .timeline__name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
   }
 
-  .journey__act:first-of-type {
-    margin-top: 2.5rem;
+  /* Before the first job there is only the line below */
+  .timeline__chapters li:first-child .timeline__chapter {
+    background: transparent;
+    padding-left: 0;
   }
 
-  .journey__act-head {
+  .timeline__chapters li:last-child .timeline__chapter {
+    margin-right: 0;
+  }
+
+  .timeline__name {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .timeline__year {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timeline__chapters li:not(:first-child) .timeline__chapter[aria-current] {
+    background: var(--pine);
+    color: var(--surface-stone);
+  }
+
+  .timeline__chapters li:first-child .timeline__chapter[aria-current] {
+    color: var(--brass-deep);
+  }
+
+  .timeline__chapter:focus-visible {
+    outline: 2px solid var(--pine);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .timeline__chapter:not([aria-current]):hover {
+      background: color-mix(in oklch, var(--pine) 24%, var(--surface-stone));
+    }
+
+    .timeline__chapters li:first-child .timeline__chapter:hover {
+      background: transparent;
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+  }
+
+  .timeline__line {
+    position: relative;
+    height: 4px;
+    margin-top: 0.6rem;
+    border-radius: 2px;
+    background: color-mix(in oklch, var(--brass) 32%, var(--surface-stone));
+  }
+
+  .timeline__lit {
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    background: var(--brass);
+    transform-origin: left;
+  }
+
+  /* As wide as the line, so moving it by 40% puts the lamp at 40% */
+  .timeline__carrier {
+    position: absolute;
+    inset: 0;
+    transform: translateX(100%);
+  }
+
+  .timeline__lamp {
+    position: absolute;
+    left: -8px;
+    top: -6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--brass);
+    box-shadow: 0 0 0 3px var(--surface-stone), 0 0 18px 7px rgba(214, 168, 52, 0.55);
+  }
+
+  .timeline__key {
+    margin: 0.6rem 0 0;
+    font-size: var(--step-small);
+    line-height: 1.3;
+    color: var(--brass-deep);
+  }
+
+  /* --- Chapters --- */
+  .chapter {
+    display: grid;
+    gap: 1.25rem;
+    padding-top: clamp(3rem, 7vw, 6rem);
+    scroll-margin-top: 5.5rem; /* the timeline; the page's scroll-padding covers the header */
+  }
+
+  .chapter p {
+    margin: 0;
+  }
+
+  .chapter .chapter__year {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(3.75rem, 9.5vw, 7.5rem);
+    font-variant-numeric: lining-nums;
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    color: var(--brass-deep);
+  }
+
+  .chapter .chapter__place {
+    margin-top: 1.1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .chapter__dates,
+  .chapter__stack,
+  .chapter__role-dates {
+    font-size: var(--step-small);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .chapter__title {
+    margin: 0;
+    max-width: 16ch;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, 4.4vw, 3.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .chapter .chapter__text {
+    margin-top: 1.25rem;
+    max-width: 58ch;
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+    line-height: 1.6;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  .chapter__roles {
+    display: grid;
+    gap: 0.45rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chapter__role {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.5rem 1rem;
-    padding-bottom: 0.5rem;
-    margin-bottom: 1.5rem;
+    gap: 0 0.75rem;
   }
 
-  .journey__act-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.2rem, 1.5vw, 1.35rem);
-    letter-spacing: -0.015em;
-    color: var(--pine);
-  }
-
-  .journey__act-range {
-    font-family: var(--font-body);
-    font-size: var(--step-small);
-    font-variant-numeric: tabular-nums;
-    color: var(--muted);
-    margin-left: auto;
-  }
-
-  .journey__meta {
-    margin-bottom: 1.25rem;
-  }
-
-  .journey__company {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: var(--step-statement);
-    letter-spacing: -0.015em;
-    line-height: 1.15;
-    margin: 0 0 0.4rem;
-    color: var(--ink);
-  }
-
-  .journey__chapter-meta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    flex-wrap: wrap;
-  }
-
-  .journey__period,
-  .journey__duration {
-    font-family: var(--font-body);
-    font-size: var(--step-small);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.4;
-    color: var(--muted);
-  }
-
-  .journey__badge {
-    display: inline-flex;
-    align-items: center;
-    font-family: var(--font-body);
-    font-size: var(--step-small);
+  .chapter__role-title {
     font-weight: 600;
-    background: var(--pine);
-    color: var(--surface-stone);
-    border-radius: 999px;
-    padding: 0.15rem 0.65rem;
-    line-height: 1.25;
-  }
-
-  .journey__badge--throughline {
-    background: var(--brass-deep);
-  }
-
-  .journey__entries {
-    --rail-gutter: 2rem;
-    --rail-x: 0.75rem;
-    position: relative;
-    padding-left: var(--rail-gutter);
-  }
-
-  .journey__entries::before,
-  .journey__entries::after {
-    content: '';
-    position: absolute;
-    left: var(--rail-x);
-    top: 0.5rem;
-    bottom: 0.5rem;
-    width: 2px;
-  }
-
-  .journey__entries::before {
-    background: var(--line);
-  }
-
-  .journey__entries::after {
-    background: var(--pine);
-    transform: scaleY(var(--journey-progress, 0));
-    transform-origin: top center;
-    transition: transform 600ms var(--ease);
-  }
-
-  .journey__entry {
-    position: relative;
-    padding-bottom: 2rem;
-  }
-
-  .journey__entry:last-child {
-    padding-bottom: 0.25rem;
-  }
-
-  .journey__node {
-    position: absolute;
-    left: calc(var(--rail-x) - var(--rail-gutter));
-    top: 0.75rem;
-    width: 0.6875rem;
-    height: 0.6875rem;
-    margin-left: 0;
-    transform: translate(-50%, -50%) rotate(45deg);
-    background: var(--surface-stone);
-    border: 2px solid var(--ink);
-    z-index: 1;
-    transition: background-color 400ms var(--ease), border-color 400ms var(--ease);
-  }
-
-  .journey__entry--lit .journey__node {
-    background: var(--pine);
-    border-color: var(--pine-deep);
-  }
-
-  .journey__entry--featured .journey__node {
-    width: 0.875rem;
-    height: 0.875rem;
-    margin-left: 0;
-    top: 0.85rem;
-    background: var(--brass-deep);
-    border-color: var(--brass-deep);
-  }
-
-  .journey__role-title {
-    font-weight: 700;
-    font-size: var(--step-body);
-    line-height: 1.3;
-    margin: 0;
     color: var(--ink);
   }
 
-  .journey__entry--featured .journey__role-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--step-statement);
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-  }
-
-  .journey__role-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.35rem 0.75rem;
-    margin-top: 0.35rem;
-  }
-
-  .journey__role-period {
-    display: inline-block;
-    font-family: var(--font-body);
-    font-size: var(--step-small);
-    font-variant-numeric: tabular-nums;
-    color: var(--muted);
-  }
-
-  .journey__role-status {
-    display: inline-block;
-    font-family: var(--font-body);
-    font-size: var(--step-small);
-    font-weight: 600;
-    color: var(--pine);
-  }
-
-  .journey__role-desc {
-    color: var(--ink);
-    font-size: var(--step-body);
-    line-height: 1.6;
-    margin: 0.65rem 0 0;
-    max-width: 60ch;
-  }
-
-  .journey__figures {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem 2.25rem;
+  .chapter .chapter__stack {
     margin-top: 1rem;
   }
 
-  .journey__figure-value {
-    display: block;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--step-statement);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    color: var(--brass-deep);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .journey__figure-label {
-    display: block;
-    font-size: var(--step-small);
-    line-height: 1.35;
-    color: var(--muted);
-    margin-top: 0.25rem;
-    max-width: 18ch;
-  }
-
-  .journey__highlights {
-    list-style: none;
-    margin: 0.85rem 0 0;
-    padding: 0;
-    display: grid;
-    gap: 0.65rem;
-  }
-
-  .journey__highlight {
-    display: flex;
-    gap: 0.65rem;
-    color: var(--ink);
-    font-size: var(--step-body);
-    line-height: 1.6;
-  }
-
-  .journey__highlight p {
-    margin: 0;
-    max-width: 60ch;
-  }
-
-  .journey__highlight-icon {
-    color: var(--brass-deep);
-    flex-shrink: 0;
-    line-height: 1.6;
-  }
-
-  .journey__index {
-    display: grid;
-    gap: 1.25rem;
-  }
-
-  .journey__index-title {
-    font-weight: 700;
-    font-size: var(--step-body);
-    line-height: 1.3;
-    margin: 0;
-    color: var(--ink);
-  }
-
-  .journey__index-desc {
-    color: var(--ink);
-    font-size: var(--step-body);
-    line-height: 1.6;
-    margin: 0.3rem 0 0;
-    max-width: 60ch;
-  }
-
-  .journey__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    list-style: none;
-    margin: 1.1rem 0 0;
-    padding: 0;
-  }
-
-  .journey__act > .journey__tags {
-    padding-left: var(--rail-gutter);
-    margin-top: 0.35rem;
-  }
-
-  .journey__tag {
-    font-size: var(--step-small);
-    line-height: 1.25;
-    background: var(--surface-parchment);
-    border-radius: 999px;
-    padding: 0.28rem 0.8rem;
-    color: var(--ink);
-  }
-
-  .journey__throughline {
-    margin-top: 3.5rem;
-    padding-block: 1.75rem 1.5rem;
-    background: var(--surface-parchment);
-    border-top: 2px solid var(--brass-deep);
-    margin-inline: -2rem;
-    padding-inline: 2rem;
-  }
-
-  .journey__throughline .journey__tag {
-    background: var(--surface-stone);
-  }
-
-  .journey__throughline-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.5rem 1.5rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .journey__throughline-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem 2.25rem;
-    margin: 0 0 1rem;
-  }
-
-  .journey__throughline-stat-value {
-    display: block;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--step-statement);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .journey__throughline-stat-label {
-    display: block;
-    font-size: var(--step-small);
-    color: var(--muted);
-    margin-top: 0.25rem;
-  }
-
-  .journey__throughline-note {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 500;
-    font-size: var(--step-body);
-    line-height: 1.5;
-    color: var(--ink);
-    margin: 0;
-    max-width: 52ch;
-  }
-
-  @media (min-width: 768px) {
-    .journey__act {
-      display: grid;
-      grid-template-columns: 12rem minmax(0, 1fr);
-      column-gap: 0;
-    }
-
-    .journey__act-head {
-      grid-column: 1 / -1;
-    }
-
-    .journey__meta {
-      grid-column: 1;
-      margin-bottom: 0;
-      padding-right: 1.5rem;
-    }
-
-    .journey__entries {
-      grid-column: 2;
-    }
-
-    .journey__act > .journey__tags {
-      grid-column: 2;
-      padding-left: var(--rail-gutter);
-      margin-top: 0.35rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .journey__act {
-      grid-template-columns: 12rem minmax(0, 1fr);
-    }
-
-    .journey__meta {
-      position: sticky;
-      top: calc(var(--header-h) + 1.5rem);
-      align-self: start;
-    }
-
-    .journey__company {
-      font-size: var(--step-statement);
-    }
-
-    .journey__entries {
-      --rail-gutter: 2.5rem;
-      --rail-x: 1.25rem;
-    }
-
-    .journey__entry {
-      padding-bottom: 2.25rem;
-    }
-
-    .journey__figures {
-      gap: 2.25rem;
-    }
-
-    .journey__throughline {
-      padding-block: 2rem 1.75rem;
-    }
-  }
-
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .journey__entry:hover .journey__node {
-      border-color: var(--pine);
-    }
-  }
-
-  .journey__act,
-  .journey__entries,
-  .journey__entry {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .journey__role-title,
-  .journey__company,
-  .journey__index-title {
-    overflow-wrap: break-word;
-    word-break: normal;
-    hyphens: none;
-  }
-
-  .journey__period,
-  .journey__duration,
-  .journey__role-period {
-    overflow-wrap: anywhere;
-  }
-
-  @media (max-width: 480px) {
-    .journey__act-range {
-      margin-left: 0;
-    }
-
-    .journey__throughline {
-      margin-inline: -1.25rem;
-      padding-block: 1.5rem 1.25rem;
-      padding-inline: 1.25rem;
+  @media (min-width: 900px) {
+    .chapter {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 4rem;
     }
   }
 }

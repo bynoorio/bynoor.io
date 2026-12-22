@@ -1,4 +1,25 @@
 @layer components {
+  /* A phrase in running text that leads to the section about it */
+  .text-link {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--brass);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 160ms ease;
+  }
+
+  .text-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .text-link:focus-visible {
+    outline: 2px solid var(--pine);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
   /* === What I leave behind: three values, each with its proofs in the open === */
   .highlights__header {
     margin-bottom: clamp(3rem, 6vw, 5rem);
