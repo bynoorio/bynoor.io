@@ -133,3 +133,16 @@ test('all journey text meets AA at 375px (axe audit scoped to #journey with colo
   expect(violations, `Journey accessibility violations at 375px: ${JSON.stringify(violations, null, 2)}`).toHaveLength(0);
 });
 
+for (const [width, height] of [[1200, 900], [375, 667]]) {
+  test(`axe audit scoped to #highlights passes with color-contrast enabled at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/#highlights');
+    await expect(page.locator('#highlights [data-animate="light"]').first()).toHaveClass(/animate-visible/);
+
+    const results = await new AxeBuilder({ page })
+      .include('#highlights')
+      .withTags(['wcag2a', 'wcag2aa'])
+      .analyze();
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+  });
+}

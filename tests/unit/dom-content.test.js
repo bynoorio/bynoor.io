@@ -98,31 +98,34 @@ describe('Hero Section', () => {
 });
 
 describe('Highlights Section', () => {
-  it('renders the proof ledger with a figure and description per row', () => {
-    const rows = document.querySelectorAll('#highlights .ledger__row');
-    expect(rows.length).toBe(11);
+  const text = (el) => el.textContent.trim();
 
-    rows.forEach((row) => {
-      expect(row.querySelector('.ledger__figure')).not.toBeNull();
-      expect(row.querySelector('.ledger__desc')).not.toBeNull();
+  it('leads with the three values people get, not with titles', () => {
+    const titles = Array.from(document.querySelectorAll('#highlights .value__title'), text);
+    expect(titles).toEqual(['Time comes back.', 'Things keep running.', 'People get better.']);
+  });
+
+  it('shows all 11 proofs in the open, each with a figure and a source', () => {
+    const proofs = Array.from(document.querySelectorAll('#highlights .value__proof'));
+    expect(document.querySelector('#highlights details, #highlights [hidden]')).toBeNull();
+    expect(proofs.map((proof) => text(proof.querySelector('.value__figure')))).toEqual([
+      '50+ weeks', 'Weeks → hours', 'Under 1 month',
+      '15 min', '0 incidents', '3+ years',
+      '18.7K learners', '100s trained', '1st AI Champion', 'Tens hired', 'MIT',
+    ]);
+    proofs.forEach((proof) => {
+      expect(text(proof.querySelector('.value__text'))).not.toBe('');
+      expect(text(proof.querySelector('.value__where'))).not.toBe('');
     });
+  });
 
-    const figures = Array.from(rows).map((r) => r.querySelector('.ledger__figure').textContent);
-    ['weeks → hours', '1st', '14 years', '100s', 'MIT'].forEach((figure) => {
-      expect(figures).toContain(figure);
-    });
-
-    const featuredFigures = Array.from(
-      document.querySelectorAll('#highlights .ledger__row--featured .ledger__figure')
-    ).map((el) => el.textContent);
-    expect(featuredFigures).toEqual(['weeks → hours', '1st', '14 years', '100s']);
-
-    const secondaryFigures = Array.from(
-      document.querySelectorAll('#highlights .ledger__secondary-list .ledger__figure')
-    ).map((el) => el.textContent);
-    expect(secondaryFigures.length).toBe(7);
-    expect(secondaryFigures).toContain('15 min');
-    expect(secondaryFigures).toContain('0');
+  it('draws exactly as many marks as each picture claims', () => {
+    const count = (selector) => document.querySelectorAll(`#highlights ${selector}`).length;
+    expect(count('.value--time rect')).toBe(50);
+    expect(count('.value--running line')).toBe(60);
+    expect(count('.value--running line:not(.is-unlit)')).toBe(15);
+    // Each line is a column of 11 dots, and each dot is 50 people
+    expect(count('.value--people line') * 11 * 50).toBe(18700);
   });
 });
 

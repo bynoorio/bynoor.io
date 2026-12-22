@@ -33,7 +33,7 @@ test('animations not applied when prefers-reduced-motion is set', async ({ brows
   const hoverSelectors = [
     '.hero__btn--primary',
     '.hero__social-link',
-    '.ledger__row',
+    '.value__proof',
     '.workwith__item',
     '.workwith__cta',
     '.links__world',

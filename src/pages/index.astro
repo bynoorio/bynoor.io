@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import WorkWithMe from "../components/WorkWithMe.astro";
 import WizardShowcase from "../components/WizardShowcase.astro";
 import HeroSystemStage from "../components/HeroSystemStage.astro";
+import ValueShowcase from "../components/ValueShowcase.astro";
 ---
 <BaseLayout prefix="" active={null} logoHref="#hero" darkHero={true}>
   <Fragment slot="head">
@@ -765,101 +766,11 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
     <section id="highlights" class="highlights" aria-labelledby="highlights-heading" data-section-accent="primary">
       <div class="highlights__container">
         <div class="highlights__header">
-          <h2 id="highlights-heading" class="highlights__heading">Proof, not promises</h2>
-          <p class="highlights__sub">AI migration platforms, org-wide AI leadership, and over a decade of teaching, backed by production outcomes across Expedia Group and Amazon.</p>
+          <h2 id="highlights-heading" class="highlights__heading">What I leave behind</h2>
+          <p class="highlights__sub">Titles are the small part. This is what changes for the people I work with, and the work behind each change.</p>
         </div>
 
-        <div class="ledger">
-          <!-- Executive Impact Grid: Top 4 Metrics -->
-          <dl class="ledger__grid" data-animate="fade-up">
-            <div class="ledger__row ledger__row--featured">
-              <dt class="ledger__term">
-                <span class="ledger__figure">weeks → hours</span>
-                <span class="ledger__metric-label">AI migration platform</span>
-                <span class="ledger__context-tag">Expedia Group · The Wizard</span>
-              </dt>
-              <dd class="ledger__desc">
-                Created The Wizard to turn weeks-long Java service upgrades (Dropwizard &amp; Spring Boot) into deterministic hours. Evolved across 5 major versions and ~2,000 commits in 16 months into a unified team plugin with server-routed skills, a built-in MCP server, and live version data.
-              </dd>
-            </div>
-            <div class="ledger__row ledger__row--featured">
-              <dt class="ledger__term">
-                <span class="ledger__figure">1st</span>
-                <span class="ledger__metric-label">AI Champion at Expedia</span>
-                <span class="ledger__context-tag">Expedia Group · 2024 &amp; 2026</span>
-              </dt>
-              <dd class="ledger__desc">
-                First GitHub Copilot Champion (2024), 2024 Engineering Productivity MVP, and first AI Champion (2026). Go-to reference for AI strategy across team, org, and office.
-              </dd>
-            </div>
-            <div class="ledger__row ledger__row--featured">
-              <dt class="ledger__term">
-                <span class="ledger__figure">14 years</span>
-                <span class="ledger__metric-label">Teaching programming</span>
-                <span class="ledger__context-tag">Code with Noor · Since 2013</span>
-              </dt>
-              <dd class="ledger__desc">
-                YouTube educator since 2013. 18.7K subscribers, 760K+ views. Teaching predates the career. It's the throughline, not the side project.
-              </dd>
-            </div>
-            <div class="ledger__row ledger__row--featured">
-              <dt class="ledger__term">
-                <span class="ledger__figure">100s</span>
-                <span class="ledger__metric-label">Engineers trained on AI development</span>
-                <span class="ledger__context-tag">Expedia Group · Org-wide enablement</span>
-              </dt>
-              <dd class="ledger__desc">
-                Led organization-wide training sessions on AI-powered development, driving measurable productivity gains across teams.
-              </dd>
-            </div>
-          </dl>
-
-          <!-- Secondary Career Ledger Disclosure (Remaining 7 Proofs) -->
-          <details class="ledger__disclosure" data-disclosure>
-            <summary class="ledger__disclosure-btn">
-              <div class="ledger__disclosure-meta">
-                <span class="ledger__disclosure-title">Complete Career Ledger</span>
-                <span class="ledger__disclosure-hint">7 additional verified outcomes at Amazon, Expedia Group &amp; MIT</span>
-              </div>
-              <span class="ledger__disclosure-pill">
-                <span class="ledger__disclosure-action">View all 11 proofs</span>
-                <svg class="ledger__disclosure-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </span>
-            </summary>
-            <dl class="ledger__secondary-list">
-              <div class="ledger__row">
-                <dt class="ledger__term"><span class="ledger__figure">15 min</span>multi-million dollar save</dt>
-                <dd class="ledger__desc">Diagnosed and hotfixed a critical production incident, preventing millions in gross booking losses across multi-item checkout. <span class="ledger__context-tag">Expedia Group · Checkout resiliency</span></dd>
-              </div>
-              <div class="ledger__row">
-                <dt class="ledger__term"><span class="ledger__figure">0</span>incidents as sole owner</dt>
-                <dd class="ledger__desc">Sole owner of critical SDK portfolio (supporting high-volume partner traffic) when the team dissolved. Kept every service running clean through a full reorg. <span class="ledger__context-tag">Expedia Group · High-volume SDKs</span></dd>
-              </div>
-              <div class="ledger__row">
-                <dt class="ledger__term"><span class="ledger__figure">3+ years</span>a tool that outlived my tenure</dt>
-                <dd class="ledger__desc">Designed "Kayl," a pluggable TypeScript library for recording and collecting UX events on Seller Central. Used to compare search quality between Seller Central and the main Amazon buyer site. Led the high-level and low-level design with L8-L6 engineers. Built as a temporary solution, still running 3+ years later. <span class="ledger__context-tag">Amazon</span></dd>
-              </div>
-              <div class="ledger__row">
-                <dt class="ledger__term"><span class="ledger__figure">tens</span>engineers interviewed and hired</dt>
-                <dd class="ledger__desc">Bar-raising interviewer across both companies. Helped build the teams I'd later work alongside. <span class="ledger__context-tag">Amazon &amp; Expedia Group</span></dd>
-              </div>
-              <div class="ledger__row">
-                <dt class="ledger__term"><span class="ledger__figure">MIT</span>Computer &amp; Data Science certificate</dt>
-                <dd class="ledger__desc">Completed MIT ReACT Hub's Computer and Data Science Program (2019-2020) alongside full-time engineering work. <span class="ledger__context-tag">MIT ReACT Hub</span></dd>
-              </div>
-              <div class="ledger__row">
-                <dt class="ledger__term"><span class="ledger__figure">50+</span>SDE weeks saved by killing my own project</dt>
-                <dd class="ledger__desc">When the business case changed, I called it. Saved 50+ engineer-weeks by stopping work that no longer made sense instead of protecting my ownership. <span class="ledger__context-tag">Expedia Group</span></dd>
-              </div>
-              <div class="ledger__row">
-                <dt class="ledger__term"><span class="ledger__figure">&lt; 1 month</span>to own a critical project solo</dt>
-                <dd class="ledger__desc">Within my first month, took ownership of a time-sensitive, business-critical solution across multiple platform teams and codebases. Delivered on time with little supervision. <span class="ledger__context-tag">Amazon</span></dd>
-              </div>
-            </dl>
-          </details>
-        </div>
+        <ValueShowcase />
       </div>
     </section>
     <section id="projects" class="projects" aria-labelledby="projects-heading" data-section-accent="senary">

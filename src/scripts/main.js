@@ -5,7 +5,6 @@ import { initAnimationEngine, initParallax, initSectionAccentReveal, initJourney
 import { initScrollProgress } from './scroll-progress.js';
 import { initRecommendations } from './recommendations.js';
 import { initTeachFacade } from './teach-facade.js';
-import { initDisclosurePaintFix } from './disclosure-paint.js';
 import { initClipboard } from './clipboard.js';
 import { initWizardConsole } from './wizard-console.js';
 import { initCalModal } from './cal-modal.js';
@@ -21,7 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollSpy();
   initRecommendations();
   initTeachFacade();
-  initDisclosurePaintFix();
   initClipboard();
   initWizardConsole();
   initCalModal();

@@ -12,6 +12,16 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    /* Value pictures light up one mark at a time as they come into view */
+    .value__marks > :not(.is-unlit) {
+      transition: opacity 0.35s ease-out;
+      transition-delay: calc(0.25s + var(--i) * 0.9s);
+    }
+
+    html.js-loaded [data-animate="light"]:not(.animate-visible) .value__marks > :not(.is-unlit) {
+      opacity: 0.14;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
