@@ -2,7 +2,7 @@
 import { initNavigation } from './navigation.js';
 import { initScrollSpy } from './scroll-spy.js';
 import { initAnimationEngine, initParallax, initSectionAccentReveal } from './animation-engine.js';
-import { initScrollProgress } from './scroll-progress.js';
+import { initNavLight } from './nav-light.js';
 import { initTeachFacade } from './teach-facade.js';
 import { initClipboard } from './clipboard.js';
 import { initWizardStory } from './wizard-story.js';
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initJourneyTime();
     initParallax();
     initSectionAccentReveal();
-    initScrollProgress();
+    initNavLight();
     initValueMarks();
     initHowIWork();
     initNour();

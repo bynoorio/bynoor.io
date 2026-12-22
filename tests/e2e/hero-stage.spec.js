@@ -132,27 +132,14 @@ test('reduced motion keeps the lamp still and hides the invitation to move it', 
   await context.close();
 });
 
-test('header transitions from pine green over hero to warm parchment after scrolling past hero', async ({ page }) => {
-  await page.setViewportSize({ width: 1200, height: 900 });
+test('header is see-through over the resting hero and solid once scrolling starts', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  await page.waitForLoadState('domcontentloaded');
-  await page.waitForTimeout(300);
-
   const header = page.locator('.header');
-  await expect(header).toHaveClass(/header--hero-dark/);
-  await expect(header).not.toHaveClass(/header--past-hero/);
-
-  await page.evaluate(() => {
-    const highlights = document.getElementById('highlights');
-    const headerEl = document.querySelector('.header');
-    if (highlights) {
-      const top = highlights.getBoundingClientRect().top + window.scrollY - (headerEl?.offsetHeight || 64);
-      window.scrollTo({ top, behavior: 'instant' });
-    }
-  });
-  await page.waitForTimeout(300);
-
-  await expect(header).toHaveClass(/header--past-hero/);
+  await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await page.mouse.wheel(0, 300);
+  await expect(header).toHaveClass(/nav--scrolled/);
+  await expect(header).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 });
 
 test('axe audit scoped to #hero passes with color-contrast enabled at 1200px', async ({ page }) => {

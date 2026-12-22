@@ -1,159 +1,52 @@
 ---
-import { moreSites, moreGuides } from "../data/more-links.js";
+import { moreSites } from "../data/more-links.js";
+import { sections, guides } from "../data/nav.js";
+import SiteMark from "./SiteMark.astro";
+import { CAL_BASE } from "../data/work-with-me.js";
 
 const { prefix = "", active = null, logoHref = "#hero", darkHero = false } = Astro.props;
-const isKitActive = active === "kit";
+const onGuide = guides.some(({ key }) => key === active);
 ---
-<!-- Header / Navigation -->
-  <header class={`header${darkHero ? ' header--hero-dark' : ''}`}>
-    <nav class="nav" aria-label="Main navigation">
-      <a href={logoHref} class="nav__logo">bynoor.io</a>
-      <button
-        class="nav__hamburger"
-        aria-expanded="false"
-        aria-controls="nav-links"
-        aria-label="Toggle navigation menu"
-      >
-        <span class="nav__hamburger-icon">
-          <span class="nav__hamburger-line nav__hamburger-line--top"></span>
-          <span class="nav__hamburger-line nav__hamburger-line--bottom"></span>
-        </span>
-      </button>
-      <ul class="nav__links" id="nav-links">
-        <li><a href={prefix + "#highlights"} class="nav__link">Proof</a></li>
-        <li><a href={prefix + "#projects"} class="nav__link">Shipped</a></li>
-        <li><a href={prefix + "#journey"} class="nav__link">Journey</a></li>
-        <li><a href={prefix + "#teach"} class="nav__link">Teaching</a></li>
-        <li><a href={prefix + "#work-with-me"} class="nav__link">Work with me</a></li>
-        <li class="nav__item nav__item--dropdown">
-          <button
-            type="button"
-            class={`nav__dropdown-trigger${isKitActive ? ' nav__dropdown-trigger--active' : ''}`}
-            aria-expanded="false"
-            aria-haspopup="true"
-            aria-controls="nav-more-menu"
-            id="nav-more-trigger"
-          >
-            <span>More</span>
-            <svg
-              class="nav__dropdown-icon"
-              viewBox="0 0 12 12"
-              width="12"
-              height="12"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path
-                d="M2.5 4.5L6 8L9.5 4.5"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-          <div
-            class="nav__dropdown-menu"
-            id="nav-more-menu"
-            role="menu"
-            aria-labelledby="nav-more-trigger"
-          >
-            <div class="nav__dropdown-section">
-              <div class="nav__dropdown-header">
-                <span class="nav__dropdown-label">Sites by Noor</span>
-              </div>
-              <div class="nav__dropdown-list">
-                {moreSites.map((site) => (
-                  <a
-                    href={site.href}
-                    target="_blank"
-                    rel="noopener"
-                    class="nav__dropdown-item"
-                    role="menuitem"
-                  >
-                    <span class="nav__dropdown-item-icon" aria-hidden="true">
-                      {site.icon === 'pulse' && (
-                        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M3 14l4-4 3 3 7-7" />
-                          <path d="M13 6h4v4" />
-                        </svg>
-                      )}
-                      {site.icon === 'spark' && (
-                        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M10 2l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" />
-                        </svg>
-                      )}
-                      {site.icon === 'slides' && (
-                        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                          <rect x="3" y="3" width="14" height="10" rx="1.5" />
-                          <path d="M7 17l3-4 3 4" />
-                          <path d="M6 17h8" />
-                        </svg>
-                      )}
-                      {site.icon === 'cosmos' && (
-                        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                          <circle cx="10" cy="10" r="3.5" />
-                          <ellipse cx="10" cy="10" rx="8" ry="3" transform="rotate(-30 10 10)" />
-                        </svg>
-                      )}
-                      {site.icon === 'feather' && (
-                        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M16 4c-5 0-10 4-10 10v2h2c6 0 10-5 10-10V4h-2z" />
-                          <path d="M3 17l9-9" />
-                        </svg>
-                      )}
-                    </span>
-                    <div class="nav__dropdown-item-content">
-                      <div class="nav__dropdown-item-header">
-                        <span class="nav__dropdown-item-title">{site.name}</span>
-                        <span class="nav__dropdown-item-badge">{site.badge}</span>
-                      </div>
-                      <span class="nav__dropdown-item-desc">{site.desc}</span>
-                    </div>
-                    <svg class="nav__dropdown-item-arrow" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M4.5 11.5L11.5 4.5" />
-                      <path d="M5.5 4.5H11.5V10.5" />
-                    </svg>
-                  </a>
-                ))}
-              </div>
-            </div>
-            <div class="nav__dropdown-divider" role="separator"></div>
-            <div class="nav__dropdown-section">
-              <div class="nav__dropdown-header">
-                <span class="nav__dropdown-label">Guides & Resources</span>
-              </div>
-              <div class="nav__dropdown-list">
-                {moreGuides.map((guide) => (
-                  <a
-                    href={guide.href}
-                    class={`nav__dropdown-item${isKitActive ? ' nav__dropdown-item--active' : ''}`}
-                    role="menuitem"
-                  >
-                    <span class="nav__dropdown-item-icon" aria-hidden="true">
-                      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H6.5a2.5 2.5 0 0 0-2.5 2.5Z" />
-                        <path d="M6 6h7M6 9h5" />
-                      </svg>
-                    </span>
-                    <div class="nav__dropdown-item-content">
-                      <div class="nav__dropdown-item-header">
-                        <span class="nav__dropdown-item-title">{guide.name}</span>
-                        <span class="nav__dropdown-item-badge">{guide.badge}</span>
-                      </div>
-                      <span class="nav__dropdown-item-desc">{guide.desc}</span>
-                    </div>
-                    <svg class="nav__dropdown-item-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M6 12l4-4-4-4" />
-                    </svg>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </li>
-      </ul>
-      <a href="https://cal.com/mohammad-noor" target="_blank" rel="noopener" class="nav__cta">Book a conversation</a>
-    </nav>
-  </header>
+<header class:list={["header", { "header--hero-dark": darkHero }]}>
+  <nav class="nav" aria-label="Main navigation" data-nav>
+    <a href={logoHref} class="nav__logo">bynoor.io</a>
+
+    <ul class="nav__links" id="nav-links">
+      {sections.map(({ label, id }) => (
+        <li><a href={`${prefix}#${id}`} class="nav__link" aria-current={active === "connect" && id === "work-with-me" ? "page" : undefined}>{label}</a></li>
+      ))}
+      <li class="nav__item--dropdown">
+        <button type="button" class:list={["nav__dropdown-trigger", { "nav__dropdown-trigger--active": onGuide }]} aria-expanded="false" aria-controls="nav-more-menu">
+          More
+          <svg class="nav__dropdown-icon" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" /></svg>
+        </button>
+        <div class="nav__dropdown-menu" id="nav-more-menu">
+          <p class="more__title" id="more-guides">Guides</p>
+          <ul aria-labelledby="more-guides">
+            {guides.map(({ key, mark, label, desc, href }) => (
+              <li><a href={href} class="more__link" aria-current={active === key ? "page" : undefined}><SiteMark name={mark} /><span><span class="more__name">{label}</span><span class="more__text">{desc}</span></span></a></li>
+            ))}
+          </ul>
+          <p class="more__title" id="more-sites">Across bynoor.io</p>
+          <ul aria-labelledby="more-sites">
+            {moreSites.map(({ name, desc, href }) => (
+              <li><a href={href} target="_blank" rel="noopener" class="more__link"><SiteMark name={name} /><span><span class="more__name">{name}</span><span class="more__text">{desc}</span><span class="sr-only"> (opens in a new tab)</span></span></a></li>
+            ))}
+          </ul>
+        </div>
+      </li>
+    </ul>
+
+    <a href={CAL_BASE} target="_blank" rel="noopener" class="nav__cta">Book a conversation</a>
+
+    <button type="button" class="nav__hamburger" aria-expanded="false" aria-controls="mobile-menu">
+      <span data-menu-label>Menu</span>
+      <span class="nav__hamburger-icon" aria-hidden="true"></span>
+    </button>
+
+  </nav>
+  <div class="nav__track" data-nav-track aria-hidden="true">
+    <span class="nav__trail"></span>
+    <span class="nav__lamp"></span>
+  </div>
+</header>

@@ -243,88 +243,56 @@ describe('Projects Section', () => {
 });
 
 describe('Navigation', () => {
-  it('has core section links present', () => {
-    const nav = document.querySelector('nav');
-    const links = nav.querySelectorAll('a');
-    const hrefs = Array.from(links).map((l) => l.getAttribute('href'));
+  const list = (selector) =>
+    Array.from(document.querySelectorAll(selector), (a) => [a.textContent.trim(), a.getAttribute('href')]);
+  const expected = [
+    ['Impact', '#highlights'],
+    ['Projects', '#projects'],
+    ['Journey', '#journey'],
+    ['Learn with me', '#teach'],
+    ['Work with me', '#work-with-me'],
+  ];
 
-    expect(hrefs).toContain('#highlights');
-    expect(hrefs).toContain('#projects');
-    expect(hrefs).toContain('#journey');
-    expect(hrefs).toContain('#teach');
-    expect(hrefs).toContain('#work-with-me');
+  it('lists the same five sections in the header and the phone menu, in page order', () => {
+    expect(list('.nav__link')).toEqual(expected);
+    expect(list('.mobile-menu__link')).toEqual(expected);
+
+    const order = Array.from(document.querySelectorAll('main > section[id]'), (el) => `#${el.id}`);
+    const places = expected.map(([, href]) => order.indexOf(href));
+    expect(places).not.toContain(-1);
+    expect(places).toEqual([...places].sort((a, b) => a - b));
   });
 
-  it('renders 5 desktop navigation links matching vertical DOM order', () => {
-    const navLinks = Array.from(document.querySelectorAll('.nav__links .nav__link'));
-    const items = navLinks.map((l) => ({
-      href: l.getAttribute('href'),
-      text: l.textContent.trim().toLowerCase(),
-    }));
-
-    expect(items).toEqual([
-      { href: '#highlights', text: 'proof' },
-      { href: '#projects', text: 'shipped' },
-      { href: '#journey', text: 'journey' },
-      { href: '#teach', text: 'teaching' },
-      { href: '#work-with-me', text: 'work with me' },
-    ]);
+  it('reaches the kit and every other site from both menus, each with its own drawing', () => {
+    for (const menu of ['.nav__dropdown-menu', '#mobile-menu']) {
+      const el = document.querySelector(menu);
+      expect(el.querySelector('a[href="/technical-interview-preparation-kit/"]'), menu).not.toBeNull();
+      expect(el.querySelector('a[href="/speaking/"]'), menu).toBeNull();
+      const drawings = Array.from(el.querySelectorAll('.mark'), (svg) => svg.innerHTML.trim());
+      expect(drawings.every((drawing) => drawing.includes('mark__light')), menu).toBe(true);
+      expect(new Set(drawings).size, menu).toBe(6);
+      ['https://aura.bynoor.io', 'https://nebula.bynoor.io', 'https://present.bynoor.io', 'https://void.bynoor.io', 'https://resheh.com'].forEach((href) => {
+        const link = el.querySelector(`a[href="${href}"]`);
+        expect(link, `${menu} ${href}`).not.toBeNull();
+        expect(link.getAttribute('target')).toBe('_blank');
+        expect(link.getAttribute('rel')).toContain('noopener');
+      });
+    }
   });
 
-  it('renders mobile menu links in order', () => {
-    const mobileLinks = Array.from(document.querySelectorAll('.mobile-menu__link'));
-    const items = mobileLinks.map((l) => ({
-      text: l.textContent.trim().toLowerCase(),
-      href: l.getAttribute('href'),
-    }));
-
-    expect(items).toEqual([
-      { text: 'proof', href: '#highlights' },
-      { text: 'shipped', href: '#projects' },
-      { text: 'journey', href: '#journey' },
-      { text: 'teaching', href: '#teach' },
-      { text: 'work with me', href: '#work-with-me' },
-    ]);
+  it('marks the page you are on', () => {
+    for (const [path, href] of [
+      ['technical-interview-preparation-kit', '/technical-interview-preparation-kit/'],
+      ['connect', '/#work-with-me'],
+    ]) {
+      const doc = new JSDOM(readFileSync(resolve(__dirname, `../../dist/${path}/index.html`), 'utf-8')).window.document;
+      const current = Array.from(doc.querySelectorAll('.header [aria-current], #mobile-menu [aria-current]'));
+      expect(current.map((a) => a.getAttribute('href')), path).toEqual([href, href]);
+    }
   });
 
   it('links to the prep kit from its own section', () => {
     expect(document.querySelector('#prep-kit a[href="/technical-interview-preparation-kit/"]')).not.toBeNull();
-  });
-
-  it('renders desktop More dropdown with Technical Interview Preparation Kit link', () => {
-    const moreTrigger = document.querySelector('.nav__dropdown-trigger');
-    expect(moreTrigger).not.toBeNull();
-    expect(moreTrigger.textContent).toContain('More');
-
-    const kitLink = document.querySelector('.nav__dropdown-menu a[href="/technical-interview-preparation-kit/"]');
-    expect(kitLink).not.toBeNull();
-    expect(kitLink.textContent).toContain('Technical Interview Prep Kit');
-  });
-
-  it('renders desktop More dropdown with links to Aura, Nebula, Present, Void', () => {
-    const dropdown = document.querySelector('.nav__dropdown-menu');
-    expect(dropdown.querySelector('a[href="https://aura.bynoor.io"]')).not.toBeNull();
-    expect(dropdown.querySelector('a[href="https://nebula.bynoor.io"]')).not.toBeNull();
-    expect(dropdown.querySelector('a[href="https://present.bynoor.io"]')).not.toBeNull();
-    expect(dropdown.querySelector('a[href="https://void.bynoor.io"]')).not.toBeNull();
-  });
-
-  it('renders mobile More accordion with Technical Interview Preparation Kit link', () => {
-    const moreTrigger = document.querySelector('.mobile-menu__accordion-trigger');
-    expect(moreTrigger).not.toBeNull();
-    expect(moreTrigger.textContent).toContain('More');
-
-    const kitLink = document.querySelector('.mobile-menu__drawer a[href="/technical-interview-preparation-kit/"]');
-    expect(kitLink).not.toBeNull();
-    expect(kitLink.textContent).toContain('Technical Interview Prep Kit');
-  });
-
-  it('renders mobile More accordion with links to Aura, Nebula, Present, Void', () => {
-    const drawer = document.querySelector('.mobile-menu__drawer');
-    expect(drawer.querySelector('a[href="https://aura.bynoor.io"]')).not.toBeNull();
-    expect(drawer.querySelector('a[href="https://nebula.bynoor.io"]')).not.toBeNull();
-    expect(drawer.querySelector('a[href="https://present.bynoor.io"]')).not.toBeNull();
-    expect(drawer.querySelector('a[href="https://void.bynoor.io"]')).not.toBeNull();
   });
 });
 

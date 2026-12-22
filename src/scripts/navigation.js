@@ -1,202 +1,102 @@
 /**
- * Navigation module
- * Handles full-screen mobile menu with staggered animations,
- * hamburger toggle, Escape key close, link click close,
- * desktop "More" dropdown, mobile "More" accordion drawer,
- * and glassmorphism scroll toggle.
+ * Navigation: the desktop "More" panel, the full-screen phone menu, and the
+ * header turning solid once the page has scrolled.
  */
-
 export function initNavigation() {
-  const hamburger = document.querySelector('.nav__hamburger');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const header = document.querySelector('.header');
+  initMorePanel();
+  initPhoneMenu();
+  initSolidHeader();
+}
 
-  // Desktop "More" dropdown
-  const desktopDropdownItem = document.querySelector('.nav__item--dropdown');
-  const desktopDropdownTrigger = document.querySelector('.nav__dropdown-trigger');
+function initMorePanel() {
+  const item = document.querySelector('.nav__item--dropdown');
+  const trigger = item?.querySelector('.nav__dropdown-trigger');
+  if (!trigger) return;
 
-  if (desktopDropdownTrigger && desktopDropdownItem) {
-    function toggleDesktopDropdown(force) {
-      const isOpen = force !== undefined ? force : !desktopDropdownItem.classList.contains('is-open');
-      desktopDropdownItem.classList.toggle('is-open', isOpen);
-      desktopDropdownTrigger.setAttribute('aria-expanded', String(isOpen));
-    }
-
-    desktopDropdownTrigger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleDesktopDropdown();
-    });
-
-    // Close when clicking outside
-    document.addEventListener('click', (e) => {
-      if (!desktopDropdownItem.contains(e.target)) {
-        toggleDesktopDropdown(false);
-      }
-    });
-
-    // Close on Escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && desktopDropdownItem.classList.contains('is-open')) {
-        toggleDesktopDropdown(false);
-        desktopDropdownTrigger.focus();
-      }
-    });
+  const isOpen = () => item.classList.contains('is-open');
+  function toggle(open) {
+    item.classList.toggle('is-open', open);
+    trigger.setAttribute('aria-expanded', String(open));
   }
 
-  // Mobile "More" accordion
-  const mobileAccordionTrigger = document.querySelector('.mobile-menu__accordion-trigger');
-  const mobileAccordionItem = document.querySelector('.mobile-menu__item--accordion');
+  trigger.addEventListener('click', () => toggle(!isOpen()));
+  document.addEventListener('click', (event) => {
+    if (!item.contains(event.target) || event.target.closest('.nav__dropdown-menu a')) toggle(false);
+  });
+  item.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !item.contains(event.relatedTarget)) toggle(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    toggle(false);
+    trigger.focus();
+  });
+}
 
-  if (mobileAccordionTrigger && mobileAccordionItem) {
-    function toggleMobileAccordion(force) {
-      const isOpen = force !== undefined ? force : !mobileAccordionItem.classList.contains('is-open');
-      mobileAccordionItem.classList.toggle('is-open', isOpen);
-      mobileAccordionTrigger.setAttribute('aria-expanded', String(isOpen));
-    }
+function initPhoneMenu() {
+  const button = document.querySelector('.nav__hamburger');
+  const menu = document.getElementById('mobile-menu');
+  if (!button || !menu) return;
 
-    mobileAccordionTrigger.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      toggleMobileAccordion();
-    });
+  const label = button.querySelector('[data-menu-label]');
+  const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+
+  function toggle(open) {
+    button.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-hidden', String(!open));
+    document.body.classList.toggle('menu-open', open);
+    if (label) label.textContent = open ? 'Close' : 'Menu';
   }
 
-  if (!hamburger) return;
-
-  function openMenu() {
-    hamburger.setAttribute('aria-expanded', 'true');
-    if (mobileMenu) {
-      mobileMenu.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('menu-open');
-      // Trap focus: move focus to first link after animation (without visible outline)
-      setTimeout(() => {
-        const firstLink = mobileMenu.querySelector('.mobile-menu__link, .mobile-menu__accordion-trigger');
-        if (firstLink) firstLink.focus({ preventScroll: true, focusVisible: false });
-      }, 300);
+  button.addEventListener('click', () => toggle(!isOpen()));
+  menu.addEventListener('click', (event) => {
+    if (event.target.closest('a')) toggle(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (!isOpen()) return;
+    if (event.key === 'Escape') {
+      toggle(false);
+      button.focus();
     }
-  }
+    if (event.key !== 'Tab') return;
 
-  function closeMenu() {
-    hamburger.setAttribute('aria-expanded', 'false');
-    if (mobileMenu) {
-      mobileMenu.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('menu-open');
-    }
-  }
-
-  function toggleMenu() {
-    const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
-    if (isOpen) {
-      closeMenu();
-    } else {
-      openMenu();
-    }
-  }
-
-  // Toggle on hamburger click
-  hamburger.addEventListener('click', toggleMenu);
-
-  // Close on Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && hamburger.getAttribute('aria-expanded') === 'true') {
-      closeMenu();
-      hamburger.focus();
-    }
+    // Keyboard focus goes round the button and the menu, never behind it
+    const stops = [button, ...menu.querySelectorAll('a[href]')];
+    const at = stops.indexOf(document.activeElement);
+    const next = event.shiftKey ? at - 1 : at + 1;
+    event.preventDefault();
+    stops[(next + stops.length) % stops.length].focus();
   });
 
-  // Close when a mobile menu link is clicked (excluding accordion toggle)
-  if (mobileMenu) {
-    mobileMenu.addEventListener('click', (e) => {
-      if (e.target.closest('.mobile-menu__accordion-trigger')) {
-        return;
-      }
-      if (
-        e.target.closest('.mobile-menu__link') ||
-        e.target.closest('.mobile-menu__sublink') ||
-        e.target.closest('.mobile-menu__cta')
-      ) {
-        closeMenu();
-      }
-    });
+  // Turning a phone or widening the window can take the button away
+  window.matchMedia?.('(min-width: 900px)').addEventListener?.('change', (event) => {
+    if (event.matches && isOpen()) toggle(false);
+  });
+}
 
-    // Focus trap within mobile menu
-    mobileMenu.addEventListener('keydown', (e) => {
-      if (e.key !== 'Tab') return;
+function initSolidHeader() {
+  const header = document.querySelector('.header');
+  if (!header) return;
 
-      const focusableEls = mobileMenu.querySelectorAll(
-        'a[href], button:not([disabled])'
-      );
-      if (focusableEls.length === 0) return;
+  // Two thresholds, so the header never flickers around one
+  const DOWN = 16;
+  const UP = 8;
+  let ticking = false;
 
-      const firstEl = focusableEls[0];
-      const lastEl = focusableEls[focusableEls.length - 1];
-
-      // Include the hamburger button in the trap
-      if (e.shiftKey && document.activeElement === firstEl) {
-        e.preventDefault();
-        hamburger.focus();
-      } else if (!e.shiftKey && document.activeElement === lastEl) {
-        e.preventDefault();
-        hamburger.focus();
-      }
-    });
+  function update() {
+    ticking = false;
+    if (window.scrollY > DOWN) header.classList.add('nav--scrolled');
+    else if (window.scrollY <= UP) header.classList.remove('nav--scrolled');
   }
 
-  // Glassmorphism scroll toggle. Class flips are hysteresis-gated
-  // so the pill never flaps near the threshold; no per-scroll animation:
-  // retriggering one on every upward scroll kept the header animating
-  // (and compositing) for the whole gesture.
-  if (header) {
-    const isDarkHeroHeader = header.classList.contains('header--hero-dark');
-    // Over the hero the header is see-through at rest, so it must turn solid
-    // before the greeting scrolls up underneath it
-    const SCROLL_DOWN_THRESHOLD = isDarkHeroHeader ? 16 : 80;
-    const SCROLL_UP_THRESHOLD = isDarkHeroHeader ? 8 : 40;
-    const heroEl = isDarkHeroHeader ? document.getElementById('hero') : null;
-    let ticking = false;
-    let isScrolled = false;
-
-    function updateScrollState() {
-      const currentScrollY = window.scrollY;
-
-      // Add scrolled state when past threshold (scrolling down)
-      if (currentScrollY > SCROLL_DOWN_THRESHOLD && !isScrolled) {
-        isScrolled = true;
-        header.classList.add('nav--scrolled');
-      }
-
-      // Remove scrolled state when back near top (with tighter threshold for snappier feel)
-      if (currentScrollY <= SCROLL_UP_THRESHOLD && isScrolled) {
-        isScrolled = false;
-        header.classList.remove('nav--scrolled');
-      }
-
-      // Transition deep-pine header to warm parchment once scrolled past #hero
-      if (isDarkHeroHeader && heroEl) {
-        const pastHero = heroEl.getBoundingClientRect().bottom <= (header.offsetHeight || 64) + 12;
-        header.classList.toggle('header--past-hero', pastHero);
-      }
-
-      ticking = false;
-    }
-
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(updateScrollState);
-        ticking = true;
-      }
-    }, { passive: true });
-
-    if (isDarkHeroHeader && heroEl) {
-      window.addEventListener('resize', () => {
-        if (!ticking) {
-          requestAnimationFrame(updateScrollState);
-          ticking = true;
-        }
-      }, { passive: true });
-    }
-
-    // Set initial state in case page is already scrolled
-    updateScrollState();
-  }
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    },
+    { passive: true }
+  );
+  update();
 }

@@ -1,3 +1,6 @@
+/* Whichever stylesheet loads first sets the order, so every one states it */
+@layer reset, tokens, chapters, components, motion;
+
 /* resources.css: interview-kit companion layered on top of home.css tokens */
 @layer components {
   .resources {

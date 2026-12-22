@@ -69,20 +69,6 @@
     top: 0;
   }
 
-  .scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 3px;
-    width: 100%;
-    transform: scaleX(var(--scroll-progress, 0));
-    transform-origin: left center;
-    background: var(--accent-pine);
-    z-index: 90;
-    pointer-events: none;
-    transition: transform 0.05s linear;
-  }
-
   /* Default section framing */
   main > section {
     max-width: var(--measure);
