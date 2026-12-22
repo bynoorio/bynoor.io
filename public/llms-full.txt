@@ -39,7 +39,14 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
 
 ## Published Talks & Presentations (present.bynoor.io)
 
-### 1. The AI-Augmented Software Engineer: Beyond Code Generation
+### 1. Are You Learning the Wrong Things?
+- **URL:** https://present.bynoor.io/learn-right/
+- **Date:** December 2026
+- **Venue / Audience:** IEEE SIGHT at ASU, Amman
+- **Language:** English
+- **Subtitle:** Use AI like an engineer. Build skills and solutions that actually matter.
+
+### 2. The AI-Augmented Software Engineer: Beyond Code Generation
 - **URL:** https://present.bynoor.io/ai-swe-2026/
 - **Date:** November 2026
 - **Venue / Audience:** University of Jordan, Amman (CS & engineering students, early-career developers, software teams)
@@ -52,7 +59,7 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
   - Why AI is a multiplier (leverage or mess): "Garbage in, 10x garbage out," thinking before prompting, drafting in small steps, proving code works before merging, and owning every line AI writes.
   - Real-world production story: building The Wizard to automate large-scale framework migrations from weeks to hours.
 
-### 2. Cracking the Tech Job Market
+### 3. Cracking the Tech Job Market
 - **URL:** https://present.bynoor.io/market/
 - **Date:** May 2024
 - **Audience:** Computer science and engineering students, bootcamp graduates, junior developers
@@ -62,7 +69,7 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
   - 101 Backend Engineering: minimal stack, most common programming languages and frameworks, and practice roadmap.
   - Career tips on breaking into local software houses, startups, and multinational engineering teams.
 
-### 3. Cracking the Tech Job Interview
+### 4. Cracking the Tech Job Interview
 - **URL:** https://present.bynoor.io/interview/
 - **Date:** May 2024
 - **Audience:** University students (freshman through senior year) and software engineering candidates
@@ -72,7 +79,7 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
   - Graduation year focus: deciding between big companies and startups and preparing differently for each.
   - Final months before offer day: structured study plan, practice habits, scheduling multiple interviews, failing fast, and communication skills ("thinking out loud").
 
-### 4. The New Java
+### 5. The New Java
 - **URL:** https://present.bynoor.io/java/
 - **Date:** April 2021
 - **Audience:** Java developers, backend engineers, JVM teams

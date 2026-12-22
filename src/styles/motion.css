@@ -155,6 +155,24 @@
       }
     }
 
+    /* Learn with me: the light drops in and becomes the dot of the ن */
+    .nour__letters {
+      transition: opacity 1.1s ease 0.55s;
+    }
+
+    .nour__lamp {
+      transition: transform 0.95s var(--ease), opacity 0.3s ease;
+    }
+
+    html.js-loaded .nour:not(.animate-visible) .nour__letters {
+      opacity: 0.14;
+    }
+
+    html.js-loaded .nour:not(.animate-visible) .nour__lamp {
+      opacity: 0;
+      transform: translateY(-420px);
+    }
+
     /* A product's page scrolls in its window as the visitor scrolls past. It
        waits until the window is well in view, so its headline is seen first */
     @supports (animation-timeline: view()) {

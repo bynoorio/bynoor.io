@@ -1,0 +1,98 @@
+---
+// Free lessons in Arabic, slides from talks, and the name behind the light:
+// نور means light, and the dot of its first letter is the lamp.
+const courses = [
+  {
+    id: 'python',
+    playlist: 'PLaOfjyVFnPmW1sycl5qH3PH_vymkguOq8',
+    playerTitle: 'Complete Python Masterclass in Arabic playlist',
+    image: '/teach-python.jpg',
+    arabic: 'كورس بايثون الشامل باللغة العربية',
+    title: 'Python, from zero',
+    text: 'Start here, even if you’ve never written a line of code. 70 videos take you from the basics to data structures, objects and solving real problems.',
+  },
+  {
+    id: 'cpp',
+    playlist: 'PLaOfjyVFnPmXYSeCeSuitSai8FuM-IacQ',
+    playerTitle: 'C++ for Beginners in Arabic playlist',
+    image: '/teach-cpp.jpg',
+    arabic: 'شرح لغة سي بلس بلس للمبتدئين',
+    title: 'C++, for beginners',
+    text: 'Then see what happens underneath. Memory, pointers, objects and the standard library, explained slowly. I’ve been teaching it since 2013.',
+  },
+];
+
+const talks = [
+  { href: 'https://present.bynoor.io/learn-right/', title: 'Are You Learning the Wrong Things?', text: 'Use AI like an engineer. Build skills and solutions that actually matter.', when: 'Dec 2026' },
+  { href: 'https://present.bynoor.io/ai-swe-2026/', title: 'The AI-Augmented Software Engineer', text: 'How to stay valuable when writing code becomes free.', when: 'Nov 2026' },
+  { href: 'https://present.bynoor.io/market/', title: 'Cracking the Tech Job Market', text: 'Frontend, backend, and the basics that get you hired.', when: 'May 2024' },
+  { href: 'https://present.bynoor.io/interview/', title: 'Cracking the Tech Job Interview', text: 'How to prepare, from right now through offer day.', when: 'May 2024' },
+  { href: 'https://present.bynoor.io/java/', title: 'The New Java', text: 'Modern Java features from 9 through 13, with examples.', when: 'Apr 2021' },
+];
+
+// Readex Pro, weight 600, drawn without the dot of the ن (centre 1149 -629)
+const nour = 'M106 247Q62 247 11 231Q-41 214 -87 174L-42 84Q-8 97 23 103Q55 109 81 109Q139 109 181 86Q223 64 247 23Q270 -18 270 -74Q270 -100 258 -127Q246 -155 217 -195Q188 -234 137 -295L247 -431Q300 -359 333 -299Q366 -239 381 -187Q396 -134 396 -81Q396 -42 387 2Q377 47 356 90Q335 133 302 169Q268 204 219 226Q170 247 106 247ZM651 230Q602 230 549 213Q496 197 449 156L495 64Q527 74 560 81Q594 87 624 87Q686 87 728 64Q769 40 790 0H731Q668 0 624 -12Q581 -25 553 -48Q526 -71 514 -102Q502 -133 502 -170Q502 -225 519 -271Q537 -317 566 -351Q596 -385 634 -404Q673 -422 715 -422Q777 -422 821 -393Q865 -363 892 -311Q919 -258 929 -190Q931 -179 933 -166Q935 -153 935 -139H991V0H922Q911 41 889 81Q868 121 834 155Q801 189 756 210Q710 230 651 230ZM728 -139H806Q805 -147 804 -155Q803 -163 801 -170Q795 -203 781 -229Q767 -255 748 -270Q729 -284 706 -284Q686 -284 670 -272Q653 -260 643 -239Q632 -219 632 -194Q632 -178 641 -166Q649 -153 670 -146Q691 -139 728 -139ZM991 0V-139H1168Q1163 -185 1140 -232Q1118 -280 1084 -330L1210 -459Q1240 -400 1262 -332Q1284 -264 1285 -182Q1287 -101 1251 0ZM991 -139H1001V0H991Q961 0 961 -70Q961 -139 991 -139Z';
+---
+<section id="teach" class="teach" aria-labelledby="teach-heading" data-section-accent="secondary">
+  <div class="teach__container">
+    <div class="teach__intro">
+      <div>
+        <h2 id="teach-heading" class="teach__heading">Learn with me</h2>
+        <p class="teach__lede">Free programming lessons in Arabic, and the slides from my talks.</p>
+      </div>
+      <figure class="nour" data-nour data-animate="light">
+        <svg viewBox="-110 -760 1430 1030" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="nour-light" gradientUnits="userSpaceOnUse" cx="1149" cy="-629" r="900" data-nour-glow>
+              <stop offset="0" stop-color="#e0aa35" />
+              <stop offset="0.38" stop-color="#8a6414" />
+              <stop offset="1" stop-color="#1d1a14" />
+            </radialGradient>
+          </defs>
+          <path class="nour__letters" d={nour} fill="url(#nour-light)" />
+          <g data-nour-lamp transform="translate(1149 -629)">
+            <g class="nour__lamp"><circle class="nour__halo" r="210" /><circle class="nour__dot" r="95" /></g>
+          </g>
+        </svg>
+        <figcaption class="nour__meaning">Noor, Arabic for light</figcaption>
+      </figure>
+    </div>
+
+    <div class="courses">
+      {courses.map(({ id, playlist, playerTitle, image, arabic, title, text }) => (
+        <article class="course" aria-labelledby={`course-${id}`}>
+          <div class="course__screen">
+            <button type="button" class="course__play" data-facade={`https://www.youtube-nocookie.com/embed/videoseries?list=${playlist}`} data-title={playerTitle} aria-label={`Play ${playerTitle}`}>
+              <img src={image} alt="" width="640" height="360" loading="lazy" />
+              <span class="course__bar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+                Play it here
+              </span>
+            </button>
+          </div>
+          <p class="course__arabic" lang="ar" dir="rtl">{arabic}</p>
+          <h3 class="course__title" id={`course-${id}`}>{title}</h3>
+          <p class="course__text">{text}</p>
+          <p class="course__more"><a class="text-link" href={`https://www.youtube.com/playlist?list=${playlist}`} target="_blank" rel="noopener">Watch on YouTube<span class="sr-only">: {title} (opens in a new tab)</span></a></p>
+        </article>
+      ))}
+    </div>
+
+    <div class="talks">
+      <h3 class="talks__title" id="talks-title">Slides from my talks</h3>
+      <ul class="talks__list" aria-labelledby="talks-title">
+        {talks.map(({ href, title, text, when }) => (
+          <li>
+            <a class="talk" href={href} target="_blank" rel="noopener">
+              <span class="talk__title">{title}<span class="sr-only"> (opens in a new tab)</span></span>
+              <span class="talk__text">{text}</span>
+              <span class="talk__when">{when}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <p class="teach__channel">All my lessons are on <a class="text-link" href="https://www.youtube.com/c/CodeWithNoor" target="_blank" rel="noopener">Code with Noor<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+  </div>
+</section>

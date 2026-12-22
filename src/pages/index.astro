@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import WorkWithMe from "../components/WorkWithMe.astro";
+import LearnWithMe from '../components/LearnWithMe.astro';
 import WhatPeopleSay from '../components/WhatPeopleSay.astro';
 import HowIWork from '../components/HowIWork.astro';
 import Journey from '../components/Journey.astro';
@@ -300,11 +301,29 @@ import ValueShowcase from "../components/ValueShowcase.astro";
     "@id": "https://bynoor.io/#talks",
     "name": "Published Talks & Presentations by Mohammad Noor Abu Khlaif",
     "url": "https://present.bynoor.io",
-    "numberOfItems": 4,
+    "numberOfItems": 5,
     "itemListElement": [
       {
         "@type": "ListItem",
         "position": 1,
+        "item": {
+          "@type": "PresentationDigitalDocument",
+          "name": "Are You Learning the Wrong Things?",
+          "url": "https://present.bynoor.io/learn-right/",
+          "datePublished": "2026-12",
+          "inLanguage": "en",
+          "description": "Use AI like an engineer. Build skills and solutions that actually matter. Delivered in Amman with IEEE SIGHT at ASU.",
+          "author": { "@id": "https://bynoor.io/#person" },
+          "about": [
+            "AI-Augmented Software Engineering",
+            "Learning to Code with AI",
+            "Software Engineering Careers"
+          ]
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
         "item": {
           "@type": "PresentationDigitalDocument",
           "name": "The AI-Augmented Software Engineer: Beyond Code Generation",
@@ -325,7 +344,7 @@ import ValueShowcase from "../components/ValueShowcase.astro";
       },
       {
         "@type": "ListItem",
-        "position": 2,
+        "position": 3,
         "item": {
           "@type": "PresentationDigitalDocument",
           "name": "Cracking the Tech Job Market",
@@ -345,7 +364,7 @@ import ValueShowcase from "../components/ValueShowcase.astro";
       },
       {
         "@type": "ListItem",
-        "position": 3,
+        "position": 4,
         "item": {
           "@type": "PresentationDigitalDocument",
           "name": "Cracking the Tech Job Interview",
@@ -365,7 +384,7 @@ import ValueShowcase from "../components/ValueShowcase.astro";
       },
       {
         "@type": "ListItem",
-        "position": 4,
+        "position": 5,
         "item": {
           "@type": "PresentationDigitalDocument",
           "name": "The New Java",
@@ -780,71 +799,7 @@ import ValueShowcase from "../components/ValueShowcase.astro";
     <Journey />
     <HowIWork />
     <WhatPeopleSay />
-    <section id="teach" class="teach" aria-labelledby="teach-heading" data-section-accent="secondary">
-      <div class="teach__container">
-        <h2 id="teach-heading" class="teach__heading" data-animate="fade-up">Learn with me</h2>
-        <p class="teach__lede" data-animate="fade-up">Two Arabic-first tracks for beginners: the same patience I bring to onboarding engineers, recorded. Start with Python, then go deeper with C++.</p>
-        <div class="teach__grid" data-animate-stagger="100">
-          <article class="teach-card" data-animate="fade-up">
-            <div class="teach-card__embed">
-              <button type="button" class="teach-card__facade" data-facade="https://www.youtube-nocookie.com/embed/videoseries?list=PLaOfjyVFnPmW1sycl5qH3PH_vymkguOq8" data-title="Complete Python Masterclass in Arabic playlist" aria-label="Play Complete Python Masterclass in Arabic playlist">
-                <img src="/teach-python.jpg" alt="" width="640" height="360" loading="lazy" />
-                <span class="teach-card__scrim" aria-hidden="true"></span>
-                <span class="teach-card__badge-overlay">Complete Course · 70 Videos</span>
-                <span class="teach-card__play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
-              </button>
-            </div>
-            <div class="teach-card__body">
-              <div class="teach-card__meta">
-                <span class="teach-card__track">Foundations Track</span>
-                <span class="teach-card__lang-badge" lang="ar">بالعربية</span>
-              </div>
-              <h3 class="teach-card__title">Complete Python Masterclass</h3>
-              <p class="teach-card__title-ar" lang="ar" dir="rtl">كورس بايثون الشامل باللغة العربية</p>
-              <p class="teach-card__desc">From zero to confident: syntax, data structures, and problem-solving, all in Arabic.</p>
-              <ul class="teach-card__topics" aria-label="Topics covered">
-                <li class="teach-card__topic">Core Syntax</li>
-                <li class="teach-card__topic">Data Structures</li>
-                <li class="teach-card__topic">OOP &amp; Logic</li>
-              </ul>
-              <a class="teach-card__link" href="https://www.youtube.com/playlist?list=PLaOfjyVFnPmW1sycl5qH3PH_vymkguOq8" target="_blank" rel="noopener">
-                <span>Open the Python playlist</span>
-                <span class="teach-card__arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
-          <article class="teach-card" data-animate="fade-up">
-            <div class="teach-card__embed">
-              <button type="button" class="teach-card__facade" data-facade="https://www.youtube-nocookie.com/embed/videoseries?list=PLaOfjyVFnPmXYSeCeSuitSai8FuM-IacQ" data-title="C++ for Beginners in Arabic playlist" aria-label="Play C++ for Beginners in Arabic playlist">
-                <img src="/teach-cpp.jpg" alt="" width="640" height="360" loading="lazy" />
-                <span class="teach-card__scrim" aria-hidden="true"></span>
-                <span class="teach-card__badge-overlay">Beginner Track · Since 2013</span>
-                <span class="teach-card__play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
-              </button>
-            </div>
-            <div class="teach-card__body">
-              <div class="teach-card__meta">
-                <span class="teach-card__track">C++ Fundamentals</span>
-                <span class="teach-card__lang-badge" lang="ar">بالعربية</span>
-              </div>
-              <h3 class="teach-card__title">C++ for Beginners</h3>
-              <p class="teach-card__title-ar" lang="ar" dir="rtl">شرح لغة سي بلس بلس للمبتدئين</p>
-              <p class="teach-card__desc">Memory, pointers, and object-orientation explained slowly, in Arabic, for beginners.</p>
-              <ul class="teach-card__topics" aria-label="Topics covered">
-                <li class="teach-card__topic">Pointers &amp; Memory</li>
-                <li class="teach-card__topic">Object-Oriented</li>
-                <li class="teach-card__topic">Standard Library</li>
-              </ul>
-              <a class="teach-card__link" href="https://www.youtube.com/playlist?list=PLaOfjyVFnPmXYSeCeSuitSai8FuM-IacQ" target="_blank" rel="noopener">
-                <span>Open the C++ playlist</span>
-                <span class="teach-card__arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
-        </div>
-        <p class="teach__channel" data-animate="fade-up">Both live on <a href="https://www.youtube.com/c/CodeWithNoor" target="_blank" rel="noopener">Code with Noor</a>, with 18.7K subscribers, teaching since 2013.</p>
-      </div>
-    </section>
+    <LearnWithMe />
     <WorkWithMe />
     <section id="links" class="links" aria-labelledby="connect-heading" data-section-accent="quaternary">
       <div class="links__container">
