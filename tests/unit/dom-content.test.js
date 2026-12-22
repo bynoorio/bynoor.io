@@ -227,187 +227,54 @@ describe('Links Section', () => {
 });
 
 describe('Projects Section', () => {
-  it('has 2 project cards with correct URLs', () => {
-    const projectCards = document.querySelectorAll('#projects .project-card');
-    expect(projectCards.length).toBe(2);
+  const room = (id) => document.querySelector(`#projects .room--${id}`);
 
-    const areej = document.querySelector('#projects a[href="https://areej.io/"]');
-    const hireFound = document.querySelector('#projects a[href="https://mohnoor94.github.io/hire-found/"]');
-
-    expect(areej).not.toBeNull();
-    expect(hireFound).not.toBeNull();
+  it('gives each product its own room, in narrative order', () => {
+    const names = Array.from(document.querySelectorAll('#projects .room__name'), (el) => el.textContent);
+    expect(names).toEqual(['The Wizard', 'Aura', 'Nebula', 'areej.io', 'HireFound']);
   });
 
-  it('project cards open in new tabs', () => {
-    const projectCards = document.querySelectorAll('#projects .project-card');
-    projectCards.forEach((card) => {
-      expect(card.getAttribute('target')).toBe('_blank');
-      expect(card.getAttribute('rel')).toContain('noopener');
+  it('opens each room with what people can do now, and a described screenshot', () => {
+    document.querySelectorAll('#projects .room').forEach((el) => {
+      expect(el.querySelector('.room__value').textContent.trim()).not.toBe('');
+    });
+    ['aura', 'nebula', 'areej', 'hirefound'].forEach((id) => {
+      expect(room(id).querySelector('.room__view img').alt.length).toBeGreaterThan(30);
+      expect(room(id).querySelector('.room__stack').textContent).toContain('Built with');
     });
   });
 
-  it('has Nebula featured project with correct live URL and repo', () => {
-    const nebulaLive = document.querySelector('#projects a[href="https://nebula.bynoor.io"]');
-    expect(nebulaLive).not.toBeNull();
-    expect(nebulaLive.getAttribute('target')).toBe('_blank');
-    expect(nebulaLive.getAttribute('rel')).toContain('noopener');
+  it('links each room to the right place in a new tab', () => {
+    const links = (id) => Array.from(room(id).querySelectorAll('.room__btn'));
+    const hrefs = (id) => links(id).map((a) => a.getAttribute('href'));
+    expect(hrefs('aura')).toEqual(['https://aura.bynoor.io']);
+    expect(hrefs('nebula')).toEqual(['https://nebula.bynoor.io', 'https://github.com/bynoorio/nebula']);
+    expect(hrefs('areej')).toEqual(['https://areej.io/']);
+    expect(hrefs('hirefound')).toEqual(['https://mohnoor94.github.io/hire-found/']);
 
-    const nebulaRepo = document.querySelector('#projects a[href="https://github.com/bynoorio/nebula"]');
-    expect(nebulaRepo).not.toBeNull();
-    expect(nebulaRepo.getAttribute('target')).toBe('_blank');
-    expect(nebulaRepo.getAttribute('rel')).toContain('noopener');
-  });
-
-  it('has Aura featured project with a live link and no public repo', () => {
-    const auraLive = document.querySelector('#projects a[href="https://aura.bynoor.io"]');
-    expect(auraLive).not.toBeNull();
-    expect(auraLive.getAttribute('target')).toBe('_blank');
-    expect(auraLive.getAttribute('rel')).toContain('noopener');
-
+    document.querySelectorAll('#projects .rooms a').forEach((a) => {
+      expect(a.getAttribute('target')).toBe('_blank');
+      expect(a.getAttribute('rel')).toContain('noopener');
+    });
     expect(document.querySelector('#projects a[href="https://github.com/bynoorio/irec"]')).toBeNull();
   });
 
-  it('featured project browser chrome has https URL pill, green status dot with LIVE · PRODUCTION, and window controls', () => {
-    const auraUrl = document.querySelector('.projects__featured--aura .projects__browser-url');
-    const nebulaUrl = document.querySelector('.projects__featured--nebula .projects__browser-url');
-    expect(auraUrl.textContent).toContain('https://aura.bynoor.io');
-    expect(nebulaUrl.textContent).toContain('https://nebula.bynoor.io');
-
-    const statusBadges = document.querySelectorAll('#projects .projects__browser-status');
-    expect(statusBadges.length).toBeGreaterThanOrEqual(2);
-    statusBadges.forEach((badge) => {
-      expect(badge.querySelector('.projects__browser-status-dot')).not.toBeNull();
-      expect(badge.querySelector('.projects__browser-status-text').textContent).toContain('LIVE · PRODUCTION');
-    });
-
-    const windowControls = document.querySelectorAll('#projects .projects__browser-dots');
-    expect(windowControls.length).toBeGreaterThanOrEqual(2);
-    windowControls.forEach((dots) => {
-      expect(dots.querySelector('.projects__browser-dot--close')).not.toBeNull();
-      expect(dots.querySelector('.projects__browser-dot--min')).not.toBeNull();
-      expect(dots.querySelector('.projects__browser-dot--expand')).not.toBeNull();
-    });
+  it('tells The Wizard story in the open: one upgrade, how it grew, and what it is made of', () => {
+    const texts = (selector) => Array.from(room('wizard').querySelectorAll(selector), (el) => el.textContent);
+    expect(texts('.upgrade__name')).toEqual(['Check', 'Baseline', 'Edit', 'Validate', 'Report']);
+    expect(texts('.stage__tech')).toEqual(['Prompts and context', 'Agents and tools', 'Skills and MCP', 'Hooks, telemetry and one plugin']);
+    expect(texts('.parts__name')).toEqual(['Human in the loop', 'Unattended', 'Skills', 'MCP tools', 'Hooks', 'Evals']);
+    expect(room('wizard').querySelector('details')).toBeNull();
   });
 
-  it('has The Wizard flagship card with 5-era evolution console, v5 deep dive, and verified metrics', () => {
-    const wizard = document.querySelector('.projects__featured--wizard');
-    expect(wizard).not.toBeNull();
-
-    const title = wizard.querySelector('.projects__featured-title');
-    expect(title.textContent).toBe('The Wizard');
-
-    const tabs = Array.from(wizard.querySelectorAll('[data-wizard-tab]'));
-    expect(tabs.length).toBe(5);
-    expect(tabs.map((t) => t.querySelector('.wizard-console__tab-ver').textContent)).toEqual([
-      'v1–v2',
-      'v3',
-      'v4',
-      'v5',
-      'v5+',
-    ]);
-
-    const activeTabs = tabs.filter((t) => t.getAttribute('aria-selected') === 'true');
-    expect(activeTabs.length).toBe(1);
-    expect(activeTabs[0].id).toBe('wizard-tab-v5');
-
-    const panels = Array.from(wizard.querySelectorAll('[data-wizard-panel]'));
-    expect(panels.length).toBe(5);
-    const vtClasses = ['.wb-vt-core', '.wb-vt-mcp', '.wb-vt-hosts', '.wb-vt-pipeline', '.wb-vt-outcome'];
-    panels.forEach((panel) => {
-      const svg = panel.querySelector('.wizard-blueprint__svg');
-      expect(svg).not.toBeNull();
-      vtClasses.forEach((cls) => {
-        expect(svg.querySelectorAll(cls).length).toBeLessThanOrEqual(1);
-      });
-      expect(svg.querySelectorAll('.wb-vt-core').length).toBe(1);
-      expect(svg.querySelectorAll('.wb-vt-mcp').length).toBe(1);
-      expect(svg.querySelectorAll('.wb-vt-pipeline').length).toBe(1);
+  it('keeps an employer’s internal details out of everything the site publishes', () => {
+    const files = ['index.html', 'connect/index.html', 'llms.txt', 'llms-full.txt'];
+    files.forEach((file) => {
+      const content = readFileSync(resolve(__dirname, '../../dist', file), 'utf-8');
+      // Architecture, how telemetry is built, internal metrics and money
+      expect(content, file).not.toMatch(/server-routed|fail-open|default-deny|[\d,]+ commits|\$\d+(\.\d+)?M\b/i);
     });
-
-    const stepper = wizard.querySelector('.wizard-console__stepper');
-    expect(stepper).not.toBeNull();
-    expect(stepper.querySelector('[data-wizard-prev]')).not.toBeNull();
-    expect(stepper.querySelector('[data-wizard-next]')).not.toBeNull();
-
-    const tabSteps = tabs.map((t) => t.style.getPropertyValue('--step').trim());
-    expect(tabSteps).toEqual(['0', '1', '2', '3', '4']);
-    expect(tabs.slice(0, 3).every((t) => t.classList.contains('is-passed'))).toBe(true);
-
-    const visiblePanels = panels.filter((p) => !p.hasAttribute('hidden'));
-    expect(visiblePanels.length).toBe(1);
-    expect(visiblePanels[0].id).toBe('wizard-panel-v5');
-
-    const v5Panel = visiblePanels[0];
-    const deepDive = wizard.querySelector('.wizard-deepdive[data-wizard-subtabs]');
-    expect(deepDive).not.toBeNull();
-    expect(deepDive.closest('[data-wizard-panel]')).toBe(v5Panel);
-    const subtabs = Array.from(deepDive.querySelectorAll('[data-wizard-subtab]'));
-    const subpanels = Array.from(deepDive.querySelectorAll('[data-wizard-subpanel]'));
-    expect(subtabs.length).toBe(4);
-    expect(subpanels.length).toBe(4);
-    expect(subtabs[0].getAttribute('aria-selected')).toBe('true');
-    expect(subpanels[0].hasAttribute('hidden')).toBe(false);
-
-    expect(deepDive.querySelectorAll('.wizard-tools__group').length).toBe(4);
-
-    const v5Text = deepDive.textContent;
-    ['check', 'upgrade', 'update-dependencies', 'migrate-imports'].forEach((skill) => {
-      expect(v5Text).toContain(skill);
-    });
-    ['Build guard', 'Heartbeat', 'Stop collector'].forEach((hook) => {
-      expect(v5Text).toContain(hook);
-    });
-    ['OK', 'PARTIAL', 'BLOCKED', 'DEGRADED'].forEach((status) => {
-      expect(v5Text).toContain(status);
-    });
-    expect(v5Text).toContain('Unattended mode');
-    expect(v5Panel.textContent).toContain('human-in-the-loop');
-
-    const nextPanel = wizard.querySelector('#wizard-panel-beyond');
-    expect(nextPanel).not.toBeNull();
-    const nextText = nextPanel.textContent;
-    expect(nextText).toContain('Beyond upgrades');
-    expect(wizard.textContent).not.toMatch(/in progress|planned/i);
-    expect(nextText).toContain('ahead-of-time caching');
-    expect(nextText).toContain('Advise & scaffold');
-    expect(nextText).not.toMatch(/GraphQL gateway|Project Leyden|service catalog/);
-
-    const v4Text = wizard.querySelector('#wizard-panel-v4').textContent;
-    ['Claude', 'Codex', 'Cursor', 'GitHub Copilot', 'Internal knowledge search'].forEach((name) => {
-      expect(v4Text).toContain(name);
-    });
-    expect(v4Text).not.toMatch(/glean/i);
-    expect(wizard.querySelector('#wizard-panel-v1-v2').textContent).not.toMatch(/cach/i);
-
-    const cardText = wizard.textContent;
-    expect(cardText).not.toMatch(/eg\s*wizard/i);
-    expect(cardText).not.toContain('Expedia Group');
-    expect(cardText).not.toContain('SVP');
-    expect(cardText).not.toContain('Senior Directors');
-
-    const stats = wizard.querySelectorAll('.projects__stat');
-    expect(stats.length).toBe(3);
-    const statsText = wizard.querySelector('.projects__featured-stats').textContent;
-    expect(statsText).toContain('Weeks → Hours');
-    expect(statsText).toContain('5 Versions · 16 Mo');
-    expect(statsText).toContain('Zero Guessing');
-    expect(wizard.textContent).not.toMatch(/~360|48 (live )?evals|17 (read-only|MCP|bundled)|single-host/i);
-  });
-
-  it('has featured case study cards in narrative order (The Wizard, Aura, Nebula)', () => {
-    const aura = document.querySelector('.projects__featured--aura');
-    const nebula = document.querySelector('.projects__featured--nebula');
-    const wizard = document.querySelector('.projects__featured--wizard');
-
-    expect(aura).not.toBeNull();
-    expect(nebula).not.toBeNull();
-    expect(wizard).not.toBeNull();
-
-    // Check DOM order: The Wizard -> Aura -> Nebula
-    const featuredArticles = document.querySelectorAll('#projects .projects__featured');
-    expect(featuredArticles[0]).toBe(wizard);
-    expect(featuredArticles[1]).toBe(aura);
-    expect(featuredArticles[2]).toBe(nebula);
+    expect(room('wizard').textContent).not.toMatch(/Expedia|Dropwizard|roadmap|\bv\d/i);
   });
 
   it('has zero em dashes anywhere in built site HTML or llms files', () => {

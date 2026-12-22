@@ -1,0 +1,117 @@
+---
+import WizardStory from './WizardStory.astro';
+
+// Every product gets a room in its own colours. --room-bg is sampled from the
+// screenshot's own background, so the product melts into the page: when a
+// preview image is retaken, check its colour in projects.css still matches.
+const upgradeSteps = [
+  { name: 'Check', text: 'Makes sure the project is safe to touch.' },
+  { name: 'Baseline', text: 'Builds it first, so old problems aren’t blamed on the upgrade.' },
+  { name: 'Edit', text: 'Updates dependencies, imports, config and tests.' },
+  { name: 'Validate', text: 'Builds again and fixes what broke, within set limits.' },
+  { name: 'Report', text: 'Ends on one honest status, even when it couldn’t finish.' },
+];
+
+const products = [
+  {
+    id: 'aura',
+    name: 'Aura',
+    kind: 'Live product',
+    value: 'Hear what 142 finance channels think, without watching one.',
+    text: 'Aura listens to YouTube finance channels, picks out every stock call they make and scores how strong it is. So far, that’s 5,669 calls across 879 stocks.',
+    stack: 'Built with Cloudflare Workers, Claude Sonnet 5.5, TypeSafe Jev, Python 3.13, FastAPI, Google Cloud Run, Supabase and Next.js 16.',
+    links: [{ href: 'https://aura.bynoor.io', label: 'Open Aura' }],
+    image: { src: '/aura-preview.webp', height: 1938, alt: 'Aura homepage: “Every stock analyst. One clear signal.” above the strongest stock call right now and a map of bearish to bullish calls' },
+  },
+  {
+    id: 'nebula',
+    name: 'Nebula',
+    kind: 'Live product, code on GitHub',
+    value: 'Learn from 340+ startups before you start your own.',
+    text: 'Each story covers the problem, how the company made money and what went wrong, with cited sources and a summary in Arabic. They come from MENA, Asia and beyond.',
+    stack: 'Built with Astro 7, TypeScript, content collections and Cloudflare Workers.',
+    links: [
+      { href: 'https://nebula.bynoor.io', label: 'Open Nebula' },
+      { href: 'https://github.com/bynoorio/nebula', label: 'View the code' },
+    ],
+    image: { src: '/nebula-preview.webp', height: 1333, alt: 'Nebula homepage: “Steal the playbook” above a grid of startup stories, each with an English and an Arabic summary' },
+  },
+];
+
+const clients = [
+  {
+    id: 'areej',
+    name: 'areej.io',
+    kind: 'Client site, from brand to launch',
+    value: 'A leader’s track record, clear in one visit.',
+    text: 'For Areej Amer, a platform and observability leader, I did all of it: brand strategy, design, copywriting, motion and deployment, with booking built in.',
+    stack: 'Built with React 19, TypeScript, Vite 8, GSAP, Lenis and Cloudflare Workers.',
+    links: [{ href: 'https://areej.io/', label: 'Visit areej.io' }],
+    image: { src: '/areej-preview.webp', height: 750, alt: 'areej.io homepage: “I help engineering teams turn noisy systems into signals they trust” beside a portrait of Areej Amer' },
+  },
+  {
+    id: 'hirefound',
+    name: 'HireFound',
+    kind: 'Client site, still in the making',
+    value: 'Employers and job seekers, each with a clear way in.',
+    text: 'For Yasmin Blasi, a career matchmaker in MENA, I’m building a path for each side, a vacancy board, service tiers and WhatsApp-first contact. It’s moving to hirefound.com.',
+    stack: 'Built with HTML, CSS and JavaScript on GitHub Pages, with AI assistance.',
+    links: [{ href: 'https://mohnoor94.github.io/hire-found/', label: 'See the preview' }],
+    image: { src: '/hirefound-preview.webp', height: 750, alt: 'HireFound homepage: “You want a hire? We got you found.” beside a photo of Yasmin Blasi speaking on stage' },
+  },
+];
+
+const rooms = [...products.map((room) => ({ ...room, tall: true })), ...clients.map((room) => ({ ...room, tall: false }))];
+---
+<section id="projects" class="projects" aria-labelledby="projects-heading" data-section-accent="senary">
+  <div class="projects__container">
+    <h2 id="projects-heading" class="projects__heading">What I've Shipped</h2>
+    <p class="projects__subtitle">One internal platform, two live products and two client sites. Each one makes something hard feel simple.</p>
+
+    <article class="room room--wizard" aria-labelledby="room-wizard">
+      <div class="room__top">
+        <div>
+          <h3 class="room__name" id="room-wizard">The Wizard</h3>
+          <p class="room__value">Upgrades that took weeks now take hours.</p>
+        </div>
+        <div>
+          <p class="room__kind">Internal AI developer platform. Creator and lead architect.</p>
+          <p class="room__text">A major Java upgrade used to cost engineers weeks of careful, repetitive work. The Wizard does it with a human in the loop or unattended, and reports honestly on how it went.</p>
+        </div>
+      </div>
+
+      <ol class="upgrade" aria-label="What happens in one upgrade" data-animate="light">
+        {upgradeSteps.map(({ name, text }, i) => (
+          <li class="upgrade__step" style={`--i:${i}`}>
+            <p class="upgrade__name">{name}</p>
+            <p class="upgrade__text">{text}</p>
+          </li>
+        ))}
+      </ol>
+
+      <WizardStory />
+    </article>
+  </div>
+
+  <div class="rooms">
+    {rooms.map(({ id, name, kind, value, text, stack, links, image, tall }) => (
+      <article class:list={['room', `room--${id}`, tall ? 'room--product' : 'room--client']} aria-labelledby={`room-${id}`}>
+        <div class="room__body">
+          <h3 class="room__name" id={`room-${id}`}>{name}</h3>
+          <p class="room__kind">{kind}</p>
+          <p class="room__value">{value}</p>
+          <p class="room__text">{text}</p>
+          <p class="room__links">
+            {links.map(({ href, label }, i) => (
+              <a href={href} target="_blank" rel="noopener" class:list={['room__btn', i > 0 && 'room__btn--quiet']}>{label}<span class="sr-only"> (opens in a new tab)</span></a>
+            ))}
+          </p>
+          <p class="room__stack">{stack}</p>
+        </div>
+        <a class="room__view" href={links[0].href} target="_blank" rel="noopener" tabindex="-1">
+          <img src={image.src} alt={image.alt} width="1200" height={image.height} loading="lazy" />
+        </a>
+      </article>
+    ))}
+  </div>
+</section>

@@ -37,7 +37,7 @@ test('animations not applied when prefers-reduced-motion is set', async ({ brows
     '.workwith__item',
     '.workwith__cta',
     '.links__world',
-    '.project-card',
+    '.room__btn',
   ];
 
   for (const selector of hoverSelectors) {

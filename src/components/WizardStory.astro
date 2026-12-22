@@ -1,0 +1,113 @@
+---
+// How The Wizard grew, told through public AI building blocks (agents, MCP,
+// skills, hooks, evals). It is an employer's internal tool: keep its real
+// architecture, internal names, actual usage numbers and plans out of this file.
+const stages = [
+  { name: 'It talked', tech: 'Prompts and context', text: 'A chat assistant in the editor. It read the project, found the right guide and put both in the prompt.' },
+  { name: 'It acted', tech: 'Agents and tools', text: 'As an agent, it could edit the code itself. Good advice wasn’t enough anymore: it had to be right.' },
+  { name: 'It went everywhere', tech: 'Skills and MCP', text: 'Skills gave it the know-how and MCP gave it the tools, inside every assistant: Claude, Codex, Cursor and GitHub Copilot.' },
+  { name: 'It got simpler', tech: 'Hooks, telemetry and one plugin', text: 'I deleted what it had outgrown and packed the rest into one plugin. It runs with a human in the loop or unattended, and learns from how people use it.' },
+];
+
+const parts = [
+  { id: 'human', name: 'Human in the loop', text: 'It shows you the plan first, and starts the work once you approve.' },
+  { id: 'unattended', name: 'Unattended', text: 'It runs start to finish alone, and stops by itself when going on wouldn’t be safe.' },
+  { id: 'skills', name: 'Skills', text: 'Step-by-step know-how the agent loads only when the job needs it.' },
+  { id: 'mcp', name: 'MCP tools', text: 'They look up live facts, so the model never has to guess from memory.' },
+  { id: 'hooks', name: 'Hooks', text: 'They catch a wrong move before it happens, and collect the usage stats that show what to improve next.' },
+  { id: 'evals', name: 'Evals', text: 'Recorded and live tests, so no change can quietly make it worse.' },
+];
+
+const assistants = [
+  { name: 'Claude', x: 52, y: 158 },
+  { name: 'Codex', x: 158, y: 58 },
+  { name: 'Cursor', x: 282, y: 58 },
+  { name: 'Copilot', x: 388, y: 158, first: true },
+];
+---
+<div class="story" data-wizard-story>
+  <div class="story__intro">
+    <h4 class="story__title">Built to outlast the model</h4>
+    <p class="story__text">AI models improved underneath it every few months. What lasted was never the prompt. It was data you can trust, clear limits, honest reports, and knowing what to delete.</p>
+  </div>
+
+  <!-- Everything it shows is also said in the list beside it -->
+  <div class="orbit" data-stage="4" aria-hidden="true">
+    <svg viewBox="0 0 440 492" focusable="false">
+      <circle class="orbit__shell on-4" cx="220" cy="220" r="116" />
+
+      <!-- Before MCP, one assistant was wired straight in; after it, all four go through MCP -->
+      <line class="orbit__wire on-1 on-2" x1="220" y1="220" x2="388" y2="158" pathLength="1" />
+      {assistants.map(({ x, y }) => (
+        <line class="orbit__wire on-3 on-4" x1="220" y1="146" x2={x} y2={y} pathLength="1" />
+      ))}
+      <line class="orbit__wire on-1 on-2" x1="220" y1="220" x2="52" y2="296" pathLength="1" />
+      <line class="orbit__wire on-1" x1="220" y1="452" x2="220" y2="220" pathLength="1" />
+      <line class="orbit__wire orbit__wire--strong on-2 on-3" x1="220" y1="220" x2="220" y2="452" pathLength="1" />
+
+      <!-- Two ways to reach the code: past a person, or straight through -->
+      <path class="orbit__wire orbit__wire--strong on-4" d="M168 324 Q118 346 118 392 Q118 452 220 452" pathLength="1" />
+      <path class="orbit__wire orbit__wire--strong on-4" d="M272 324 Q322 346 322 392 Q322 452 220 452" pathLength="1" />
+      <g class="orbit__mode on-4">
+        <circle cx="118" cy="392" r="17" />
+        <circle class="orbit__glyph" cx="118" cy="387" r="4.5" />
+        <path class="orbit__glyph" d="M109 401a9 8 0 0 1 18 0z" />
+        <text x="92" y="389" text-anchor="end">Human</text>
+        <text x="92" y="407" text-anchor="end">in the loop</text>
+      </g>
+      <g class="orbit__mode on-4">
+        <circle cx="322" cy="392" r="17" />
+        <path class="orbit__glyph" d="M317 384l13 8-13 8z" />
+        <text x="348" y="397" text-anchor="start">Unattended</text>
+      </g>
+
+      <!-- What hooks learn about usage comes back as improvements -->
+      <line class="orbit__wire on-4" x1="284" y1="257" x2="392" y2="296" pathLength="1" />
+      <path class="orbit__wire on-4" d="M392 296 Q396 236 338 218" pathLength="1" />
+      <path class="orbit__arrow on-4" d="M334 217l11-3-3 11z" />
+
+      <circle class="orbit__core" cx="220" cy="220" r="44" />
+      <g class="orbit__part on-3 on-4"><circle cx="220" cy="146" r="34" /><text x="220" y="151">MCP</text></g>
+      <g class="orbit__part on-3 on-4"><circle cx="156" cy="257" r="34" /><text x="156" y="262">Skills</text></g>
+      <g class="orbit__part on-4"><circle cx="284" cy="257" r="34" /><text x="284" y="262">Hooks</text></g>
+
+      {assistants.map(({ name, x, y, first }) => (
+        <g class:list={['orbit__node', first ? 'on-1 on-2 on-3 on-4' : 'on-3 on-4']}>
+          <circle cx={x} cy={y} r="9" /><text x={x} y={y - 20}>{name}</text>
+        </g>
+      ))}
+      <g class="orbit__node on-1 on-2 on-3 on-4"><circle cx="220" cy="452" r="9" /><text x="220" y="482">Your code</text></g>
+      <g class="orbit__node on-1 on-2"><circle cx="52" cy="296" r="9" /><text x="52" y="326">Guides</text></g>
+      <g class="orbit__node on-4"><circle cx="392" cy="296" r="9" /><text x="392" y="326">Telemetry</text></g>
+      <g class="orbit__node orbit__node--gone on-4"><circle cx="52" cy="296" r="9" /><text x="52" y="326">Deleted</text></g>
+    </svg>
+  </div>
+
+  <ol class="story__stages">
+    {stages.map(({ name, tech, text }, i) => (
+      <li>
+        <button type="button" class="stage" data-stage-button={i + 1} aria-pressed={i === stages.length - 1 ? 'true' : 'false'}>
+          <span class="stage__head"><span class="stage__name">{name}</span> <span class="stage__tech">{tech}</span></span>
+          <span class="stage__text">{text}</span>
+        </button>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<ul class="parts" aria-label="How The Wizard runs, and what it is made of">
+  {parts.map(({ id, name, text }) => (
+    <li class="parts__item">
+      <svg class="parts__icon" viewBox="0 0 56 40" aria-hidden="true" focusable="false">
+        {id === 'human' && <><circle cx="18" cy="10" r="8" /><path d="M1 38a17 16 0 0 1 34 0z" /></>}
+        {id === 'unattended' && <path d="M2 3l32 17-32 17z" stroke-linejoin="round" />}
+        {id === 'skills' && [4, 17, 30].map((y, i) => <rect x="1" y={y} width={22 + i * 15} height="7" rx="3.5" />)}
+        {id === 'mcp' && <><line x1="14" y1="20" x2="42" y2="20" /><circle cx="10" cy="20" r="9" /><circle class="is-hollow" cx="45" cy="20" r="9" /></>}
+        {id === 'hooks' && <><circle cx="10" cy="20" r="9" /><line x1="34" y1="3" x2="34" y2="37" /><circle class="is-faint" cx="50" cy="20" r="5" /></>}
+        {id === 'evals' && [0, 1, 2].map((row) => [0, 1, 2, 3].map((col) => <circle cx={6 + col * 14} cy={6 + row * 14} r="4.5" class:list={{ 'is-hollow': row === 2 && col === 3 }} />))}
+      </svg>
+      <p class="parts__name">{name}</p>
+      <p class="parts__text">{text}</p>
+    </li>
+  ))}
+</ul>

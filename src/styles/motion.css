@@ -1,4 +1,10 @@
 @layer motion {
+  @keyframes room-pan {
+    to {
+      transform: translateY(var(--room-pan, -24%));
+    }
+  }
+
   /* Every hidden starting state lives strictly inside no-preference */
   @media (prefers-reduced-motion: no-preference) {
     html.js-loaded [data-animate="fade-up"] {
@@ -21,6 +27,32 @@
 
     html.js-loaded [data-animate="light"]:not(.animate-visible) .value__marks > :not(.is-unlit) {
       opacity: 0.14;
+    }
+
+    /* The upgrade's track lights up step by step, in the order it really runs */
+    .upgrade__step::before,
+    .upgrade__step::after {
+      transition: opacity 0.4s ease-out;
+      transition-delay: calc(0.3s + var(--i) * 0.28s);
+    }
+
+    html.js-loaded .upgrade:not(.animate-visible) .upgrade__step::before,
+    html.js-loaded .upgrade:not(.animate-visible) .upgrade__step::after {
+      opacity: 0.2;
+    }
+
+    /* Product pages scroll inside their room as the visitor scrolls past */
+    @supports (animation-timeline: view()) {
+      .room--product .room__view img {
+        animation: room-pan linear both;
+        animation-timeline: --room;
+        animation-range: contain 70% exit 50%;
+      }
+
+      .room--product {
+        view-timeline-name: --room;
+      }
+
     }
   }
 

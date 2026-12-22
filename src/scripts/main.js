@@ -6,7 +6,7 @@ import { initScrollProgress } from './scroll-progress.js';
 import { initRecommendations } from './recommendations.js';
 import { initTeachFacade } from './teach-facade.js';
 import { initClipboard } from './clipboard.js';
-import { initWizardConsole } from './wizard-console.js';
+import { initWizardStory } from './wizard-story.js';
 import { initCalModal } from './cal-modal.js';
 import { initHeroStage } from './hero-stage.js';
 
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initRecommendations();
   initTeachFacade();
   initClipboard();
-  initWizardConsole();
+  initWizardStory();
   initCalModal();
   initHeroStage();
 
