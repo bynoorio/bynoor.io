@@ -245,6 +245,11 @@
     stroke-dashoffset: 1;
   }
 
+  /* Hidden stages must not catch the pointer */
+  .orbit [class*='on-'] {
+    pointer-events: none;
+  }
+
   .orbit .orbit__part,
   .orbit .orbit__shell {
     transform: scale(0.4);
@@ -257,6 +262,39 @@
     opacity: 1;
     stroke-dashoffset: 0;
     transform: none;
+    pointer-events: auto;
+  }
+
+  /* Pointing at a part lights what it connects to, and lets the rest step back */
+  .orbit__part circle,
+  .orbit__part text,
+  .orbit__mode circle,
+  .orbit__mode .orbit__glyph {
+    transition: fill 200ms ease;
+  }
+
+  .orbit[data-focus][data-stage='4'] .orbit__node--gone.on-4,
+  .orbit[data-focus][data-stage='4'] [data-part].on-4:not(.is-focus) {
+    opacity: 0.28;
+    transition-duration: 250ms;
+  }
+
+  .orbit .is-focus:is(.orbit__part, .orbit__mode) > circle:not(.orbit__glyph) {
+    fill: var(--room-accent);
+  }
+
+  .orbit .orbit__part.is-focus text,
+  .orbit .is-focus .orbit__glyph {
+    fill: var(--surface-pine-deep);
+  }
+
+  .orbit__run {
+    fill: #fff;
+    pointer-events: none;
+  }
+
+  .orbit[data-focus] .orbit__run:not(.is-focus) {
+    visibility: hidden;
   }
 
   /* --- What it is made of --- */
@@ -296,11 +334,16 @@
   }
 
   .parts__name {
+    transition: color 200ms ease;
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 1.3rem;
     line-height: 1.3;
     letter-spacing: -0.015em;
+  }
+
+  .parts__item.is-focus .parts__name {
+    color: var(--room-accent);
   }
 
   .parts .parts__text {

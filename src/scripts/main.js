@@ -7,6 +7,8 @@ import { initRecommendations } from './recommendations.js';
 import { initTeachFacade } from './teach-facade.js';
 import { initClipboard } from './clipboard.js';
 import { initWizardStory } from './wizard-story.js';
+import { initValueMarks } from './value-marks.js';
+import { initRoomPeek } from './room-peek.js';
 import { initCalModal } from './cal-modal.js';
 import { initHeroStage } from './hero-stage.js';
 
@@ -38,5 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initParallax();
     initSectionAccentReveal();
     initScrollProgress();
+    initValueMarks();
+    initRoomPeek();
   });
 });

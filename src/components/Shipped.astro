@@ -1,9 +1,8 @@
 ---
 import WizardStory from './WizardStory.astro';
 
-// Every product gets a room in its own colours. --room-bg is sampled from the
-// screenshot's own background, so the product melts into the page: when a
-// preview image is retaken, check its colour in projects.css still matches.
+// Every product gets a room in its own colours, and its page sits in a window
+// with its address, so Noor's words and the product's words never mix.
 const upgradeSteps = [
   { name: 'Check', text: 'Makes sure the project is safe to touch.' },
   { name: 'Baseline', text: 'Builds it first, so old problems aren’t blamed on the upgrade.' },
@@ -16,7 +15,7 @@ const products = [
   {
     id: 'aura',
     name: 'Aura',
-    kind: 'Live product',
+    kind: 'My own product, live now',
     value: 'Hear what 142 finance channels think, without watching one.',
     text: 'Aura listens to YouTube finance channels, picks out every stock call they make and scores how strong it is. So far, that’s 5,669 calls across 879 stocks.',
     stack: 'Built with Cloudflare Workers, Claude Sonnet 5.5, TypeSafe Jev, Python 3.13, FastAPI, Google Cloud Run, Supabase and Next.js 16.',
@@ -26,7 +25,7 @@ const products = [
   {
     id: 'nebula',
     name: 'Nebula',
-    kind: 'Live product, code on GitHub',
+    kind: 'My own product, live now, with its code on GitHub',
     value: 'Learn from 340+ startups before you start your own.',
     text: 'Each story covers the problem, how the company made money and what went wrong, with cited sources and a summary in Arabic. They come from MENA, Asia and beyond.',
     stack: 'Built with Astro 7, TypeScript, content collections and Cloudflare Workers.',
@@ -60,6 +59,8 @@ const clients = [
     image: { src: '/hirefound-preview.webp', height: 750, alt: 'HireFound homepage: “You want a hire? We got you found.” beside a photo of Yasmin Blasi speaking on stage' },
   },
 ];
+
+const address = (href) => href.replace(/^https:\/\/|\/$/g, '');
 
 const rooms = [...products.map((room) => ({ ...room, tall: true })), ...clients.map((room) => ({ ...room, tall: false }))];
 ---
@@ -109,7 +110,10 @@ const rooms = [...products.map((room) => ({ ...room, tall: true })), ...clients.
           <p class="room__stack">{stack}</p>
         </div>
         <a class="room__view" href={links[0].href} target="_blank" rel="noopener" tabindex="-1">
-          <img src={image.src} alt={image.alt} width="1200" height={image.height} loading="lazy" />
+          <span class="room__address" aria-hidden="true">{address(links[0].href)}</span>
+          <span class="room__screen">
+            <img src={image.src} alt={image.alt} width="1200" height={image.height} loading="lazy" />
+          </span>
         </a>
       </article>
     ))}

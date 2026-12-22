@@ -67,19 +67,19 @@ const values = [
 
       <div class="value__lead" data-animate="light">
         {id === 'time' && (
-          <svg class="value__marks" viewBox="0 0 98 48" aria-hidden="true" focusable="false">
+          <svg class="value__marks" data-marks="time" viewBox="0 0 98 48" aria-hidden="true" focusable="false">
             {weeks.map(({ x, y, i }) => <rect x={x} y={y} width="8" height="8" rx="1" style={`--i:${i / 50}`} />)}
           </svg>
         )}
         {id === 'running' && (
-          <svg class="value__marks" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false">
+          <svg class="value__marks" data-marks="running" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false">
             {minutes.map(({ angle, lit, i }) => (
               <line y1={lit ? -35 : -42} y2="-49" transform={`rotate(${angle + 3})`} class:list={{ 'is-unlit': !lit }} style={lit ? `--i:${(i / 15).toFixed(2)}` : undefined} />
             ))}
           </svg>
         )}
         {id === 'people' && (
-          <svg class="value__marks" viewBox="0 0 340 110" aria-hidden="true" focusable="false">
+          <svg class="value__marks" data-marks="people" viewBox="0 0 340 110" aria-hidden="true" focusable="false">
             {learners.map(({ x, i }) => <line x1={x} x2={x} y1="5" y2="105.1" style={`--i:${(i / 34).toFixed(2)}`} />)}
           </svg>
         )}

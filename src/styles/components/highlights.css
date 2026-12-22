@@ -84,6 +84,11 @@
     stroke-dasharray: 0 10;
   }
 
+  /* The same dots once they can move (value-marks.js) */
+  .value--people .value__marks circle {
+    stroke: none;
+  }
+
   .value__marks .is-unlit {
     stroke: color-mix(in oklch, var(--ink) 26%, var(--surface-parchment));
     stroke-width: 1;

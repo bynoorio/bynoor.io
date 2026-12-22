@@ -39,46 +39,55 @@ const assistants = [
       <!-- Before MCP, one assistant was wired straight in; after it, all four go through MCP -->
       <line class="orbit__wire on-1 on-2" x1="220" y1="220" x2="388" y2="158" pathLength="1" />
       {assistants.map(({ x, y }) => (
-        <line class="orbit__wire on-3 on-4" x1="220" y1="146" x2={x} y2={y} pathLength="1" />
+        <line class="orbit__wire on-3 on-4" data-part="mcp" x1="220" y1="146" x2={x} y2={y} pathLength="1" />
       ))}
       <line class="orbit__wire on-1 on-2" x1="220" y1="220" x2="52" y2="296" pathLength="1" />
       <line class="orbit__wire on-1" x1="220" y1="452" x2="220" y2="220" pathLength="1" />
       <line class="orbit__wire orbit__wire--strong on-2 on-3" x1="220" y1="220" x2="220" y2="452" pathLength="1" />
 
       <!-- Two ways to reach the code: past a person, or straight through -->
-      <path class="orbit__wire orbit__wire--strong on-4" d="M168 324 Q118 346 118 392 Q118 452 220 452" pathLength="1" />
-      <path class="orbit__wire orbit__wire--strong on-4" d="M272 324 Q322 346 322 392 Q322 452 220 452" pathLength="1" />
-      <g class="orbit__mode on-4">
+      <path class="orbit__wire orbit__wire--strong on-4" data-part="human" d="M168 324 Q118 346 118 392 Q118 452 220 452" pathLength="1" />
+      <path class="orbit__wire orbit__wire--strong on-4" data-part="unattended" d="M272 324 Q322 346 322 392 Q322 452 220 452" pathLength="1" />
+      <!-- The light that travels them: the human route stops for approval -->
+      <circle class="orbit__run" data-run="human" data-part="human" r="6.5" opacity="0">
+        <animateMotion begin="indefinite" dur="2.1s" calcMode="spline" keyPoints="0;0.403;0.403;1" keyTimes="0;0.33;0.6;1" keySplines="0.77 0 0.175 1;0.77 0 0.175 1;0.77 0 0.175 1" path="M168 324 Q118 346 118 392 Q118 452 220 452" />
+        <animate attributeName="opacity" begin="indefinite" dur="2.1s" values="0;1;1;0" keyTimes="0;0.06;0.94;1" />
+      </circle>
+      <circle class="orbit__run" data-run="unattended" data-part="unattended" r="6.5" opacity="0">
+        <animateMotion begin="indefinite" dur="1.2s" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.77 0 0.175 1" path="M272 324 Q322 346 322 392 Q322 452 220 452" />
+        <animate attributeName="opacity" begin="indefinite" dur="1.2s" values="0;1;1;0" keyTimes="0;0.06;0.94;1" />
+      </circle>
+      <g class="orbit__mode on-4" data-part="human">
         <circle cx="118" cy="392" r="17" />
         <circle class="orbit__glyph" cx="118" cy="387" r="4.5" />
         <path class="orbit__glyph" d="M109 401a9 8 0 0 1 18 0z" />
         <text x="92" y="389" text-anchor="end">Human</text>
         <text x="92" y="407" text-anchor="end">in the loop</text>
       </g>
-      <g class="orbit__mode on-4">
+      <g class="orbit__mode on-4" data-part="unattended">
         <circle cx="322" cy="392" r="17" />
         <path class="orbit__glyph" d="M317 384l13 8-13 8z" />
         <text x="348" y="397" text-anchor="start">Unattended</text>
       </g>
 
       <!-- What hooks learn about usage comes back as improvements -->
-      <line class="orbit__wire on-4" x1="284" y1="257" x2="392" y2="296" pathLength="1" />
-      <path class="orbit__wire on-4" d="M392 296 Q396 236 338 218" pathLength="1" />
-      <path class="orbit__arrow on-4" d="M334 217l11-3-3 11z" />
+      <line class="orbit__wire on-4" data-part="hooks" x1="284" y1="257" x2="392" y2="296" pathLength="1" />
+      <path class="orbit__wire on-4" data-part="hooks" d="M392 296 Q396 236 338 218" pathLength="1" />
+      <path class="orbit__arrow on-4" data-part="hooks" d="M334 217l11-3-3 11z" />
 
       <circle class="orbit__core" cx="220" cy="220" r="44" />
-      <g class="orbit__part on-3 on-4"><circle cx="220" cy="146" r="34" /><text x="220" y="151">MCP</text></g>
-      <g class="orbit__part on-3 on-4"><circle cx="156" cy="257" r="34" /><text x="156" y="262">Skills</text></g>
-      <g class="orbit__part on-4"><circle cx="284" cy="257" r="34" /><text x="284" y="262">Hooks</text></g>
+      <g class="orbit__part on-3 on-4" data-part="mcp"><circle cx="220" cy="146" r="34" /><text x="220" y="151">MCP</text></g>
+      <g class="orbit__part on-3 on-4" data-part="skills"><circle cx="156" cy="257" r="34" /><text x="156" y="262">Skills</text></g>
+      <g class="orbit__part on-4" data-part="hooks"><circle cx="284" cy="257" r="34" /><text x="284" y="262">Hooks</text></g>
 
       {assistants.map(({ name, x, y, first }) => (
-        <g class:list={['orbit__node', first ? 'on-1 on-2 on-3 on-4' : 'on-3 on-4']}>
+        <g class:list={['orbit__node', first ? 'on-1 on-2 on-3 on-4' : 'on-3 on-4']} data-part="mcp">
           <circle cx={x} cy={y} r="9" /><text x={x} y={y - 20}>{name}</text>
         </g>
       ))}
-      <g class="orbit__node on-1 on-2 on-3 on-4"><circle cx="220" cy="452" r="9" /><text x="220" y="482">Your code</text></g>
+      <g class="orbit__node on-1 on-2 on-3 on-4" data-part="human unattended"><circle cx="220" cy="452" r="9" /><text x="220" y="482">Your code</text></g>
       <g class="orbit__node on-1 on-2"><circle cx="52" cy="296" r="9" /><text x="52" y="326">Guides</text></g>
-      <g class="orbit__node on-4"><circle cx="392" cy="296" r="9" /><text x="392" y="326">Telemetry</text></g>
+      <g class="orbit__node on-4" data-part="hooks"><circle cx="392" cy="296" r="9" /><text x="392" y="326">Telemetry</text></g>
       <g class="orbit__node orbit__node--gone on-4"><circle cx="52" cy="296" r="9" /><text x="52" y="326">Deleted</text></g>
     </svg>
   </div>
@@ -97,7 +106,7 @@ const assistants = [
 
 <ul class="parts" aria-label="How The Wizard runs, and what it is made of">
   {parts.map(({ id, name, text }) => (
-    <li class="parts__item">
+    <li class:list={['parts__item', `parts__item--${id}`]} data-explains={id}>
       <svg class="parts__icon" viewBox="0 0 56 40" aria-hidden="true" focusable="false">
         {id === 'human' && <><circle cx="18" cy="10" r="8" /><path d="M1 38a17 16 0 0 1 34 0z" /></>}
         {id === 'unattended' && <path d="M2 3l32 17-32 17z" stroke-linejoin="round" />}

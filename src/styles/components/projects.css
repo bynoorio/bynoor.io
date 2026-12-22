@@ -225,14 +225,15 @@
     }
   }
 
-  /* --- Rooms: backgrounds sampled from each screenshot --- */
+  /* --- Rooms: tinted with the product's accent, so its window stands apart --- */
   .rooms {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
 
   .room--aura {
-    --room-bg: #0a0f1b;
+    --room-bg: #0c2f36;
+    --screen: #0a0f1b;
     --room-ink: #f1f5f7;
     --room-soft: #b4bfcb;
     --room-accent: #22d3ae;
@@ -240,16 +241,17 @@
   }
 
   .room--nebula {
-    --room-bg: #faf2e9;
+    --room-bg: #f1dcc6;
+    --screen: #faf2e9;
     --room-ink: #251b13;
     --room-soft: #5b4d40;
     --room-accent: #b8351b;
-    --room-pan: -18%;
     --room-on-accent: #fff;
   }
 
   .room--areej {
-    --room-bg: #161312;
+    --room-bg: #3a2b14;
+    --screen: #161312;
     --room-ink: #f7f2eb;
     --room-soft: #c4bab0;
     --room-accent: #f5b13d;
@@ -257,21 +259,49 @@
   }
 
   .room--hirefound {
-    --room-bg: #fcf8f5;
+    --room-bg: #efdbe3;
+    --screen: #fcf8f5;
     --room-ink: #2c1521;
     --room-soft: #614d57;
     --room-accent: #7a1d4c;
     --room-on-accent: #fff;
   }
 
+  /* The product's page, in a window with its address */
   .room__view {
     display: block;
     overflow: hidden;
-    overflow: clip;
+    border: 1px solid color-mix(in srgb, var(--room-ink) 22%, transparent);
+    border-radius: 12px;
+    background: var(--screen);
+    box-shadow: 0 1.5rem 3.5rem -1.25rem rgba(0, 0, 0, 0.45);
   }
 
-  .room__view img {
+  .room__view:focus-visible {
+    outline: 2px solid var(--room-accent);
+    outline-offset: 4px;
+  }
+
+  .room__address {
     display: block;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--room-ink) 16%, transparent);
+    background: color-mix(in srgb, var(--room-ink) 7%, var(--screen));
+    color: var(--room-soft);
+    font-size: var(--step-small);
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .room__screen {
+    display: block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .room__screen img {
+    display: block;
+    width: 100%;
     height: auto;
   }
 
@@ -280,59 +310,44 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-content: space-between;
-    gap: 2.25rem;
-    padding-top: clamp(3.25rem, 7vw, 6rem);
+    gap: 2.5rem;
+    padding-block: clamp(3.25rem, 7vw, 5.5rem);
   }
 
   .room__body {
     padding-inline: max(var(--gutter), calc((100vw - var(--measure)) / 2 + var(--gutter)));
   }
 
-  /* Phones: zoomed in, so the product's own headline can be read */
-  .room--product .room__view {
-    height: 24rem;
-    mask-image: linear-gradient(#000 80%, transparent);
+  .room--product .room__view,
+  .room--client .room__view {
+    margin-inline: var(--gutter);
   }
 
-  .room--product .room__view img {
-    width: 40rem;
-    max-width: none;
-  }
-
-  .room--client .room__view img {
-    width: 100%;
+  /* Tall pages open at the top, then scroll with the visitor (motion.css) or
+     follow the mouse (room-peek.js). A size container, so both know its height */
+  .room--product .room__screen {
+    container-type: size;
+    aspect-ratio: 4 / 3.4;
   }
 
   @media (min-width: 900px) {
     .room--product {
       --edge: max(var(--gutter), calc((100vw - var(--measure)) / 2 + var(--gutter)));
-      grid-template-columns: var(--edge) 25rem minmax(0, 1fr);
+      grid-template-columns: var(--edge) minmax(0, 24rem) minmax(0, 1fr);
       align-items: center;
       gap: 0;
-      padding-top: 0;
     }
 
     .room--product .room__body {
       grid-column: 2;
       grid-row: 1;
-      padding: 5rem 0;
+      padding: 0;
     }
 
     .room--product .room__view {
       grid-column: 3;
       grid-row: 1;
-      position: relative;
-      height: 100%;
-      min-height: 42rem;
-      margin-left: clamp(2rem, 4vw, 4rem);
-    }
-
-    /* Out of flow, so a tall page is cropped by its room instead of stretching it */
-    .room--product .room__view img {
-      position: absolute;
-      top: 2.5rem;
-      left: 0;
-      width: max(100%, 46rem);
+      margin: 0 clamp(2rem, 6vw, 6rem) 0 clamp(2.5rem, 5vw, 5rem);
     }
 
     /* The two client sites share one row, each on its own half */
@@ -348,6 +363,18 @@
       padding-inline: clamp(2rem, 4vw, 4rem);
     }
 
+    .room--client .room__view {
+      margin-inline: clamp(2rem, 4vw, 4rem);
+    }
+
+    .room--areej .room__view {
+      margin-left: max(var(--gutter), calc((100vw - var(--measure)) / 2 + var(--gutter)));
+    }
+
+    .room--hirefound .room__view {
+      margin-right: max(var(--gutter), calc((100vw - var(--measure)) / 2 + var(--gutter)));
+    }
+
     .room--areej .room__body {
       padding-left: max(var(--gutter), calc((100vw - var(--measure)) / 2 + var(--gutter)));
     }
@@ -357,15 +384,15 @@
     }
   }
 
-  /* Mirrored only once the whole page fits: cropping its left edge would cost its headline */
-  @media (min-width: 1280px) {
+  /* Alternate sides */
+  @media (min-width: 900px) {
     .room--nebula {
-      grid-template-columns: minmax(0, 1fr) 25rem var(--edge);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 24rem) var(--edge);
     }
 
     .room--nebula .room__view {
       grid-column: 1;
-      margin: 0 clamp(2rem, 4vw, 4rem) 0 0;
+      margin: 0 clamp(2.5rem, 5vw, 5rem) 0 clamp(2rem, 6vw, 6rem);
     }
   }
 }

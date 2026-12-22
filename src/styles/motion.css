@@ -1,7 +1,35 @@
 @layer motion {
-  @keyframes room-pan {
+  @keyframes page-scroll {
     to {
-      transform: translateY(var(--room-pan, -24%));
+      transform: translateY(calc(100cqh - 100%));
+    }
+  }
+
+  @keyframes light-up {
+    from {
+      opacity: 0.2;
+    }
+  }
+
+  /* Each part's icon does what the part does */
+  @keyframes skill-load {
+    from {
+      transform: scaleX(0.3);
+    }
+  }
+
+  @keyframes hook-stop {
+    40% {
+      transform: translateX(13px);
+    }
+    60% {
+      transform: translateX(8px);
+    }
+  }
+
+  @keyframes human-nod {
+    35% {
+      transform: translateY(5px);
     }
   }
 
@@ -29,11 +57,16 @@
       opacity: 0.14;
     }
 
-    /* The upgrade's track lights up step by step, in the order it really runs */
+    /* The upgrade's track lights up step by step, in the order it really runs.
+       An animation, so its delays never slow down the hover below */
     .upgrade__step::before,
     .upgrade__step::after {
-      transition: opacity 0.4s ease-out;
-      transition-delay: calc(0.3s + var(--i) * 0.28s);
+      transition: opacity 0.25s ease, transform 0.25s var(--ease);
+    }
+
+    html.js-loaded .upgrade.animate-visible .upgrade__step::before,
+    html.js-loaded .upgrade.animate-visible .upgrade__step::after {
+      animation: light-up 0.4s ease-out calc(0.3s + var(--i) * 0.28s) backwards;
     }
 
     html.js-loaded .upgrade:not(.animate-visible) .upgrade__step::before,
@@ -41,18 +74,90 @@
       opacity: 0.2;
     }
 
-    /* Product pages scroll inside their room as the visitor scrolls past */
+    /* A product's page scrolls in its window as the visitor scrolls past. It
+       waits until the window is well in view, so its headline is seen first */
     @supports (animation-timeline: view()) {
-      .room--product .room__view img {
-        animation: room-pan linear both;
-        animation-timeline: --room;
-        animation-range: contain 70% exit 50%;
+      .room--product .room__view {
+        view-timeline-name: --window;
       }
 
-      .room--product {
-        view-timeline-name: --room;
+      .room--product .room__screen img {
+        /* Longhands on purpose: the build folds `animation` and its timeline
+           into one shorthand, which browsers then reject */
+        animation-name: page-scroll;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --window;
+        animation-range: contain 30% exit 45%;
       }
+    }
+  }
 
+  /* Answers to a real pointer: each one shows something, none loops */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    /* Point at a step to see how far the upgrade has got */
+    .upgrade__step:hover::before {
+      transform: scale(1.5);
+    }
+
+    .upgrade__step:hover::after,
+    .upgrade__step:hover ~ .upgrade__step::before,
+    .upgrade__step:hover ~ .upgrade__step::after {
+      opacity: 0.2;
+    }
+
+    .parts__icon > * {
+      transform-box: fill-box;
+      transition: transform 0.3s var(--ease), fill 0.2s ease;
+    }
+
+    .parts__item--skills:hover .parts__icon > * {
+      transform-origin: left;
+      animation: skill-load 0.45s var(--ease) backwards;
+    }
+
+    .parts__item--skills:hover .parts__icon > :nth-child(2) {
+      animation-delay: 0.08s;
+    }
+
+    .parts__item--skills:hover .parts__icon > :nth-child(3) {
+      animation-delay: 0.16s;
+    }
+
+    .parts__item--mcp:hover .is-hollow,
+    .parts__item--evals:hover .is-hollow {
+      fill: var(--room-accent);
+      transition-delay: 0.15s;
+    }
+
+    .parts__item--hooks:hover .parts__icon > :first-child {
+      animation: hook-stop 0.5s var(--ease);
+    }
+
+    .parts__item--human:hover .parts__icon > :first-child {
+      animation: human-nod 0.45s ease-in-out;
+    }
+
+    .parts__item--unattended:hover .parts__icon > * {
+      transform: translateX(8px);
+    }
+
+    .room__view {
+      transition: transform 0.35s var(--ease);
+    }
+
+    .room__view:hover {
+      transform: translateY(-6px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .room__btn {
+      transition: background-color 160ms ease-out, color 160ms ease-out, transform 140ms var(--ease);
+    }
+
+    .room__btn:active {
+      transform: scale(0.97);
     }
   }
 
