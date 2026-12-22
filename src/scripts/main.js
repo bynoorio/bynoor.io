@@ -11,6 +11,7 @@ import { initJourneyTime } from './journey-time.js';
 import { initHowIWork } from './how-i-work.js';
 import { initNour } from './nour.js';
 import { initRoomPeek } from './room-peek.js';
+import { initWorkWithMe } from './work-with-me.js';
 import { initCalModal } from './cal-modal.js';
 import { initHeroStage } from './hero-stage.js';
 
@@ -25,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTeachFacade();
   initClipboard();
   initWizardStory();
+  initWorkWithMe();
   initCalModal();
   initHeroStage();
 

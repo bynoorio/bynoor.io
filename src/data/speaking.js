@@ -96,6 +96,15 @@ export const teamTopics = [
 
 export const publishedTalks = [
   {
+    title: 'Are You Learning the Wrong Things?',
+    url: 'https://present.bynoor.io/learn-right/',
+    datePublished: '2026-12',
+    dateLabel: 'Dec 2026',
+    audience: 'IEEE SIGHT, ASU, Amman · Students',
+    summary: 'Use AI like an engineer. Build skills and solutions that actually matter.',
+    about: ['AI-Augmented Software Engineering', 'Learning to Code with AI', 'Software Engineering Careers'],
+  },
+  {
     title: 'The AI-Augmented Software Engineer: Beyond Code Generation',
     url: 'https://present.bynoor.io/ai-swe-2026/',
     datePublished: '2026-11-21',

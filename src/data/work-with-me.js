@@ -2,89 +2,74 @@ export const CAL_BASE = 'https://cal.com/mohammad-noor';
 export const EMAIL = 'hi@bynoor.io';
 export const RESUME_HREF = '/mohammad-noor-abu-khlaif-software-engineer-resume.pdf';
 
-export const engagements = [
+/** phrase completes "Hi Noor, I'd like to talk about ..." */
+export const needs = [
   {
-    title: 'Websites & personal portfolios',
-    summary: 'Positioning, design, and fast edge builds in your own name.',
-    examples: [
+    phrase: 'a website',
+    title: 'A website',
+    text: 'The words, the design, the build and the launch, all in your own voice.',
+    see: [
       { label: 'areej.io', href: 'https://areej.io/' },
       { label: 'HireFound', href: 'https://mohnoor94.github.io/hire-found/' },
     ],
   },
   {
-    title: 'Web apps & AI systems',
-    summary: 'Full-stack products, autonomous agents, and MCP tool pipelines.',
-    examples: [
-      { label: 'The Wizard', href: '#projects' },
+    phrase: 'an AI product',
+    title: 'A product or AI system',
+    text: 'Web apps, AI agents and MCP tools, built from the first idea to production.',
+    see: [
+      { label: 'The Wizard', href: '#room-wizard' },
       { label: 'Aura', href: 'https://aura.bynoor.io' },
       { label: 'Nebula', href: 'https://nebula.bynoor.io' },
     ],
   },
   {
-    title: 'Technical & AI advisory',
-    summary: 'Architecture reviews, AI strategy, and an honest second opinion before you commit.',
-    examples: [
-      { label: 'Selected impact', href: '#highlights' },
-      { label: 'The Journey', href: '#journey' },
+    phrase: 'a second opinion',
+    title: 'A second opinion',
+    text: 'An honest review of your architecture or AI plans, before you commit to them.',
+    see: [
+      { label: 'What I leave behind', href: '#highlights' },
+      { label: 'How I work', href: '#skills' },
     ],
   },
   {
-    title: 'Speaking & AI workshops',
-    summary: "Invite me to speak at your event or run a hands-on AI workshop on your team's real codebase.",
-    examples: [
+    phrase: 'a talk or workshop',
+    title: 'A talk or AI workshop',
+    text: 'At your event, or hands-on with your team’s own code. In English or Arabic.',
+    see: [
       { label: 'Speaker profile', href: '/speaking/' },
-      { label: 'Present', href: 'https://present.bynoor.io' },
-      { label: '1st AI Champion', href: '#highlights' },
-      { label: 'Code with Noor', href: '#teach' },
+      { label: 'Slides', href: 'https://present.bynoor.io' },
     ],
   },
   {
-    title: 'Career & interview coaching',
-    summary: 'Mock loops, system design drills, and resume reviews calibrated to Amazon and Expedia bars.',
-    examples: [
-      { label: 'Interview Prep Kit', href: '/technical-interview-preparation-kit/' },
-      { label: 'Free courses', href: '#teach' },
+    phrase: 'my next interview',
+    title: 'Interview coaching',
+    text: 'Mock interviews, system design practice and CV reviews, with someone who has interviewed at Amazon and Expedia.',
+    see: [{ label: 'Interview prep kit', href: '/technical-interview-preparation-kit/' }],
+  },
+  {
+    phrase: 'a role on my team',
+    title: 'A Senior or Staff role',
+    text: 'Full-time, in Amman, the Gulf, Europe, Canada, Australia or remote.',
+    see: [
+      { label: 'My resume', href: RESUME_HREF },
+      { label: 'My journey', href: '#journey' },
     ],
   },
 ];
 
-export const fullTimeRole = {
-  title: 'Hiring for a Senior or Staff role?',
-  summary: 'Open to select Senior, Staff, and AI Platform roles across Amman, GCC, Europe, Canada, Australia, or remote.',
-  resumeHref: RESUME_HREF,
-};
+/** The email a visitor sends, already started */
+export function messageLink(phrase = 'an idea') {
+  const subject = encodeURIComponent(`Let's talk about ${phrase}`);
+  const body = encodeURIComponent(`Hi Noor,\n\nI'd like to talk about ${phrase}.\n\n`);
+  return `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+}
 
-export const directChannels = [
-  {
-    id: 'email',
-    label: 'Email',
-    handle: EMAIL,
-    href: `mailto:${EMAIL}`,
-    external: false,
-    arrow: '↗',
-  },
-  {
-    id: 'linkedin',
-    label: 'LinkedIn',
-    handle: 'in/mohnoor94',
-    href: 'https://www.linkedin.com/in/mohnoor94',
-    external: true,
-    arrow: '↗',
-  },
-  {
-    id: 'instagram',
-    label: 'Instagram',
-    handle: '@bynoor.io',
-    href: 'https://www.instagram.com/bynoor.io',
-    external: true,
-    arrow: '↗',
-  },
-  {
-    id: 'connect',
-    label: 'All connect ways',
-    handle: 'YouTube, GitHub, X',
-    href: '#links',
-    external: false,
-    arrow: '↓',
-  },
+export const channels = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mohnoor94' },
+  { label: 'Instagram', href: 'https://www.instagram.com/bynoor.io' },
+  { label: 'YouTube', href: 'https://www.youtube.com/c/CodeWithNoor' },
+  { label: 'GitHub', href: 'https://github.com/mohnoor94' },
+  { label: 'X', href: 'https://x.com/mohnoor94' },
+  { label: 'Stack Overflow', href: 'https://stackoverflow.com/users/2847543/mohammad-noor' },
 ];

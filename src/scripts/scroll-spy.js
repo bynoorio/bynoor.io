@@ -14,7 +14,6 @@ const SECTION_ACCENTS = {
   skills: '#1b1712',
   recommendations: '#265138',
   'work-with-me': '#265138',
-  links: '#8a6414',
   'prep-kit': '#1a3a28',
 };
 
@@ -72,9 +71,9 @@ export function initScrollSpy() {
       return;
     }
 
-    // Edge case: scrolled to bottom, highlight Connect (last on-page section)
+    // Edge case: scrolled to bottom, highlight Work with me (last on-page section)
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 50) {
-      setActiveLink('links');
+      setActiveLink('work-with-me');
       return;
     }
 

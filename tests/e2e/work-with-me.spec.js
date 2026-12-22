@@ -15,7 +15,7 @@ test('work with me section renders cleanly and passes WCAG AA with color-contras
     await section.scrollIntoViewIfNeeded();
     await page.waitForTimeout(800);
     await expect(section).toBeVisible();
-    await expect(section.locator('.workwith__item')).toHaveCount(5);
+    await expect(section.locator('.need')).toHaveCount(6);
 
     const results = await new AxeBuilder({ page })
       .include('#work-with-me')
@@ -33,30 +33,49 @@ test('work with me section renders cleanly and passes WCAG AA with color-contras
   }
 });
 
-test('email channel opens mailto directly without copy interception', async ({ page }) => {
+test('picking a need finishes the sentence and starts the email; picking it again clears it', async ({ page }) => {
   await page.setViewportSize({ width: 1200, height: 900 });
   await page.goto('/');
-  await page.waitForLoadState('domcontentloaded');
-  await page.waitForTimeout(1500);
+  const phrase = page.locator('[data-phrase]');
+  const email = page.locator('[data-email]');
+  const talk = page.getByRole('button', { name: 'A talk or AI workshop' });
 
-  const emailLink = page.locator('#work-with-me a.workwith__channel-link[href="mailto:hi@bynoor.io"]');
-  await emailLink.scrollIntoViewIfNeeded();
-  await expect(emailLink).toBeVisible();
-  await expect(emailLink).not.toHaveAttribute('data-copy-email');
-  await expect(page.locator('#work-with-me [data-copy-email]')).toHaveCount(0);
+  await talk.focus();
+  await page.keyboard.press('Enter');
+  await expect(talk).toHaveAttribute('aria-pressed', 'true');
+  await expect(phrase).toHaveText('a talk or workshop');
+  await expect(email).toHaveAttribute('href', /talk%20about%20a%20talk%20or%20workshop/);
+
+  // A mouse passing over another need tries it on, without picking it
+  await page.locator('.need').first().hover();
+  await expect(phrase).toHaveText('a website');
+  await expect(email).toHaveAttribute('href', /a%20talk%20or%20workshop/);
+  await page.locator('#workwith-heading').hover();
+  await expect(phrase).toHaveText('a talk or workshop');
+
+  await talk.focus();
+  await page.keyboard.press('Enter');
+  await expect(talk).toHaveAttribute('aria-pressed', 'false');
+  await expect(phrase).toHaveText('an idea');
 });
 
-test('all connect ways link navigates smoothly to #links', async ({ page }) => {
+test('changing the sentence never moves the page', async ({ page }) => {
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/connect/');
+    const message = page.locator('.message');
+    const before = await message.evaluate((el) => el.offsetHeight);
+    for (const need of await page.locator('.need__pick').all()) {
+      await need.click();
+      expect(await message.evaluate((el) => el.offsetHeight), `${width}px`).toBe(before);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px overflow`).toBe(true);
+  }
+});
+
+test('old #links addresses still land on the channels', async ({ page }) => {
   await page.setViewportSize({ width: 1200, height: 900 });
-  await page.goto('/');
-  await page.waitForLoadState('domcontentloaded');
-  await page.waitForTimeout(1500);
-
-  const connectJump = page.locator('#work-with-me a.workwith__channel-link[href="#links"]');
-  await connectJump.scrollIntoViewIfNeeded();
-  await connectJump.click();
-
-  await expect(page).toHaveURL(/#links$/);
+  await page.goto('/#links');
   await expect(page.locator('#links')).toBeInViewport();
 });
 
@@ -74,8 +93,7 @@ test('standalone /connect page renders cleanly and passes WCAG AA at 1200px and 
     await expect(heading).toBeVisible();
     await expect(heading).toHaveText('Work with me');
     await expect(page.locator('.workwith__back[href="/"]')).toBeVisible();
-    await expect(page.locator('#work-with-me .workwith__item')).toHaveCount(5);
-    await expect(page.locator('#work-with-me .workwith__action')).toHaveCount(0);
+    await expect(page.locator('#work-with-me .need')).toHaveCount(6);
 
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa'])

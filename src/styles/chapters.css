@@ -103,7 +103,6 @@
   #recommendations,
   #teach,
   #work-with-me,
-  #links,
   #prep-kit {
     max-width: 100%;
     width: 100%;
@@ -112,13 +111,11 @@
 
   #highlights,
   #skills,
-  #teach,
-  #links {
+  #teach {
     background: var(--surface-parchment);
   }
 
   #recommendations,
-  #work-with-me,
   #prep-kit {
     background: var(--surface-stone);
   }
@@ -135,7 +132,6 @@
   .recommendations__container,
   .teach__container,
   .workwith__container,
-  .links__container,
   .prep-kit__container {
     max-width: var(--measure);
     margin-inline: auto;
@@ -150,7 +146,6 @@
   .skills__heading,
   .recommendations__heading,
   .workwith__heading,
-  .links__heading,
   .projects__heading,
   .prep-kit__heading,
   .teach__heading {
@@ -175,8 +170,7 @@
     #recommendations,
     #teach,
     #work-with-me,
-    #links,
-    #prep-kit {
+      #prep-kit {
       padding-inline: 0;
     }
 
@@ -185,8 +179,7 @@
     .skills__heading,
     .recommendations__heading,
     .workwith__heading,
-    .links__heading,
-    .projects__heading,
+      .projects__heading,
     .prep-kit__heading,
     .teach__heading {
       overflow-wrap: break-word;
