@@ -1,12 +1,35 @@
 import { copyToClipboard } from './clipboard.js';
 import { prefersReducedMotion } from './utils/reduced-motion.js';
 
+/** How far behind the visitor the light trails */
+const GLIDE_MS = 90;
+
 /** The spotlight follows the mouse, or sweeps the audience once on a phone */
 function initHall(hall) {
   if (prefersReducedMotion()) return;
   // Set on the light alone, so the text over it is never styled again
   const light = hall.querySelector('[data-hall-light]');
-  const aim = (share) => light.style.setProperty('--aim', (share * 100).toFixed(1));
+  let at = parseFloat(getComputedStyle(light).getPropertyValue('--aim')) || 72;
+  let target = at;
+  let last = 0;
+
+  // Closes the same share of the gap per millisecond at any frame rate
+  function glide(now) {
+    at += (target - at) * (1 - Math.exp(-Math.min(50, now - last) / GLIDE_MS));
+    last = now;
+    const there = Math.abs(target - at) < 0.05;
+    if (there) at = target;
+    light.style.setProperty('--aim', at.toFixed(2));
+    if (there) last = 0;
+    else requestAnimationFrame(glide);
+  }
+
+  function aim(share) {
+    target = share * 100;
+    if (last || Math.abs(target - at) < 0.05) return;
+    last = performance.now() - 8;
+    requestAnimationFrame(glide);
+  }
 
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     hall.addEventListener('pointermove', (event) => {

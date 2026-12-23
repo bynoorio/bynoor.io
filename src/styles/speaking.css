@@ -1,7 +1,7 @@
 /* Whichever stylesheet loads first sets the order, so every one states it */
 @layer reset, tokens, chapters, components, motion;
 
-/* Lets the spotlight glide to where it is pointed, in % of the hall's width */
+/* Where the spotlight points, in % of the hall's width */
 @property --aim {
   syntax: '<number>';
   inherits: true;
@@ -835,9 +835,20 @@
 
 @layer motion {
   @media (prefers-reduced-motion: no-preference) {
-    .hall__light {
-      transition: --aim 0.7s cubic-bezier(0.23, 1, 0.32, 1);
-      animation: hall-find 1.6s cubic-bezier(0.77, 0, 0.175, 1) backwards;
+    /* Only the opening sweep is an animation. Following the visitor is eased in
+       speaking.js, so a mouse move never has to restart a transition */
+    .hall__beam,
+    .hall__spot,
+    .hall__spot span {
+      animation: beam-find 1.6s cubic-bezier(0.77, 0, 0.175, 1) backwards;
+    }
+
+    .hall__spot {
+      animation-name: spot-find;
+    }
+
+    .hall__spot span {
+      animation-name: seats-stay;
     }
 
     .habit__why {
@@ -850,10 +861,22 @@
     }
   }
 
-  /* The light finds the middle of the audience */
-  @keyframes hall-find {
+  /* The light finds the middle of the audience, coming from 8% */
+  @keyframes beam-find {
     from {
-      --aim: 8;
+      transform: skewX(atan2(-78cqw, calc(100cqh + 3rem)));
+    }
+  }
+
+  @keyframes spot-find {
+    from {
+      transform: translateX(calc(8cqw - var(--reach)));
+    }
+  }
+
+  @keyframes seats-stay {
+    from {
+      transform: translateX(calc(var(--reach) - 8cqw));
     }
   }
 }
