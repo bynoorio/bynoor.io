@@ -4,7 +4,9 @@ import { prefersReducedMotion } from './utils/reduced-motion.js';
 /** The spotlight follows the mouse, or sweeps the audience once on a phone */
 function initHall(hall) {
   if (prefersReducedMotion()) return;
-  const aim = (share) => hall.style.setProperty('--aim', `${(share * 100).toFixed(1)}%`);
+  // Set on the light alone, so the text over it is never styled again
+  const light = hall.querySelector('[data-hall-light]');
+  const aim = (share) => light.style.setProperty('--aim', (share * 100).toFixed(1));
 
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     hall.addEventListener('pointermove', (event) => {

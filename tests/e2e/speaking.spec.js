@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const aim = (page) => page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.hall')).getPropertyValue('--aim')));
+const aim = (page) => page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.hall__light')).getPropertyValue('--aim')));
 
 test('the spotlight follows the mouse', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -9,6 +9,9 @@ test('the spotlight follows the mouse', async ({ page }) => {
   await expect.poll(() => aim(page)).toBe(72);
   await page.mouse.move(288, 500);
   await expect.poll(() => aim(page)).toBe(20);
+  // The lit people are where the light is
+  const spots = await page.locator('.hall__spot').evaluateAll((all) => all.map((el) => el.getBoundingClientRect()).map((box) => Math.round(box.x + box.width / 2)));
+  expect(spots).toEqual([288, 288]);
 });
 
 test('the intro call opens the booking window about a talk', async ({ page }) => {

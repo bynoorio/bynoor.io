@@ -52,19 +52,22 @@ const cards = {
   speaking: {
     styles: ['speaking.css'],
     css: `
-      .hall { --aim: 77%; --head: 84px; position: absolute; inset: 0; }
-      .hall__beam::before { --half: 205px; }
+      .hall { --aim: 77; --head: 84px; position: absolute; inset: 0; }
+      .hall__beam { --half: 205px; }
       .speaking__title { position: absolute; left: 64px; top: 48px; max-width: none; font-size: 104px; }
       .where { position: absolute; left: 64px; top: 374px; margin: 0; font-size: 34px; color: var(--lit); }
       .speaker { position: absolute; left: calc(77% - 130px); top: 206px; width: 260px; border-radius: 50%; box-shadow: 0 0 70px rgba(255, 243, 210, 0.35); }
       .hall .foot { inset: 444px auto auto 64px; width: 680px; }`,
     body: `
       <main class="speaking"><header class="hall">
-        <div class="hall__beam"></div>
+        <div class="hall__light">
+          <div class="hall__beam"><span></span></div>
+          <div class="hall__row"><div class="hall__spot"><span></span></div></div>
+          <div class="hall__row"><div class="hall__spot"><span></span></div></div>
+        </div>
         <h1 class="speaking__title">Tech Speaker<br>&amp; Workshop<br>Trainer in Jordan</h1>
         <p class="where">For student events, conferences and teams</p>
         ${portrait('speaker')}
-        <div class="hall__crowd"><span></span><span></span></div>
         ${foot()}
       </header></main>`,
   },

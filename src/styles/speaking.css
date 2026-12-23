@@ -1,11 +1,11 @@
 /* Whichever stylesheet loads first sets the order, so every one states it */
 @layer reset, tokens, chapters, components, motion;
 
-/* Lets the spotlight glide to where it is pointed */
+/* Lets the spotlight glide to where it is pointed, in % of the hall's width */
 @property --aim {
-  syntax: '<percentage>';
+  syntax: '<number>';
   inherits: true;
-  initial-value: 72%;
+  initial-value: 72;
 }
 
 @layer components {
@@ -52,57 +52,87 @@
     padding-bottom: calc(var(--head) * 1.9 + 3rem);
   }
 
-  /* Cut inside, blurred outside: the other way round the edge stays sharp */
-  .hall__beam {
+  /* The light only ever moves by transform: its blur, its masks and the people
+     are painted once, and following the mouse repaints nothing */
+  .hall__light {
     position: absolute;
-    inset: -3rem 0 0;
+    inset: 0;
     z-index: -1;
+    container-type: size;
+  }
+
+  /* Drawn hanging straight down from the lamp, then leaned over to the aim */
+  .hall__beam {
+    --half: clamp(7rem, 15vw, 14rem);
+    position: absolute;
+    top: -3rem;
+    bottom: 0;
+    left: calc(86% - var(--half));
+    width: calc(var(--half) * 2);
+    transform: skewX(atan2(calc((var(--aim) - 86) * 1cqw), calc(100cqh + 3rem)));
+    transform-origin: 50% 0;
+    will-change: transform;
+  }
+
+  /* Cut inside, blurred outside: the other way round the edge stays sharp */
+  .hall__beam span {
+    position: absolute;
+    inset: 0;
     filter: blur(14px);
   }
 
-  .hall__beam::before {
-    --half: clamp(7rem, 15vw, 14rem);
+  .hall__beam span::before {
     content: '';
     position: absolute;
     inset: 0;
     background: linear-gradient(rgba(255, 243, 210, 0.55), rgba(236, 212, 149, 0.24) 50%, rgba(236, 212, 149, 0.16));
-    clip-path: polygon(calc(86% - 0.5rem) 0, calc(86% + 0.5rem) 0, calc(var(--aim) + var(--half)) 100%, calc(var(--aim) - var(--half)) 100%);
+    clip-path: polygon(calc(50% - 0.5rem) 0, calc(50% + 0.5rem) 0, 100% 100%, 0 100%);
   }
 
   /* Two rows of people, seen from behind. The same people again, lit, only
      where the light falls */
-  .hall__crowd span {
-    --people: radial-gradient(circle at 50% 38%, var(--tone) 0 25%, transparent 26%), radial-gradient(46% 42% at 50% 104%, var(--tone) 98%, transparent);
-    --shift: 50%;
-    --tone: #07150c;
-    position: absolute;
-    inset: auto 0 0;
-    height: var(--head);
-    background-image: var(--people);
+  .hall__row,
+  .hall__spot span {
+    background-image: radial-gradient(circle at 50% 38%, var(--tone) 0 25%, transparent 26%), radial-gradient(46% 42% at 50% 104%, var(--tone) 98%, transparent);
     background-position: var(--shift) 0;
     background-size: var(--head) 100%;
   }
 
-  .hall__crowd span:first-child {
+  .hall__row {
     --shift: calc(50% + var(--head) / 2);
     --tone: #12291c;
-    bottom: calc(var(--head) * 0.5);
-  }
-
-  .hall__crowd span::after {
-    --tone: #6d5f37;
-    --people: radial-gradient(circle at 50% 38%, var(--tone) 0 25%, transparent 26%), radial-gradient(46% 42% at 50% 104%, var(--tone) 98%, transparent);
-    content: '';
+    --lit-tone: #b79d5c;
     position: absolute;
-    inset: 0;
-    background-image: var(--people);
-    background-position: var(--shift) 0;
-    background-size: var(--head) 100%;
-    mask-image: radial-gradient(clamp(7rem, 15vw, 13rem) 9rem at var(--aim) 50%, #000 25%, transparent);
+    inset: auto 0 calc(var(--head) * 0.5);
+    height: var(--head);
   }
 
-  .hall__crowd span:first-child::after {
-    --tone: #b79d5c;
+  .hall__row:last-child {
+    --shift: 50%;
+    --tone: #07150c;
+    --lit-tone: #6d5f37;
+    bottom: 0;
+  }
+
+  /* A window that travels with the light, while the people in it stay seated */
+  .hall__spot {
+    --reach: clamp(7rem, 15vw, 13rem);
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--reach) * 2);
+    overflow: hidden;
+    transform: translateX(calc(var(--aim) * 1cqw - var(--reach)));
+    mask-image: radial-gradient(var(--reach) 9rem at 50% 50%, #000 25%, transparent);
+    will-change: transform;
+  }
+
+  .hall__spot span {
+    --tone: var(--lit-tone);
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 100cqw;
+    transform: translateX(calc(var(--reach) - var(--aim) * 1cqw));
+    will-change: transform;
   }
 
   .speaking__back {
@@ -805,7 +835,7 @@
 
 @layer motion {
   @media (prefers-reduced-motion: no-preference) {
-    .hall {
+    .hall__light {
       transition: --aim 0.7s cubic-bezier(0.23, 1, 0.32, 1);
       animation: hall-find 1.6s cubic-bezier(0.77, 0, 0.175, 1) backwards;
     }
@@ -823,7 +853,7 @@
   /* The light finds the middle of the audience */
   @keyframes hall-find {
     from {
-      --aim: 8%;
+      --aim: 8;
     }
   }
 }

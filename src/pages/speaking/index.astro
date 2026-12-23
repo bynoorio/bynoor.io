@@ -253,7 +253,11 @@ const newest = publishedTalks[0];
   <main id="main-content" class="speaking">
     <!-- The hall: a spotlight follows the visitor over the audience -->
     <header class="hall" data-hall>
-      <div class="hall__beam" aria-hidden="true"></div>
+      <div class="hall__light" data-hall-light aria-hidden="true">
+        <div class="hall__beam"><span></span></div>
+        <div class="hall__row"><div class="hall__spot"><span></span></div></div>
+        <div class="hall__row"><div class="hall__spot"><span></span></div></div>
+      </div>
       <div class="speaking__container hall__inner">
         <a href="/" class="speaking__back">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
@@ -269,7 +273,6 @@ const newest = publishedTalks[0];
           <a href="/connect/" class="speaking__cta speaking__cta--quiet">All ways to connect</a>
         </div>
       </div>
-      <div class="hall__crowd" aria-hidden="true"><span></span><span></span></div>
     </header>
 
     <div class="speaking__container speaking__about">
