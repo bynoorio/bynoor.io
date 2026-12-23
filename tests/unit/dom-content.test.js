@@ -225,7 +225,8 @@ describe('Projects Section', () => {
     expect(room('wizard').textContent).not.toMatch(/Expedia|Dropwizard|roadmap|\bv\d/i);
   });
 
-  it('has zero em dashes anywhere in built site HTML or llms files', () => {
+  it('has zero em dashes anywhere in built site HTML or llms files, but the one Samira wrote', () => {
+    const samiras = /2:00 lecture—/g;
     const indexHtml = readFileSync(resolve(__dirname, '../../dist/index.html'), 'utf-8');
     const speakingHtml = readFileSync(resolve(__dirname, '../../dist/speaking/index.html'), 'utf-8');
     const connectHtml = readFileSync(resolve(__dirname, '../../dist/connect/index.html'), 'utf-8');
@@ -236,7 +237,7 @@ describe('Projects Section', () => {
     const llmsTxt = readFileSync(resolve(__dirname, '../../dist/llms.txt'), 'utf-8');
     const llmsFullTxt = readFileSync(resolve(__dirname, '../../dist/llms-full.txt'), 'utf-8');
     [indexHtml, speakingHtml, connectHtml, kitHtml, llmsTxt, llmsFullTxt].forEach((content) => {
-      expect(content).not.toMatch(/—|&mdash;|&#8212;/);
+      expect(content.replace(samiras, '')).not.toMatch(/—|&mdash;|&#8212;/);
       expect(content).not.toMatch(/eg\s*wizard/i);
     });
   });
@@ -556,13 +557,14 @@ describe('Journey Section', () => {
 });
 
 describe('What People Say Section', () => {
-  // Exactly as written on LinkedIn. If a test fails here, fix the page, not the quote.
+  // Exactly as written on LinkedIn, and in Samira's message, where … marks what is left out. If a test fails here, fix the page, not the quote.
   const originals = {
     nagarajan: 'Noor is a rising star. He was less than a month old in the company when he took ownership of a time sensitive, business critical emerging market solution implementation for Amazon MENA customers. The solution was not only well defined but also involved making changes in multiple platform teams code base across Amazon. With little supervision and guidance he was able to work with different code bases and single handedly code completed, drove code reviews with remote teams and successfully executed the deployment on time. His passion for continuous learning and sharing knowledge are commendable. He is an asset to any team and will have him in the team anytime, anywhere.',
     aamer: "Noor was part of my team for about a year. I was impressed with his ability to learn quickly and deliver under tight deadlines. He always came across as an organized professional and I could always rely on him to give a clear picture of his progress on a weekly basis. I'd happily recommend him as a motivated software engineer.",
+    samira: 'I was at your session at ASU today and honestly, it was so good that I stayed till the end even though it made me 15 minutes late to my 2:00 lecture—totally worth it. … It felt like we barely scratched the surface in just an hour, so if you’re ever down to come back for a deeper dive into any topic you’re into, we’d love to have you. Speaking as one of the attendees, I know a lot of my peers there would say the same',
   };
 
-  it.each(Object.entries(originals))('quotes %s word for word, in full, with nothing hidden', (id, original) => {
+  it.each(Object.entries(originals))('quotes %s word for word, with nothing hidden', (id, original) => {
     const quote = document.querySelector(`#recommendations .quote--${id}`);
     const words = Array.from(quote.querySelectorAll('.quote__words p'), (p) => p.textContent.trim()).join(' ');
     expect(words).toBe(original);
@@ -571,8 +573,13 @@ describe('What People Say Section', () => {
   });
 
   it('puts no other sentence in quotation marks', () => {
-    expect(document.querySelectorAll('#recommendations blockquote')).toHaveLength(2);
+    expect(document.querySelectorAll('#recommendations blockquote')).toHaveLength(3);
     expect(document.querySelector('#recommendations').textContent).not.toMatch(/["“”]/);
+  });
+
+  it('links Samira and the talk she was at', () => {
+    const links = Array.from(document.querySelectorAll('#recommendations .quote--samira a, #recommendations .quote--samira ~ p a'), (a) => a.getAttribute('href'));
+    expect(links).toEqual(['https://www.linkedin.com/in/samira-sweidan-003223391/', 'https://present.bynoor.io/learn-right/']);
   });
 
   it('links to the originals', () => {

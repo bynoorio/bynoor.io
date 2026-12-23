@@ -46,7 +46,7 @@ for (const [width, height] of [[1200, 900], [375, 667], [320, 568]]) {
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/#recommendations');
-    await expect(page.locator('.quote')).toHaveCount(2);
+    await expect(page.locator('.quote')).toHaveCount(3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 
     const results = await new AxeBuilder({ page })

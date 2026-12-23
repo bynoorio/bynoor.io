@@ -1,8 +1,12 @@
 ---
-// Real recommendations from LinkedIn. Every word is theirs, in full and in
-// their order: change the size or [[light up]] a phrase, never the text.
+import { audienceQuote } from '../data/speaking.js';
+
+// Two recommendations from LinkedIn, in full, and parts of a message from a
+// student, as on /speaking/. Every word is theirs, in their order: change the
+// size or [[light up]] a phrase, never the text.
 // The first is told at night, where the light rises to be its full stop; the
-// second comes after the horizon, in daylight.
+// others come after the horizon, in daylight.
+const [stayed, comeBack] = audienceQuote.paragraphs;
 const quotes = [
   {
     id: 'nagarajan',
@@ -27,6 +31,19 @@ const quotes = [
       { text: 'He always came across as an organized professional and [[I could always rely on him]] to give a clear picture of his progress on a weekly basis. I\'d happily recommend him as a motivated software engineer.' },
     ],
   },
+  {
+    id: 'samira',
+    name: audienceQuote.name,
+    profile: audienceQuote.profile,
+    title: audienceQuote.role,
+    context: audienceQuote.context,
+    time: 'day',
+    parts: [
+      // Large words are loud enough without a highlight
+      { large: true, text: stayed.replace(/\[\[|\]\]/g, '') },
+      { text: comeBack },
+    ],
+  },
 ];
 
 // Odd pieces are the lit phrases
@@ -34,13 +51,13 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
 const withoutStop = (text) => text.replace(/\.$/, '');
 ---
 <section id="recommendations" class="recommendations" aria-labelledby="recommendations-heading" data-section-accent="tertiary">
-  {quotes.map(({ id, name, title, context, time, parts }) => (
+  {quotes.map(({ id, name, profile, title, context, time, parts }) => (
     <div class={time}>
       <div class="recommendations__container">
         {time === 'night' && (
           <>
             <h2 id="recommendations-heading" class="recommendations__heading">What People Say</h2>
-            <p class="recommendations__sub">Two of my managers at Amazon, in their own words.</p>
+            <p class="recommendations__sub">Two of my managers at Amazon, and a student from my newest talk, in their own words.</p>
           </>
         )}
         <figure class:list={['quote', `quote--${id}`]} data-animate="light">
@@ -52,14 +69,19 @@ const withoutStop = (text) => text.replace(/\.$/, '');
             ))}
           </blockquote>
           <figcaption class="quote__by">
-            <span class="quote__name">{name}</span>
+            <span class="quote__name">{profile ? <a class="text-link" href={profile} target="_blank" rel="noopener">{name}<span class="sr-only"> on LinkedIn (opens in a new tab)</span></a> : name}</span>
             <span class="quote__role">{title}</span>
             <span class="quote__role">{context}</span>
           </figcaption>
         </figure>
-        {time === 'day' && (
+        {id === 'aamer' && (
           <p class="recommendations__source">
-            <a class="text-link" href="https://www.linkedin.com/in/mohnoor94/details/recommendations" target="_blank" rel="noopener">Read both on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="text-link" href="https://www.linkedin.com/in/mohnoor94/details/recommendations" target="_blank" rel="noopener">Read my managers’ words on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+          </p>
+        )}
+        {id === 'samira' && (
+          <p class="recommendations__source">
+            <a class="text-link" href={audienceQuote.talk.url} target="_blank" rel="noopener">See the talk: {audienceQuote.talk.title}<span class="sr-only"> (opens in a new tab)</span></a>
           </p>
         )}
       </div>

@@ -17,6 +17,7 @@ import {
   workshops,
   publishedTalks,
   habits,
+  audienceQuote,
   speakerFaqs,
   shortBio,
   arabicTopics,
@@ -202,6 +203,9 @@ const breadcrumbSchema = {
 
 // A year is enough to see at a glance which talks are new
 const newest = publishedTalks[0];
+
+// Odd pieces are the lit phrases
+const pieces = (text) => text.split(/\[\[|\]\]/);
 ---
 <BaseLayout prefix="/" active="speaking" logoHref="/">
   <Fragment slot="head">
@@ -319,6 +323,27 @@ const newest = publishedTalks[0];
         </ol>
         <p class="vote__score" data-vote-score hidden></p>
       </div>
+    </section>
+
+    <!-- One person in the dark hall, lit: the one who wrote this -->
+    <section class="heard" aria-labelledby="heard-heading">
+      <div class="speaking__container">
+        <h2 id="heard-heading" class="heard__heading">From someone who was in the room</h2>
+        <figure class="heard__quote">
+          <blockquote class="heard__words">
+            {audienceQuote.paragraphs.map((text) => (
+              <p>{pieces(text).map((piece, n) => n % 2 ? <mark>{piece}</mark> : piece)}</p>
+            ))}
+          </blockquote>
+          <figcaption class="heard__by">
+            <strong><a href={audienceQuote.profile} target="_blank" rel="noopener">{audienceQuote.name}<span class="sr-only"> on LinkedIn (opens in a new tab)</span></a></strong>
+            <span>{audienceQuote.role}</span>
+            <span>{audienceQuote.context}</span>
+            <a class="heard__talk" href={audienceQuote.talk.url} target="_blank" rel="noopener">See the talk: {audienceQuote.talk.title}<span class="sr-only"> (opens in a new tab)</span></a>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="heard__crowd" aria-hidden="true"></div>
     </section>
 
     <section class="speaking__part" aria-labelledby="students-heading">
