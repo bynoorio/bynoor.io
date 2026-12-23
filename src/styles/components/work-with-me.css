@@ -45,14 +45,17 @@
     .message {
       font-size: 2rem;
     }
+  }
 
+  /* Phones: what it's about always has the last line, so no line sits empty */
+  @media (max-width: 699px) {
     .message__need {
-      white-space: normal;
+      display: block;
     }
   }
 
-  /* Phones: the sentence stays in view while a need is being picked */
-  @media (max-width: 699px) and (min-height: 640px) {
+  /* Phones: the sentence stays in view, and scrolling the needs finishes it */
+  @media (max-width: 699px) and (min-height: 520px) {
     .message {
       position: sticky;
       top: var(--header-h);
@@ -109,18 +112,26 @@
     transition: background-color 160ms ease-out, color 160ms ease-out;
   }
 
-  .workwith__email,
-  .workwith__cta:hover {
+  .workwith__email {
     background: transparent;
     color: var(--ink-on-pine);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .workwith__cta:hover {
+      background: transparent;
+      color: var(--ink-on-pine);
+    }
   }
 
   .workwith__email {
     border-color: rgba(245, 244, 240, 0.4);
   }
 
-  .workwith__email:hover {
-    border-color: var(--ink-on-pine);
+  @media (hover: hover) and (pointer: fine) {
+    .workwith__email:hover {
+      border-color: var(--ink-on-pine);
+    }
   }
 
   .workwith__note {
@@ -203,6 +214,7 @@
     background: var(--surface-pine);
   }
 
+  .need.is-read .need__pick::before,
   .need.is-picked .need__pick::before {
     background: var(--lit);
     box-shadow: 0 0 14px 4px rgba(236, 212, 149, 0.45);
@@ -241,15 +253,15 @@
   .need__see {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 1.25rem;
     margin: 0.2rem 0 0;
-    padding-left: 1.5rem;
+    padding-left: 0.875rem; /* the links bring the rest */
   }
 
   .need__see a,
   .channels a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     min-width: 44px;
     min-height: 44px;
     color: var(--ink-on-pine);
@@ -261,9 +273,20 @@
     text-underline-offset: 0.3em;
   }
 
-  .need__see a:hover,
-  .channels a:hover {
-    color: var(--lit);
+  /* The space between links is theirs, so short ones don't leave a hole */
+  .need__see a {
+    padding-inline: 0.625rem;
+  }
+
+  .channels a {
+    padding-inline: 0.75rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .need__see a:hover,
+    .channels a:hover {
+      color: var(--lit);
+    }
   }
 
   /* --- Everywhere else --- */
@@ -284,9 +307,16 @@
   .channels__list {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 1.5rem;
-    margin: 0;
+    margin: 0 -0.75rem;
     padding: 0;
     list-style: none;
+  }
+
+  @media (max-width: 480px) {
+    .workwith__cta,
+    .workwith__email {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
   }
 }

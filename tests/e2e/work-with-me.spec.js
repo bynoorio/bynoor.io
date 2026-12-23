@@ -145,3 +145,29 @@ test('standalone /speaking/ page renders cleanly with zero overflow and passes W
     expect(violations, `Accessibility violations on /speaking/ at ${vp.width}px: ${JSON.stringify(violations, null, 2)}`).toHaveLength(0);
   }
 });
+
+test('on a phone, scrolling the needs finishes the sentence until one is picked', async ({ browser }) => {
+  // A finger, not a mouse: a mouse left over a need tries that one on
+  const context = await browser.newContext({ viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  await page.goto('/connect/');
+  const phrase = page.locator('[data-phrase]');
+  const read = (n) => page.locator('.need').nth(n).evaluate((el) => {
+    const sentence = document.querySelector('.message');
+    window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 64 - sentence.offsetHeight - 40, behavior: 'instant' });
+  });
+
+  await read(1);
+  await expect(phrase).toHaveText('an AI product');
+  await read(3);
+  await expect(phrase).toHaveText('a talk or workshop');
+  // Reading is not picking: the email still says what was chosen
+  await expect(page.locator('[data-email]')).toHaveAttribute('href', /an%20idea/);
+  await expect(page.locator('.need__pick[aria-pressed="true"]')).toHaveCount(0);
+
+  await page.locator('.need__pick').nth(3).tap();
+  await read(5);
+  await page.waitForTimeout(200);
+  await expect(phrase).toHaveText('a talk or workshop');
+  await context.close();
+});

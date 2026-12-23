@@ -58,16 +58,17 @@
     transition: background-color 160ms ease-out, color 160ms ease-out;
   }
 
-  .footer__cta:hover {
-    background: transparent;
-    color: var(--ink-on-pine);
+  @media (hover: hover) and (pointer: fine) {
+    .footer__cta:hover {
+      background: transparent;
+      color: var(--ink-on-pine);
+    }
   }
 
   .footer__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 1.5rem;
-    margin: 0;
+    margin: 0 -0.75rem;
     padding: 0;
     list-style: none;
   }
@@ -75,6 +76,8 @@
   .footer__links a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    padding-inline: 0.75rem;
     min-width: 44px;
     min-height: 44px;
     color: var(--ink-on-pine);
@@ -86,8 +89,10 @@
     text-underline-offset: 0.3em;
   }
 
-  .footer__links a:hover {
-    color: var(--lit);
+  @media (hover: hover) and (pointer: fine) {
+    .footer__links a:hover {
+      color: var(--lit);
+    }
   }
 
   .footer a:focus-visible {
@@ -200,15 +205,24 @@
     text-wrap: pretty;
   }
 
-  .place a:hover::before,
   .place a:focus-visible::before {
     background: #fff3d2;
     box-shadow: 0 0 18px 7px rgba(236, 212, 149, 0.8), 0 0 60px 20px rgba(236, 212, 149, 0.3);
     transition-duration: 0.2s;
   }
 
-  .place a:hover .place__name {
-    text-decoration-color: var(--lit);
+  @media (hover: hover) and (pointer: fine) {
+    .place a:hover::before {
+      background: #fff3d2;
+      box-shadow: 0 0 18px 7px rgba(236, 212, 149, 0.8), 0 0 60px 20px rgba(236, 212, 149, 0.3);
+      transition-duration: 0.2s;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .place a:hover .place__name {
+      text-decoration-color: var(--lit);
+    }
   }
 
   @media (min-width: 860px) {

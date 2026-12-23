@@ -120,8 +120,10 @@
     color: #ecd495;
   }
 
-  .course__play:hover .course__bar {
-    background: var(--pine);
+  @media (hover: hover) and (pointer: fine) {
+    .course__play:hover .course__bar {
+      background: var(--pine);
+    }
   }
 
   .course__play:focus-visible {
@@ -208,8 +210,10 @@
     transition: text-decoration-color 180ms ease;
   }
 
-  .talk:hover .talk__title {
-    text-decoration-color: currentColor;
+  @media (hover: hover) and (pointer: fine) {
+    .talk:hover .talk__title {
+      text-decoration-color: currentColor;
+    }
   }
 
   .talk:focus-visible {

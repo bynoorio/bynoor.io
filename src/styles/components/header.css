@@ -72,13 +72,18 @@
     transition: color 0.2s ease, text-shadow 0.4s ease;
   }
 
-  .nav__link:hover,
   .nav__link[aria-current],
   .nav__link--active,
-  .nav__dropdown-trigger:hover,
   .nav__dropdown-trigger--active,
   .is-open .nav__dropdown-trigger {
     color: var(--lit);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav__link:hover,
+    .nav__dropdown-trigger:hover {
+      color: var(--lit);
+    }
   }
 
   /* The link right above the light catches some of it */
@@ -109,9 +114,11 @@
     transition: background-color 160ms ease-out, color 160ms ease-out;
   }
 
-  .nav__cta:hover {
-    background: var(--lit);
-    color: var(--surface-pine-abyss);
+  @media (hover: hover) and (pointer: fine) {
+    .nav__cta:hover {
+      background: var(--lit);
+      color: var(--surface-pine-abyss);
+    }
   }
 
   @media (min-width: 900px) {
@@ -242,9 +249,14 @@
     transition: background-color 0.16s ease;
   }
 
-  .more__link:hover,
   .more__link[aria-current] {
     background: rgba(236, 212, 149, 0.1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .more__link:hover {
+      background: rgba(236, 212, 149, 0.1);
+    }
   }
 
   .more__name {
@@ -275,11 +287,17 @@
     transition: fill 0.2s ease, filter 0.2s ease;
   }
 
-  a:hover > .mark .mark__light,
   a:focus-visible > .mark .mark__light,
   a[aria-current] > .mark .mark__light {
     fill: #fff3d2;
     filter: drop-shadow(0 0 3px #ffe8aa) drop-shadow(0 0 8px rgba(236, 212, 149, 0.9));
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:hover > .mark .mark__light {
+      fill: #fff3d2;
+      filter: drop-shadow(0 0 3px #ffe8aa) drop-shadow(0 0 8px rgba(236, 212, 149, 0.9));
+    }
   }
 
   /* --- Phones: the button --- */

@@ -117,8 +117,10 @@
     text-decoration: none;
   }
 
-  .speaking__back:hover {
-    color: var(--lit);
+  @media (hover: hover) and (pointer: fine) {
+    .speaking__back:hover {
+      color: var(--lit);
+    }
   }
 
   .speaking__title {
@@ -170,8 +172,10 @@
     transition: background-color 0.18s ease, color 0.18s ease;
   }
 
-  .speaking__cta:hover {
-    background: var(--bulb);
+  @media (hover: hover) and (pointer: fine) {
+    .speaking__cta:hover {
+      background: var(--bulb);
+    }
   }
 
   .speaking__cta--quiet {
@@ -184,8 +188,18 @@
     background: rgba(4, 15, 9, 0.55);
   }
 
-  .speaking__cta--quiet:hover {
-    background: rgba(236, 212, 149, 0.2);
+  @media (hover: hover) and (pointer: fine) {
+    .speaking__cta--quiet:hover {
+      background: rgba(236, 212, 149, 0.2);
+    }
+  }
+
+  /* Phones: buttons fill their row instead of ending at ragged widths */
+  @media (max-width: 480px) {
+    .speaking__cta {
+      flex-grow: 1;
+      justify-content: center;
+    }
   }
 
   .speaking__cta[hidden] {
@@ -243,8 +257,10 @@
     text-underline-offset: 0.2em;
   }
 
-  .speaking__reach a:hover strong {
-    text-decoration-color: currentColor;
+  @media (hover: hover) and (pointer: fine) {
+    .speaking__reach a:hover strong {
+      text-decoration-color: currentColor;
+    }
   }
 
   /* === A minute of the newest talk === */
@@ -349,8 +365,10 @@
     cursor: pointer;
   }
 
-  .habit__pick button:not([aria-disabled]):hover {
-    background: var(--surface-parchment);
+  @media (hover: hover) and (pointer: fine) {
+    .habit__pick button:not([aria-disabled]):hover {
+      background: var(--surface-parchment);
+    }
   }
 
   .habit__pick button[aria-disabled] {
@@ -508,9 +526,11 @@
     text-decoration: none;
   }
 
-  .deck__title a:hover {
-    text-decoration: underline var(--brass) 2px;
-    text-underline-offset: 0.15em;
+  @media (hover: hover) and (pointer: fine) {
+    .deck__title a:hover {
+      text-decoration: underline var(--brass) 2px;
+      text-underline-offset: 0.15em;
+    }
   }
 
   .deck:first-child .deck__title {
@@ -658,8 +678,10 @@
     text-underline-offset: 0.4em;
   }
 
-  .speaking__arabic-links a:hover {
-    color: var(--lit);
+  @media (hover: hover) and (pointer: fine) {
+    .speaking__arabic-links a:hover {
+      color: var(--lit);
+    }
   }
 
   /* === Questions === */
@@ -716,12 +738,16 @@
     color: #fff3d2;
   }
 
-  .speaking__cta--ink:hover {
-    background: #493810;
+  @media (hover: hover) and (pointer: fine) {
+    .speaking__cta--ink:hover {
+      background: #493810;
+    }
   }
 
-  .speaking__bio .speaking__cta--quiet:hover {
-    background: rgba(43, 32, 8, 0.1);
+  @media (hover: hover) and (pointer: fine) {
+    .speaking__bio .speaking__cta--quiet:hover {
+      background: rgba(43, 32, 8, 0.1);
+    }
   }
 
   @media (min-width: 600px) {

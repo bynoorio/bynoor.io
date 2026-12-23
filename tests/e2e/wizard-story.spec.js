@@ -34,3 +34,19 @@ test('reduced motion shows the finished platform without playing', async ({ page
   await page.waitForTimeout(600);
   await expect(stageOf(page)).toHaveAttribute('data-stage', '4');
 });
+
+test('on a phone the diagram stays in view and follows the stage being read', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 760 });
+  await page.goto('/');
+  for (const n of [1, 2, 3, 4, 2]) {
+    // Bring each stage to just under the diagram, as a reader would
+    await button(page, n).evaluate((el) => {
+      const diagram = document.querySelector('[data-wizard-story] [data-stage]');
+      window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 64 - diagram.offsetHeight - 40, behavior: 'instant' });
+    });
+    await expect(stageOf(page)).toHaveAttribute('data-stage', String(n));
+    await expect(button(page, n)).toHaveAttribute('aria-pressed', 'true');
+    await expect(stageOf(page)).toBeInViewport({ ratio: 0.95 });
+    await expect(button(page, n)).toBeInViewport({ ratio: 0.95 });
+  }
+});

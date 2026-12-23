@@ -21,6 +21,86 @@
     }
   }
 
+  /* Narrow: the diagram stays under the header while its stages scroll past
+     beneath it, and wizard-story.js draws whichever one is being read */
+  @media (max-width: 899px) and (min-height: 540px) {
+    .story {
+      --orbit-h: clamp(14.5rem, 44svh, 26rem);
+      display: block; /* a grid row would be too short to stick in */
+    }
+
+    .story .orbit {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 1;
+      width: auto;
+      max-width: none;
+      height: var(--orbit-h);
+      margin: 1.25rem calc(var(--gutter) * -1) 0;
+      padding: 0.5rem 0 1.25rem;
+      overflow: clip;
+      background: linear-gradient(var(--surface-pine) 94%, transparent);
+    }
+
+    .story .orbit svg {
+      height: 100%;
+    }
+
+    /* The drawing is smaller here, so its labels are larger within it */
+    .story .orbit text {
+      font-size: 19px;
+    }
+
+    .story .orbit__mode text:first-of-type:not(:last-of-type) {
+      transform: translateY(-4px);
+    }
+
+    /* The last stage is gone before the diagram's soft edge reaches it */
+    .story .story__stages {
+      padding-bottom: 1.25rem;
+    }
+
+    .story .stage {
+      scroll-margin-top: calc(var(--orbit-h) + 0.5rem);
+    }
+  }
+
+  @media (max-width: 899px) and (min-height: 540px) and (max-height: 680px) {
+    .story {
+      --orbit-h: 17rem;
+    }
+
+    .story .orbit {
+      padding: 0 0 1rem;
+    }
+
+    .story .orbit text {
+      font-size: 22px;
+    }
+  }
+
+  /* A phone on its side: the diagram waits beside the stages instead */
+  @media (min-width: 560px) and (max-width: 899px) and (max-height: 539px) {
+    .story {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: start;
+    }
+
+    .story__intro {
+      grid-column: 1 / -1;
+    }
+
+    .story .orbit {
+      position: sticky;
+      top: calc(var(--header-h) + 0.5rem);
+      height: calc(100svh - var(--header-h) - 1rem);
+    }
+
+    .story .orbit svg {
+      height: 100%;
+    }
+  }
+
   .story__title {
     margin: 0;
     font-family: var(--font-display);
@@ -65,8 +145,10 @@
     transition: background-color 300ms ease-out;
   }
 
-  .stage:hover {
-    background: rgba(9, 28, 17, 0.35);
+  @media (hover: hover) and (pointer: fine) {
+    .stage:hover {
+      background: rgba(9, 28, 17, 0.35);
+    }
   }
 
   .stage[aria-pressed='true'] {
@@ -293,6 +375,7 @@
     pointer-events: none;
   }
 
+  .orbit:not([data-stage='4']) .orbit__run,
   .orbit[data-focus] .orbit__run:not(.is-focus) {
     visibility: hidden;
   }

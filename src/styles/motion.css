@@ -86,6 +86,20 @@
       opacity: 0.2;
     }
 
+    /* Running down the screen it is too tall to see at once, so there each
+       step lights up as the visitor reaches it */
+    @supports (animation-timeline: view()) {
+      @media (max-width: 899px) {
+        html.js-loaded .upgrade .upgrade__step::before,
+        html.js-loaded .upgrade .upgrade__step::after {
+          opacity: 1;
+          animation: light-up linear both;
+          animation-timeline: view();
+          animation-range: cover 25% cover 42%;
+        }
+      }
+    }
+
     /* Booking: the light passes over a month while the calendar opens */
     [data-cal-state='loading'] .cal-modal__days span {
       animation: day-lit 1.8s ease-in-out calc(var(--d) * 0.11s) infinite;
@@ -352,12 +366,19 @@
     }
 
     .hero__btn--primary,
-    .hero__btn--primary:hover,
-    .hero__btn--secondary,
-    .hero__btn--secondary:hover {
+    .hero__btn--secondary {
       transform: none !important;
       animation: none !important;
       transition: none !important;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .hero__btn--primary:hover,
+      .hero__btn--secondary:hover {
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
     }
   }
 }

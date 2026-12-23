@@ -6,7 +6,8 @@ const NOTHING_PICKED = 'an idea';
 /**
  * "Hi Noor, I'd like to talk about ...": picking a need finishes the sentence
  * and starts the email. A mouse passing over a need tries it on; leaving goes
- * back to what was picked. Without JS the sentence and the email still work.
+ * back to what was picked. On phones, where the sentence stays in view, scrolling
+ * through the needs tries them on the same way until one is picked. Without JS the sentence and the email still work.
  */
 export function initWorkWithMe(root = document) {
   const section = root.querySelector('[data-workwith]');
@@ -18,7 +19,9 @@ export function initWorkWithMe(root = document) {
   const call = section.querySelector('.workwith__cta');
   const needs = Array.from(section.querySelectorAll('[data-need]'));
   const reduced = prefersReducedMotion();
+  const message = section.querySelector('.message');
   let picked = NOTHING_PICKED;
+  let reading = null; // the need the scroll position is at
 
   function say(words) {
     if (phrase.textContent === words) return;
@@ -35,8 +38,14 @@ export function initWorkWithMe(root = document) {
     phrase.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
   }
 
+  function read(need) {
+    needs.forEach((other) => other.classList.toggle('is-read', other === need));
+  }
+
   function pick(words) {
     picked = words;
+    reading = null;
+    read(null);
     say(words);
     email.href = messageLink(words);
     // The booking window picks the subject up from here
@@ -61,4 +70,33 @@ export function initWorkWithMe(root = document) {
       pick(picked === words ? NOTHING_PICKED : words);
     });
   });
+
+  let queued = false;
+  function followScroll() {
+    queued = false;
+    if (picked !== NOTHING_PICKED || getComputedStyle(message).position !== 'sticky') return;
+    const { bottom } = message.getBoundingClientRect();
+    const line = bottom + (window.innerHeight - bottom) * 0.3;
+    // Past the last one, the sentence goes back to what the email will say
+    const need = needs.find((el) => {
+      const rect = el.getBoundingClientRect();
+      return rect.top <= line && rect.bottom > line;
+    });
+    // Between two needs, keep the one just read
+    const between = !need && needs[0].getBoundingClientRect().top <= line && needs.at(-1).getBoundingClientRect().bottom > line;
+    if (between || (need ?? null) === reading) return;
+    reading = need ?? null;
+    read(reading);
+    say(reading?.dataset.need ?? NOTHING_PICKED);
+  }
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(followScroll);
+  };
+
+  if (typeof IntersectionObserver === 'undefined') return;
+  new IntersectionObserver(([entry]) => {
+    window[entry.isIntersecting ? 'addEventListener' : 'removeEventListener']('scroll', queue, { passive: true });
+  }).observe(section);
 }

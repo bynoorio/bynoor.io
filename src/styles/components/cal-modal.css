@@ -69,9 +69,11 @@
     transition: background-color 160ms ease-out, color 160ms ease-out;
   }
 
-  .cal-modal__close:hover {
-    background: var(--ink);
-    color: var(--paper);
+  @media (hover: hover) and (pointer: fine) {
+    .cal-modal__close:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
   }
 
   .cal-modal__close:focus-visible,
@@ -173,8 +175,10 @@
     box-shadow: 0 0 12px 4px rgba(236, 212, 149, 0.5);
   }
 
-  .cal-modal__length:hover {
-    background: rgba(245, 244, 240, 0.06);
+  @media (hover: hover) and (pointer: fine) {
+    .cal-modal__length:hover {
+      background: rgba(245, 244, 240, 0.06);
+    }
   }
 
   .cal-modal__length:has(input:checked) {

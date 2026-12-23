@@ -32,6 +32,16 @@
     background: var(--surface-stone);
   }
 
+  /* Chapters fade out under it instead of being cut */
+  .timeline::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 1rem;
+    background: linear-gradient(var(--surface-stone), transparent);
+    pointer-events: none;
+  }
+
   .timeline__chapters {
     display: grid;
     grid-template-columns: var(--spans);
@@ -64,14 +74,15 @@
 
   @media (max-width: 480px) {
     .timeline__chapter {
-      padding-inline: 1px;
+      flex-flow: column nowrap;
       justify-content: center;
-      text-align: center;
+      align-items: center;
+      padding-inline: 1px;
       font-size: 0.8125rem;
     }
 
     .timeline__chapters li:first-child .timeline__chapter {
-      justify-content: flex-start;
+      align-items: flex-start;
     }
 
     .timeline__name {

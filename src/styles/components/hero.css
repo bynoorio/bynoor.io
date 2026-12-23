@@ -435,8 +435,10 @@
     transition: text-decoration-color 160ms ease;
   }
 
-  .hero-proof__item:hover .hero-proof__value {
-    text-decoration-color: var(--hero-brass-text);
+  @media (hover: hover) and (pointer: fine) {
+    .hero-proof__item:hover .hero-proof__value {
+      text-decoration-color: var(--hero-brass-text);
+    }
   }
 
   .hero-proof__detail {

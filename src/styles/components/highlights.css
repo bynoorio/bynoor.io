@@ -10,8 +10,10 @@
     transition: text-decoration-color 160ms ease;
   }
 
-  .text-link:hover {
-    text-decoration-color: currentColor;
+  @media (hover: hover) and (pointer: fine) {
+    .text-link:hover {
+      text-decoration-color: currentColor;
+    }
   }
 
   .text-link:focus-visible {

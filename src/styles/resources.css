@@ -47,8 +47,10 @@
     height: 16px;
   }
 
-  .resources__back:hover {
-    color: var(--lit);
+  @media (hover: hover) and (pointer: fine) {
+    .resources__back:hover {
+      color: var(--lit);
+    }
   }
 
   .resources__hero-tag {
@@ -215,8 +217,10 @@
     font-weight: 700;
   }
 
-  .toc__list a:hover {
-    color: var(--brass-deep);
+  @media (hover: hover) and (pointer: fine) {
+    .toc__list a:hover {
+      color: var(--brass-deep);
+    }
   }
 
   .toc__list a[aria-current] {
@@ -861,8 +865,10 @@
     visibility: visible;
   }
 
-  .back-to-top:hover {
-    background: var(--pine);
+  @media (hover: hover) and (pointer: fine) {
+    .back-to-top:hover {
+      background: var(--pine);
+    }
   }
 
   .back-to-top:focus-visible {
