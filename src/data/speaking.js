@@ -167,7 +167,7 @@ export const publishedTalks = [
     datePublished: '2026-12',
     dateLabel: 'Dec 2026',
     audience: 'Students',
-    place: 'IEEE SIGHT, ASU, Amman',
+    place: 'IEEE SIGHT, Applied Science University (ASU), Amman',
     summary: 'Use AI like an engineer. Build skills and solutions that actually matter.',
     about: ['AI-Augmented Software Engineering', 'Learning to Code with AI', 'Software Engineering Careers'],
     covers: [
@@ -301,11 +301,25 @@ export const habits = [
   },
 ];
 
+// The strongest parts of a message Samira sent after the talk, … marking what is
+// left out. Every word is hers: [[light up]] a phrase, never change the text
+export const audienceQuote = {
+  name: 'Samira Sweidan',
+  profile: 'https://www.linkedin.com/in/samira-sweidan-003223391/',
+  role: 'Computer science student',
+  context: 'In the audience at Applied Science University (ASU), December\u00a02026',
+  talk: publishedTalks.find(({ url }) => url.endsWith('/learn-right/')),
+  paragraphs: [
+    'I was at your session at ASU today and honestly, it was so good that [[I stayed till the end]] even though it made me 15 minutes late to my 2:00 lecture—[[totally worth it.]]',
+    '… It felt like we barely scratched the surface in just an hour, so if you’re ever down to come back for a deeper dive into any topic you’re into, [[we’d love to have you]]. Speaking as one of the attendees, I know a lot of my peers there would say the same',
+  ],
+};
+
 export const speakerFaqs = [
   {
     question: 'Do you speak at university and student events in Jordan?',
     answer:
-      'Yes. Based in Amman, Jordan and a University of Jordan Computer Engineering alumnus, Mohammad Noor regularly speaks at university events, IEEE student branches, developer clubs, hackathons, and bootcamps across Jordan. He recently delivered "The AI-Augmented Software Engineer: Beyond Code Generation" at the University of Jordan in Amman, and has been teaching students programming since 2013. His newest student talk is "Are You Learning the Wrong Things?", for IEEE SIGHT at ASU in Amman.',
+      'Yes. Based in Amman, Jordan and a University of Jordan Computer Engineering alumnus, Mohammad Noor regularly speaks at university events, IEEE student branches, developer clubs, hackathons, and bootcamps across Jordan. He recently delivered "The AI-Augmented Software Engineer: Beyond Code Generation" at the University of Jordan in Amman, and has been teaching students programming since 2013. His newest student talk is "Are You Learning the Wrong Things?", for IEEE SIGHT at Applied Science University (ASU) in Amman.',
   },
   {
     question: 'What is your newest talk, "Are You Learning the Wrong Things?", about?',

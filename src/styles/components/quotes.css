@@ -1,5 +1,5 @@
 @layer components {
-  /* === What people say: their own words, in full. Night, then day === */
+  /* === What people say, in their own words. Night, then day === */
   #recommendations.recommendations {
     padding: 0;
   }
@@ -41,6 +41,10 @@
   .day {
     padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(3.5rem, 7vw, 5.5rem);
     background: var(--surface-stone);
+  }
+
+  .day:has(+ .day) {
+    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
   }
 
   .quote {
@@ -186,7 +190,7 @@
     min-height: 44px;
   }
 
-  /* Who on the left, what they said on the right, for both */
+  /* Who on the left, what they said on the right, for all */
   @media (min-width: 900px) {
     .quote,
     .night .quote__words {
