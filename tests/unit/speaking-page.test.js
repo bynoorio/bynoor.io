@@ -3,7 +3,7 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { JSDOM } from 'jsdom';
 import { initSpeaking } from '../../src/scripts/speaking.js';
-import { habits, publishedTalks, quickFacts, shortBio, speakerFaqs, studentTopics, teamTopics } from '../../src/data/speaking.js';
+import { arabicFaqs, arabicTopics, habits, publishedTalks, quickFacts, shortBio, speakerFaqs, studentTopics, teamTopics, workshops } from '../../src/data/speaking.js';
 
 const html = readFileSync(resolve(__dirname, '../../dist/speaking/index.html'), 'utf-8');
 const page = new JSDOM(html).window.document;
@@ -14,14 +14,16 @@ describe('speaking page content', () => {
     const lines = [
       shortBio,
       ...quickFacts.flatMap(({ label, value }) => [label, value]),
-      ...[...studentTopics, ...teamTopics].flatMap(({ title, summary }) => [title, summary]),
+      ...[...studentTopics, ...workshops, ...teamTopics].flatMap(({ title, summary }) => [title, summary]),
+      ...arabicTopics,
+      ...arabicFaqs.flatMap(({ question, answer }) => [question, answer]),
       ...publishedTalks.flatMap(({ title, summary, audience, place = '', covers }) => [title, summary, audience, place, ...covers]),
       ...speakerFaqs.flatMap(({ question, answer }) => [question, answer]),
       ...habits.flatMap(({ claim, why }) => [claim, why]),
     ];
     expect(lines.filter((line) => !text.includes(line))).toEqual([]);
     // It is there for people searching, so it stays a page with a lot to read
-    expect(text.split(' ').length).toBeGreaterThan(1500);
+    expect(text.split(' ').length).toBeGreaterThan(2000);
   });
 
   it('gives search engines the same talks and answers', () => {
@@ -30,7 +32,26 @@ describe('speaking page content', () => {
     expect(talks.map(({ name }) => name)).toEqual(publishedTalks.map(({ title }) => title));
     talks.forEach((talk, i) => publishedTalks[i].covers.forEach((line) => expect(talk.abstract).toContain(line)));
     const questions = schemas.find((s) => s['@type'] === 'FAQPage').mainEntity;
-    expect(questions.map(({ name, acceptedAnswer }) => [name, acceptedAnswer.text])).toEqual(speakerFaqs.map((f) => [f.question, f.answer]));
+    expect(questions.map(({ name, acceptedAnswer }) => [name, acceptedAnswer.text])).toEqual([...speakerFaqs, ...arabicFaqs].map((f) => [f.question, f.answer]));
+  });
+
+  it('is about more than AI, in the words people search with', () => {
+    const topics = [...studentTopics, ...workshops, ...teamTopics];
+    expect(topics.filter(({ title }) => /\bAI\b/.test(title)).length).toBeLessThan(topics.length / 2);
+    const top = `${page.title} ${page.querySelector('meta[name="description"]').content} ${page.querySelector('h1').textContent}`;
+    ['Speaker', 'Trainer', 'Jordan', 'Mohammad Noor Abu Khlaif', 'student events', 'workshops', 'Arabic'].forEach((word) => expect(top).toContain(word));
+    ['متحدث', 'مدرب', 'الأردن', 'محمد نور أبو خليف'].forEach((word) => expect(text).toContain(word));
+  });
+
+  it('gives the same name, in English and Arabic, on every page about Noor', () => {
+    ['index.html', 'connect/index.html', 'speaking/index.html'].forEach((file) => {
+      const other = readFileSync(resolve(__dirname, '../../dist', file), 'utf-8');
+      ['Mohammad Noor AbuKhleif', 'محمد نور أبو خليف'].forEach((name) => expect(other, file).toContain(name));
+      const doc = new JSDOM(other).window.document;
+      expect(doc.title.length, doc.title).toBeLessThanOrEqual(60);
+      const length = doc.querySelector('meta[name="description"]').content.length;
+      expect(length, file).toBeLessThanOrEqual(160);
+    });
   });
 
   it('shows the answers to the vote when there is no script', () => {

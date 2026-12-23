@@ -40,21 +40,12 @@ export const organizerChannels = [
 export const quickFacts = [
   { label: 'Based in', value: 'Amman, Jordan' },
   { label: 'Languages', value: 'English & Arabic (native)' },
-  { label: 'Formats', value: 'University talks, keynotes, corporate AI workshops, panels, podcasts' },
+  { label: 'Formats', value: 'University and student talks, workshops, training, keynotes, panels, podcasts' },
   { label: 'Regions', value: 'Jordan, GCC (UAE, KSA, Qatar), MENA, Europe, Virtual worldwide' },
 ];
 
+// Only what Noor has taught, built or led. AI is one subject among several.
 export const studentTopics = [
-  {
-    title: 'AI-Augmented Software Engineering for CS Students',
-    summary:
-      'What actually separates strong junior engineering offers in Jordan and globally when writing syntax is free: fundamentals, problem solving, clean habits, and knowing how to verify AI output.',
-  },
-  {
-    title: 'The Modern AI Stack in Plain Words: LLMs, MCP, Skills & Agents',
-    summary:
-      'A jargon-free walkthrough of how LLMs, Model Context Protocol (MCP), reusable skills, agents, and autonomous workflows fit together on a real software bug fix.',
-  },
   {
     title: 'Cracking the Tech Job Market & Technical Interviews',
     summary:
@@ -65,13 +56,91 @@ export const studentTopics = [
     summary:
       'Frontend, backend, platform engineering, and AI tooling compared honestly: how to build real projects that matter in Amman, regional startups, and multinational teams.',
   },
+  {
+    title: 'Learning to Program, From Zero to Real Projects',
+    summary:
+      'How to start with Python, C++ or Java, how to practise, and how to go from following lessons to building something of your own. Based on teaching programming in Arabic since 2013.',
+  },
+  {
+    title: 'The Basics University Often Skips',
+    summary:
+      'Git, GitHub and pull requests, APIs, and SQL inside a real app: the everyday tools of a software team, explained for students who have never used them at work.',
+  },
+  {
+    title: 'Communication, Teamwork & Student Leadership',
+    summary:
+      'The skills people call soft and interviewers test first: explaining your thinking, working in a team, taking feedback, and what two years in the University of Jordan Student Union taught me about organizing people and events.',
+  },
+  {
+    title: 'Side Projects That Actually Launch',
+    summary:
+      'From a rough idea to a live website: choosing something small, finishing it, and showing it to people. With examples from my own projects, such as Aura and Nebula.',
+  },
+  {
+    title: 'Teaching Online & Sharing What You Know',
+    summary:
+      'What I learned from growing Code with Noor, an Arabic programming channel with 18.7K subscribers: planning lessons, explaining hard ideas simply, and keeping going.',
+  },
+  {
+    title: 'AI-Augmented Software Engineering for CS Students',
+    summary:
+      'What actually separates strong junior engineering offers in Jordan and globally when writing syntax is free: fundamentals, problem solving, clean habits, and knowing how to verify AI output. Includes the modern AI stack in plain words: LLMs, Model Context Protocol (MCP), reusable skills, agents, and autonomous workflows on a real software bug fix.',
+  },
+];
+
+export const workshops = [
+  {
+    title: 'Programming for Beginners',
+    summary: 'Python, C++ or Java, from the first line of code to a small working project. In Arabic or English.',
+    audience: 'Students, schools, and career changers',
+  },
+  {
+    title: 'Git, GitHub & Working in a Team',
+    summary: 'Branches, pull requests, code reviews, and fixing what goes wrong, practised together on a shared project.',
+    audience: 'Student clubs, bootcamps, and graduation project teams',
+  },
+  {
+    title: 'Interview Practice: Coding, CV & Mock Interviews',
+    summary: 'Solve problems out loud, review real CVs, and try a mock interview with someone who has interviewed engineers at Amazon.',
+    audience: 'Graduates and job seekers',
+  },
+  {
+    title: 'Backend Development with Java, Kotlin & Spring Boot',
+    summary: 'Build and test a real service, design its API, and learn the modern Java features worth using.',
+    audience: 'Junior developers and engineering teams',
+  },
+  {
+    title: 'Practical AI for Everyday Work',
+    summary: 'Use AI tools to learn, plan, write, and code, and check what they give you. Needs no programming for the basic version.',
+    audience: 'Teams, students, and non-technical staff',
+  },
+  {
+    title: 'AI-Assisted Development on Your Own Codebase',
+    summary: 'GitHub Copilot, Claude, Codex, and Cursor on your team’s real repositories, with the reviews and tests that keep quality up.',
+    audience: 'Software teams and companies',
+  },
 ];
 
 export const teamTopics = [
   {
-    title: 'Building Production AI Developer Platforms & MCP Servers',
+    title: 'Platform Engineering & High-Scale Self-Service SDKs',
     summary:
-      'Architectural lessons from The Wizard: moving from a chat box to a unified team plugin with server-routed skills, built-in MCP tools, fail-open hooks, and deterministic build validation.',
+      'Turning centralized engineering bottlenecks into self-service platforms supporting millions of daily requests, surviving org changes with zero incidents, and measuring what matters.',
+  },
+  {
+    title: 'Engineering Leadership, Mentoring & Hiring',
+    summary:
+      'Growing engineers until they own their work, useful code reviews, fair technical interviews, and keeping a team steady through reorganizations.',
+  },
+  {
+    title: 'API Design: REST, GraphQL, gRPC & OpenAPI',
+    summary:
+      'How to choose between them, design for the people who call your API, and change it later without breaking anyone.',
+  },
+  {
+    title: 'Modern Java & Kotlin in Production',
+    summary:
+      'What changed since Java 8, where Kotlin helps, and how to move large Spring Boot services to new versions safely.',
   },
   {
     title: 'Enterprise AI Adoption & Hands-On Codebase Workshops',
@@ -79,9 +148,9 @@ export const teamTopics = [
       'Practical workshops run on your team\'s real repositories using GitHub Copilot, Claude, Codex, and Cursor. Grounded in training hundreds of engineers as Expedia Group\'s first AI Champion.',
   },
   {
-    title: 'Platform Engineering & High-Scale Self-Service SDKs',
+    title: 'Building Production AI Developer Platforms & MCP Servers',
     summary:
-      'Turning centralized engineering bottlenecks into self-service platforms supporting millions of daily requests, surviving org changes with zero incidents, and measuring what matters.',
+      'Architectural lessons from The Wizard: moving from a chat box to a unified team plugin with server-routed skills, built-in MCP tools, fail-open hooks, and deterministic build validation.',
   },
   {
     title: 'Applied Full-Stack & Edge AI Pipelines',
@@ -234,7 +303,7 @@ export const habits = [
 
 export const speakerFaqs = [
   {
-    question: 'Do you speak at university and student events in Jordan on AI and software engineering?',
+    question: 'Do you speak at university and student events in Jordan?',
     answer:
       'Yes. Based in Amman, Jordan and a University of Jordan Computer Engineering alumnus, Mohammad Noor regularly speaks at university events, IEEE student branches, developer clubs, hackathons, and bootcamps across Jordan. He recently delivered "The AI-Augmented Software Engineer: Beyond Code Generation" at the University of Jordan in Amman, and has been teaching students programming since 2013. His newest student talk is "Are You Learning the Wrong Things?", for IEEE SIGHT at ASU in Amman.',
   },
@@ -244,14 +313,29 @@ export const speakerFaqs = [
       'It is a talk for students on how to use AI like an engineer. It covers what a junior engineer needs in 2026, three basics university often skips (Git and pull requests, APIs, and one language with SQL), and the AI stack in plain words: LLMs, Model Context Protocol (MCP), skills, agents, and autonomous agents. The room votes on ten habits, wrong thing or right thing, and sees how to plan, build, and check a project with AI. The slides are at https://present.bynoor.io/learn-right/.',
   },
   {
-    question: 'What AI and software engineering topics can you present or run workshops on?',
+    question: 'What topics can you present or run workshops on?',
     answer:
-      'Popular topics include AI-augmented software engineering for students and professionals, Model Context Protocol (MCP) servers and autonomous AI agents, lessons from building The Wizard AI migration platform, hands-on corporate AI workshops (GitHub Copilot, Claude, Codex, Cursor), platform engineering and high-scale SDKs, modern Java and Kotlin, and cracking the tech job market and technical interviews.',
+      'Programming for beginners (Python, C++, Java), problem solving, Git and teamwork, the tech job market, CVs and technical interviews, choosing a career path, communication and student leadership, side projects, and teaching online. For engineering teams: platform engineering and high-scale SDKs, API design, modern Java and Kotlin, engineering leadership and hiring, and AI, from AI-augmented software engineering to Model Context Protocol (MCP) servers, autonomous agents, and hands-on workshops with GitHub Copilot, Claude, Codex, and Cursor. If your event needs something close to these, ask.',
   },
   {
     question: 'Do you present in Arabic, English, or both?',
     answer:
-      'Both. Mohammad Noor is a native Arabic speaker with professional working fluency in English. He teaches 18.7K+ learners in Arabic on YouTube (Code with Noor) and tailors university talks, keynotes, and team AI workshops to Arabic, English, or bilingual audiences.',
+      'Both. Mohammad Noor is a native Arabic speaker with professional working fluency in English. He teaches 18.7K+ learners in Arabic on YouTube (Code with Noor) and tailors university talks, keynotes, and team workshops to Arabic, English, or bilingual audiences.',
+  },
+  {
+    question: 'I am looking for a programming trainer or workshop instructor in Amman. Can you help?',
+    answer:
+      'Yes. Mohammad Noor has taught programming since 2013, online and in person, in Arabic and English. He is available for hands-on workshops at student clubs, universities, schools, bootcamps, and companies in Amman and across Jordan, on programming basics, Git, backend development, interview practice, and practical AI. Tell him who will attend and what they should be able to do afterwards, and the workshop is planned around that.',
+  },
+  {
+    question: 'How do I invite Mohammad Noor to an event in Jordan, and what should I send?',
+    answer:
+      'Send the date, the place, who will attend, the language you prefer, and the topic if you have one, to hi@bynoor.io, or book a free 30-minute call at https://cal.com/mohammad-noor. If you are not sure about the topic, the call is a good place to choose it.',
+  },
+  {
+    question: 'How is his name written?',
+    answer:
+      'Mohammad Noor Abu Khlaif, also spelled Mohammad Noor AbuKhleif or Abu Khleif, and محمد نور أبو خليف in Arabic. He is also known as Noor, as bynoor.io, and as Code with Noor on YouTube.',
   },
   {
     question: 'Where are you available to speak in person or online?',
@@ -266,4 +350,28 @@ export const speakerFaqs = [
 ];
 
 export const shortBio =
-  "Mohammad Noor Abu Khlaif is an SDE III and Expedia Group's first AI Champion, formerly at Amazon. Based in Amman, he builds AI-powered engineering platforms, teaches 18.7K+ learners on Code with Noor, and speaks on practical AI and software careers.";
+  "Mohammad Noor Abu Khlaif is an SDE III and Expedia Group's first AI Champion, formerly at Amazon. Based in Amman, he builds AI-powered engineering platforms, teaches 18.7K+ learners on Code with Noor, and speaks on programming, software careers, engineering, and practical AI.";
+
+export const arabicTopics = [
+  'تعلّم البرمجة من الصفر: بايثون وسي++ وجافا',
+  'سوق العمل التقني والسيرة الذاتية والمقابلات',
+  'اختيار المسار المهني قبل التخرج',
+  'حل المشكلات وهياكل البيانات والخوارزميات',
+  'Git وGitHub والعمل ضمن فريق',
+  'التواصل والقيادة الطلابية',
+  'تحويل الفكرة إلى مشروع حقيقي',
+  'الذكاء الاصطناعي في الدراسة والعمل',
+];
+
+export const arabicFaqs = [
+  {
+    question: 'هل يقدّم محمد نور محاضرات وورشات للطلاب في الأردن؟',
+    answer:
+      'نعم. يقدّم محاضرات وورشات عملية للجامعات والأندية الطلابية وفروع IEEE والمدارس في عمّان وجميع محافظات الأردن، بالعربية أو الإنجليزية، حضوريًا أو عن بُعد.',
+  },
+  {
+    question: 'أبحث عن مدرب برمجة أو متحدث لفعالية في عمّان، كيف أتواصل معه؟',
+    answer:
+      'أرسل موعد الفعالية ومكانها وعدد الحضور والموضوع المقترح إلى hi@bynoor.io، أو احجز مكالمة مجانية مدتها 30 دقيقة عبر https://cal.com/mohammad-noor.',
+  },
+];

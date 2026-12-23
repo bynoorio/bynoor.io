@@ -38,7 +38,7 @@ test('picking a need finishes the sentence and starts the email; picking it agai
   await page.goto('/');
   const phrase = page.locator('[data-phrase]');
   const email = page.locator('[data-email]');
-  const talk = page.getByRole('button', { name: 'A talk or AI workshop' });
+  const talk = page.getByRole('button', { name: 'A talk or workshop' });
 
   await talk.focus();
   await page.keyboard.press('Enter');

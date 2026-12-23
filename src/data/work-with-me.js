@@ -34,10 +34,10 @@ export const needs = [
   },
   {
     phrase: 'a talk or workshop',
-    title: 'A talk or AI workshop',
+    title: 'A talk or workshop',
     text: 'At your event, or hands-on with your team’s own code. In English or Arabic.',
     see: [
-      { label: 'Speaker profile', href: '/speaking/' },
+      { label: 'Talks and workshops in Jordan', href: '/speaking/' },
       { label: 'Slides', href: 'https://present.bynoor.io' },
     ],
   },
