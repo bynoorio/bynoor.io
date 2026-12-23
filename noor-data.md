@@ -5,7 +5,6 @@
 - **Title:** Software Development Engineer III
 - **Company:** Expedia Group (ex-Amazon)
 - **Location:** Amman, Jordan
-- **Phone:** 00962786201850
 - **Email:** hi@bynoor.io
 - **Website:** https://bynoor.io
 - **Tagline:** Building & Leading AI-Powered Developer Platforms | AI Agent Engineer | SDE III at Expedia Group (ex-Amazon) | Tech & AI Advocate
