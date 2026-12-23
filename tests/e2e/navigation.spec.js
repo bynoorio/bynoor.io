@@ -45,6 +45,9 @@ for (const width of [900, 1024, 1440]) {
     await page.locator('.nav__dropdown-trigger').click();
     await page.waitForTimeout(400);
 
+    // Safari cuts off the open panel if the header clips anything, even sideways
+    await expect(page.locator('.header')).toHaveCSS('overflow', 'visible');
+
     const panel = await page.locator('.nav__dropdown-menu').boundingBox();
     expect(panel.x).toBeGreaterThanOrEqual(0);
     expect(panel.x + panel.width).toBeLessThanOrEqual(width);
