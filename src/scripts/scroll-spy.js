@@ -1,7 +1,7 @@
 /**
  * Lights up the link of the section being read, in the header and in the
  * phone menu. A section is being read once it is a third of the way up the
- * screen, however tall it is; nav-light.js uses the same line.
+ * screen, however tall it is. nav-light.js puts its light under that link.
  */
 export function initScrollSpy() {
   const sections = Array.from(document.querySelectorAll('main > section[id]'));

@@ -56,7 +56,7 @@ for (const width of [900, 1024, 1440]) {
   });
 }
 
-test('the light reaches each link when its section arrives, however tall the section', async ({ page }) => {
+test('the light rests under each link when its section arrives, however tall the section', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   for (const id of ['highlights', 'projects', 'journey', 'teach', 'work-with-me']) {
@@ -64,14 +64,14 @@ test('the light reaches each link when its section arrives, however tall the sec
     const link = page.locator(`.nav__link[href="#${id}"]`);
     await expect(link).toHaveClass(/nav__link--active/);
     const box = await link.boundingBox();
-    const lamp = await page.locator('.nav__lamp').boundingBox();
-    const next = await page.evaluate((id) => {
-      const links = [...document.querySelectorAll('.nav__link')];
-      const at = links.findIndex((a) => a.getAttribute('href') === `#${id}`);
-      return links[at + 1]?.getBoundingClientRect().left ?? innerWidth;
-    }, id);
-    expect(lamp.x + 4, id).toBeGreaterThanOrEqual(box.x);
-    expect(lamp.x + 4, id).toBeLessThan(next);
+    // Glides there, and ends up exactly as wide as the link
+    await expect
+      .poll(async () => {
+        const lamp = await page.locator('.nav__lamp').boundingBox();
+        return Math.max(Math.abs(lamp.x - box.x), Math.abs(lamp.width - box.width));
+      }, id)
+      .toBeLessThan(2);
+    await expect(page.locator('.nav__lamp')).toHaveCSS('opacity', '1');
   }
 });
 
@@ -99,8 +99,12 @@ test('the light crosses the page on phones and on inner pages', async ({ page })
       document.documentElement.style.scrollBehavior = 'auto';
       scrollTo(0, document.documentElement.scrollHeight);
     });
-    if (path !== '/') await expect.poll(async () => (await page.locator('.nav__lamp').boundingBox()).x).toBeGreaterThan(width - 12);
-    else await expect.poll(async () => (await page.locator('.nav__lamp').boundingBox()).x).toBeGreaterThan(width * 0.7);
+    await expect
+      .poll(async () => {
+        const lamp = await page.locator('.nav__lamp').boundingBox();
+        return lamp.x + lamp.width;
+      })
+      .toBeGreaterThan(width - 4);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });

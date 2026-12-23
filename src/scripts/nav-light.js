@@ -1,17 +1,14 @@
 /**
- * The light on the navbar travels with the reader: it starts under the logo
- * and reaches each link as its section arrives. Where the links aren't shown,
- * or point to another page, it crosses the whole width instead.
+ * The light on the navbar. It rests under the link of the section being read,
+ * as marked by scroll-spy.js, and glides to the next one. Where the links
+ * aren't shown, or point to another page, it follows the reading instead,
+ * from one side of the screen to the other.
  */
 
-/** Where the light is, between the stops { y, x } on either side of `y` */
-export function lightAt(stops, y) {
-  const next = stops.findIndex((stop) => stop.y > y);
-  if (next === 0) return stops[0].x;
-  if (next === -1) return stops.at(-1).x;
-  const from = stops[next - 1];
-  const to = stops[next];
-  return from.x + ((to.x - from.x) * (y - from.y)) / (to.y - from.y);
+/** How far across `width` the light is, after scrolling `y` out of `end` */
+export function progressAt(y, end, width) {
+  if (end <= 0) return 0;
+  return Math.min(1, Math.max(0, y / end)) * width;
 }
 
 export function initNavLight(root = document) {
@@ -20,53 +17,49 @@ export function initNavLight(root = document) {
 
   const logo = root.querySelector('.nav__logo');
   const links = Array.from(root.querySelectorAll('.nav__link'));
-  let stops = [];
+  let onLinks = false;
+  let end = 0;
   let ticking = false;
 
-  function measure() {
-    const width = window.innerWidth;
-    const end = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const middle = (el) => {
-      const box = el.getBoundingClientRect();
-      return box.left + box.width / 2;
-    };
-    const sections = links
-      .filter((link) => link.offsetParent && link.getAttribute('href').startsWith('#'))
-      .map((link) => ({ link, section: root.querySelector(link.getAttribute('href')) }))
-      .filter(({ section }) => section);
-
-    stops = sections.length
-      ? [
-          { y: 0, x: middle(logo) },
-          ...sections.map(({ link, section }) => ({
-            // A section has arrived when it is a third of the way up the screen
-            y: Math.min(end, section.getBoundingClientRect().top + window.scrollY - window.innerHeight / 3),
-            x: middle(link),
-          })),
-        ]
-      : [
-          { y: 0, x: 0 },
-          { y: end, x: width },
-        ];
-    update();
+  function rest() {
+    if (!onLinks) return;
+    const current = [logo, ...links].find((link) => link?.classList.contains('nav__link--active'));
+    // Some sections have no link: the light goes out until the next one that does
+    track.classList.toggle('is-lit', Boolean(current));
+    if (!current) return;
+    const box = current.getBoundingClientRect();
+    track.style.setProperty('--x', `${box.left.toFixed(1)}px`);
+    track.style.setProperty('--w', (box.width / 100).toFixed(3));
   }
 
-  function update() {
+  function follow() {
     ticking = false;
-    track.style.setProperty('--x', `${lightAt(stops, window.scrollY).toFixed(1)}px`);
+    if (onLinks) return;
+    track.style.setProperty('--x', `${progressAt(window.scrollY, end, window.innerWidth).toFixed(1)}px`);
+  }
+
+  function measure() {
+    end = document.documentElement.scrollHeight - window.innerHeight;
+    onLinks = links.some((link) => link.offsetParent && link.getAttribute('href').startsWith('#'));
+    track.classList.toggle('nav__track--links', onLinks);
+    rest();
+    follow();
   }
 
   window.addEventListener(
     'scroll',
     () => {
-      if (ticking) return;
+      if (ticking || onLinks) return;
       ticking = true;
-      requestAnimationFrame(update);
+      requestAnimationFrame(follow);
     },
     { passive: true }
   );
 
-  // Late images, fonts and opened parts all move the sections
+  const marks = new MutationObserver(rest);
+  [logo, ...links].forEach((link) => link && marks.observe(link, { attributeFilter: ['class'] }));
+
+  // Late images, fonts and opened parts all change the length of the page
   new ResizeObserver(measure).observe(document.body);
   window.addEventListener('resize', measure);
   document.fonts?.ready.then(measure);

@@ -63,6 +63,14 @@ for (const [width, height] of [
   });
 }
 
+test('the last line of the footer goes back to the top', async ({ page }) => {
+  for (const path of ['/', '/technical-interview-preparation-kit/']) {
+    await page.goto(path);
+    await page.locator('.footer__top').click();
+    await expect.poll(() => page.evaluate(() => window.scrollY), path).toBe(0);
+  }
+});
+
 test('the kit page footer can still book a call', async ({ page }) => {
   await page.goto('/technical-interview-preparation-kit/');
   await page.locator('footer a.footer__cta').click();

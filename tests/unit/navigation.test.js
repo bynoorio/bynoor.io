@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { initNavigation } from '../../src/scripts/navigation.js';
-import { lightAt } from '../../src/scripts/nav-light.js';
+import { progressAt } from '../../src/scripts/nav-light.js';
 
 const $ = (selector) => document.querySelector(selector);
 const press = (key, options = {}) =>
@@ -85,21 +85,15 @@ describe('phone menu', () => {
 });
 
 describe('the light on the navbar', () => {
-  const stops = [
-    { y: 0, x: 100 },
-    { y: 1000, x: 200 },
-    { y: 3000, x: 300 },
-  ];
-
-  it('is on a link when its section arrives, and between links on the way', () => {
-    expect(lightAt(stops, 0)).toBe(100);
-    expect(lightAt(stops, 500)).toBe(150);
-    expect(lightAt(stops, 1000)).toBe(200);
-    expect(lightAt(stops, 2000)).toBe(250);
+  it('crosses the screen as the page is read', () => {
+    expect(progressAt(0, 2000, 400)).toBe(0);
+    expect(progressAt(500, 2000, 400)).toBe(100);
+    expect(progressAt(2000, 2000, 400)).toBe(400);
   });
 
-  it('stays at the ends', () => {
-    expect(lightAt(stops, -50)).toBe(100);
-    expect(lightAt(stops, 9000)).toBe(300);
+  it('stays on the screen, even past the ends or on a page that does not scroll', () => {
+    expect(progressAt(-50, 2000, 400)).toBe(0);
+    expect(progressAt(9000, 2000, 400)).toBe(400);
+    expect(progressAt(0, 0, 400)).toBe(0);
   });
 });

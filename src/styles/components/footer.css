@@ -410,10 +410,69 @@
     outline-offset: 4px;
   }
 
-  .footer__copy {
-    margin: calc(1.25rem + 0.05 * min(100vw, var(--measure))) 0 0;
+  /* --- The last line --- */
+  .footer__end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 2rem;
+    margin-top: calc(1.25rem + 0.05 * min(100vw, var(--measure)));
+    padding-top: 1rem;
+    border-top: 1px solid rgba(236, 212, 149, 0.22);
     font-size: var(--step-small);
     line-height: 1.5;
     color: var(--ink-on-pine-soft);
+  }
+
+  .footer__end p {
+    margin: 0;
+  }
+
+  .footer__light {
+    color: var(--lit);
+    transition: color 0.7s ease;
+  }
+
+  /* The word goes out with the lamp */
+  .is-dark .footer__light {
+    color: inherit;
+  }
+
+  .footer__top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    margin-left: auto;
+    font-weight: 600;
+    color: var(--ink-on-pine);
+    text-decoration: none;
+    transition: color 160ms ease-out;
+  }
+
+  .footer__top svg {
+    color: var(--lit);
+    transition: transform 0.25s var(--ease);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .footer__top:hover {
+      color: var(--lit);
+    }
+
+    .footer__top:hover svg {
+      transform: translateY(-3px);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .footer__end {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .footer__top {
+      margin-left: 0;
+    }
   }
 }
