@@ -1,201 +1,152 @@
 /**
- * Generate OG image for bynoor.io
- * Design: "NOOR" as massive architectural backdrop, photo overlaid on top,
- * clean centered info below. One gradient moment, restrained everywhere else.
- * Uses resvg with static TTF fonts.
+ * Draws the picture that shows up when a link to the site is shared.
+ *
+ * One card per page, each a still of that page's own light: the lamp in the
+ * name, the stage beam, the finished message, the lit tree. They are built from
+ * the site's real fonts, styles and hero shader, so they cannot drift from it.
+ *
+ * Run `npm run generate-og` after changing one of those openings.
  */
-import { Resvg } from '@resvg/resvg-js';
+import { chromium } from '@playwright/test';
 import sharp from 'sharp';
-import { resolve, dirname } from 'path';
-import { fileURLToPath } from 'url';
-import { readFileSync } from 'fs';
+import { mkdir, readFile } from 'node:fs/promises';
+import { extname, join, resolve } from 'node:path';
+import { tree } from '../src/data/kit-page.js';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const OUTPUT_PATH = resolve(__dirname, '../public/og-image.png');
-const PROFILE_PIC_PATH = resolve(__dirname, '../public/profile-pic.png');
-
-const FONTS_DIR = resolve(__dirname, 'fonts');
-const fontFiles = [
-  resolve(FONTS_DIR, 'SpaceGrotesk-Bold.ttf'),
-  resolve(FONTS_DIR, 'SpaceGrotesk-Medium.ttf'),
-  resolve(FONTS_DIR, 'SpaceGrotesk-Light.ttf'),
-  resolve(FONTS_DIR, 'Inter-Medium.ttf'),
-];
-
+const ROOT = resolve(import.meta.dirname, '..');
+const OUT = join(ROOT, 'public/og');
 const WIDTH = 1200;
 const HEIGHT = 630;
-const CX = WIDTH / 2;
-const CY = HEIGHT / 2;
+const HOST = 'http://cards.test';
 
-// Palette — surgical use
-const BG = '#06060c';
-const VIOLET = '#a855f7';
-const CYAN = '#22d3ee';
-const MAGENTA = '#ec4899';
-const WHITE = '#ffffff';
-const GHOST = '#3d3d5c'; // more visible for the backdrop text
+const foot = (left = 'Mohammad Noor Abu Khlaif') =>
+  `<footer class="foot"><span>${left}</span><b>bynoor.io</b></footer>`;
 
-// Photo — large, overlapping the NOOR backdrop
-const PHOTO_SIZE = 220;
-const PHOTO_X = CX - PHOTO_SIZE / 2;
-const PHOTO_Y = 60;
+const portrait = (className) => `<img class="${className}" src="/public/profile-pic.png" alt="">`;
 
-const svg = `
-<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
-  <defs>
-    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${VIOLET}"/>
-      <stop offset="50%" stop-color="${CYAN}"/>
-      <stop offset="100%" stop-color="${MAGENTA}"/>
-    </linearGradient>
-    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${VIOLET}" stop-opacity="0.9"/>
-      <stop offset="50%" stop-color="${CYAN}" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="${MAGENTA}" stop-opacity="0.9"/>
-    </linearGradient>
-    <radialGradient id="photoGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="${VIOLET}" stop-opacity="0.5"/>
-      <stop offset="60%" stop-color="${CYAN}" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="tagGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="${CYAN}"/>
-      <stop offset="100%" stop-color="${VIOLET}"/>
-    </linearGradient>
+const cards = {
+  home: {
+    styles: ['components/hero.css'],
+    script: `import { initHeroStage } from '/src/scripts/hero-stage.js'; initHeroStage();`,
+    ready: '.hero--painted',
+    css: `
+      #hero.hero { --word: 452px; position: absolute; inset: 0; margin: 0; padding: 0; min-height: 0; display: block; }
+      .hero__mark { position: absolute; left: 72px; top: 26px; }
+      #hero .hero__stop { color: transparent; }
+      #hero .hero__lamp { display: block; box-shadow: 0 0 50px 8px rgba(255, 220, 140, 0.5); }
+      .tagline { position: absolute; left: 64px; bottom: 116px; margin: 0; font: 400 54px/1 var(--font-display); letter-spacing: -0.024em; white-space: nowrap; }`,
+    body: `
+      <section id="hero" class="hero">
+        <canvas class="hero__canvas" data-hero-canvas></canvas>
+        <span class="hero__socket" data-hero-socket></span>
+        <span class="hero__lamp" data-hero-lamp></span>
+        <div class="hero__mark">
+          <h1 class="hero__title"><span class="hero__word">No<span class="hero__o">o</span>r<span class="hero__stop" data-hero-stop>.</span></span></h1>
+          <div class="hero__portrait" data-hero-portrait>${portrait('hero__photo')}</div>
+        </div>
+        <p class="tagline">I build the systems other engineers build on.</p>
+        ${foot('Mohammad Noor Abu Khlaif, Software Engineer')}
+      </section>`,
+  },
 
-    <!-- Infinity-style flowing border gradient — multiple color stops that loop -->
-    <linearGradient id="borderTop" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="${VIOLET}"/>
-      <stop offset="25%" stop-color="${CYAN}"/>
-      <stop offset="50%" stop-color="${MAGENTA}"/>
-      <stop offset="75%" stop-color="${CYAN}"/>
-      <stop offset="100%" stop-color="${VIOLET}"/>
-    </linearGradient>
-    <linearGradient id="borderRight" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="${VIOLET}"/>
-      <stop offset="25%" stop-color="${MAGENTA}"/>
-      <stop offset="50%" stop-color="${CYAN}"/>
-      <stop offset="75%" stop-color="${VIOLET}"/>
-      <stop offset="100%" stop-color="${MAGENTA}"/>
-    </linearGradient>
-    <linearGradient id="borderBottom" x1="100%" y1="0%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="${MAGENTA}"/>
-      <stop offset="25%" stop-color="${CYAN}"/>
-      <stop offset="50%" stop-color="${VIOLET}"/>
-      <stop offset="75%" stop-color="${CYAN}"/>
-      <stop offset="100%" stop-color="${MAGENTA}"/>
-    </linearGradient>
-    <linearGradient id="borderLeft" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="${CYAN}"/>
-      <stop offset="25%" stop-color="${VIOLET}"/>
-      <stop offset="50%" stop-color="${MAGENTA}"/>
-      <stop offset="75%" stop-color="${CYAN}"/>
-      <stop offset="100%" stop-color="${VIOLET}"/>
-    </linearGradient>
-  </defs>
+  speaking: {
+    styles: ['speaking.css'],
+    css: `
+      .hall { --aim: 77%; --head: 84px; position: absolute; inset: 0; }
+      .hall__beam::before { --half: 205px; }
+      .speaking__title { position: absolute; left: 64px; top: 48px; max-width: none; font-size: 104px; }
+      .where { position: absolute; left: 64px; top: 374px; margin: 0; font-size: 34px; color: var(--lit); }
+      .speaker { position: absolute; left: calc(77% - 130px); top: 206px; width: 260px; border-radius: 50%; box-shadow: 0 0 70px rgba(255, 243, 210, 0.35); }
+      .hall .foot { inset: 444px auto auto 64px; width: 680px; }`,
+    body: `
+      <main class="speaking"><header class="hall">
+        <div class="hall__beam"></div>
+        <h1 class="speaking__title">Tech Speaker<br>&amp; Workshop<br>Trainer in Jordan</h1>
+        <p class="where">For student events, conferences and teams</p>
+        ${portrait('speaker')}
+        <div class="hall__crowd"><span></span><span></span></div>
+        ${foot()}
+      </header></main>`,
+  },
 
-  <!-- Background -->
-  <rect width="${WIDTH}" height="${HEIGHT}" fill="${BG}"/>
+  connect: {
+    styles: ['components/work-with-me.css'],
+    css: `
+      #work-with-me.workwith { isolation: isolate; overflow: clip; position: absolute; inset: 0; margin: 0; padding: 0; }
+      .message { position: absolute; left: 64px; top: 42px; margin: 0; max-width: none; font-size: 144px; line-height: 0.98; }
+      /* A gradient, because a shadow this wide shows its seams */
+      .message__lamp { position: relative; box-shadow: none; }
+      .message__lamp::before { content: ''; position: absolute; z-index: -1; inset: -520px; background: radial-gradient(closest-side, rgba(255, 236, 184, 0.8) 2%, rgba(236, 212, 149, 0.36) 6%, rgba(236, 212, 149, 0.22) 12%, rgba(236, 212, 149, 0.15) 24%, rgba(236, 212, 149, 0.08) 50%, transparent); }
+      .foot span { display: flex; align-items: center; gap: 20px; }
+      .face { width: 76px; border-radius: 50%; }`,
+    body: `
+      <section id="work-with-me" class="workwith">
+        <p class="message">Hi Noor,<br>I’d like to talk<br>about <span class="message__need"><span class="message__phrase">an idea</span><span class="message__lamp"></span></span></p>
+        ${foot(`${portrait('face')}Mohammad Noor Abu Khlaif`)}
+      </section>`,
+  },
 
-  <!-- "NOOR" as architectural backdrop — enormous, more visible -->
-  <text x="${CX}" y="380" text-anchor="middle"
-        font-family="Space Grotesk" font-size="420" font-weight="700"
-        fill="${GHOST}" opacity="0.6">NOOR</text>
+  'interview-kit': {
+    styles: ['resources.css'],
+    css: `
+      .kit-hero { --lit: #ecd495; --bulb: #fff3d2; position: absolute; inset: 0; }
+      .resources__title { position: absolute; left: 64px; top: 58px; margin: 0; font-size: 106px; }
+      .kit-hero .kit-hero__tree { position: absolute; right: 64px; top: 150px; width: 430px; margin: 0; }
+      .topics { position: absolute; left: 64px; bottom: 116px; margin: 0; font-size: 34px; line-height: 1.35; color: var(--lit); }`,
+    body: `
+      <div class="kit-hero">
+        <h1 class="resources__title">Technical<br>Interview<br>Preparation Kit</h1>
+        <p class="topics">Data structures, algorithms and system design</p>
+        ${tree([4, 2, 5, 1, 6, 3, 7], { className: 'kit-tree kit-hero__tree' })}
+        ${foot()}
+      </div>`,
+  },
+};
 
-  <!-- Infinity-feel border — four sides with flowing gradients -->
-  <!-- Top -->
-  <rect x="20" y="20" width="${WIDTH - 40}" height="2.5" rx="1.25" fill="url(#borderTop)" opacity="0.7"/>
-  <!-- Right -->
-  <rect x="${WIDTH - 22}" y="20" width="2.5" height="${HEIGHT - 40}" rx="1.25" fill="url(#borderRight)" opacity="0.7"/>
-  <!-- Bottom -->
-  <rect x="20" y="${HEIGHT - 22}" width="${WIDTH - 40}" height="2.5" rx="1.25" fill="url(#borderBottom)" opacity="0.7"/>
-  <!-- Left -->
-  <rect x="20" y="20" width="2.5" height="${HEIGHT - 40}" rx="1.25" fill="url(#borderLeft)" opacity="0.7"/>
-  <!-- Corner glows -->
-  <circle cx="21" cy="21" r="4" fill="${VIOLET}" opacity="0.6"/>
-  <circle cx="${WIDTH - 21}" cy="21" r="4" fill="${CYAN}" opacity="0.6"/>
-  <circle cx="${WIDTH - 21}" cy="${HEIGHT - 21}" r="4" fill="${MAGENTA}" opacity="0.6"/>
-  <circle cx="21" cy="${HEIGHT - 21}" r="4" fill="${CYAN}" opacity="0.6"/>
+const page = ({ styles, css, body, script = '' }) => `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<style>@layer reset, tokens, chapters, components, motion;</style>
+${['reset.css', 'tokens.css', 'fonts.css', ...styles].map((file) => `<link rel="stylesheet" href="/src/styles/${file}">`).join('')}
+<style>
+  body { margin: 0; width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; font-family: var(--font-body); color: var(--ink-on-pine); background: var(--surface-pine-abyss); }
+  .foot { position: absolute; inset: auto 64px 48px; display: flex; justify-content: space-between; align-items: center; font-size: 32px; line-height: 1; font-weight: 500; }
+  .foot b { font: 600 38px/1 var(--font-display); letter-spacing: -0.02em; color: #ffeebf; }
+  ${css}
+</style></head>
+<body>${body}<script type="module">${script}</script></body></html>`;
 
-  <!-- Photo glow -->
-  <circle cx="${CX}" cy="${PHOTO_Y + PHOTO_SIZE / 2}" r="${PHOTO_SIZE / 2 + 50}"
-          fill="url(#photoGlow)" opacity="0.8"/>
+const types = { '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.woff2': 'font/woff2' };
 
-  <!-- Photo ring -->
-  <circle cx="${CX}" cy="${PHOTO_Y + PHOTO_SIZE / 2}" r="${PHOTO_SIZE / 2 + 5}"
-          fill="none" stroke="url(#ringGrad)" stroke-width="3"/>
-
-  <!-- Photo mask -->
-  <circle cx="${CX}" cy="${PHOTO_Y + PHOTO_SIZE / 2}" r="${PHOTO_SIZE / 2 + 1}"
-          fill="${BG}"/>
-
-  <!-- Name — gradient, larger -->
-  <text x="${CX}" y="370" text-anchor="middle"
-        font-family="Space Grotesk" font-size="58" font-weight="700"
-        fill="url(#nameGrad)">Mohammad Noor Abu Khlaif</text>
-
-  <!-- Tagline — white, clean, bigger -->
-  <text x="${CX}" y="435" text-anchor="middle"
-        font-family="Space Grotesk" font-size="38" font-weight="500"
-        fill="${WHITE}">I build tools that help engineers move faster</text>
-
-  <!-- Role line — gradient, bigger -->
-  <text x="${CX}" y="495" text-anchor="middle"
-        font-family="Inter" font-size="22" font-weight="500"
-        fill="url(#tagGrad)">Software Engineer  ·  AI Advocate  ·  Tech Educator</text>
-
-  <!-- bynoor.io — bottom center, bigger, properly spaced -->
-  <text x="${CX - 50}" y="575" font-family="Space Grotesk" font-size="30" font-weight="300" fill="${WHITE}">by</text>
-  <text x="${CX - 18}" y="575" font-family="Space Grotesk" font-size="30" font-weight="700" fill="${CYAN}">noor</text>
-  <text x="${CX + 48}" y="575" font-family="Space Grotesk" font-size="30" font-weight="300" fill="${WHITE}">.io</text>
-</svg>
-`;
-
-async function generateOgImage() {
-  try {
-    const resvg = new Resvg(svg, {
-      fitTo: { mode: 'width', value: WIDTH },
-      font: {
-        fontFiles,
-        loadSystemFonts: false,
-        defaultFontFamily: 'Inter',
-      },
-    });
-
-    const svgPng = resvg.render().asPng();
-
-    // Circular profile picture
-    const profilePic = await sharp(PROFILE_PIC_PATH)
-      .resize(PHOTO_SIZE, PHOTO_SIZE, { fit: 'cover' })
-      .composite([{
-        input: Buffer.from(`
-          <svg width="${PHOTO_SIZE}" height="${PHOTO_SIZE}">
-            <circle cx="${PHOTO_SIZE / 2}" cy="${PHOTO_SIZE / 2}" r="${PHOTO_SIZE / 2}" fill="white"/>
-          </svg>
-        `),
-        blend: 'dest-in'
-      }])
-      .png()
-      .toBuffer();
-
-    // Composite
-    await sharp(svgPng)
-      .composite([{
-        input: profilePic,
-        left: PHOTO_X,
-        top: PHOTO_Y,
-      }])
-      .png({ quality: 90, compressionLevel: 9 })
-      .toFile(OUTPUT_PATH);
-
-    console.log(`✓ OG image generated: ${OUTPUT_PATH} (${WIDTH}×${HEIGHT})`);
-    console.log(`  → "NOOR" at 420px as ghosted backdrop`);
-    console.log(`  → Photo ${PHOTO_SIZE}px centered, overlapping the backdrop`);
-    console.log(`  → Name in gradient, tagline in white, roles in cyan→violet`);
-  } catch (error) {
-    console.error('Failed to generate OG image:', error.message);
-    process.exit(1);
-  }
+/** Answers every request from the repo, so nothing has to be built or served first */
+async function serve(route) {
+  const { pathname } = new URL(route.request().url());
+  const card = cards[pathname.slice(1)];
+  if (card) return route.fulfill({ contentType: 'text/html', body: page(card) });
+  const file = join(ROOT, pathname.startsWith('/fonts/') ? 'public' : '', pathname);
+  return route.fulfill({ contentType: types[extname(file)], body: await readFile(file) });
 }
 
-generateOgImage();
+await mkdir(OUT, { recursive: true });
+const browser = await chromium.launch();
+try {
+  const tab = await browser.newPage({
+    viewport: { width: WIDTH, height: HEIGHT },
+    deviceScaleFactor: 2,
+    reducedMotion: 'reduce', // every light is drawn at rest
+  });
+  tab.on('pageerror', (error) => { throw error; });
+  await tab.route('**/*', serve);
+
+  for (const [name, card] of Object.entries(cards)) {
+    await tab.goto(`${HOST}/${name}`);
+    await tab.evaluate(() => document.fonts.ready);
+    if (card.ready) await tab.waitForSelector(card.ready);
+    const { size } = await sharp(await tab.screenshot())
+      .resize(WIDTH, HEIGHT)
+      .jpeg({ quality: 88, mozjpeg: true, chromaSubsampling: '4:4:4' })
+      .toFile(join(OUT, `${name}.jpg`));
+    console.log(`public/og/${name}.jpg  ${Math.round(size / 1024)}KB`);
+  }
+} finally {
+  await browser.close();
+}

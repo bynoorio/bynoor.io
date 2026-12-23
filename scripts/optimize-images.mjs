@@ -57,71 +57,13 @@ async function optimizeProfilePic() {
   console.log('  ✓ Profile picture optimized');
 }
 
-async function createOGImage() {
-  const outputPath = path.join(publicDir, 'og-image.png');
-
-  console.log('Creating OG image...');
-
-  const width = 1200;
-  const height = 630;
-  const bgColor = '#6366f1'; // Primary indigo
-
-  // Create SVG with text overlay
-  const svgText = `
-    <svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
-          <stop offset="100%" style="stop-color:#4f46e5;stop-opacity:1" />
-        </linearGradient>
-      </defs>
-      <rect width="${width}" height="${height}" fill="url(#bg-gradient)"/>
-      
-      <!-- Decorative circles -->
-      <circle cx="100" cy="530" r="180" fill="rgba(255,255,255,0.05)"/>
-      <circle cx="1100" cy="100" r="120" fill="rgba(255,255,255,0.05)"/>
-      
-      <!-- Name -->
-      <text x="600" y="240" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="700" fill="white" text-anchor="middle">Mohammad Noor Abu Khlaif</text>
-      
-      <!-- Tagline -->
-      <text x="600" y="330" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="400" fill="rgba(255,255,255,0.9)" text-anchor="middle">I build tools that help engineers move faster</text>
-      
-      <!-- Subtitle -->
-      <text x="600" y="400" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="400" fill="rgba(255,255,255,0.7)" text-anchor="middle">Software Engineer · AI Advocate · Tech Educator</text>
-      
-      <!-- Domain -->
-      <text x="600" y="520" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="600" fill="rgba(255,255,255,0.8)" text-anchor="middle">bynoor.io</text>
-    </svg>
-  `;
-
-  await sharp(Buffer.from(svgText))
-    .png()
-    .toFile(outputPath);
-
-  const ogSize = fs.statSync(outputPath).size;
-  console.log(`  OG Image: ${(ogSize / 1024).toFixed(1)}KB`);
-
-  if (ogSize > 200 * 1024) {
-    // Compress if too large
-    await sharp(outputPath)
-      .png({ compressionLevel: 9, quality: 80 })
-      .toFile(outputPath + '.tmp');
-    fs.renameSync(outputPath + '.tmp', outputPath);
-    console.log(`  OG Image (compressed): ${(fs.statSync(outputPath).size / 1024).toFixed(1)}KB`);
-  }
-
-  console.log('  ✓ OG image created');
-}
-
 async function main() {
   try {
     await optimizeProfilePic();
-    await createOGImage();
 
     // Final size check
     console.log('\n--- Final file sizes ---');
-    const files = ['profile-pic.png', 'profile-pic.webp', 'og-image.png'];
+    const files = ['profile-pic.png', 'profile-pic.webp'];
     for (const file of files) {
       const filePath = path.join(publicDir, file);
       if (fs.existsSync(filePath)) {

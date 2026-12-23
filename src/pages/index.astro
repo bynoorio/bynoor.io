@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ShareCard from "../components/ShareCard.astro";
 import PrepKit from "../components/PrepKit.astro";
 import WorkWithMe from "../components/WorkWithMe.astro";
 import LearnWithMe from '../components/LearnWithMe.astro';
@@ -35,34 +36,14 @@ import ValueShowcase from "../components/ValueShowcase.astro";
   <meta name="geo.position" content="31.9454;35.9284">
   <meta name="ICBM" content="31.9454, 35.9284">
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Mohammad Noor Abu Khlaif">
-  <meta property="og:title" content="Mohammad Noor Abu Khlaif | Software Engineer &amp; Tech Speaker">
-  <meta property="og:description" content="Mohammad Noor Abu Khlaif: software engineer, tech speaker and workshop trainer in Amman, Jordan. Talks, courses and training in Arabic and English. @bynoor.io">
-  <meta property="og:image" content="https://bynoor.io/og-image.png">
-  <meta property="og:image:secure_url" content="https://bynoor.io/og-image.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mohammad Noor Abu Khlaif: Software Engineer, Tech Speaker, and Educator at bynoor.io">
-  <meta property="og:url" content="https://bynoor.io/">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:see_also" content="https://www.linkedin.com/in/mohnoor94">
-  <meta property="og:see_also" content="https://www.instagram.com/bynoor.io">
-  <meta property="og:see_also" content="https://present.bynoor.io">
-  <meta property="og:see_also" content="https://www.youtube.com/c/CodeWithNoor">
-  <meta property="og:see_also" content="https://github.com/mohnoor94">
+  <ShareCard
+    card="home"
+    alt="The word Noor in large letters, with his portrait as the second o and a glowing lamp as the full stop. I build the systems other engineers build on."
+    title="Mohammad Noor Abu Khlaif | Software Engineer & Tech Speaker"
+    description="Software Engineer (SDE III) at Expedia Group, formerly at Amazon. I use AI to take the slow work out of engineering, then teach what I learn in English and Arabic."
+    also={["https://www.linkedin.com/in/mohnoor94", "https://www.instagram.com/bynoor.io", "https://present.bynoor.io", "https://www.youtube.com/c/CodeWithNoor", "https://github.com/mohnoor94"]}
+  />
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://bynoor.io/">
-  <meta name="twitter:site" content="@mohnoor94">
-  <meta name="twitter:creator" content="@mohnoor94">
-  <meta name="twitter:title" content="Mohammad Noor Abu Khlaif | Software Engineer &amp; Tech Speaker">
-  <meta name="twitter:description" content="Mohammad Noor Abu Khlaif: software engineer, tech speaker and workshop trainer in Amman, Jordan. Talks, courses and training in Arabic and English. @bynoor.io">
-  <meta name="twitter:image" content="https://bynoor.io/og-image.png">
-  <meta name="twitter:image:alt" content="Mohammad Noor Abu Khlaif: Software Engineer, Tech Speaker, and Educator at bynoor.io">
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://bynoor.io/">

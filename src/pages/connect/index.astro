@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ShareCard from "../../components/ShareCard.astro";
 import WorkWithMe from "../../components/WorkWithMe.astro";
 ---
 <BaseLayout prefix="/" active="connect" logoHref="/">
@@ -26,32 +27,14 @@ import WorkWithMe from "../../components/WorkWithMe.astro";
 
     <link rel="canonical" href="https://bynoor.io/connect/" />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Mohammad Noor Abu Khlaif" />
-    <meta property="og:title" content="Book Mohammad Noor | Tech Speaker &amp; Trainer in Jordan" />
-    <meta property="og:description" content="Invite Mohammad Noor Abu Khlaif to speak at your event, run a workshop, or advise your team in Jordan or online. Book a call, email, or message on LinkedIn." />
-    <meta property="og:image" content="https://bynoor.io/og-image.png" />
-    <meta property="og:image:secure_url" content="https://bynoor.io/og-image.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Book Mohammad Noor Abu Khlaif: Tech Speaker, Workshop Trainer, and Software Engineer" />
-    <meta property="og:url" content="https://bynoor.io/connect/" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:see_also" content="https://www.linkedin.com/in/mohnoor94" />
-    <meta property="og:see_also" content="https://www.instagram.com/bynoor.io" />
-    <meta property="og:see_also" content="https://present.bynoor.io" />
+    <ShareCard
+      card="connect"
+      alt="Hi Noor, I’d like to talk about an idea."
+      title="Work with me | Mohammad Noor Abu Khlaif"
+      description="A website, an AI product, a second opinion, a talk or workshop, interview coaching, or a role on your team. Book a free 30-minute call or send me an email."
+      also={["https://www.linkedin.com/in/mohnoor94", "https://www.instagram.com/bynoor.io", "https://present.bynoor.io"]}
+    />
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://bynoor.io/connect/" />
-    <meta name="twitter:site" content="@mohnoor94" />
-    <meta name="twitter:creator" content="@mohnoor94" />
-    <meta name="twitter:title" content="Book Mohammad Noor | Tech Speaker &amp; Trainer in Jordan" />
-    <meta name="twitter:description" content="Invite Mohammad Noor Abu Khlaif to speak at your event, run a workshop, or advise your team in Jordan or online. Book a call, email, or message on LinkedIn." />
-    <meta name="twitter:image" content="https://bynoor.io/og-image.png" />
-    <meta name="twitter:image:alt" content="Book Mohammad Noor Abu Khlaif: Tech Speaker, Workshop Trainer, and Software Engineer" />
 
     <!-- JSON-LD ContactPage Schema -->
     <script type="application/ld+json" is:inline>

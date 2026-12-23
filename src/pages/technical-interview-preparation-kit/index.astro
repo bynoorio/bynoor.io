@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ShareCard from "../../components/ShareCard.astro";
 import "../../styles/resources.css";
 import { getEntry } from "astro:content";
 import { layOutKit, tree } from "../../data/kit-page.js";
@@ -35,23 +36,15 @@ if (!entry) throw new Error("Missing guide entry: interview-kit");
   <!-- Canonical URL -->
   <link rel="canonical" href="https://bynoor.io/technical-interview-preparation-kit/">
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Mohammad Noor Abu Khlaif">
-  <meta property="og:title" content="Technical Interview Preparation Kit | Noor">
-  <meta property="og:description" content="A comprehensive guide for technical interview preparation covering data structures, algorithms, and system design.">
-  <meta property="og:image" content="https://bynoor.io/og-image.png">
-  <meta property="og:url" content="https://bynoor.io/technical-interview-preparation-kit/">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:see_also" content="https://www.linkedin.com/in/mohnoor94">
-  <meta property="og:see_also" content="https://www.instagram.com/bynoor.io">
-  <meta property="og:see_also" content="https://present.bynoor.io/interview/">
+  <ShareCard
+    card="interview-kit"
+    alt="Technical Interview Preparation Kit, beside a binary tree of seven glowing lights."
+    title="Technical Interview Preparation Kit | Noor"
+    description="My cheat sheets for coding interviews: data structures, algorithms and system design, all on one page."
+    type="article"
+    also={["https://www.linkedin.com/in/mohnoor94", "https://www.instagram.com/bynoor.io", "https://present.bynoor.io/interview/"]}
+  />
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Technical Interview Preparation Kit | Noor">
-  <meta name="twitter:description" content="A comprehensive guide for technical interview preparation covering data structures, algorithms, and system design.">
-  <meta name="twitter:image" content="https://bynoor.io/og-image.png">
 
   <!-- JSON-LD TechArticle Schema -->
   <script type="application/ld+json" is:inline>

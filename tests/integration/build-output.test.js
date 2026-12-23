@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync, statSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { JSDOM } from 'jsdom';
+import sharp from 'sharp';
 
 const DIST_DIR = join(process.cwd(), 'dist');
 
@@ -35,6 +37,28 @@ describe('Build Output Validation', () => {
     expect(existsSync(filePath)).toBe(true);
     const content = readFileSync(filePath, 'utf-8');
     expect(content).toContain('bynoor.io');
+  });
+
+  it.each([
+    ['', 'home'],
+    ['speaking/', 'speaking'],
+    ['connect/', 'connect'],
+    ['technical-interview-preparation-kit/', 'interview-kit'],
+  ])('/%s has its own picture when its link is shared', async (path, card) => {
+    const { document } = new JSDOM(readFileSync(join(DIST_DIR, path, 'index.html'), 'utf-8')).window;
+    const metas = (key) => [...document.querySelectorAll(`meta[property="${key}"], meta[name="${key}"]`)].map((m) => m.content);
+
+    expect(metas('og:url')).toEqual([`https://bynoor.io/${path}`]);
+    expect(metas('og:image')).toEqual([`https://bynoor.io/og/${card}.jpg`]);
+    expect(metas('twitter:image')).toEqual(metas('og:image'));
+    for (const key of ['og:title', 'og:description', 'og:image:alt']) {
+      expect(metas(key)).toHaveLength(1);
+      expect(metas(key)[0]).toMatch(/\S/);
+      expect(metas(key)[0]).not.toContain('&amp;');
+    }
+
+    const { width, height } = await sharp(join(DIST_DIR, 'og', `${card}.jpg`)).metadata();
+    expect([width, height]).toEqual([1200, 630]);
   });
 
   it('no image file in dist exceeds 200KB', () => {
