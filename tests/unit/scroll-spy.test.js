@@ -26,29 +26,6 @@ function flushRaf() {
   pending.forEach((cb) => cb());
 }
 
-function stubIntersectionObserver() {
-  const instances = [];
-  vi.stubGlobal(
-    'IntersectionObserver',
-    vi.fn(function (callback, options) {
-      const instance = {
-        callback,
-        options,
-        observed: [],
-        observe(el) {
-          this.observed.push(el);
-        },
-        unobserve(el) {
-          this.observed = this.observed.filter((o) => o !== el);
-        },
-      };
-      instances.push(instance);
-      return instance;
-    })
-  );
-  return instances;
-}
-
 beforeEach(() => {
   vi.restoreAllMocks();
   stubRaf();
@@ -71,7 +48,6 @@ afterEach(() => {
 
 describe('scroll-spy scroll handling', () => {
   it('coalesces rapid scroll events into a single rAF update', () => {
-    stubIntersectionObserver();
     initScrollSpy();
     const raf = window.requestAnimationFrame;
 
@@ -89,7 +65,6 @@ describe('scroll-spy scroll handling', () => {
   });
 
   it('highlights home when scrolled to the top', () => {
-    stubIntersectionObserver();
     initScrollSpy();
 
     window.dispatchEvent(new window.Event('scroll'));

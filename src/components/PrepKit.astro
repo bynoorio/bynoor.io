@@ -1,0 +1,105 @@
+---
+// The interview kit, shown as what it is: a few of its cheat sheets on a
+// table, readable without opening anything. Every fact is from the kit page.
+const KIT = "/technical-interview-preparation-kit/";
+
+const steps = [
+  "Listen, and ask",
+  "Pick a good example",
+  "Start with brute force",
+  "Optimize it",
+  "Walk through it",
+  "Write the code",
+  "Test it",
+];
+
+// A binary search tree, in the order an in-order walk visits it
+const nodes = [
+  { x: 24, y: 104 },
+  { x: 52, y: 62 },
+  { x: 80, y: 104 },
+  { x: 108, y: 20 },
+  { x: 136, y: 104 },
+  { x: 164, y: 62 },
+  { x: 192, y: 104 },
+];
+const edges = [[3, 1], [3, 5], [1, 0], [1, 2], [5, 4], [5, 6]];
+const bits = [0, 0, 1, 0, 1, 0, 1, 0];
+---
+<section id="prep-kit" class="prep-kit" aria-labelledby="prep-kit-heading" data-section-accent="septenary">
+  <div class="prep-kit__container">
+    <div class="prep-kit__top">
+      <h2 id="prep-kit-heading" class="prep-kit__heading">Technical Interview Preparation Kit</h2>
+      <div class="prep-kit__intro">
+        <p>My own cheat sheets for coding interviews, all on one free page.</p>
+        <a href={KIT} class="prep-kit__link">Open the kit</a>
+      </div>
+    </div>
+
+    <ul class="sheets" data-animate="light">
+      <li class="sheet sheet--pine" style="--n:1">
+        <h3 class="sheet__title"><a href={`${KIT}#7-steps-to-solve-algorithm-problems`}>Solve any problem in 7 steps</a></h3>
+        <ol class="sheet__steps">
+          {steps.map((step) => <li>{step}</li>)}
+        </ol>
+      </li>
+
+      <li class="sheet sheet--paper" style="--n:2">
+        <h3 class="sheet__title"><a href={`${KIT}#linked-lists-vs-arrays`}>Array or linked list?</a></h3>
+        <svg class="sheet__art" viewBox="0 0 216 92" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M4 6h208v30H4zM45.6 6v30M87.2 6v30M128.8 6v30M170.4 6v30" />
+          <path d="M34 74h20M94 74h20M154 74h20M48 68l6 6-6 6M108 68l6 6-6 6M168 68l6 6-6 6" />
+          {[19, 79, 139, 199].map((cx) => <circle cx={cx} cy="74" r="13" class="sheet__fill" />)}
+        </svg>
+        <dl class="sheet__facts">
+          <div><dt>Read any item</dt><dd>Array</dd></div>
+          <div><dt>Add at the start</dt><dd>Linked list</dd></div>
+          <div><dt>Add at the end</dt><dd>Array</dd></div>
+        </dl>
+      </li>
+
+      <li class="sheet sheet--night" style="--n:3">
+        <h3 class="sheet__title"><a href={`${KIT}#tree-traversals`}>Three ways to walk a tree</a></h3>
+        <svg class="sheet__art" viewBox="0 0 216 124" fill="none" aria-hidden="true">
+          <path d={edges.map(([a, b]) => `M${nodes[a].x} ${nodes[a].y}L${nodes[b].x} ${nodes[b].y}`).join("")} stroke="currentColor" stroke-width="2" opacity="0.5" />
+          {nodes.map(({ x, y }, i) => (
+            <g class="sheet__node" style={`--i:${i}`}>
+              <circle cx={x} cy={y} r="14" />
+              <text x={x} y={y + 5} text-anchor="middle">{i + 1}</text>
+            </g>
+          ))}
+        </svg>
+        <dl class="sheet__facts">
+          <div><dt>In-order</dt><dd>left, root, right</dd></div>
+          <div><dt>Pre-order</dt><dd>root, left, right</dd></div>
+          <div><dt>Post-order</dt><dd>left, right, root</dd></div>
+        </dl>
+      </li>
+
+      <li class="sheet sheet--brass" style="--n:4">
+        <h3 class="sheet__title"><a href={`${KIT}#sort-algorithms`}>Which sort, and why?</a></h3>
+        <svg class="sheet__art" viewBox="0 0 216 92" aria-hidden="true">
+          {[14, 25, 36, 48, 59, 70, 81, 92].map((h, i) => <rect x={i * 27.6} y={92 - h} width="22" height={h} rx="3" fill="currentColor" />)}
+        </svg>
+        <dl class="sheet__facts">
+          <div><dt>Quick</dt><dd>fast on average</dd></div>
+          <div><dt>Merge</dt><dd>keeps equal items in order</dd></div>
+          <div><dt>Heap</dt><dd>no extra memory</dd></div>
+        </dl>
+      </li>
+
+      <li class="sheet sheet--paper" style="--n:5">
+        <h3 class="sheet__title"><a href={`${KIT}#bit-manipulation-in-a-nutshell`}>Change one bit</a></h3>
+        <svg class="sheet__art" viewBox="0 0 216 58" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          {bits.map((bit, i) => <circle cx={13 + i * 27.1} cy="16" r="10.5" class={bit ? "sheet__on" : undefined} />)}
+          {bits.map((bit, i) => <text x={13 + i * 27.1} y="50" text-anchor="middle" fill="currentColor" stroke="none">{bit}</text>)}
+        </svg>
+        <dl class="sheet__facts sheet__facts--code">
+          <div><dt>Read it</dt><dd><code>x &amp; (1 &lt;&lt; i)</code></dd></div>
+          <div><dt>Turn it on</dt><dd><code>x | (1 &lt;&lt; i)</code></dd></div>
+          <div><dt>Turn it off</dt><dd><code>x &amp; ~(1 &lt;&lt; i)</code></dd></div>
+        </dl>
+      </li>
+    </ul>
+  </div>
+</section>

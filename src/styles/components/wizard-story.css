@@ -1,0 +1,362 @@
+@layer components {
+  /* === The Wizard's story: one diagram, four stages === */
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid rgba(245, 244, 240, 0.2);
+  }
+
+  @media (min-width: 900px) {
+    .story {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      gap: 1.75rem clamp(2.5rem, 5vw, 4.5rem);
+    }
+
+    .story .orbit {
+      grid-area: 1 / 1 / span 2;
+      align-self: center;
+    }
+  }
+
+  .story__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--room-ink);
+    text-wrap: balance;
+  }
+
+  .story .story__text {
+    margin-top: 1rem;
+    max-width: 52ch;
+    line-height: 1.6;
+    color: var(--room-soft);
+    text-wrap: pretty;
+  }
+
+  /* --- Stages: all four stay readable, the current one is lit --- */
+  .story__stages {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0 0 0 -1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--room-ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 300ms ease-out;
+  }
+
+  .stage:hover {
+    background: rgba(9, 28, 17, 0.35);
+  }
+
+  .stage[aria-pressed='true'] {
+    background: var(--surface-pine-deep);
+  }
+
+  .stage:focus-visible {
+    outline: 2px solid var(--room-accent);
+    outline-offset: 2px;
+  }
+
+  .stage__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.75rem;
+  }
+
+  .stage__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.3rem;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .stage__tech {
+    font-size: var(--step-small);
+    font-weight: 600;
+    color: var(--room-accent);
+  }
+
+  .stage__text {
+    line-height: 1.5;
+    color: var(--room-soft);
+    text-wrap: pretty;
+  }
+
+  /* --- The diagram --- */
+  .orbit {
+    position: relative;
+    width: 100%;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+
+  /* The light grows with what it can do */
+  .orbit::before {
+    content: '';
+    position: absolute;
+    inset: -12%;
+    background: radial-gradient(circle, rgba(236, 212, 149, 0.3), rgba(236, 212, 149, 0.08) 38%, transparent 66%);
+    opacity: 0.25;
+    transition: opacity 900ms ease-out;
+  }
+
+  .orbit[data-stage='2']::before {
+    opacity: 0.5;
+  }
+
+  .orbit[data-stage='3']::before {
+    opacity: 0.75;
+  }
+
+  .orbit[data-stage='4']::before {
+    opacity: 1;
+  }
+
+  .orbit svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .orbit text {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    fill: var(--room-ink);
+  }
+
+  .orbit__node text,
+  .orbit__part text {
+    text-anchor: middle;
+  }
+
+  .orbit__wire {
+    fill: none;
+    stroke: rgba(236, 212, 149, 0.55);
+    stroke-width: 1.5;
+    stroke-dasharray: 1;
+  }
+
+  .orbit__arrow {
+    fill: var(--room-accent);
+  }
+
+  .orbit__wire--strong {
+    stroke: var(--room-accent);
+    stroke-width: 4;
+  }
+
+  .orbit__shell {
+    fill: var(--surface-pine-deep);
+    stroke: var(--room-accent);
+    stroke-width: 1.5;
+    transform-origin: 220px 220px;
+  }
+
+  .orbit__core {
+    fill: var(--room-accent);
+    stroke: var(--room-accent);
+    stroke-width: 5;
+    transform-origin: 220px 220px;
+    transition: fill 600ms ease-out, transform 700ms var(--ease);
+  }
+
+  /* Only talks: a hollow ring */
+  .orbit[data-stage='1'] .orbit__core {
+    fill: var(--surface-pine);
+  }
+
+  .orbit[data-stage='3'] .orbit__core {
+    transform: scale(0.8);
+  }
+
+  .orbit[data-stage='4'] .orbit__core {
+    transform: scale(0.42);
+  }
+
+  .orbit__part {
+    transform-origin: 220px 220px;
+  }
+
+  .orbit__part circle {
+    fill: var(--surface-pine);
+    stroke: var(--room-accent);
+    stroke-width: 2;
+  }
+
+  .orbit__mode circle {
+    fill: var(--surface-pine-deep);
+    stroke: var(--room-accent);
+    stroke-width: 2;
+  }
+
+  .orbit__mode .orbit__glyph {
+    fill: var(--room-accent);
+    stroke: none;
+  }
+
+  .orbit__node circle {
+    fill: var(--room-ink);
+  }
+
+  .orbit__node--gone circle {
+    fill: none;
+    stroke: var(--room-soft);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 3.5;
+  }
+
+  .orbit__node--gone text {
+    fill: var(--room-soft);
+  }
+
+  /* An element shows on the stages it names: class="on-3 on-4" */
+  .orbit [class*='on-'] {
+    opacity: 0;
+    transition: opacity 450ms ease-out, transform 700ms var(--ease), stroke-dashoffset 800ms var(--ease);
+  }
+
+  .orbit__wire {
+    stroke-dashoffset: 1;
+  }
+
+  /* Hidden stages must not catch the pointer */
+  .orbit [class*='on-'] {
+    pointer-events: none;
+  }
+
+  .orbit .orbit__part,
+  .orbit .orbit__shell {
+    transform: scale(0.4);
+  }
+
+  .orbit[data-stage='1'] .on-1,
+  .orbit[data-stage='2'] .on-2,
+  .orbit[data-stage='3'] .on-3,
+  .orbit[data-stage='4'] .on-4 {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  /* Pointing at a part lights what it connects to, and lets the rest step back */
+  .orbit__part circle,
+  .orbit__part text,
+  .orbit__mode circle,
+  .orbit__mode .orbit__glyph {
+    transition: fill 200ms ease;
+  }
+
+  .orbit[data-focus][data-stage='4'] .orbit__node--gone.on-4,
+  .orbit[data-focus][data-stage='4'] [data-part].on-4:not(.is-focus) {
+    opacity: 0.28;
+    transition-duration: 250ms;
+  }
+
+  .orbit .is-focus:is(.orbit__part, .orbit__mode) > circle:not(.orbit__glyph) {
+    fill: var(--room-accent);
+  }
+
+  .orbit .orbit__part.is-focus text,
+  .orbit .is-focus .orbit__glyph {
+    fill: var(--surface-pine-deep);
+  }
+
+  .orbit__run {
+    fill: #fff;
+    pointer-events: none;
+  }
+
+  .orbit[data-focus] .orbit__run:not(.is-focus) {
+    visibility: hidden;
+  }
+
+  /* --- What it is made of --- */
+  .parts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .parts__icon {
+    display: block;
+    width: 3.5rem;
+    height: 2.5rem;
+    margin-bottom: 0.9rem;
+    fill: var(--room-accent);
+    stroke: var(--room-accent);
+    stroke-width: 0;
+    overflow: visible;
+  }
+
+  .parts__icon line {
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
+  .parts__icon .is-hollow,
+  .parts__icon .is-faint {
+    fill: var(--surface-pine);
+    stroke-width: 2;
+  }
+
+  .parts__icon .is-faint {
+    stroke-dasharray: 2.5 3;
+  }
+
+  .parts__name {
+    transition: color 200ms ease;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.3rem;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .parts__item.is-focus .parts__name {
+    color: var(--room-accent);
+  }
+
+  .parts .parts__text {
+    margin-top: 0.2rem;
+    line-height: 1.5;
+    color: var(--room-soft);
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 900px) {
+    .parts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.75rem 3rem;
+    }
+  }
+}

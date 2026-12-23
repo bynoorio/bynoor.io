@@ -1,0 +1,292 @@
+@layer components {
+  /* === Work with me: one message, six ways to finish it === */
+  #work-with-me.workwith {
+    --lit: #ecd495;
+    background: var(--surface-pine-abyss);
+    color: var(--ink-on-pine);
+    overflow-x: clip;
+  }
+
+  #work-with-me .workwith__heading {
+    color: var(--lit);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  .workwith__back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 1.5rem;
+    color: var(--ink-on-pine-soft);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  /* --- The sentence. Its height is fixed, so changing it never moves the page --- */
+  .message {
+    margin: 1.25rem 0 0;
+    min-height: 3.12em;
+    max-width: 17em;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.35rem, 6.6vw, 5.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: var(--ink-on-pine);
+  }
+
+  .message__need {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 370px) {
+    .message {
+      font-size: 2rem;
+    }
+
+    .message__need {
+      white-space: normal;
+    }
+  }
+
+  /* Phones: the sentence stays in view while a need is being picked */
+  @media (max-width: 699px) and (min-height: 640px) {
+    .message {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 1;
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 0.6rem var(--gutter) 1.4rem;
+      max-width: none;
+      min-height: calc(3.12em + 2rem);
+      background: linear-gradient(var(--surface-pine-abyss) 88%, transparent);
+    }
+  }
+
+  @media (min-width: 700px) {
+    .message {
+      min-height: 2.08em;
+    }
+  }
+
+  .message__phrase {
+    color: var(--lit);
+  }
+
+  .message__lamp {
+    display: inline-block;
+    width: 0.17em;
+    height: 0.17em;
+    margin-left: 0.09em;
+    border-radius: 50%;
+    background: #fff3d2;
+    box-shadow: 0 0 0.35em 0.12em rgba(236, 212, 149, 0.75), 0 0 1.7em 0.45em rgba(236, 212, 149, 0.24);
+  }
+
+  /* --- Sending it --- */
+  .workwith__send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+
+  .workwith__cta,
+  .workwith__email {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 1.6rem;
+    border: 1px solid var(--lit);
+    border-radius: 6px;
+    background: var(--lit);
+    color: var(--surface-pine-abyss);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 160ms ease-out, color 160ms ease-out;
+  }
+
+  .workwith__email,
+  .workwith__cta:hover {
+    background: transparent;
+    color: var(--ink-on-pine);
+  }
+
+  .workwith__email {
+    border-color: rgba(245, 244, 240, 0.4);
+  }
+
+  .workwith__email:hover {
+    border-color: var(--ink-on-pine);
+  }
+
+  .workwith__note {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: var(--step-small);
+    line-height: 1.5;
+    color: var(--ink-on-pine-soft);
+  }
+
+  .workwith__address {
+    color: var(--ink-on-pine);
+    user-select: all;
+  }
+
+  /* --- What it could be about --- */
+  .needs {
+    display: grid;
+    gap: 0.5rem 2rem;
+    margin: clamp(1.25rem, 4vw, 3rem) -1.1rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 700px) {
+    .needs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .needs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+
+  .need {
+    padding: 0.6rem 1.1rem 0.7rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 200ms ease;
+  }
+
+  .need__title {
+    margin: 0;
+  }
+
+  .need__pick {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-on-pine);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.35rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  /* A small lamp that is off until this need is picked */
+  .need__pick::before {
+    content: '';
+    flex: none;
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 2px solid var(--lit);
+    border-radius: 50%;
+    transition: background-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .need.is-picked {
+    background: var(--surface-pine);
+  }
+
+  .need.is-picked .need__pick::before {
+    background: var(--lit);
+    box-shadow: 0 0 14px 4px rgba(236, 212, 149, 0.45);
+  }
+
+  .need__pick:focus-visible,
+  .need__see a:focus-visible,
+  .channels a:focus-visible,
+  .workwith__cta:focus-visible,
+  .workwith__email:focus-visible,
+  .workwith__back:focus-visible {
+    outline: 2px solid var(--lit);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .need:not(.is-picked):hover {
+      background: rgba(245, 244, 240, 0.06);
+    }
+
+    .need:hover .need__pick::before {
+      background: var(--lit);
+    }
+  }
+
+  .need__text {
+    margin: 0.1rem 0 0;
+    padding-left: 1.5rem;
+    max-width: 44ch;
+    line-height: 1.55;
+    color: var(--ink-on-pine-soft);
+    text-wrap: pretty;
+  }
+
+  .need__see {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin: 0.2rem 0 0;
+    padding-left: 1.5rem;
+  }
+
+  .need__see a,
+  .channels a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    color: var(--ink-on-pine);
+    font-size: var(--step-small);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--lit);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.3em;
+  }
+
+  .need__see a:hover,
+  .channels a:hover {
+    color: var(--lit);
+  }
+
+  /* --- Everywhere else --- */
+  .channels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.75rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    scroll-margin-top: 12rem;
+  }
+
+  .channels__lead {
+    margin: 0;
+    color: var(--ink-on-pine-soft);
+  }
+
+  .channels__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}

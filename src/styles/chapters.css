@@ -69,20 +69,6 @@
     top: 0;
   }
 
-  .scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 3px;
-    width: 100%;
-    transform: scaleX(var(--scroll-progress, 0));
-    transform-origin: left center;
-    background: var(--accent-pine);
-    z-index: 90;
-    pointer-events: none;
-    transition: transform 0.05s linear;
-  }
-
   /* Default section framing */
   main > section {
     max-width: var(--measure);
@@ -103,7 +89,6 @@
   #recommendations,
   #teach,
   #work-with-me,
-  #links,
   #prep-kit {
     max-width: 100%;
     width: 100%;
@@ -112,13 +97,11 @@
 
   #highlights,
   #skills,
-  #teach,
-  #links {
+  #teach {
     background: var(--surface-parchment);
   }
 
   #recommendations,
-  #work-with-me,
   #prep-kit {
     background: var(--surface-stone);
   }
@@ -135,7 +118,6 @@
   .recommendations__container,
   .teach__container,
   .workwith__container,
-  .links__container,
   .prep-kit__container {
     max-width: var(--measure);
     margin-inline: auto;
@@ -150,7 +132,6 @@
   .skills__heading,
   .recommendations__heading,
   .workwith__heading,
-  .links__heading,
   .projects__heading,
   .prep-kit__heading,
   .teach__heading {
@@ -175,8 +156,7 @@
     #recommendations,
     #teach,
     #work-with-me,
-    #links,
-    #prep-kit {
+      #prep-kit {
       padding-inline: 0;
     }
 
@@ -185,8 +165,7 @@
     .skills__heading,
     .recommendations__heading,
     .workwith__heading,
-    .links__heading,
-    .projects__heading,
+      .projects__heading,
     .prep-kit__heading,
     .teach__heading {
       overflow-wrap: break-word;

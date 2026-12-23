@@ -1,22 +1,45 @@
-/* resources.css: interview-kit companion layered on top of home.css tokens */
+/* Whichever stylesheet loads first sets the order, so every one states it */
+@layer reset, tokens, chapters, components, motion;
+
+/* The interview kit: cheat sheets on a desk, with a light moving down the
+   contents to the one being read. data/kit-page.js makes the boxes. */
 @layer components {
   .resources {
-    max-width: min(880px, 100% - 4rem);
-    margin: 0 auto;
-    padding: calc(var(--header-h) + 2.5rem) 0 4rem;
+    --lit: #ecd495;
+    --bulb: #fff3d2;
     color: var(--ink);
+    background: var(--surface-stone);
+  }
+
+  .kit-hero__inner,
+  .kit-desk {
+    width: min(var(--measure) - 2 * var(--gutter), 100% - 2 * var(--gutter));
+    margin-inline: auto;
+  }
+
+  /* === Opening === */
+  .kit-hero {
+    overflow: clip;
+    background: radial-gradient(44rem 30rem at 76% 48%, rgba(236, 212, 149, 0.16), transparent 72%), var(--surface-pine-abyss);
+    color: var(--ink-on-pine);
+  }
+
+  .kit-hero__inner {
+    display: grid;
+    gap: 1rem;
+    padding: calc(var(--header-h) + 1.5rem) 0 2.5rem;
   }
 
   .resources__back {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-family: var(--font-body);
+    min-height: 44px;
+    margin-bottom: clamp(1.25rem, 4vw, 3rem);
     font-size: var(--step-small);
     font-weight: 600;
-    color: var(--muted);
+    color: var(--ink-on-pine-soft);
     text-decoration: none;
-    margin-bottom: 2.5rem;
   }
 
   .resources__back svg {
@@ -25,64 +48,89 @@
   }
 
   .resources__back:hover {
-    color: var(--pine);
-  }
-
-  .resources__hero {
-    margin-bottom: 2.5rem;
+    color: var(--lit);
   }
 
   .resources__hero-tag {
-    font-family: var(--font-body);
-    font-size: var(--step-small);
+    display: block;
+    color: var(--lit);
     font-weight: 600;
-    color: var(--pine);
   }
 
   .resources__title {
+    margin: 0.6rem 0 0;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: var(--step-h2);
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-    margin: 0.75rem 0 0;
-    text-wrap: balance;
+    font-size: clamp(2.25rem, 5.6vw, 4.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    color: var(--ink-on-pine);
   }
 
   .resources__title-line {
     display: block;
   }
 
-  .resources__title-line--thin {
-    font-style: italic;
-    font-weight: 400;
-  }
-
   .resources__hero-sub {
+    max-width: 36ch;
+    margin: 1.25rem 0 0;
     font-size: var(--step-statement);
-    color: var(--ink-soft);
-    max-width: 60ch;
-    margin: 1rem 0 0;
+    line-height: 1.45;
+    color: var(--ink-on-pine-soft);
   }
 
-  /* Table of contents: stepped surface, zero 1px box */
+  /* === Trees, used for the opening and for the tree sheets === */
+  .kit-tree {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .kit-tree__lines {
+    stroke: currentColor;
+    stroke-width: 2;
+    opacity: 0.4;
+  }
+
+  .kit-node circle {
+    fill: var(--node, var(--pine));
+  }
+
+  .kit-node text {
+    font: 700 14px var(--font-body);
+    fill: var(--node-text, #fff);
+  }
+
+  .kit-hero__tree {
+    max-width: 17rem;
+    margin: 0.5rem auto 0;
+    color: var(--lit);
+  }
+
+  .kit-hero__tree .kit-node circle {
+    fill: var(--bulb);
+    filter: drop-shadow(0 0 5px rgba(255, 232, 170, 0.9)) drop-shadow(0 0 16px rgba(236, 212, 149, 0.6));
+  }
+
+  /* === Contents === */
+  .kit-desk {
+    padding-bottom: clamp(4rem, 8vw, 7rem);
+  }
+
   .toc {
-    border-radius: 12px;
-    background: var(--surface-parchment);
-    margin: 0 0 3rem;
-  }
-
-  .toc__details {
-    padding: 1.25rem 1.5rem;
+    position: relative;
+    z-index: 20;
+    font-size: var(--step-small);
   }
 
   .toc__summary {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    cursor: pointer;
+    gap: 0.6rem;
+    min-height: 52px;
     list-style: none;
-    font-weight: 600;
+    cursor: pointer;
   }
 
   .toc__summary::-webkit-details-marker {
@@ -91,312 +139,814 @@
 
   .toc__label {
     font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--step-body);
+    font-weight: 600;
+    font-size: 1.125rem;
   }
 
-  .toc__count {
-    font-family: var(--font-body);
-    font-size: var(--step-small);
+  .toc__count,
+  .toc__now {
     color: var(--muted);
   }
 
   .toc__chevron {
     margin-left: auto;
-    color: var(--muted);
+    flex: none;
+    transition: transform 0.2s ease;
   }
 
   .toc__details:not([open]) .toc__chevron {
     transform: rotate(-90deg);
   }
 
-  .toc__list {
+  .toc__list,
+  .toc__sublist {
+    margin: 0;
+    padding: 0;
     list-style: none;
-    margin: 1rem 0 0;
-    padding: 1rem 0 0;
   }
 
-  .toc__item {
-    margin: 0.25rem 0;
+  .toc__list {
+    --light-y: 0px;
+    position: relative;
+    padding-left: 1.4rem;
+  }
+
+  /* The wire, lit as far as the visitor has read */
+  .toc__list::before,
+  .toc__list::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0;
+  }
+
+  .toc__list::before {
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(var(--brass), var(--brass)) top / 100% var(--light-y) no-repeat var(--line);
+  }
+
+  .toc__list::after {
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -5px;
+    border-radius: 50%;
+    background: #e0aa35;
+    box-shadow: 0 0 0 3px var(--surface-stone), 0 0 18px 7px rgba(224, 170, 53, 0.45);
+    transform: translateY(var(--light-y));
+    opacity: 0;
+  }
+
+  .toc__list.is-lit::after {
+    opacity: 1;
+  }
+
+  .toc__list a {
+    display: flex;
+    align-items: center;
+    min-height: 1.95rem;
+    line-height: 1.3;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-radius: 4px;
   }
 
   .toc__link {
-    color: var(--ink);
-    text-decoration: none;
-    font-weight: 500;
+    font-weight: 700;
   }
 
-  .toc__link:hover {
-    color: var(--pine);
-    text-decoration: underline;
-    text-decoration-color: var(--brass-deep);
-    text-underline-offset: 3px;
+  .toc__list a:hover {
+    color: var(--brass-deep);
+  }
+
+  .toc__list a[aria-current] {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .toc__list a:focus-visible,
+  .toc__summary:focus-visible,
+  .kit-pages a:focus-visible {
+    outline: 2px solid var(--pine);
+    outline-offset: 3px;
   }
 
   .toc__sublist {
-    list-style: none;
-    margin: 0.2rem 0 0.45rem;
-    padding-left: 1.25rem;
-    border-left: 2px solid var(--line);
-    font-size: var(--step-small);
+    padding-left: 0.9rem;
   }
 
-  .toc__sublist a {
-    color: var(--muted);
-    text-decoration: none;
+  @media (max-width: 999px) {
+    .toc {
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      background: var(--surface-parchment);
+    }
+
+    /* A bar under the header, once there is a script to name the sheet on it */
+    .js-loaded .toc {
+      position: sticky;
+      top: var(--header-h);
+      box-shadow: 0 10px 22px -18px rgba(27, 23, 18, 0.7);
+    }
+
+    .js-loaded .toc__list {
+      position: absolute;
+      inset: 100% 0 auto;
+      max-height: calc(100dvh - var(--header-h) - 52px);
+      padding: 0.25rem var(--gutter) 1.25rem calc(var(--gutter) + 1.4rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--surface-parchment);
+      box-shadow: 0 24px 30px -20px rgba(27, 23, 18, 0.5);
+    }
+
+    .toc__list::before,
+    .toc__list::after {
+      display: none;
+    }
+
+    .toc__list a {
+      min-height: 44px;
+      font-size: 1rem;
+    }
+
+    .toc__list a[aria-current] {
+      text-decoration: underline;
+      text-decoration-color: var(--brass);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.25em;
+    }
+
+    .toc__now {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .toc__now:empty,
+    .toc__count:has(+ .toc__now:not(:empty)) {
+      display: none;
+    }
   }
 
-  .toc__sublist a:hover {
-    color: var(--pine);
+  /* === Parts === */
+  .kit-pages {
+    min-width: 0;
   }
 
-  /* Long-form prose */
-  .resources h2 {
+  .kit-pages :is(h2, h3, h4) {
+    margin: 0;
     font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--step-h2);
-    letter-spacing: -0.02em;
-    margin: 3.5rem 0 1rem;
-    padding-top: 1.5rem;
-    scroll-margin-top: calc(var(--header-h) + 1rem);
-  }
-
-  .resources h3 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--step-statement);
-    letter-spacing: -0.01em;
-    margin: 2.25rem 0 0.75rem;
-    scroll-margin-top: calc(var(--header-h) + 1rem);
-  }
-
-  .resources h4 {
-    font-size: var(--step-body);
-    margin: 1.75rem 0 0.5rem;
-    scroll-margin-top: calc(var(--header-h) + 1rem);
-  }
-
-  .resources p,
-  .resources li {
-    line-height: 1.75;
-    color: var(--ink);
-    max-width: 72ch;
-  }
-
-  .resources strong {
-    color: var(--ink);
     font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    scroll-margin-top: calc(var(--header-h) + 5.5rem);
   }
 
-  .resources a {
-    color: var(--pine);
-    text-decoration: underline;
-    text-decoration-color: var(--brass-deep);
-    text-underline-offset: 3px;
+  .kit-pages h2 {
+    font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
   }
 
-  .resources a:hover {
-    color: var(--surface-pine);
+  .kit-part {
+    padding-top: clamp(3rem, 6vw, 4.75rem);
   }
 
-  .resources blockquote {
-    margin: 1.5rem 0;
-    padding: 0.25rem 0 0.25rem 1.25rem;
-    border-left: 3px solid var(--brass-deep);
-    font-style: italic;
+  .kit-part__body {
+    margin-top: 1.25rem;
   }
 
-  .resources blockquote p {
+  .kit-pages p,
+  .kit-pages li {
+    max-width: 68ch;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .kit-pages p {
     margin: 0;
   }
 
-  .resources hr {
-    border: 0;
-    margin: 2.5rem 0;
+  .kit-pages p + p,
+  .kit-pages p + ul,
+  .kit-pages ul + p,
+  .kit-pages div + p {
+    margin-top: 0.9rem;
   }
 
-  .resources ul,
-  .resources ol {
-    padding-left: 1.5rem;
-    margin: 1rem 0;
-  }
-
-  .resources li {
-    margin: 0.35rem 0;
-  }
-
-  .resources li::marker {
-    color: var(--brass-deep);
+  .kit-pages a {
+    color: inherit;
     font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--brass);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
   }
 
-  .resources pre {
-    background: var(--ink);
-    color: var(--surface-stone);
-    border-radius: 12px;
-    padding: 1.25rem 1.4rem;
-    overflow-x: auto;
-    font-size: var(--step-small);
-    line-height: 1.6;
-    margin: 1.5rem 0;
+  .kit-pages a:hover {
+    text-decoration-color: currentColor;
   }
 
-  .resources pre code {
-    background: none;
-    padding: 0;
-    font-size: inherit;
+  .kit-pages blockquote {
+    margin: 1rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
   }
 
-  .resources code {
-    font-family: var(--font-mono); /* taste-skill-ignore */
-    font-size: 0.9em;
-    background: var(--surface-parchment);
-    border-radius: 6px;
-    padding: 0.1em 0.4em;
+  .kit-pages blockquote p {
+    max-width: 52ch;
+    line-height: 1.45;
   }
 
-  /* Tables: real table lines */
-  .resources__table-wrapper {
-    overflow-x: auto;
-    margin: 1.5rem 0;
-    border-radius: 12px;
-    background: var(--surface-parchment);
+  .kit-pages blockquote strong {
+    font-weight: inherit;
   }
 
-  .resources table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: var(--step-small);
-    background: var(--surface-card);
+  .kit-pages ul,
+  .kit-pages ol {
+    margin: 0;
+    padding-left: 1.25rem;
   }
 
-  .resources th {
-    font-family: var(--font-body);
-    font-size: var(--step-small);
+  .kit-pages ul {
+    list-style: disc;
+  }
+
+  .kit-pages ol {
+    list-style: decimal;
+  }
+
+  :where(.kit-pages) li + li {
+    margin-top: 0.45rem;
+  }
+
+  .kit-pages li > :is(ul, ol) {
+    margin-top: 0.4rem;
+  }
+
+  .kit-pages li::marker {
+    color: var(--mark, var(--brass-deep));
     font-weight: 700;
-    text-align: left;
+  }
+
+  .kit-pages code {
+    padding: 0.12em 0.4em;
+    border-radius: 5px;
+    background: var(--code, var(--surface-parchment));
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    white-space: nowrap;
+  }
+
+  /* === Sheets: paper by default, a few in the homepage's other colours === */
+  .kit-sheet {
+    --node: var(--pine);
+    margin-top: 1.5rem;
+    padding: clamp(1.4rem, 3.4vw, 2.5rem) clamp(1.15rem, 3.4vw, 2.5rem) clamp(1.5rem, 3.6vw, 2.75rem);
+    border-radius: 12px;
+    background: #fffefa;
+    box-shadow: 0 1px 2px rgba(27, 23, 18, 0.1), 0 16px 30px -22px rgba(27, 23, 18, 0.45);
+  }
+
+  .kit-sheet h3 {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    line-height: 1.1;
+  }
+
+  .kit-sheet__body {
+    margin-top: 1.4rem;
+  }
+
+  [data-kit='keep-in-mind'],
+  [data-kit='trees'],
+  [data-kit='bit-manipulation-in-a-nutshell'] {
+    --node: var(--lit);
+    --node-text: var(--surface-pine-abyss);
+    --mark: var(--lit);
+    --code: rgba(236, 212, 149, 0.14);
+    background: var(--surface-pine-abyss);
     color: var(--ink-on-pine);
-    background: var(--surface-pine);
-    padding: 0.85rem 1rem;
   }
 
-  .resources td {
-    padding: 0.85rem 1rem;
-    border-top: 1px solid var(--line);
-    color: var(--ink);
-    vertical-align: top;
+  [data-kit='7-steps-to-solve-algorithm-problems'] {
+    --mark: var(--lit);
+    background: var(--pine);
+    color: var(--ink-on-pine);
   }
 
-  .resources tr:nth-child(even) td {
-    background: var(--surface-stone);
+  [data-kit='3-algorithm-strategies'] {
+    --mark: #5b4208;
+    background: #ecc866;
+    color: #2b2008;
   }
 
-  /* Concept cards: stepped surface, zero 1px borders */
+  /* Short notes about the kit itself are plain text, not sheets */
+  .kit-part:not([data-kit='short-term-preparation-kit']) .kit-sheet {
+    margin-top: 2.25rem;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .kit-part:not([data-kit='short-term-preparation-kit']) .kit-sheet h3 {
+    font-size: 1.5rem;
+  }
+
+  .kit-part:not([data-kit='short-term-preparation-kit']) .kit-sheet__body {
+    margin-top: 0.6rem;
+  }
+
+  /* --- Keep in mind --- */
   .resources__card-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin: 1.5rem 0;
-  }
-
-  .resources__card {
-    border-radius: 12px;
-    background: var(--surface-parchment);
-    padding: 1.25rem 1.25rem 1rem;
+    gap: 2rem;
+    margin-top: 1.75rem;
   }
 
   .resources__card-label {
     display: block;
-    font-family: var(--font-body);
-    font-size: var(--step-small);
-    font-weight: 700;
-    color: var(--pine);
     margin-bottom: 0.75rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--lit);
   }
 
-  .resources__card ol {
-    list-style-position: inside;
+  .resources__card strong {
+    color: var(--bulb);
+    text-shadow: 0 0 18px rgba(236, 212, 149, 0.75);
+  }
+
+  /* --- 7 steps and 3 strategies: numbers you can count from across a room --- */
+  :is([data-kit='7-steps-to-solve-algorithm-problems'], [data-kit='3-algorithm-strategies']) .kit-sheet__body > ol {
+    display: grid;
+    gap: 1.4rem;
     padding: 0;
+    list-style: none;
+    counter-reset: big;
+  }
+
+  :is([data-kit='7-steps-to-solve-algorithm-problems'], [data-kit='3-algorithm-strategies']) .kit-sheet__body > ol > li {
+    position: relative;
+    max-width: 74ch;
+    margin: 0;
+    padding: 0.55rem 0 0 clamp(3.1rem, 8vw, 5rem);
+    min-height: 3rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    counter-increment: big;
+  }
+
+  :is([data-kit='7-steps-to-solve-algorithm-problems'], [data-kit='3-algorithm-strategies']) .kit-sheet__body > ol > li::before {
+    content: counter(big);
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.75rem, 6vw, 3.75rem);
+    line-height: 0.95;
+    color: var(--mark);
+  }
+
+  :is([data-kit='7-steps-to-solve-algorithm-problems'], [data-kit='3-algorithm-strategies']) li :is(ul, ol) {
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  /* --- Bits: point at a line to see what it does to the ringed lamp --- */
+  .kit-bits {
+    display: block;
+    width: min(27rem, 100%);
+    height: auto;
+    margin: 1.5rem 0 0 -0.6rem;
+    overflow: visible;
+  }
+
+  .kit-bits circle {
+    fill: transparent;
+    stroke: var(--lit);
+    stroke-width: 2.5;
+    transition: fill 0.2s ease, filter 0.2s ease;
+  }
+
+  .kit-bits .is-on,
+  [data-kit='bit-manipulation-in-a-nutshell']:has(li:nth-child(2):hover) .is-ith {
+    fill: var(--bulb);
+    filter: drop-shadow(0 0 9px rgba(236, 212, 149, 0.85));
+  }
+
+  .kit-bits .is-ith {
+    stroke: #fff;
+    stroke-dasharray: 5 4;
+    stroke-width: 3;
+  }
+
+  .kit-pages [data-kit='bit-manipulation-in-a-nutshell'] ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-kit='bit-manipulation-in-a-nutshell'] li {
+    max-width: none;
+    padding: 0.5rem 0;
+    font-size: 1.125rem;
+  }
+
+  [data-kit='bit-manipulation-in-a-nutshell'] code {
+    display: block;
+    width: fit-content;
+    margin-top: 0.4rem;
+    font-size: 1.125rem;
+    color: var(--lit);
+  }
+
+  /* --- Tables --- */
+  .kit-lists,
+  .kit-bars {
+    display: block;
+    width: min(27rem, 100%);
+    height: auto;
+    margin-top: 1.5rem;
+    overflow: visible;
+    color: var(--pine);
+  }
+
+  .kit-lists__item {
+    fill: #ecc866;
+  }
+
+  .kit-bar {
+    fill: #ecc866;
+  }
+
+  .resources__table-wrapper {
+    overflow-x: auto;
+  }
+
+  .resources__table-wrapper + * {
+    margin-top: 1.6rem;
+  }
+
+  .kit-sheet blockquote + .resources__table-wrapper {
+    margin-top: 1.5rem;
+  }
+
+  .kit-pages table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .kit-pages :is(th, td) {
+    padding: 0.8rem 1rem 0.8rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .kit-pages th {
+    font-weight: 700;
+    line-height: 1.3;
+    vertical-align: bottom;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .kit-pages tr + tr td {
+    border-top: 1px solid var(--line);
+  }
+
+  .kit-pages .table-group-header td {
+    padding-top: 1.5rem;
+    border-top: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+
+  .kit-pages .table-group-header + tr td {
+    border-top: 0;
+  }
+
+  @media (min-width: 700px) {
+    .kit-pages tbody tr:not(.table-group-header) td:first-child {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .kit-pages td:not([data-label='Notes'], [colspan]) em {
+      white-space: nowrap;
+    }
+  }
+
+  /* On a phone each row becomes its own list, named by its data-label */
+  @media (max-width: 699px) {
+    .kit-pages table,
+    .kit-pages tbody,
+    .kit-pages tr,
+    .kit-pages td {
+      display: block;
+    }
+
+    .kit-pages thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .kit-pages tr:not(.table-group-header) {
+      padding: 1rem 0;
+    }
+
+    .kit-pages tr + tr {
+      border-top: 1px solid var(--line);
+    }
+
+    .kit-pages .table-group-header,
+    .kit-pages .table-group-header + tr {
+      border-top: 0;
+    }
+
+    .kit-pages tr td,
+    .kit-pages tr + tr td {
+      padding: 0.15rem 0;
+      border: 0;
+    }
+
+    .kit-pages tr:not(.table-group-header) td:first-child {
+      font-weight: 700;
+      font-size: 1.125rem;
+    }
+
+    .kit-pages tr td[data-label] {
+      position: relative;
+      padding-left: 7rem;
+    }
+
+    .kit-pages td[data-label]::before {
+      content: attr(data-label);
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+    }
+  }
+
+  /* --- Facts: a name on the left, what to know on the right --- */
+  .kit-fact + .kit-fact,
+  .kit-sheet__body > p + .kit-fact {
+    margin-top: 2.25rem;
+  }
+
+  .kit-pages h4 {
+    font-size: 1.375rem;
+    line-height: 1.2;
+  }
+
+  .kit-fact__body {
+    margin-top: 0.75rem;
+  }
+
+  .kit-pages [data-kit='tree-traversals'] ul {
+    display: grid;
+    gap: 2rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-kit='tree-traversals'] li {
     margin: 0;
   }
 
-  .resources__card li {
-    font-size: var(--step-small);
-    line-height: 1.6;
-    margin: 0.3rem 0;
+  [data-kit='tree-traversals'] .kit-tree {
+    max-width: 15rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .kit-pages [data-kit='types'] .kit-fact__body > ul {
+    display: grid;
+    gap: 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-kit='types'] .kit-fact__body > ul > li {
+    position: relative;
+    min-height: 3.6rem;
+    margin: 0;
+    padding-left: 7rem;
+  }
+
+  [data-kit='types'] .kit-tree {
+    position: absolute;
+    top: 0.3rem;
+    left: 0;
+    width: 5.5rem;
+  }
+
+  [data-kit='types'] .kit-node text {
+    font-size: 23px;
+    transform: translateY(3px);
   }
 
   .resources__updated {
-    font-family: var(--font-body);
+    margin-top: 3rem !important;
     font-size: var(--step-small);
     color: var(--muted);
-    margin-top: 3rem;
-    padding-top: 1.25rem;
   }
 
+  /* === Wider === */
+  @media (min-width: 700px) {
+    .resources__card-grid,
+    [data-kit='tree-traversals'] ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    [data-kit='tree-traversals'] li {
+      font-size: clamp(0.875rem, 1.3vw, 0.9375rem);
+    }
+
+    [data-kit='bit-manipulation-in-a-nutshell'] li {
+      position: relative;
+      padding-right: 13rem;
+    }
+
+    [data-kit='bit-manipulation-in-a-nutshell'] code {
+      position: absolute;
+      top: 0.5rem;
+      right: 0;
+      width: 12rem;
+      margin: 0;
+    }
+  }
+
+  @media (min-width: 800px) {
+    .kit-hero__inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 3rem;
+      align-items: center;
+      padding-bottom: 5rem;
+    }
+
+    .kit-hero__tree {
+      max-width: none;
+      margin: 3rem 0 0;
+    }
+
+    .kit-fact:not([data-kit='tree-traversals']) {
+      display: grid;
+      grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .kit-fact:not([data-kit='tree-traversals']) .kit-fact__body {
+      margin-top: 0.15rem;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .kit-desk {
+      display: grid;
+      grid-template-columns: 15.5rem minmax(0, 1fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: calc(var(--header-h) + 0.5rem);
+      max-height: calc(100dvh - var(--header-h) - 1rem);
+      /* Room for the glow, which a scrolling box would cut off */
+      margin-left: -1.5rem;
+      padding: 1.5rem 0 1rem 1.5rem;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .toc__now {
+      display: none;
+    }
+
+    .kit-pages :is(h2, h3, h4) {
+      scroll-margin-top: calc(var(--header-h) + 2.5rem);
+    }
+  }
+
+  /* === Back to top === */
   .back-to-top {
     position: fixed;
-    right: 1.5rem;
-    bottom: 1.5rem;
-    z-index: 60;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 15;
+    display: grid;
+    place-items: center;
     width: 48px;
     height: 48px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--pine);
-    color: var(--surface-stone);
     border: 0;
     border-radius: 50%;
+    background: var(--ink);
+    color: var(--surface-stone);
     cursor: pointer;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(8px);
-    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s;
+    transition: opacity 0.2s ease, visibility 0.2s;
   }
 
   .back-to-top.visible {
     opacity: 1;
     visibility: visible;
-    transform: none;
   }
 
   .back-to-top:hover {
-    background: var(--surface-pine);
+    background: var(--pine);
   }
 
-  .resources__progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 80;
-    width: 100%;
-    height: 3px;
-    background: var(--accent-brass);
-    transform: scaleX(0);
-    transform-origin: left;
+  .back-to-top:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px;
   }
 
-  @media (max-width: 768px) {
-    .resources {
-      max-width: 100%;
-      padding-left: 1.25rem;
-      padding-right: 1.25rem;
-    }
-
-    .resources__card-grid {
-      grid-template-columns: 1fr;
-    }
-
+  @media print {
+    .kit-hero__tree,
+    .toc,
     .back-to-top {
-      right: 1rem;
-      bottom: 1rem;
+      display: none;
+    }
+
+    .kit-sheet {
+      break-inside: avoid;
+    }
+  }
+}
+
+@layer motion {
+  @media (prefers-reduced-motion: no-preference) {
+    .toc__list::after {
+      transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease;
+    }
+
+    .toc__list::before {
+      transition: background-size 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    /* The opening: a light walks the tree, left to right, and leaves it lit */
+    .kit-hero__tree .kit-node circle {
+      animation: kit-light-up 0.7s ease-out calc(0.3s + var(--i) * 0.28s) backwards;
+    }
+
+    /* Traversals light their nodes in the order they are visited */
+    .animate-visible[data-kit='tree-traversals'] .kit-node circle {
+      animation: kit-visit 3s ease-out calc(0.4s + var(--i) * 0.32s) backwards;
+    }
+
+    /* Another name, so pointing at one starts it again */
+    .animate-visible[data-kit='tree-traversals'] li:hover .kit-node circle {
+      animation-name: kit-visit-again;
+      animation-delay: calc(var(--i) * 0.32s);
+    }
+
+    /* The bars sort themselves */
+    .kit-bar {
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1) calc(0.35s + var(--i) * 60ms);
+    }
+
+    html.js-loaded [data-kit='sort-algorithms']:not(.animate-visible) .kit-bar {
+      transform: translateX(var(--from));
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .back-to-top {
-      transition: none;
+  @keyframes kit-light-up {
+    from {
+      fill: #26402f;
+      filter: none;
+    }
+  }
+
+  @keyframes kit-visit {
+    0% {
+      fill: #3c5a47;
+    }
+
+    8%,
+    20% {
+      fill: #fff3d2;
+      filter: drop-shadow(0 0 9px #ffe8aa);
+    }
+  }
+
+  @keyframes kit-visit-again {
+    0% {
+      fill: #3c5a47;
+    }
+
+    8%,
+    20% {
+      fill: #fff3d2;
+      filter: drop-shadow(0 0 9px #ffe8aa);
     }
   }
 }

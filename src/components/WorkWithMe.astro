@@ -1,156 +1,59 @@
 ---
-import {
-  CAL_BASE,
-  engagements,
-  fullTimeRole,
-  directChannels,
-} from "../data/work-with-me.js";
+// One ending instead of three: visitors say what they need, and the page
+// writes the first message for them. Used on the homepage and on /connect/.
+import { CAL_BASE, EMAIL, needs, channels, messageLink } from "../data/work-with-me.js";
 
 const { standalone = false, prefix = "" } = Astro.props;
-
-function isExternal(href) {
-  return href.startsWith("http") || href.endsWith(".pdf");
-}
-
-function resolveHref(href) {
-  return href.startsWith("#") ? `${prefix}${href}` : href;
-}
+const Heading = standalone ? "h1" : "h2";
+const NeedHeading = standalone ? "h2" : "h3";
+const isExternal = (href) => href.startsWith("http") || href.endsWith(".pdf");
+const resolveHref = (href) => (href.startsWith("#") ? `${prefix}${href}` : href);
 ---
-
 <section
   id="work-with-me"
-  class={`workwith${standalone ? " workwith--standalone" : ""}`}
+  class:list={["workwith", { "workwith--standalone": standalone }]}
   aria-labelledby="workwith-heading"
   data-section-accent="primary"
 >
-  <div class="workwith__container">
-    {standalone && (
-      <a href="/" class="workwith__back">← Back to bynoor.io</a>
-    )}
-    <div class="workwith__grid">
-      <div class="workwith__aside" {...(!standalone ? { "data-animate": "fade-up" } : {})}>
-        {standalone ? (
-          <h1 id="workwith-heading" class="workwith__heading">Work with me</h1>
-        ) : (
-          <h2 id="workwith-heading" class="workwith__heading">Work with me</h2>
-        )}
-        <p class="workwith__lede">Hands-on engineering, advisory, workshops, and talks, direct with Noor.</p>
+  <div class="workwith__container" data-workwith>
+    {standalone && <a href="/" class="workwith__back">Back to bynoor.io</a>}
+    <Heading id="workwith-heading" class="workwith__heading">Work with me</Heading>
 
-        <div class="workwith__connect" {...(!standalone ? { "data-animate": "fade-up" } : {})}>
-          <a
-            href={CAL_BASE}
-            target="_blank"
-            rel="noopener"
-            class="workwith__cta"
-          >
-            <svg class="workwith__cta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="18" rx="2" />
-              <path d="M16 2v4M8 2v4M3 10h18" />
-            </svg>
-            <span>Book a 30-min call</span>
-            <span class="workwith__cta-arrow" aria-hidden="true">↗</span>
-          </a>
-          <p class="workwith__cta-note">Free intro call, no prep needed</p>
+    <div class="workwith__compose">
+    <p class="message">
+      Hi Noor, I’d like to talk about <span class="message__need"><span class="message__phrase" data-phrase>an idea</span><span class="message__stop"><span class="sr-only">.</span><span class="message__lamp" data-lamp aria-hidden="true"></span></span></span>
+    </p>
 
-          <ul class="workwith__channels" aria-label="Direct contact channels">
-            {directChannels.map((ch) => (
-              <li class="workwith__channel-row">
-                <a
-                  href={resolveHref(ch.href)}
-                  class="workwith__channel-link"
-                  {...(ch.external ? { target: "_blank", rel: "noopener" } : {})}
-                >
-                  <span class="workwith__channel-icon" aria-hidden="true">
-                    {ch.id === 'email' && (
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="4" width="20" height="16" rx="2" />
-                        <path d="m22 7-10 7L2 7" />
-                      </svg>
-                    )}
-                    {ch.id === 'linkedin' && (
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-                        <rect x="2" y="9" width="4" height="12" />
-                        <circle cx="4" cy="4" r="2" />
-                      </svg>
-                    )}
-                    {ch.id === 'instagram' && (
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="2" width="20" height="20" rx="5" />
-                        <circle cx="12" cy="12" r="4" />
-                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                      </svg>
-                    )}
-                    {ch.id === 'connect' && (
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="9" />
-                        <path d="M12 8v8M8.5 12.5 12 16l3.5-3.5" />
-                      </svg>
-                    )}
-                  </span>
-                  <span class="workwith__channel-text">
-                    <span class="workwith__channel-label">{ch.label}</span>
-                    <span class="workwith__channel-handle">{ch.handle}</span>
-                  </span>
-                  <span class="workwith__channel-arrow" aria-hidden="true">{ch.arrow}</span>
-                </a>
-              </li>
+    <ul class="needs" aria-label="What we could talk about">
+      {needs.map(({ phrase, title, text, see }) => (
+        <li class="need" data-need={phrase}>
+          <NeedHeading class="need__title">
+            <button type="button" class="need__pick" aria-pressed="false">{title}</button>
+          </NeedHeading>
+          <p class="need__text">{text}</p>
+          <p class="need__see">
+            {see.map(({ label, href }) => (
+              <a href={resolveHref(href)} {...(isExternal(href) ? { target: "_blank", rel: "noopener" } : {})}>{label}{isExternal(href) && <span class="sr-only"> (opens in a new tab)</span>}</a>
             ))}
-          </ul>
-        </div>
-      </div>
+          </p>
+        </li>
+      ))}
+    </ul>
+    </div>
 
-      <div class="workwith__menu">
-        <ul class="workwith__list" {...(!standalone ? { "data-animate": "fade-up" } : {})}>
-          {engagements.map((item) => (
-            <li class="workwith__item">
-              {standalone ? (
-                <h2 class="workwith__item-title">{item.title}</h2>
-              ) : (
-                <h3 class="workwith__item-title">{item.title}</h3>
-              )}
-              <p class="workwith__item-desc">{item.summary}</p>
-              <p class="workwith__examples">
-                <span class="workwith__examples-label">See</span>{" "}
-                {item.examples.map((ex, idx) => (
-                  <>
-                    {idx > 0 && <span class="workwith__examples-sep" aria-hidden="true">, </span>}
-                    <a
-                      href={resolveHref(ex.href)}
-                      class="workwith__example-link"
-                      {...(isExternal(ex.href) ? { target: "_blank", rel: "noopener" } : {})}
-                    >{ex.label}</a>
-                  </>
-                ))}
-              </p>
-            </li>
-          ))}
-        </ul>
+    <div class="workwith__send">
+      <a href={CAL_BASE} target="_blank" rel="noopener" class="workwith__cta">Book a free 30-minute call</a>
+      <a href={messageLink()} class="workwith__email" data-email>Send it as an email</a>
+      <p class="workwith__note">No prep needed. Emails go to <span class="workwith__address">{EMAIL}</span></p>
+    </div>
 
-        <article
-          class="workwith__hiring"
-          {...(!standalone ? { "data-animate": "fade-up" } : {})}
-          aria-labelledby="workwith-hiring-heading"
-        >
-          {standalone ? (
-            <h2 id="workwith-hiring-heading" class="workwith__hiring-title">{fullTimeRole.title}</h2>
-          ) : (
-            <h3 id="workwith-hiring-heading" class="workwith__hiring-title">{fullTimeRole.title}</h3>
-          )}
-          <p class="workwith__hiring-desc">{fullTimeRole.summary}</p>
-          <div class="workwith__hiring-actions">
-            <a
-              href={fullTimeRole.resumeHref}
-              target="_blank"
-              rel="noopener"
-              class="workwith__hiring-btn workwith__hiring-btn--primary"
-            >
-              <span>View Resume</span>
-              <span class="workwith__hiring-arrow" aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </article>
-      </div>
+    <div class="channels" id="links">
+      <p class="channels__lead">Or find me here</p>
+      <ul class="channels__list">
+        {channels.map(({ label, href }) => (
+          <li><a href={href} target="_blank" rel="noopener">{label}<span class="sr-only"> (opens in a new tab)</span></a></li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>

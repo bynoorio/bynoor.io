@@ -1,11 +1,11 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import "../../styles/resources.css";
-import { getEntry, render } from "astro:content";
+import { getEntry } from "astro:content";
+import { layOutKit, tree } from "../../data/kit-page.js";
 
 const entry = await getEntry("guide", "interview-kit");
 if (!entry) throw new Error("Missing guide entry: interview-kit");
-const { Content } = await render(entry);
 ---
 <BaseLayout prefix="/" active="kit" logoHref="/">
   <Fragment slot="head">
@@ -110,31 +110,35 @@ const { Content } = await render(entry);
 
     </Fragment>
 <main id="main-content" class="resources">
-    <a href="/" class="resources__back" aria-label="Back to bynoor.io">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      bynoor.io
-    </a>
-
-    <div class="resources__hero" data-animate="fade-up">
-      <div class="resources__hero-content">
-        <span class="resources__hero-tag">Reference Guide</span>
-        <h1 class="resources__title">
-          <span class="resources__title-line resources__title-line--thin">Technical Interview</span>
-          <span class="resources__title-line resources__title-line--bold">Preparation Kit</span>
-        </h1>
-        <p class="resources__hero-sub">Data structures, algorithms, and system design reference.</p>
+    <div class="kit-hero">
+      <div class="kit-hero__inner">
+        <div class="kit-hero__words">
+          <a href="/" class="resources__back" aria-label="Back to bynoor.io">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            bynoor.io
+          </a>
+          <span class="resources__hero-tag">Reference Guide</span>
+          <h1 class="resources__title">
+            <span class="resources__title-line">Technical Interview</span>
+            <span class="resources__title-line">Preparation Kit</span>
+          </h1>
+          <p class="resources__hero-sub">Data structures, algorithms, and system design reference.</p>
+        </div>
+        <Fragment set:html={tree([4, 2, 5, 1, 6, 3, 7], { className: "kit-tree kit-hero__tree" })} />
       </div>
     </div>
 
+    <div class="kit-desk">
     <!-- Table of Contents -->
-    <nav class="toc" aria-label="Table of Contents" data-animate="fade-up">
+    <nav class="toc" aria-label="Table of Contents">
       <details class="toc__details" open>
         <summary class="toc__summary">
           <span class="toc__label">Navigate</span>
           <span class="toc__count">5 sections</span>
+          <span class="toc__now" data-toc-now aria-hidden="true"></span>
           <svg class="toc__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
-        <ol class="toc__list">
+        <ol class="toc__list" data-toc-list>
           <li class="toc__item">
             <a href="#introduction" class="toc__link">Introduction</a>
           </li>
@@ -172,11 +176,15 @@ const { Content } = await render(entry);
           </li>
         </ol>
       </details>
+      <!-- Phones start with the list folded; done here so nothing jumps -->
+      <script is:inline>if (matchMedia('(max-width: 999px)').matches) document.querySelector('.toc__details').open = false;</script>
     </nav>
 
-    <Content />
-
-    <p class="resources__updated">Last updated {entry.data.updated}</p>
+    <div class="kit-pages">
+      <Fragment set:html={layOutKit(entry.rendered.html)} />
+      <p class="resources__updated">Last updated {entry.data.updated}</p>
+    </div>
+    </div>
 
   </main>
   <Fragment slot="post">
@@ -187,8 +195,9 @@ const { Content } = await render(entry);
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
 
-  <!-- Reading progress bar -->
-  <div class="resources__progress" aria-hidden="true"></div>
-
+  <script>
+    import { initKitContents } from "../../scripts/kit-contents.js";
+    initKitContents();
+  </script>
     </Fragment>
 </BaseLayout>

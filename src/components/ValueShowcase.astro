@@ -1,0 +1,106 @@
+---
+import LinkedText from './LinkedText.astro';
+
+// What people get from working with Noor, with every proof in the open.
+// Each value leads with a picture made of countable marks, so the drawing is
+// the evidence: change a number here and its picture must change with it.
+const weeks = Array.from({ length: 50 }, (_, i) => ({ x: (i % 10) * 10, y: Math.floor(i / 10) * 10, i }));
+const minutes = Array.from({ length: 60 }, (_, i) => ({ angle: i * 6, lit: i < 15, i }));
+// 34 dotted lines of 11 dots: 374 dots without 374 elements
+const learners = Array.from({ length: 34 }, (_, i) => ({ x: i * 10 + 5, i }));
+
+const values = [
+  {
+    id: 'time',
+    title: 'Time comes back.',
+    why: 'The best thing I can give a team is work they no longer have to do.',
+    lead: {
+      figure: '50+ weeks',
+      text: 'of engineering time handed back. When the business case changed, I stopped my own project instead of protecting it.',
+      where: 'Expedia Group',
+      key: 'Each square is one engineer-week.',
+    },
+    proofs: [
+      { figure: 'Weeks → hours', text: 'for major Java service upgrades, with The Wizard, the AI platform I created.', link: { phrase: 'The Wizard', href: '#room-wizard' }, where: 'Expedia Group' },
+      { figure: 'Under 1 month', text: 'into the job, I took on a business-critical project across several teams’ codebases and delivered it on time.', where: 'Amazon' },
+    ],
+  },
+  {
+    id: 'running',
+    title: 'Things keep running.',
+    why: 'People should be able to rely on a system without having to think about it.',
+    lead: {
+      figure: '15 min',
+      text: 'to diagnose and fix a critical checkout incident, preventing millions in lost bookings.',
+      where: 'Expedia Group',
+      key: 'Each mark is one minute of the hour.',
+    },
+    proofs: [
+      { figure: '0 incidents', text: 'as sole owner of a critical SDK portfolio, after its team dissolved and through a full reorg.', where: 'Expedia Group' },
+      { figure: '3+ years', text: 'is how long Kayl, a “temporary” library I designed, kept running after I left.', where: 'Amazon' },
+    ],
+  },
+  {
+    id: 'people',
+    title: 'People get better.',
+    why: 'Teaching came before the career, and it still runs through all of it.',
+    lead: {
+      figure: '18.7K learners',
+      text: 'subscribe to Code with Noor, where I’ve taught programming for 14 years. The lessons have passed 760K views.',
+      where: 'YouTube, since 2013',
+      key: 'Each dot is 50 people.',
+    },
+    proofs: [
+      { figure: '100s trained', text: 'to build software with AI, in sessions across the whole organization.', where: 'Expedia Group' },
+      { figure: '1st AI Champion', text: 'in 2026, after being the first GitHub Copilot Champion and Engineering Productivity MVP in 2024.', where: 'Expedia Group' },
+      { figure: 'Tens hired', text: 'through interviews at both companies, building the teams I went on to work with.', where: 'Amazon and Expedia Group' },
+      { figure: 'MIT', text: 'keeps me a student too: I finished its Computer and Data Science program alongside full-time work.', where: 'MIT ReACT Hub, 2019–2020' },
+    ],
+  },
+];
+---
+<div class="values">
+  {values.map(({ id, title, why, lead, proofs }) => (
+    <article class={`value value--${id}`} aria-labelledby={`value-${id}`}>
+      <header class="value__header">
+        <h3 class="value__title" id={`value-${id}`}>{title}</h3>
+        <p class="value__why">{why}</p>
+      </header>
+
+      <div class="value__lead" data-animate="light">
+        {id === 'time' && (
+          <svg class="value__marks" data-marks="time" viewBox="0 0 98 48" aria-hidden="true" focusable="false">
+            {weeks.map(({ x, y, i }) => <rect x={x} y={y} width="8" height="8" rx="1" style={`--i:${i / 50}`} />)}
+          </svg>
+        )}
+        {id === 'running' && (
+          <svg class="value__marks" data-marks="running" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false">
+            {minutes.map(({ angle, lit, i }) => (
+              <line y1={lit ? -35 : -42} y2="-49" transform={`rotate(${angle + 3})`} class:list={{ 'is-unlit': !lit }} style={lit ? `--i:${(i / 15).toFixed(2)}` : undefined} />
+            ))}
+          </svg>
+        )}
+        {id === 'people' && (
+          <svg class="value__marks" data-marks="people" viewBox="0 0 340 110" aria-hidden="true" focusable="false">
+            {learners.map(({ x, i }) => <line x1={x} x2={x} y1="5" y2="105.1" style={`--i:${(i / 34).toFixed(2)}`} />)}
+          </svg>
+        )}
+        <div class="value__proof value__proof--lead">
+          <p class="value__figure">{lead.figure}</p>
+          <p class="value__text">{lead.text}</p>
+          <p class="value__where">{lead.where}. {lead.key}</p>
+        </div>
+      </div>
+
+      <ul class="value__proofs">
+        {proofs.map(({ figure, text, link, where }) => (
+          <li class="value__proof">
+            <p class="value__figure">{figure}</p>
+            <p class="value__text"><LinkedText text={text} link={link} /></p>
+            <p class="value__where">{where}</p>
+          </li>
+        ))}
+      </ul>
+    </article>
+  ))}
+</div>

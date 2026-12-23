@@ -1,0 +1,11 @@
+---
+// A sentence in which one phrase links to the part of the page that explains it.
+interface Props {
+  text: string;
+  link?: { phrase: string; href: string };
+}
+const { text, link } = Astro.props;
+const [before, after] = link ? text.split(link.phrase) : [text];
+if (link && after === undefined) throw new Error(`"${link.phrase}" is not in "${text}"`);
+---
+{before}{link && <a class="text-link" href={link.href}>{link.phrase}</a>}{after}

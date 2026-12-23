@@ -12,7 +12,7 @@ const { prefix = "", active = null, logoHref = "#hero", darkHero = false } = Ast
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content={darkHero ? "#13231a" : "#f5f4f2"} />
+    <meta name="theme-color" content="#13231a" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -42,7 +42,7 @@ const { prefix = "", active = null, logoHref = "#hero", darkHero = false } = Ast
   <body>
     <slot name="pre" />
     <SiteHeader prefix={prefix} active={active} logoHref={logoHref} darkHero={darkHero} />
-    <MobileMenu prefix={prefix} active={active} logoHref={logoHref} />
+    <MobileMenu prefix={prefix} active={active} />
     <slot />
     <slot name="post" />
     <SiteFooter active={active} logoHref={logoHref} />

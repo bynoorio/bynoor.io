@@ -1,171 +1,66 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-// --- DOM Structure Tests ---
-// Current design: pull-quote cards with expandable quotes and attribution.
+/** Put "Noor is a rising star" at a share of the screen's height */
+const place = (page, share) =>
+  page.locator('.night .quote__large').evaluate((el, s) => {
+    window.scrollBy({ top: el.getBoundingClientRect().top - window.innerHeight * s, behavior: 'instant' });
+  }, share);
 
-test.describe('Recommendations - DOM Structure', () => {
-  test.beforeEach(async ({ page }) => {
+/** How far the light still is from its place at the end of the sentence */
+const toGo = (page) =>
+  page.evaluate(() => {
+    const middle = (selector) => {
+      const box = document.querySelector(selector).getBoundingClientRect();
+      return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+    };
+    const light = middle('.rise__light');
+    const place = middle('.rise');
+    return { left: Math.round(place.x - light.x), below: Math.round(light.y - place.y) };
+  });
+
+for (const [width, height] of [[1440, 900], [390, 844]]) {
+  test(`the light rises to be the full stop, at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
     await page.goto('/');
-    await page.waitForLoadState('domcontentloaded');
-  await page.waitForTimeout(1500); // settle entrance animations (YouTube embeds keep network alive, so networkidle never settles)
+    await place(page, 0.92);
+    await expect.poll(async () => (await toGo(page)).below).toBeGreaterThan(height * 0.4);
+    const start = await toGo(page);
+    expect(start.left).toBeGreaterThan(width * 0.25);
+    await place(page, 0.65);
+    await expect.poll(async () => (await toGo(page)).below).toBeLessThan(start.below / 2);
+    await place(page, 0.2);
+    await expect.poll(() => toGo(page)).toEqual({ left: 0, below: 0 });
   });
+}
 
-  test('section exists with correct id, aria-labelledby, and data-section-accent', async ({ page }) => {
-    const section = page.locator('section#recommendations');
-    await expect(section).toHaveAttribute('aria-labelledby', 'recommendations-heading');
-    await expect(section).toHaveAttribute('data-section-accent', 'tertiary');
-  });
-
-  test('heading h2 with text "What People Say" exists inside section', async ({ page }) => {
-    const heading = page.locator('#recommendations h2#recommendations-heading');
-    await expect(heading).toBeVisible();
-    await expect(heading).toHaveText('What People Say');
-  });
-
-  test('exactly two recommendation cards (article elements) exist within the grid', async ({ page }) => {
-    const cards = page.locator('#recommendations .recommendations__grid article.recommendations__card');
-    await expect(cards).toHaveCount(2);
-  });
-
-  test('each card contains a blockquote with non-empty text content', async ({ page }) => {
-    const blockquotes = page.locator('#recommendations .recommendations__card blockquote.recommendations__quote');
-    await expect(blockquotes).toHaveCount(2);
-
-    for (let i = 0; i < 2; i++) {
-      const text = await blockquotes.nth(i).textContent();
-      expect(text.trim().length).toBeGreaterThan(0);
-    }
-  });
-
-  test('each card contains attribution with name, title, and context', async ({ page }) => {
-    const footers = page.locator('#recommendations .recommendations__card footer.recommendations__attribution');
-    await expect(footers).toHaveCount(2);
-
-    for (let i = 0; i < 2; i++) {
-      const footer = footers.nth(i);
-      const name = footer.locator('.recommendations__name');
-      const title = footer.locator('.recommendations__title');
-      const context = footer.locator('.recommendations__context');
-
-      await expect(name).toBeVisible();
-      await expect(title).toBeVisible();
-      await expect(context).toBeVisible();
-
-      expect((await name.textContent()).trim().length).toBeGreaterThan(0);
-      expect((await title.textContent()).trim().length).toBeGreaterThan(0);
-      expect((await context.textContent()).trim().length).toBeGreaterThan(0);
-    }
-  });
-
-  test('each card has an expand toggle with aria-expanded and label', async ({ page }) => {
-    const toggles = page.locator('#recommendations .recommendations__toggle');
-    await expect(toggles).toHaveCount(2);
-
-    for (let i = 0; i < 2; i++) {
-      const toggle = toggles.nth(i);
-      await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-      const label = await toggle.getAttribute('aria-label');
-      expect(label).toBeTruthy();
-      expect(label.length).toBeGreaterThan(0);
-    }
-  });
-
-  test('LinkedIn badge links have correct hrefs, target, rel, and aria-label', async ({ page }) => {
-    const badges = page.locator('#recommendations .recommendations__linkedin-badge');
-    await expect(badges).toHaveCount(2);
-
-    for (let i = 0; i < 2; i++) {
-      const badge = badges.nth(i);
-      await expect(badge).toHaveAttribute('href', 'https://www.linkedin.com/in/mohnoor94/details/recommendations');
-      await expect(badge).toHaveAttribute('target', '_blank');
-      await expect(badge).toHaveAttribute('rel', 'noopener');
-      const ariaLabel = await badge.getAttribute('aria-label');
-      expect(ariaLabel).toBeTruthy();
-      expect(ariaLabel.length).toBeGreaterThan(0);
-    }
-  });
-
-  test('section appears after skills section and before connect section in DOM order', async ({ page }) => {
-    const sections = page.locator('main section, body section');
-    const allSections = await sections.all();
-    const ids = await Promise.all(allSections.map((s) => s.getAttribute('id')));
-
-    const skillsIndex = ids.indexOf('skills');
-    const recommendationsIndex = ids.indexOf('recommendations');
-    const connectIndex = ids.indexOf('links');
-
-    expect(skillsIndex).toBeGreaterThanOrEqual(0);
-    expect(recommendationsIndex).toBeGreaterThanOrEqual(0);
-    expect(connectIndex).toBeGreaterThanOrEqual(0);
-    expect(recommendationsIndex).toBeGreaterThan(skillsIndex);
-    expect(recommendationsIndex).toBeLessThan(connectIndex);
-  });
-
-  test('animation attributes: data-animate on cards', async ({ page }) => {
-    const cards = page.locator('#recommendations .recommendations__card');
-    const count = await cards.count();
-    expect(count).toBeGreaterThan(0);
-
-    for (let i = 0; i < count; i++) {
-      await expect(cards.nth(i)).toHaveAttribute('data-animate', 'fade-up');
-    }
-  });
+test('reduced motion shows the light in its place', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await place(page, 0.8);
+  expect(await toGo(page)).toEqual({ left: 0, below: 0 });
 });
 
-// --- Accessibility Tests ---
-
-test.describe('Recommendations - Accessibility', () => {
-  test('axe-core WCAG 2.1 AA audit passes on recommendations section', async ({ page }) => {
-    await page.goto('/');
-    await page.waitForLoadState('domcontentloaded');
-  await page.waitForTimeout(1500); // settle entrance animations (YouTube embeds keep network alive, so networkidle never settles)
+for (const [width, height] of [[1200, 900], [375, 667], [320, 568]]) {
+  test(`fits and passes axe with color-contrast enabled at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/#recommendations');
+    await expect(page.locator('.quote')).toHaveCount(2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 
     const results = await new AxeBuilder({ page })
       .include('#recommendations')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-      .disableRules(['color-contrast'])
       .analyze();
-
-    const violations = results.violations.map((v) => ({
-      id: v.id,
-      impact: v.impact,
-      description: v.description,
-      nodes: v.nodes.length,
-    }));
-
-    expect(violations, `Accessibility violations in recommendations section: ${JSON.stringify(violations, null, 2)}`).toHaveLength(0);
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
   });
+}
 
-  test('LinkedIn badges are keyboard-focusable', async ({ page }) => {
-    await page.goto('/');
-    await page.waitForLoadState('domcontentloaded');
-  await page.waitForTimeout(1500); // settle entrance animations (YouTube embeds keep network alive, so networkidle never settles)
-
-    const badges = page.locator('#recommendations .recommendations__linkedin-badge');
-    const count = await badges.count();
-    expect(count).toBeGreaterThan(0);
-
-    for (let i = 0; i < count; i++) {
-      const badge = badges.nth(i);
-      await badge.focus();
-      await expect(badge).toBeFocused();
-    }
-  });
-
-  test('expand toggles are keyboard-focusable and labelled', async ({ page }) => {
-    await page.goto('/');
-    await page.waitForLoadState('domcontentloaded');
-  await page.waitForTimeout(1500); // settle entrance animations (YouTube embeds keep network alive, so networkidle never settles)
-
-    const toggles = page.locator('#recommendations .recommendations__toggle');
-    const count = await toggles.count();
-    expect(count).toBeGreaterThan(0);
-
-    for (let i = 0; i < count; i++) {
-      const toggle = toggles.nth(i);
-      await toggle.focus();
-      await expect(toggle).toBeFocused();
-    }
-  });
+test('sits after How I Work and before Teaching', async ({ page }) => {
+  await page.goto('/');
+  const ids = await page.locator('main > section[id]').evaluateAll((sections) => sections.map((s) => s.id));
+  const at = ids.indexOf('recommendations');
+  expect(ids[at - 1]).toBe('skills');
+  expect(ids[at + 1]).toBe('teach');
 });

@@ -9,9 +9,13 @@
 @import './components/hero.css';
 @import './components/highlights.css';
 @import './components/projects.css';
-@import './components/wizard.css';
+@import './components/wizard-story.css';
 @import './components/journey.css';
-@import './components/sections.css';
+@import './components/how-i-work.css';
+@import './components/quotes.css';
+@import './components/learn.css';
+@import './components/work-with-me.css';
+@import './components/prep-kit.css';
 @import './components/footer.css';
 @import './components/cal-modal.css';
 @import './motion.css';

@@ -16,7 +16,7 @@
     --ink-on-pine-soft: color-mix(in oklch, var(--surface-stone) 84%, var(--surface-pine));
     --ink-on-pine-muted: color-mix(in oklch, var(--surface-stone) 68%, var(--surface-pine));
 
-    /* Accents (pine sRGB preserved for E2E journey-rail assertions) */
+    /* Accents */
     --accent-pine: oklch(0.38 0.068 152);
     --accent-brass: oklch(0.68 0.125 84);
     --accent-brass-deep: oklch(0.55 0.115 80);
@@ -26,7 +26,7 @@
     --brass: #b98a1f;
     --brass-deep: #8a6414;
 
-    /* Structural Lines (for tables, form fields & journey rail only) */
+    /* Structural Lines (for tables & form fields only) */
     --line: color-mix(in oklch, var(--ink) 14%, var(--surface-stone));
     --line-strong: var(--ink);
 

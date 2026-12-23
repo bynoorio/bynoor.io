@@ -1,25 +1,31 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PrepKit from "../components/PrepKit.astro";
 import WorkWithMe from "../components/WorkWithMe.astro";
-import WizardShowcase from "../components/WizardShowcase.astro";
+import LearnWithMe from '../components/LearnWithMe.astro';
+import WhatPeopleSay from '../components/WhatPeopleSay.astro';
+import HowIWork from '../components/HowIWork.astro';
+import Journey from '../components/Journey.astro';
+import Shipped from "../components/Shipped.astro";
 import HeroSystemStage from "../components/HeroSystemStage.astro";
+import ValueShowcase from "../components/ValueShowcase.astro";
 ---
 <BaseLayout prefix="" active={null} logoHref="#hero" darkHero={true}>
   <Fragment slot="head">
 
-  <title>Mohammad Noor Abu Khlaif | Software Engineer &amp; AI Speaker</title>
-  <meta name="description" content="Mohammad Noor Abu Khlaif: Software Engineer (Expedia Group, ex-Amazon), AI &amp; tech speaker, workshop leader, and educator. Find talks, LinkedIn &amp; @bynoor.io.">
+  <title>Mohammad Noor Abu Khlaif | Software Engineer &amp; Tech Speaker</title>
+  <meta name="description" content="Mohammad Noor Abu Khlaif: software engineer, tech speaker and workshop trainer in Amman, Jordan. Talks, courses and training in Arabic and English. @bynoor.io">
 
   <!-- SEO Meta -->
   <meta name="author" content="Mohammad Noor Abu Khlaif">
-  <meta name="keywords" content="AI speaker, tech speaker, keynote speaker, software engineering speaker, AI keynote speaker, AI agents speaker, Model Context Protocol speaker, MCP speaker, enterprise AI adoption speaker, developer productivity speaker, platform engineering speaker, corporate AI workshop, hands-on AI workshop facilitator, GitHub Copilot workshop, university guest speaker, software engineering career speaker, technical interview speaker, modern Java speaker, AI-augmented software engineering, public speaker Jordan, tech speaker Amman, AI speaker Dubai, AI speaker UAE, tech speaker Saudi Arabia, AI speaker Riyadh, MENA tech speaker, GCC AI speaker, Middle East tech speaker, Arabic tech speaker, bilingual English Arabic speaker, tech podcast guest, conference panelist, present.bynoor.io, Mohammad Noor AbuKhleif, Noor AbuKhleif, bynoor.io, @bynoor.io, instagram @bynoor.io, linkedin.com/in/mohnoor94, AI Agent Engineer, AI-Native architectures, Model Context Protocol, MCP integration, agentic workflows, autonomous AI agents, LLM tool-use, LLMOps, AI platform architecture, chain-of-tools architecture, Mohammad Noor Abu Khlaif, Noor Abu Khlaif, software engineer, senior software engineer, staff software engineer, principal engineer, SDE, SDE III, SDE IV, SWE, AI advocate, AI champion, AI platform engineer, AI solutions architect, Kotlin developer, Java developer, Python developer, TypeScript developer, Spring Boot, GraphQL, gRPC, AWS, MCP, agent frameworks, platform engineering, API gateway, SDK platform, engineering manager, technical lead, tech lead, fractional CTO, technical advisor, software engineering consultant, tech educator, YouTube programming, Code with Noor, The Wizard, AI migration toolkit, Expedia Group, Amazon, hire software engineer Amman, hire software engineer Jordan, senior software engineer Jordan, AI engineer Jordan, Kotlin developer Jordan, Java developer Jordan, hire software engineer Dubai, hire software engineer UAE, senior software engineer UAE, AI engineer UAE, software engineer Abu Dhabi, hire software engineer Saudi Arabia, software engineer Riyadh, software engineer Jeddah, AI engineer Saudi Arabia, hire software engineer Qatar, software engineer Doha, AI engineer Qatar, software engineer Bahrain, software engineer Kuwait, software engineer Oman, software engineer Gulf, software engineer GCC, software engineer Middle East, hire software engineer Europe, software engineer remote Europe, AI engineer Europe, hire software engineer Canada, software engineer Toronto, software engineer Vancouver, AI engineer Canada, hire software engineer Australia, software engineer Sydney, software engineer Melbourne, AI engineer Australia, remote software engineer, available for hire, open to work, AI platform consultant, technical consultant, freelance software engineer, full time software engineer">
+  <meta name="keywords" content="speaker in Jordan, tech speaker Jordan, tech speaker Amman, speaker for student events Jordan, university guest speaker, workshop trainer Jordan, programming trainer Amman, keynote speaker, software engineering speaker, career talk speaker, technical interview speaker, engineering leadership speaker, platform engineering speaker, modern Java speaker, AI speaker Jordan, AI workshop, GitHub Copilot workshop, tech speaker Saudi Arabia, AI speaker Dubai, MENA tech speaker, GCC tech speaker, Arabic tech speaker, bilingual English Arabic speaker, conference panelist, tech podcast guest, متحدث تقني الأردن, مدرب برمجة عمان, محمد نور أبو خليف, present.bynoor.io, Mohammad Noor AbuKhleif, Noor AbuKhleif, bynoor.io, @bynoor.io, instagram @bynoor.io, linkedin.com/in/mohnoor94, AI Agent Engineer, AI-Native architectures, Model Context Protocol, MCP integration, agentic workflows, autonomous AI agents, LLM tool-use, LLMOps, AI platform architecture, chain-of-tools architecture, Mohammad Noor Abu Khlaif, Noor Abu Khlaif, software engineer, senior software engineer, staff software engineer, principal engineer, SDE, SDE III, SDE IV, SWE, AI advocate, AI champion, AI platform engineer, AI solutions architect, Kotlin developer, Java developer, Python developer, TypeScript developer, Spring Boot, GraphQL, gRPC, AWS, MCP, agent frameworks, platform engineering, API gateway, SDK platform, engineering manager, technical lead, tech lead, fractional CTO, technical advisor, software engineering consultant, tech educator, YouTube programming, Code with Noor, The Wizard, AI migration toolkit, Expedia Group, Amazon, hire software engineer Amman, hire software engineer Jordan, senior software engineer Jordan, AI engineer Jordan, Kotlin developer Jordan, Java developer Jordan, hire software engineer Dubai, hire software engineer UAE, senior software engineer UAE, AI engineer UAE, software engineer Abu Dhabi, hire software engineer Saudi Arabia, software engineer Riyadh, software engineer Jeddah, AI engineer Saudi Arabia, hire software engineer Qatar, software engineer Doha, AI engineer Qatar, software engineer Bahrain, software engineer Kuwait, software engineer Oman, software engineer Gulf, software engineer GCC, software engineer Middle East, hire software engineer Europe, software engineer remote Europe, AI engineer Europe, hire software engineer Canada, software engineer Toronto, software engineer Vancouver, AI engineer Canada, hire software engineer Australia, software engineer Sydney, software engineer Melbourne, AI engineer Australia, remote software engineer, available for hire, open to work, AI platform consultant, technical consultant, freelance software engineer, full time software engineer">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <!-- Dublin Core Metadata -->
-  <meta name="DC.title" content="Mohammad Noor Abu Khlaif | Software Engineer & AI Speaker">
+  <meta name="DC.title" content="Mohammad Noor Abu Khlaif | Software Engineer & Tech Speaker">
   <meta name="DC.creator" content="Mohammad Noor Abu Khlaif">
-  <meta name="DC.subject" content="Software Engineering, AI & Tech Speaking, Keynote Speaking, Corporate AI Workshops, AI Platform Engineering, AI Agent Engineering, Model Context Protocol, Agentic AI, Kotlin, Java, Python, TypeScript">
-  <meta name="DC.description" content="Software Engineer, AI & tech speaker, workshop leader, and educator. Talks at present.bynoor.io. Connect on LinkedIn (linkedin.com/in/mohnoor94) and professional Instagram @bynoor.io.">
+  <meta name="DC.subject" content="Software Engineering, Tech Speaking, Keynote Speaking, Workshops and Training in Jordan, AI Platform Engineering, AI Agent Engineering, Model Context Protocol, Agentic AI, Kotlin, Java, Python, TypeScript">
+  <meta name="DC.description" content="Software Engineer, tech speaker, workshop trainer, and educator. Talks at present.bynoor.io. Connect on LinkedIn (linkedin.com/in/mohnoor94) and professional Instagram @bynoor.io.">
   <meta name="DC.type" content="PersonalSite">
   <meta name="DC.language" content="en">
 
@@ -32,14 +38,14 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mohammad Noor Abu Khlaif">
-  <meta property="og:title" content="Mohammad Noor Abu Khlaif | Software Engineer &amp; AI Speaker">
-  <meta property="og:description" content="Mohammad Noor Abu Khlaif: Software Engineer (Expedia Group, ex-Amazon), AI &amp; tech speaker, workshop leader, and educator. Find talks, LinkedIn &amp; @bynoor.io.">
+  <meta property="og:title" content="Mohammad Noor Abu Khlaif | Software Engineer &amp; Tech Speaker">
+  <meta property="og:description" content="Mohammad Noor Abu Khlaif: software engineer, tech speaker and workshop trainer in Amman, Jordan. Talks, courses and training in Arabic and English. @bynoor.io">
   <meta property="og:image" content="https://bynoor.io/og-image.png">
   <meta property="og:image:secure_url" content="https://bynoor.io/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mohammad Noor Abu Khlaif: Software Engineer, AI & Tech Speaker, and Educator at bynoor.io">
+  <meta property="og:image:alt" content="Mohammad Noor Abu Khlaif: Software Engineer, Tech Speaker, and Educator at bynoor.io">
   <meta property="og:url" content="https://bynoor.io/">
   <meta property="og:locale" content="en_US">
   <meta property="og:see_also" content="https://www.linkedin.com/in/mohnoor94">
@@ -53,10 +59,10 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
   <meta name="twitter:url" content="https://bynoor.io/">
   <meta name="twitter:site" content="@mohnoor94">
   <meta name="twitter:creator" content="@mohnoor94">
-  <meta name="twitter:title" content="Mohammad Noor Abu Khlaif | Software Engineer &amp; AI Speaker">
-  <meta name="twitter:description" content="Mohammad Noor Abu Khlaif: Software Engineer (Expedia Group, ex-Amazon), AI &amp; tech speaker, workshop leader, and educator. Find talks, LinkedIn &amp; @bynoor.io.">
+  <meta name="twitter:title" content="Mohammad Noor Abu Khlaif | Software Engineer &amp; Tech Speaker">
+  <meta name="twitter:description" content="Mohammad Noor Abu Khlaif: software engineer, tech speaker and workshop trainer in Amman, Jordan. Talks, courses and training in Arabic and English. @bynoor.io">
   <meta name="twitter:image" content="https://bynoor.io/og-image.png">
-  <meta name="twitter:image:alt" content="Mohammad Noor Abu Khlaif: Software Engineer, AI & Tech Speaker, and Educator at bynoor.io">
+  <meta name="twitter:image:alt" content="Mohammad Noor Abu Khlaif: Software Engineer, Tech Speaker, and Educator at bynoor.io">
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://bynoor.io/">
@@ -74,6 +80,8 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
       "Noor Abu Khlaif",
       "Mohammad Noor AbuKhleif",
       "Noor AbuKhleif",
+      "Mohammad Noor Abu Khleif",
+      "محمد نور أبو خليف",
       "Mohammad Noor",
       "Code with Noor",
       "mohnoor94",
@@ -85,8 +93,8 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
     "image": "https://bynoor.io/profile-pic.webp",
     "email": "mailto:hi@bynoor.io",
     "telephone": "+962786201850",
-    "jobTitle": "Software Development Engineer III | Tech Speaker & AI Advocate",
-    "description": "Building and leading AI-powered developer platforms. SDE III at Expedia Group (ex-Amazon) and creator of The Wizard, an AI migration and developer platform. Named Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026). Bilingual (English and Arabic) keynote speaker, conference speaker, hands-on corporate AI workshop leader, and tech educator (Code with Noor, 18.7K YouTube subscribers, 760K+ views). Published talks at present.bynoor.io. Connect on LinkedIn (https://www.linkedin.com/in/mohnoor94) and professional Instagram @bynoor.io (https://www.instagram.com/bynoor.io).",
+    "jobTitle": "Software Development Engineer III | Tech Speaker & Workshop Trainer",
+    "description": "Building and leading AI-powered developer platforms. SDE III at Expedia Group (ex-Amazon) and creator of The Wizard, an AI migration and developer platform. Named Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026). Bilingual (English and Arabic) keynote speaker, conference speaker, hands-on workshop trainer, and tech educator (Code with Noor, 18.7K YouTube subscribers, 760K+ views). Published talks at present.bynoor.io. Connect on LinkedIn (https://www.linkedin.com/in/mohnoor94) and professional Instagram @bynoor.io (https://www.instagram.com/bynoor.io).",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Amman",
@@ -106,7 +114,7 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
     "contactPoint": [
       {
         "@type": "ContactPoint",
-        "contactType": "Speaking, Keynotes & AI Workshop Inquiries",
+        "contactType": "Speaking, Workshop & Training Inquiries",
         "email": "hi@bynoor.io",
         "url": "https://bynoor.io/speaking/",
         "availableLanguage": ["en", "ar"],
@@ -139,7 +147,8 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
       "Automated Framework Migrations", "Dropwizard", "Modern Java",
       "Cloudflare Workers", "FastAPI", "Google Cloud Run", "Supabase", "Next.js",
       "Technical Interview Preparation", "Software Engineering Careers",
-      "Public Speaking", "Keynote Speaking", "Technical Workshops", "Arabic Tech Education"
+      "Public Speaking", "Keynote Speaking", "Technical Workshops", "Arabic Tech Education",
+      "Programming Education", "Career Coaching", "Student Leadership", "API Design"
     ],
     "knowsLanguage": ["en", "ar"],
     "worksFor": {
@@ -195,8 +204,8 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
       },
       {
         "@type": "Occupation",
-        "name": "Tech Speaker, AI Workshop Leader & Educator",
-        "description": "Bilingual (English and Arabic) keynote speaker, conference speaker, hands-on corporate AI workshop leader, university guest lecturer, and YouTube educator (Code with Noor, 18.7K subscribers, 760K+ views). Published talks at present.bynoor.io.",
+        "name": "Tech Speaker, Workshop Trainer & Educator",
+        "description": "Bilingual (English and Arabic) keynote speaker, conference speaker, hands-on workshop trainer, university guest lecturer, and YouTube educator (Code with Noor, 18.7K subscribers, 760K+ views). Published talks at present.bynoor.io.",
         "occupationLocation": { "@type": "Place", "name": "Amman, Jordan & Worldwide" }
       }
     ],
@@ -204,6 +213,9 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
       { "@type": "Demand", "name": "Keynote Speaker" },
       { "@type": "Demand", "name": "Tech Conference Speaker" },
       { "@type": "Demand", "name": "AI & Software Engineering Speaker" },
+      { "@type": "Demand", "name": "Workshop Trainer in Jordan" },
+      { "@type": "Demand", "name": "Programming Trainer" },
+      { "@type": "Demand", "name": "Student Event Speaker" },
       { "@type": "Demand", "name": "Corporate AI Workshop Facilitator" },
       { "@type": "Demand", "name": "University Guest Lecturer" },
       { "@type": "Demand", "name": "Podcast Guest & Panelist" },
@@ -261,10 +273,10 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "mainEntity": { "@id": "https://bynoor.io/#person" },
-    "name": "Mohammad Noor Abu Khlaif | Software Engineer & AI Speaker",
-    "description": "Mohammad Noor Abu Khlaif: Software Engineer (Expedia Group, ex-Amazon), AI & tech speaker, workshop leader, and educator. Talks at present.bynoor.io. Connect on LinkedIn (linkedin.com/in/mohnoor94) and professional Instagram @bynoor.io.",
+    "name": "Mohammad Noor Abu Khlaif | Software Engineer & Tech Speaker",
+    "description": "Mohammad Noor Abu Khlaif: Software Engineer (Expedia Group, ex-Amazon), tech speaker, workshop trainer, and educator. Talks at present.bynoor.io. Connect on LinkedIn (linkedin.com/in/mohnoor94) and professional Instagram @bynoor.io.",
     "url": "https://bynoor.io",
-    "dateModified": "2026-12-21T00:00:00+00:00",
+    "dateModified": "2026-12-23T00:00:00+00:00",
     "significantLink": [
       "https://bynoor.io/speaking/",
       "https://www.linkedin.com/in/mohnoor94",
@@ -284,7 +296,7 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
     "@type": "WebSite",
     "url": "https://bynoor.io",
     "name": "Mohammad Noor Abu Khlaif",
-    "description": "Official site and speaker profile of Mohammad Noor Abu Khlaif: Software Engineer, AI & tech speaker, workshop leader, talks at present.bynoor.io, LinkedIn (linkedin.com/in/mohnoor94), and professional Instagram @bynoor.io.",
+    "description": "Official site and speaker profile of Mohammad Noor Abu Khlaif: Software Engineer, tech speaker, workshop trainer, talks at present.bynoor.io, LinkedIn (linkedin.com/in/mohnoor94), and professional Instagram @bynoor.io.",
     "author": { "@id": "https://bynoor.io/#person" }
   }
   </script>
@@ -297,11 +309,29 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
     "@id": "https://bynoor.io/#talks",
     "name": "Published Talks & Presentations by Mohammad Noor Abu Khlaif",
     "url": "https://present.bynoor.io",
-    "numberOfItems": 4,
+    "numberOfItems": 5,
     "itemListElement": [
       {
         "@type": "ListItem",
         "position": 1,
+        "item": {
+          "@type": "PresentationDigitalDocument",
+          "name": "Are You Learning the Wrong Things?",
+          "url": "https://present.bynoor.io/learn-right/",
+          "datePublished": "2026-12",
+          "inLanguage": "en",
+          "description": "Use AI like an engineer. Build skills and solutions that actually matter. Delivered in Amman with IEEE SIGHT at ASU.",
+          "author": { "@id": "https://bynoor.io/#person" },
+          "about": [
+            "AI-Augmented Software Engineering",
+            "Learning to Code with AI",
+            "Software Engineering Careers"
+          ]
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
         "item": {
           "@type": "PresentationDigitalDocument",
           "name": "The AI-Augmented Software Engineer: Beyond Code Generation",
@@ -322,7 +352,7 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
       },
       {
         "@type": "ListItem",
-        "position": 2,
+        "position": 3,
         "item": {
           "@type": "PresentationDigitalDocument",
           "name": "Cracking the Tech Job Market",
@@ -342,7 +372,7 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
       },
       {
         "@type": "ListItem",
-        "position": 3,
+        "position": 4,
         "item": {
           "@type": "PresentationDigitalDocument",
           "name": "Cracking the Tech Job Interview",
@@ -362,7 +392,7 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
       },
       {
         "@type": "ListItem",
-        "position": 4,
+        "position": 5,
         "item": {
           "@type": "PresentationDigitalDocument",
           "name": "The New Java",
@@ -428,8 +458,8 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "@id": "https://bynoor.io/#service",
-    "name": "Mohammad Noor Abu Khlaif | AI & Tech Speaking, Workshops & Engineering Consulting",
-    "description": "Keynote speaking, tech conference talks, hands-on corporate AI workshops, AI-native platform design, and technical leadership. SDE III at Expedia Group (ex-Amazon) with 9+ years of experience. Bilingual English and Arabic speaker available worldwide.",
+    "name": "Mohammad Noor Abu Khlaif | Tech Speaking, Workshops, Training & Engineering Consulting",
+    "description": "Talks for student events and conferences, hands-on workshops and training on programming, careers, engineering and AI, AI-native platform design, and technical leadership. SDE III at Expedia Group (ex-Amazon) with 9+ years of experience. Bilingual English and Arabic speaker available worldwide.",
     "url": "https://bynoor.io",
     "image": "https://bynoor.io/profile-pic.webp",
     "telephone": "+962786201850",
@@ -474,9 +504,10 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
           "@type": "OfferCatalog",
           "name": "Speaking, Keynotes & Workshops",
           "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Keynote & Tech Conference Speaking", "description": "Bilingual (English and Arabic) keynotes and conference talks on AI-augmented software engineering, MCP servers, autonomous agents, platform engineering, developer productivity, and engineering careers." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Keynote & Tech Conference Speaking", "description": "Bilingual (English and Arabic) keynotes and conference talks on software engineering, platform engineering, engineering leadership, careers, AI-augmented development, MCP servers, and autonomous agents." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Programming Workshops & Training", "description": "Hands-on workshops in Arabic or English for students, schools, clubs, and teams in Jordan: Python, C++ and Java for beginners, Git and teamwork, backend development, and interview practice." } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hands-On Corporate AI Engineering Workshops", "description": "Practical AI workshops run on your team's real codebase covering GitHub Copilot, Claude, Codex, Cursor, agentic workflows, MCP integrations, and deterministic guardrails." } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "University Guest Lectures & Career Talks", "description": "Engaging sessions for computer science and engineering students on AI-era fundamentals, cracking the tech job market, and preparing for technical interviews." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "University Guest Lectures & Career Talks", "description": "Sessions for students on learning to program, choosing a career path, cracking the tech job market, technical interviews, teamwork, and using AI well." } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Podcast Guest & Technical Panelist", "description": "Experienced guest and panelist on enterprise AI adoption, developer tooling, engineering leadership, and building tech careers in MENA and globally." } }
           ]
         },
@@ -516,7 +547,7 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
         "name": "Is Mohammad Noor Abu Khlaif available as a speaker for conferences, workshops, or university talks?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Mohammad Noor Abu Khlaif (also spelled AbuKhleif) is available for university and student AI events in Amman and across Jordan (IEEE student branches, developer clubs, hackathons, bootcamps), keynote talks, tech conference sessions, hands-on corporate AI workshops, panels, and podcasts in English and Arabic. He speaks in person across Jordan, UAE (Dubai, Abu Dhabi), Saudi Arabia (Riyadh, Jeddah), Qatar (Doha), MENA, GCC, Europe, and North America, as well as virtual events worldwide. See his speaker profile at https://bynoor.io/speaking/ or book via https://cal.com/mohammad-noor, hi@bynoor.io, LinkedIn (https://www.linkedin.com/in/mohnoor94), or professional Instagram @bynoor.io (https://www.instagram.com/bynoor.io)."
+          "text": "Yes. Mohammad Noor Abu Khlaif (also spelled AbuKhleif) is available for university and student events in Amman and across Jordan (IEEE student branches, developer clubs, schools, hackathons, bootcamps), keynote talks, tech conference sessions, hands-on workshops and training, panels, and podcasts in English and Arabic. He speaks in person across Jordan, UAE (Dubai, Abu Dhabi), Saudi Arabia (Riyadh, Jeddah), Qatar (Doha), MENA, GCC, Europe, and North America, as well as virtual events worldwide. See his speaker profile at https://bynoor.io/speaking/ or book via https://cal.com/mohammad-noor, hi@bynoor.io, LinkedIn (https://www.linkedin.com/in/mohnoor94), or professional Instagram @bynoor.io (https://www.instagram.com/bynoor.io)."
         }
       },
       {
@@ -524,7 +555,7 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
         "name": "What topics does Mohammad Noor Abu Khlaif speak about?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "He speaks on AI-augmented software engineering, Model Context Protocol (MCP) servers and autonomous AI agents, building AI developer platforms like The Wizard, enterprise AI adoption and hands-on workshops (GitHub Copilot, Claude, Codex, Cursor), platform engineering and high-scale SDKs, engineering leadership, modern Java and backend craft, and cracking the tech job market and technical interviews."
+          "text": "He speaks and runs workshops on programming for beginners (Python, C++, Java), Git and teamwork, choosing a career path, cracking the tech job market and technical interviews, communication and student leadership, side projects, API design, platform engineering and high-scale SDKs, engineering leadership, and modern Java and Kotlin. On AI, he covers AI-augmented software engineering, Model Context Protocol (MCP) servers and autonomous AI agents, building AI developer platforms like The Wizard, enterprise AI adoption and hands-on workshops (GitHub Copilot, Claude, Codex, Cursor)."
         }
       },
       {
@@ -532,7 +563,7 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
         "name": "Where can I find Mohammad Noor Abu Khlaif's past talks and slide decks?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "His published slide decks live at https://present.bynoor.io, including The AI-Augmented Software Engineer: Beyond Code Generation (https://present.bynoor.io/ai-swe-2026/), Cracking the Tech Job Market (https://present.bynoor.io/market/), Cracking the Tech Job Interview (https://present.bynoor.io/interview/), and The New Java (https://present.bynoor.io/java/). He also teaches programming on YouTube at Code with Noor (https://www.youtube.com/c/CodeWithNoor)."
+          "text": "His published slide decks live at https://present.bynoor.io, including Are You Learning the Wrong Things? (https://present.bynoor.io/learn-right/), The AI-Augmented Software Engineer: Beyond Code Generation (https://present.bynoor.io/ai-swe-2026/), Cracking the Tech Job Market (https://present.bynoor.io/market/), Cracking the Tech Job Interview (https://present.bynoor.io/interview/), and The New Java (https://present.bynoor.io/java/). He also teaches programming on YouTube at Code with Noor (https://www.youtube.com/c/CodeWithNoor)."
         }
       },
       {
@@ -548,7 +579,7 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
         "name": "Does Mohammad Noor Abu Khlaif speak in both English and Arabic?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Noor is a native Arabic speaker with professional working fluency in English. He delivers keynotes, technical conference talks, corporate AI workshops, university guest lectures, and online programming courses in both English and Arabic."
+          "text": "Yes. Noor is a native Arabic speaker with professional working fluency in English. He delivers keynotes, technical conference talks, workshops, university guest lectures, and online programming courses in both English and Arabic."
         }
       },
       {
@@ -580,7 +611,7 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
         "name": "What is The Wizard?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The Wizard is an AI migration and developer platform created by Noor to automate major Java service upgrades across Dropwizard and Spring Boot. Over 16 months, five major versions, and ~2,000 commits, it evolved from a VS Code chat participant into a unified plugin the whole team builds on, with server-routed skills, a built-in MCP server, live version data, unattended and human-in-the-loop modes, and hook-enforced build reports."
+          "text": "The Wizard is an internal AI developer platform created by Noor. It helps engineers finish major Java service upgrades in hours instead of weeks: it checks the project, makes the changes, validates the build and reports honestly on the result."
         }
       },
       {
@@ -656,7 +687,7 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
       <p>Building & leading AI-powered developer platforms. SDE III at Expedia Group (ex-Amazon). Based in Amman, Jordan. 14+ years building software, 14+ years teaching it.</p>
       
       <h2>About</h2>
-      <p>I build AI-powered tools that help engineers move faster. I created The Wizard, an AI migration toolkit that turned weeks-long Java framework migrations into deterministic hours across five major versions, evolving from a VS Code chat participant into a unified team plugin with agent skills, a built-in MCP server, and deterministic build validation. Named Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026).</p>
+      <p>I build AI-powered tools that help engineers move faster. I created The Wizard, an internal AI developer platform that turned major Java upgrades from weeks of work into hours. Named Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026).</p>
       <p>Open to select Senior Software Engineer and Staff Software Engineer opportunities in Jordan, Gulf/GCC, Europe, and remote. Also available for technical consulting and AI platform advisory.</p>
       
       <h2>Skills & Technologies</h2>
@@ -685,8 +716,9 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
       </ul>
       
       <h2>Speaking &amp; Talks</h2>
-      <p>AI &amp; software engineering speaker in Amman, Jordan. Available in English and Arabic for university and student events in Jordan, keynote talks, tech conference sessions, hands-on corporate AI workshops, panels, and podcasts. See the full <a href="/speaking/">speaker profile at bynoor.io/speaking</a>.</p>
+      <p>Tech speaker and workshop trainer in Amman, Jordan. Available in English and Arabic for university and student events in Jordan, keynote talks, tech conference sessions, hands-on workshops on programming, careers and AI, panels, and podcasts. See the full <a href="/speaking/">speaker profile at bynoor.io/speaking</a>.</p>
       <ul>
+        <li><a href="https://present.bynoor.io/learn-right/">Are You Learning the Wrong Things?</a> (Dec 2026, IEEE SIGHT at ASU, Amman)</li>
         <li><a href="https://present.bynoor.io/ai-swe-2026/">The AI-Augmented Software Engineer: Beyond Code Generation</a> (Nov 2026, University of Jordan, Amman)</li>
         <li><a href="https://present.bynoor.io/market/">Cracking the Tech Job Market</a> (May 2024)</li>
         <li><a href="https://present.bynoor.io/interview/">Cracking the Tech Job Interview</a> (May 2024)</li>
@@ -708,1027 +740,76 @@ import HeroSystemStage from "../components/HeroSystemStage.astro";
   <a href="#main-content" class="skip-nav">Skip to main content</a>
 
   <!-- Scroll Progress Bar -->
-  <div class="scroll-progress" aria-hidden="true"></div>
 
     </Fragment>
 <main id="main-content">
     <section id="hero" class="hero" aria-label="Introduction">
+      <!-- The light: a lamp-lit wall drawn behind the content. Decorative; see hero-stage.js -->
       <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
-      <div class="hero__studio-glow" aria-hidden="true"></div>
+      <span class="hero__socket" data-hero-socket aria-hidden="true"></span>
+      <span class="hero__lamp" data-hero-lamp aria-hidden="true"></span>
 
       <div class="hero__container">
-        <!-- Upper Cover Masthead: Warm Human Greeting + Editorial Portrait Medallion -->
-        <div class="hero__masthead hero__byline">
-          <div class="hero__identity">
-            <h1 class="hero__title" id="noor-name">
-              <span class="hero__line"><span class="hero__line-inner">Hi, I'm Noor.</span></span>
-              <span class="sr-only"> (Mohammad Noor Abu Khlaif)</span>
-            </h1>
-            <p class="hero__byline-role">
-              Mohammad Noor Abu Khlaif · SDE III, Expedia Group · ex-Amazon <span class="hero__byline-loc">· Amman</span>
-            </p>
+        <!-- The name: the portrait stands in for the second "o", the lamp for the full stop.
+             The real letters stay in the markup, so the heading reads, copies and indexes normally. -->
+        <div class="hero__name">
+          <div class="hero__mark">
+            <h1 class="hero__title" id="noor-name"><span class="hero__hi">Hi, I'm </span><span class="hero__word" data-hero-word>No<span class="hero__o">o</span>r<span class="hero__stop" data-hero-stop>.</span></span><span class="sr-only"> (Mohammad Noor Abu Khlaif)</span></h1>
+            <picture class="hero__portrait" data-hero-portrait>
+              <source srcset="/profile-pic.webp" type="image/webp">
+              <img src="/profile-pic.png" alt="Mohammad Noor Abu Khlaif, Software Engineer, AI Advocate, and Tech Educator" width="400" height="400" fetchpriority="high" decoding="async" class="hero__photo">
+            </picture>
           </div>
-
-          <div class="hero__portrait-wrap">
-            <div class="hero__portrait-ring">
-              <div class="hero__portrait-frame">
-                <picture class="hero__picture">
-                  <source srcset="/profile-pic.webp" type="image/webp">
-                  <img src="/profile-pic.png" alt="Mohammad Noor Abu Khlaif, Software Engineer, AI Advocate, and Tech Educator" width="400" height="400" fetchpriority="high" decoding="async" class="hero__photo">
-                </picture>
-              </div>
-            </div>
-          </div>
+          <p class="hero__meaning">Noor is Arabic for light.{' '}<span class="hero__invite hero__invite--mouse">Move it around.</span><span class="hero__invite hero__invite--touch">Tap to move it.</span></p>
         </div>
 
-        <!-- Middle Editorial Thesis & Direct Actions -->
         <div class="hero__thesis">
           <p class="hero__tagline">I build the systems other engineers build on.</p>
-          <p class="hero__proof">
-            Software Engineer, platform inventor, and educator turning weeks of manual engineering into autonomous hours.
-          </p>
 
-          <div class="hero__actions">
-            <a href="https://cal.com/mohammad-noor" target="_blank" rel="noopener" class="hero__btn hero__btn--primary" aria-label="Book a conversation with Mohammad Noor on Cal.com">
-              <span>Book a conversation</span>
-              <svg class="hero__btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M5 12h14"></path>
-                <path d="m13 6 6 6-6 6"></path>
-              </svg>
-            </a>
-            <a href="/mohammad-noor-abu-khlaif-software-engineer-resume.pdf" target="_blank" rel="noopener" class="hero__btn hero__btn--secondary hero__resume-link" aria-label="View Mohammad Noor Resume (PDF)">
-              <span>View Resume</span>
-            </a>
+          <div class="hero__pitch">
+            <div class="hero__bio">
+              <p class="hero__byline-role">Mohammad Noor Abu Khlaif, Software Engineer (SDE III) at Expedia Group, formerly at Amazon.</p>
+              <p>I use AI to take the slow, repetitive work out of engineering, then teach what I learn in English and Arabic.</p>
+            </div>
+
+            <div class="hero__actions">
+              <a href="https://cal.com/mohammad-noor" target="_blank" rel="noopener" class="hero__btn hero__btn--primary" aria-label="Book a conversation with Mohammad Noor on Cal.com">Book a conversation</a>
+              <a href="/mohammad-noor-abu-khlaif-software-engineer-resume.pdf" target="_blank" rel="noopener" class="hero__btn hero__btn--secondary hero__resume-link" aria-label="View Resume of Mohammad Noor (PDF)">View Resume</a>
+            </div>
+
+            <p class="hero__reassurance">
+              <span>30 minutes, direct with me. Or email</span>
+              <span class="hero__email-group">
+                <a href="mailto:hi@bynoor.io" class="hero__email-link" aria-label="Email Noor at hi@bynoor.io">
+                  <span class="hero__copy-inline-email">hi@bynoor.io</span>
+                </a>
+                <button type="button" class="hero__copy-inline" data-copy-email="hi@bynoor.io" aria-label="Copy hi@bynoor.io to clipboard">
+                  <span class="hero__copy-inline-hint">Copy</span>
+                </button>
+              </span>
+            </p>
           </div>
-
-          <p class="hero__reassurance">
-            <span>30-min call · Direct with Noor</span>
-            <span class="hero__reassurance-sep" aria-hidden="true">·</span>
-            <span class="hero__email-group">
-              <a href="mailto:hi@bynoor.io" class="hero__email-link" aria-label="Email Noor at hi@bynoor.io">
-                <span class="hero__copy-inline-email">hi@bynoor.io</span>
-              </a>
-              <button type="button" class="hero__copy-inline" data-copy-email="hi@bynoor.io" aria-label="Copy hi@bynoor.io to clipboard">
-                <span class="hero__copy-inline-hint">Copy</span>
-              </button>
-            </span>
-          </p>
         </div>
 
-        <!-- Bottom Open Show-Only 3-Column Proof Strip -->
         <HeroSystemStage />
       </div>
     </section>
     <section id="highlights" class="highlights" aria-labelledby="highlights-heading" data-section-accent="primary">
       <div class="highlights__container">
         <div class="highlights__header">
-          <h2 id="highlights-heading" class="highlights__heading">Proof, not promises</h2>
-          <p class="highlights__sub">AI migration platforms, org-wide AI leadership, and over a decade of teaching, backed by production outcomes across Expedia Group and Amazon.</p>
+          <h2 id="highlights-heading" class="highlights__heading">What I leave behind</h2>
+          <p class="highlights__sub">Titles are the small part. This is what changes for the people I work with, and the work behind each change.</p>
         </div>
 
-        <div class="ledger">
-          <!-- Executive Impact Grid: Top 4 Metrics -->
-          <dl class="ledger__grid" data-animate="fade-up">
-            <div class="ledger__row ledger__row--featured">
-              <dt class="ledger__term">
-                <span class="ledger__figure">weeks → hours</span>
-                <span class="ledger__metric-label">AI migration platform</span>
-                <span class="ledger__context-tag">Expedia Group · The Wizard</span>
-              </dt>
-              <dd class="ledger__desc">
-                Created The Wizard to turn weeks-long Java service upgrades (Dropwizard &amp; Spring Boot) into deterministic hours. Evolved across 5 major versions and ~2,000 commits in 16 months into a unified team plugin with server-routed skills, a built-in MCP server, and live version data.
-              </dd>
-            </div>
-            <div class="ledger__row ledger__row--featured">
-              <dt class="ledger__term">
-                <span class="ledger__figure">1st</span>
-                <span class="ledger__metric-label">AI Champion at Expedia</span>
-                <span class="ledger__context-tag">Expedia Group · 2024 &amp; 2026</span>
-              </dt>
-              <dd class="ledger__desc">
-                First GitHub Copilot Champion (2024), 2024 Engineering Productivity MVP, and first AI Champion (2026). Go-to reference for AI strategy across team, org, and office.
-              </dd>
-            </div>
-            <div class="ledger__row ledger__row--featured">
-              <dt class="ledger__term">
-                <span class="ledger__figure">14 years</span>
-                <span class="ledger__metric-label">Teaching programming</span>
-                <span class="ledger__context-tag">Code with Noor · Since 2013</span>
-              </dt>
-              <dd class="ledger__desc">
-                YouTube educator since 2013. 18.7K subscribers, 760K+ views. Teaching predates the career. It's the throughline, not the side project.
-              </dd>
-            </div>
-            <div class="ledger__row ledger__row--featured">
-              <dt class="ledger__term">
-                <span class="ledger__figure">100s</span>
-                <span class="ledger__metric-label">Engineers trained on AI development</span>
-                <span class="ledger__context-tag">Expedia Group · Org-wide enablement</span>
-              </dt>
-              <dd class="ledger__desc">
-                Led organization-wide training sessions on AI-powered development, driving measurable productivity gains across teams.
-              </dd>
-            </div>
-          </dl>
-
-          <!-- Secondary Career Ledger Disclosure (Remaining 7 Proofs) -->
-          <details class="ledger__disclosure" data-disclosure>
-            <summary class="ledger__disclosure-btn">
-              <div class="ledger__disclosure-meta">
-                <span class="ledger__disclosure-title">Complete Career Ledger</span>
-                <span class="ledger__disclosure-hint">7 additional verified outcomes at Amazon, Expedia Group &amp; MIT</span>
-              </div>
-              <span class="ledger__disclosure-pill">
-                <span class="ledger__disclosure-action">View all 11 proofs</span>
-                <svg class="ledger__disclosure-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </span>
-            </summary>
-            <dl class="ledger__secondary-list">
-              <div class="ledger__row">
-                <dt class="ledger__term"><span class="ledger__figure">15 min</span>multi-million dollar save</dt>
-                <dd class="ledger__desc">Diagnosed and hotfixed a critical production incident, preventing millions in gross booking losses across multi-item checkout. <span class="ledger__context-tag">Expedia Group · Checkout resiliency</span></dd>
-              </div>
-              <div class="ledger__row">
-                <dt class="ledger__term"><span class="ledger__figure">0</span>incidents as sole owner</dt>
-                <dd class="ledger__desc">Sole owner of critical SDK portfolio (supporting high-volume partner traffic) when the team dissolved. Kept every service running clean through a full reorg. <span class="ledger__context-tag">Expedia Group · High-volume SDKs</span></dd>
-              </div>
-              <div class="ledger__row">
-                <dt class="ledger__term"><span class="ledger__figure">3+ years</span>a tool that outlived my tenure</dt>
-                <dd class="ledger__desc">Designed "Kayl," a pluggable TypeScript library for recording and collecting UX events on Seller Central. Used to compare search quality between Seller Central and the main Amazon buyer site. Led the high-level and low-level design with L8-L6 engineers. Built as a temporary solution, still running 3+ years later. <span class="ledger__context-tag">Amazon</span></dd>
-              </div>
-              <div class="ledger__row">
-                <dt class="ledger__term"><span class="ledger__figure">tens</span>engineers interviewed and hired</dt>
-                <dd class="ledger__desc">Bar-raising interviewer across both companies. Helped build the teams I'd later work alongside. <span class="ledger__context-tag">Amazon &amp; Expedia Group</span></dd>
-              </div>
-              <div class="ledger__row">
-                <dt class="ledger__term"><span class="ledger__figure">MIT</span>Computer &amp; Data Science certificate</dt>
-                <dd class="ledger__desc">Completed MIT ReACT Hub's Computer and Data Science Program (2019-2020) alongside full-time engineering work. <span class="ledger__context-tag">MIT ReACT Hub</span></dd>
-              </div>
-              <div class="ledger__row">
-                <dt class="ledger__term"><span class="ledger__figure">50+</span>SDE weeks saved by killing my own project</dt>
-                <dd class="ledger__desc">When the business case changed, I called it. Saved 50+ engineer-weeks by stopping work that no longer made sense instead of protecting my ownership. <span class="ledger__context-tag">Expedia Group</span></dd>
-              </div>
-              <div class="ledger__row">
-                <dt class="ledger__term"><span class="ledger__figure">&lt; 1 month</span>to own a critical project solo</dt>
-                <dd class="ledger__desc">Within my first month, took ownership of a time-sensitive, business-critical solution across multiple platform teams and codebases. Delivered on time with little supervision. <span class="ledger__context-tag">Amazon</span></dd>
-              </div>
-            </dl>
-          </details>
-        </div>
+        <ValueShowcase />
       </div>
     </section>
-    <section id="projects" class="projects" aria-labelledby="projects-heading" data-section-accent="senary">
-      <div class="projects__container">
-        <h2 id="projects-heading" class="projects__heading">What I've Shipped</h2>
-        <p class="projects__subtitle">Enterprise AI invention first, followed by live platforms and client launches.</p>
-
-        <!-- Featured project: The Wizard -->
-        <WizardShowcase />
-
-        <!-- Featured project: Aura -->
-        <article class="projects__featured projects__featured--aura" data-animate="fade-up">
-          <div class="projects__featured-preview">
-            <div class="projects__browser-chrome" aria-hidden="true">
-              <div class="projects__browser-dots">
-                <span class="projects__browser-dot projects__browser-dot--close"></span>
-                <span class="projects__browser-dot projects__browser-dot--min"></span>
-                <span class="projects__browser-dot projects__browser-dot--expand"></span>
-              </div>
-              <div class="projects__browser-bar">
-                <svg class="projects__browser-lock" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                </svg>
-                <span class="projects__browser-url">https://aura.bynoor.io</span>
-              </div>
-              <div class="projects__browser-status">
-                <span class="projects__browser-status-dot" aria-hidden="true"></span>
-                <span class="projects__browser-status-text">LIVE · PRODUCTION</span>
-              </div>
-            </div>
-            <a href="https://aura.bynoor.io" target="_blank" rel="noopener" class="projects__preview-link" aria-label="Visit Aura live at aura.bynoor.io">
-              <img src="/aura-preview.webp" alt="Aura homepage preview showing 'Every stock analyst. One clear signal' hero, bullish momentum market pulse, and top conviction stock signals" width="1200" height="1938" loading="lazy" class="projects__preview-img" />
-            </a>
-          </div>
-          <div class="projects__featured-content">
-            <div class="projects__featured-header">
-              <div class="projects__featured-title-wrapper">
-                <h3 class="projects__featured-title">Aura</h3>
-                <div class="projects__featured-actions">
-                  <a href="https://aura.bynoor.io" target="_blank" rel="noopener" class="projects__action-link" aria-label="Visit Aura live platform">Live platform ↗</a>
-                </div>
-              </div>
-              <p class="projects__featured-meta">AI Financial Intelligence</p>
-            </div>
-            <p class="projects__featured-desc">An AI-powered financial intelligence platform that listens to 142+ YouTube finance channels and scores every stock call they make. An end-to-end pipeline ingests video transcripts via a Cloudflare Worker edge proxy with 3-tier fallback, extracts structured theses using Claude Sonnet 5.5, and calibrates predictions with TypeSafe Jev (continuous 0 to 100 conviction, -2.0 to +2.0 sentiment, adversarial target price verification, and transcript triage). Deployed with a FastAPI and Python 3.13 backend on Google Cloud Run in us-central1 via the gcloud CLI, Supabase Postgres, and a Bloomberg-style Next.js 16 terminal.</p>
-            <div class="projects__featured-arc" role="group" aria-label="Architecture flow">
-              <span class="projects__arc-stage">
-                <span class="projects__arc-label">Edge Ingestion</span>
-                <span class="projects__arc-detail">Cloudflare Workers</span>
-              </span>
-              <span class="projects__arc-connector" aria-hidden="true"></span>
-              <span class="projects__arc-stage">
-                <span class="projects__arc-label">Extraction</span>
-                <span class="projects__arc-detail">Claude Sonnet 5.5</span>
-              </span>
-              <span class="projects__arc-connector" aria-hidden="true"></span>
-              <span class="projects__arc-stage">
-                <span class="projects__arc-label">Calibration</span>
-                <span class="projects__arc-detail">TypeSafe Jev</span>
-              </span>
-              <span class="projects__arc-connector" aria-hidden="true"></span>
-              <span class="projects__arc-stage">
-                <span class="projects__arc-label">Backend</span>
-                <span class="projects__arc-detail">FastAPI · Cloud Run (gcloud)</span>
-              </span>
-              <span class="projects__arc-connector" aria-hidden="true"></span>
-              <span class="projects__arc-stage projects__arc-stage--current">
-                <span class="projects__arc-label">Terminal</span>
-                <span class="projects__arc-detail">Next.js 16 + Supabase</span>
-              </span>
-            </div>
-            <div class="projects__featured-tags">
-              <span class="projects__tag">Cloudflare Workers</span>
-              <span class="projects__tag">Claude Sonnet 5.5</span>
-              <span class="projects__tag">TypeSafe Jev</span>
-              <span class="projects__tag">Python 3.13</span>
-              <span class="projects__tag">FastAPI</span>
-              <span class="projects__tag">Cloud Run (gcloud)</span>
-              <span class="projects__tag">Next.js 16</span>
-              <span class="projects__tag">Supabase</span>
-            </div>
-          </div>
-          <div class="projects__featured-stats">
-            <div class="projects__stat">
-              <span class="projects__stat-value">5,669</span>
-              <span class="projects__stat-label">Calls scored</span>
-            </div>
-            <div class="projects__stat">
-              <span class="projects__stat-value">142+</span>
-              <span class="projects__stat-label">Channels monitored</span>
-            </div>
-            <div class="projects__stat">
-              <span class="projects__stat-value">879</span>
-              <span class="projects__stat-label">Stocks tracked</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Featured project: Nebula -->
-        <article class="projects__featured projects__featured--nebula" data-animate="fade-up">
-          <div class="projects__featured-preview">
-            <div class="projects__browser-chrome" aria-hidden="true">
-              <div class="projects__browser-dots">
-                <span class="projects__browser-dot projects__browser-dot--close"></span>
-                <span class="projects__browser-dot projects__browser-dot--min"></span>
-                <span class="projects__browser-dot projects__browser-dot--expand"></span>
-              </div>
-              <div class="projects__browser-bar">
-                <svg class="projects__browser-lock" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                </svg>
-                <span class="projects__browser-url">https://nebula.bynoor.io</span>
-              </div>
-              <div class="projects__browser-status">
-                <span class="projects__browser-status-dot" aria-hidden="true"></span>
-                <span class="projects__browser-status-text">LIVE · PRODUCTION</span>
-              </div>
-            </div>
-            <a href="https://nebula.bynoor.io" target="_blank" rel="noopener" class="projects__preview-link" aria-label="Visit Nebula live at nebula.bynoor.io">
-              <img src="/nebula-preview.webp" alt="Nebula homepage preview showing 'Steal the playbook' hero, 340+ sparks, and startup cards in English and Arabic" width="1200" height="1333" loading="lazy" class="projects__preview-img" />
-            </a>
-          </div>
-          <div class="projects__featured-content">
-            <div class="projects__featured-header">
-              <div class="projects__featured-title-wrapper">
-                <h3 class="projects__featured-title">Nebula</h3>
-                <div class="projects__featured-actions">
-                  <a href="https://nebula.bynoor.io" target="_blank" rel="noopener" class="projects__action-link" aria-label="Visit Nebula live website">Live site ↗</a>
-                  <a href="https://github.com/bynoorio/nebula" target="_blank" rel="noopener" class="projects__action-link" aria-label="View Nebula on GitHub">GitHub ↗</a>
-                </div>
-              </div>
-              <p class="projects__featured-meta">Bilingual Knowledge Library</p>
-            </div>
-            <p class="projects__featured-desc">Bilingual English and Arabic library of 340+ evidence-backed startup teardowns and playbooks across MENA, Asia, and global ecosystems. Each entry is a structured case study covering problem statements, business models, unit economics, pain points, funding histories, and documented failure lessons. Every metric is backed by cited sources and includes an Arabic executive summary.</p>
-            <div class="projects__featured-arc" role="group" aria-label="Architecture flow">
-              <span class="projects__arc-stage">
-                <span class="projects__arc-label">Source</span>
-                <span class="projects__arc-detail">340+ Teardowns</span>
-              </span>
-              <span class="projects__arc-connector" aria-hidden="true"></span>
-              <span class="projects__arc-stage">
-                <span class="projects__arc-label">Schema</span>
-                <span class="projects__arc-detail">Content Collections</span>
-              </span>
-              <span class="projects__arc-connector" aria-hidden="true"></span>
-              <span class="projects__arc-stage">
-                <span class="projects__arc-label">Engine</span>
-                <span class="projects__arc-detail">Astro 7 SSG</span>
-              </span>
-              <span class="projects__arc-connector" aria-hidden="true"></span>
-              <span class="projects__arc-stage projects__arc-stage--current">
-                <span class="projects__arc-label">Edge</span>
-                <span class="projects__arc-detail">Cloudflare Workers</span>
-              </span>
-            </div>
-            <div class="projects__featured-tags">
-              <span class="projects__tag">Astro 7 SSG</span>
-              <span class="projects__tag">TypeScript</span>
-              <span class="projects__tag">Cloudflare Workers</span>
-              <span class="projects__tag">Content Collections</span>
-              <span class="projects__tag">Bilingual EN / AR</span>
-            </div>
-          </div>
-          <div class="projects__featured-stats">
-            <div class="projects__stat">
-              <span class="projects__stat-value">340+</span>
-              <span class="projects__stat-label">Sparks &amp; Playbooks</span>
-            </div>
-            <div class="projects__stat">
-              <span class="projects__stat-value">391</span>
-              <span class="projects__stat-label">Static Edge Pages</span>
-            </div>
-            <div class="projects__stat">
-              <span class="projects__stat-value">Bilingual</span>
-              <span class="projects__stat-label">EN &amp; Arabic Briefs</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Client showcase projects -->
-        <div class="projects__grid" data-animate-stagger="120">
-          <a href="https://areej.io/" target="_blank" rel="noopener" class="project-card project-card--showcase project-card--areej" data-animate="fade-up">
-            <div class="project-card__chrome" aria-hidden="true">
-              <span class="project-card__dots"><i></i><i></i><i></i></span>
-              <span class="project-card__url">https://areej.io</span>
-              <span class="project-card__tag">Editorial</span>
-            </div>
-            <div class="project-card__shot">
-              <img src="/areej-preview.webp" alt="areej.io homepage: dark editorial hero reading 'I help engineering teams turn noisy systems into signals they trust' with consultation booking" width="1200" height="750" loading="lazy" />
-            </div>
-            <div class="project-card__header">
-              <span class="project-card__badge">Full build · Client</span>
-              <span class="project-card__arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3 class="project-card__title">areej.io</h3>
-            <p class="project-card__desc">My end-to-end design and build for Areej Amer, Platform and Observability Leader: editorial brand and consulting platform with Cal.com booking. Scope covered brand strategy, visual design, copywriting, motion, and deploy, presenting her track record of 40% accuracy uplift and 30% less alert noise.</p>
-            <div class="project-card__scope">
-              <span class="project-card__scope-item">Brand strategy</span>
-              <span class="project-card__scope-item">Visual design</span>
-              <span class="project-card__scope-item">Copywriting</span>
-              <span class="project-card__scope-item">Cloudflare Worker deploy</span>
-            </div>
-            <div class="project-card__tech">
-              <span>React 19</span>
-              <span>TypeScript</span>
-              <span>Vite 8</span>
-              <span>GSAP</span>
-              <span>Lenis</span>
-              <span>Cloudflare Workers</span>
-            </div>
-            <div class="project-card__proof">
-              <div class="project-card__stat">
-                <span class="project-card__stat-value">End-to-end</span>
-                <span class="project-card__stat-label">Brand → deploy</span>
-              </div>
-              <div class="project-card__stat">
-                <span class="project-card__stat-value">Editorial</span>
-                <span class="project-card__stat-label">Brand + copy</span>
-              </div>
-              <div class="project-card__stat">
-                <span class="project-card__stat-value">Cal.com</span>
-                <span class="project-card__stat-label">Booking wired</span>
-              </div>
-            </div>
-          </a>
-          <a href="https://mohnoor94.github.io/hire-found/" target="_blank" rel="noopener" class="project-card project-card--showcase project-card--hirefound" data-animate="fade-up">
-            <div class="project-card__chrome" aria-hidden="true">
-              <span class="project-card__dots"><i></i><i></i><i></i></span>
-              <span class="project-card__url">https://hirefound.com</span>
-              <span class="project-card__tag">In progress</span>
-            </div>
-            <div class="project-card__shot">
-              <img src="/hirefound-preview.webp" alt="HireFound homepage preview: 'You want a hire? We got you found' hero with employer and candidate paths and WhatsApp-first contact" width="1200" height="750" loading="lazy" />
-            </div>
-            <div class="project-card__header">
-              <span class="project-card__badge">Client</span>
-              <span class="project-card__arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3 class="project-card__title">HireFound</h3>
-            <p class="project-card__desc">My ongoing build for Yasmin Blasi, career matchmaker in MENA, working under her HireFound name. Work so far covers brand strategy, UX design, and frontend development: dual employer/candidate paths, vacancy listings, service tiers, and a WhatsApp-first contact flow. Live preview now, moving to hirefound.com.</p>
-            <div class="project-card__scope">
-              <span class="project-card__scope-item">Brand strategy</span>
-              <span class="project-card__scope-item">UX design</span>
-              <span class="project-card__scope-item">Frontend development</span>
-              <span class="project-card__scope-item">Deployment</span>
-            </div>
-            <div class="project-card__tech">
-              <span>HTML/CSS</span>
-              <span>JavaScript</span>
-              <span>GitHub Pages</span>
-              <span>AI-assisted</span>
-            </div>
-            <div class="project-card__proof">
-              <div class="project-card__stat">
-                <span class="project-card__stat-value">Build</span>
-                <span class="project-card__stat-label">Brand → code</span>
-              </div>
-              <div class="project-card__stat">
-                <span class="project-card__stat-value">Matching</span>
-                <span class="project-card__stat-label">Roles · tiers</span>
-              </div>
-              <div class="project-card__stat">
-                <span class="project-card__stat-value">Contact</span>
-                <span class="project-card__stat-label">WhatsApp-first</span>
-              </div>
-            </div>
-          </a>
-
-        </div>
-      </div>
-    </section>
-    <section id="journey" class="journey" aria-labelledby="journey-heading" data-section-accent="quinary">
-      <div class="journey__container">
-        <h2 id="journey-heading" class="journey__heading">The Journey</h2>
-
-        <!-- Act 1: Expedia Group -->
-        <section class="journey__act" aria-labelledby="journey-company-expedia">
-          <p class="journey__act-head">
-            <span class="journey__act-title">AI-Native</span>
-            <span class="journey__act-range">Dec 2021 – Present</span>
-          </p>
-
-          <div class="journey__meta">
-            <h3 class="journey__company" id="journey-company-expedia">Expedia Group</h3>
-            <p class="journey__chapter-meta">
-              <span class="journey__period">Dec 2021 – Present</span>
-              <span class="journey__badge journey__badge--current">now</span>
-            </p>
-          </div>
-
-          <ol class="journey__entries">
-            <li class="journey__entry journey__entry--featured" data-company="expedia" data-animate="fade-up">
-              <span class="journey__node" aria-hidden="true"></span>
-              <h4 class="journey__role-title">SDE III, Edge &amp; API Platform</h4>
-              <div class="journey__role-meta">
-                <span class="journey__role-period">Jul 2025 – Present</span>
-                <span class="journey__role-status">Current Role</span>
-              </div>
-              <p class="journey__role-desc">Architecting AI-powered infrastructure and core platforms. Invented an internal AI migration platform that became the team's 3-year strategic roadmap. Co-shaping platform vision with senior leadership.</p>
-              <div class="journey__figures">
-                <div class="journey__figure">
-                  <span class="journey__figure-value">3-year</span>
-                  <span class="journey__figure-label">strategic roadmap</span>
-                </div>
-              </div>
-            </li>
-
-            <li class="journey__entry" data-company="expedia" data-animate="fade-up">
-              <span class="journey__node" aria-hidden="true"></span>
-              <h4 class="journey__role-title">SDE III, Partner Developer Experience</h4>
-              <span class="journey__role-period">Jul 2022 – Jun 2025</span>
-              <p class="journey__role-desc">Owned the SDK platform powering partner integrations, serving millions of daily requests. Transformed the architecture from centralized bottleneck to self-service model across business lines.</p>
-              <div class="journey__figures">
-                <div class="journey__figure">
-                  <span class="journey__figure-value">Millions</span>
-                  <span class="journey__figure-label">of daily requests</span>
-                </div>
-              </div>
-            </li>
-
-            <li class="journey__entry" data-company="expedia" data-animate="fade-up">
-              <span class="journey__node" aria-hidden="true"></span>
-              <h4 class="journey__role-title">SDE III, InsurTech</h4>
-              <span class="journey__role-period">Dec 2021 – Jul 2022</span>
-              <p class="journey__role-desc">Built modern insurance products across the full stack. Took on engineering leadership early: mentoring engineers, participating in hiring, and raising team standards.</p>
-            </li>
-          </ol>
-
-          <ul class="journey__tags" aria-label="Expedia Group technologies">
-            <li class="journey__tag">Kotlin</li>
-            <li class="journey__tag">AI Agents</li>
-            <li class="journey__tag">MCP</li>
-            <li class="journey__tag">Spring Boot</li>
-            <li class="journey__tag">GraphQL</li>
-            <li class="journey__tag">AWS</li>
-          </ul>
-        </section>
-
-        <!-- Act 2: Amazon -->
-        <section class="journey__act" aria-labelledby="journey-company-amazon">
-          <p class="journey__act-head">
-            <span class="journey__act-title">Scale</span>
-            <span class="journey__act-range">Sep 2019 – Dec 2021</span>
-          </p>
-
-          <div class="journey__meta">
-            <h3 class="journey__company" id="journey-company-amazon">Amazon</h3>
-            <p class="journey__chapter-meta">
-              <span class="journey__period">Sep 2019 – Dec 2021</span>
-              <span class="journey__duration">2 years 4 months</span>
-            </p>
-          </div>
-
-          <ol class="journey__entries">
-            <li class="journey__entry" data-company="amazon" data-animate="fade-up">
-              <span class="journey__node" aria-hidden="true"></span>
-              <h4 class="journey__role-title">Software Development Engineer</h4>
-              <div class="journey__figures">
-                <div class="journey__figure">
-                  <span class="journey__figure-value">&lt; 1</span>
-                  <span class="journey__figure-label">month to own a critical project</span>
-                </div>
-                <div class="journey__figure">
-                  <span class="journey__figure-value">5+</span>
-                  <span class="journey__figure-label">marketplaces enhanced</span>
-                </div>
-                <div class="journey__figure">
-                  <span class="journey__figure-value">3+</span>
-                  <span class="journey__figure-label">years a "temp" solution lived on</span>
-                </div>
-              </div>
-              <ul class="journey__highlights">
-                <li class="journey__highlight">
-                  <span class="journey__highlight-icon" aria-hidden="true">&#9670;</span>
-                  <p>Architected "Kayl," a pluggable TypeScript library for recording user experience events on Seller Central. Led the full design with L8 to L6 engineers. Started as a temp solution, outlived my tenure by 3+ years.</p>
-                </li>
-                <li class="journey__highlight">
-                  <span class="journey__highlight-icon" aria-hidden="true">&#9670;</span>
-                  <p>Picked up React in weeks to lead a frontend project in Seller Central. Quickly became a go-to reference despite a backend focus.</p>
-                </li>
-                <li class="journey__highlight">
-                  <span class="journey__highlight-icon" aria-hidden="true">&#9670;</span>
-                  <p>Led projects enhancing multi-language listing experience for Amazon sellers across US, UAE, KSA, Egypt, China, and more.</p>
-                </li>
-                <li class="journey__highlight">
-                  <span class="journey__highlight-icon" aria-hidden="true">&#9670;</span>
-                  <p>Trained and mentored engineers while leading multiple projects. Interviewed and hired tens of engineers through Amazon's bar-raising process.</p>
-                </li>
-              </ul>
-            </li>
-          </ol>
-
-          <ul class="journey__tags" aria-label="Amazon technologies">
-            <li class="journey__tag">Java</li>
-            <li class="journey__tag">React</li>
-            <li class="journey__tag">TypeScript</li>
-            <li class="journey__tag">AWS</li>
-            <li class="journey__tag">Distributed Systems</li>
-            <li class="journey__tag">System Design</li>
-          </ul>
-        </section>
-
-        <!-- Act 3: Wiley (Atypon) -->
-        <section class="journey__act" aria-labelledby="journey-company-wiley">
-          <p class="journey__act-head">
-            <span class="journey__act-title">Foundations</span>
-            <span class="journey__act-range">Feb 2017 – Sep 2019</span>
-          </p>
-
-          <div class="journey__meta">
-            <h3 class="journey__company" id="journey-company-wiley">Wiley (Atypon)</h3>
-            <p class="journey__chapter-meta">
-              <span class="journey__period">Feb 2017 – Sep 2019</span>
-              <span class="journey__duration">2 years 8 months</span>
-            </p>
-          </div>
-
-          <ol class="journey__entries">
-            <li class="journey__entry" data-company="wiley" data-animate="fade-up">
-              <span class="journey__node" aria-hidden="true"></span>
-              <div class="journey__index">
-                <div class="journey__index-row">
-                  <h4 class="journey__index-title">Software Engineer, Mid Level</h4>
-                  <p class="journey__index-desc">Led the creation of a standalone automation framework for large-scale system migration using Java, Selenium Grid, and AWS.</p>
-                </div>
-                <div class="journey__index-row">
-                  <h4 class="journey__index-title">Software Engineer</h4>
-                  <p class="journey__index-desc">Designed and developed mid-tier and front-end layers of Atypon Insights, a web analytics platform for academic publishers.</p>
-                </div>
-              </div>
-            </li>
-          </ol>
-
-          <ul class="journey__tags" aria-label="Wiley technologies">
-            <li class="journey__tag">Java</li>
-            <li class="journey__tag">Jakarta EE</li>
-            <li class="journey__tag">Selenium</li>
-            <li class="journey__tag">Python</li>
-          </ul>
-        </section>
-
-        <!-- Throughline: Code with Noor -->
-        <article class="journey__throughline" data-company="educator" data-animate="fade-up" aria-labelledby="journey-company-educator">
-          <div class="journey__throughline-head">
-            <h3 class="journey__company" id="journey-company-educator">Code with Noor</h3>
-            <p class="journey__chapter-meta">
-              <span class="journey__period">Feb 2013 – Present</span>
-              <span class="journey__badge journey__badge--throughline">14+ years</span>
-            </p>
-          </div>
-          <div class="journey__throughline-stats">
-            <div class="journey__throughline-stat">
-              <span class="journey__throughline-stat-value">18.7K</span>
-              <span class="journey__throughline-stat-label">subscribers</span>
-            </div>
-            <div class="journey__throughline-stat">
-              <span class="journey__throughline-stat-value">760K+</span>
-              <span class="journey__throughline-stat-label">views</span>
-            </div>
-          </div>
-          <p class="journey__throughline-note">Teaching programming on YouTube since 2013. The throughline that predates and outlasts every role.</p>
-          <ul class="journey__tags" aria-label="Code with Noor topics">
-            <li class="journey__tag">YouTube</li>
-            <li class="journey__tag">Python</li>
-            <li class="journey__tag">Java</li>
-            <li class="journey__tag">C++</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-    <section id="skills" class="skills" aria-labelledby="skills-heading" data-section-accent="secondary">
-      <div class="skills__container">
-        <h2 id="skills-heading" class="skills__heading">How I Work</h2>
-
-        <div class="skills__stack">
-          <!-- Layer 1: Build -->
-          <article class="skills__layer skills__layer--build" data-animate="fade-up">
-            <div class="skills__layer-accent" aria-hidden="true"></div>
-            <div class="skills__layer-content">
-              <span class="skills__layer-label">build</span>
-              <h3 class="skills__layer-title">Full-stack polyglot. Any language, any layer.</h3>
-              <p class="skills__layer-proof">Learned React in weeks to lead an Amazon frontend project. Work daily across Kotlin, Java, Python, and TypeScript on backend, frontend, and infrastructure.</p>
-              <div class="skills__layer-tokens">
-                <span class="skills__token">Kotlin</span>
-                <span class="skills__token">Java</span>
-                <span class="skills__token">Python</span>
-                <span class="skills__token">TypeScript</span>
-                <span class="skills__token">JavaScript</span>
-                <span class="skills__token">Scala</span>
-                <span class="skills__token">Spring Boot</span>
-                <span class="skills__token">GraphQL</span>
-                <span class="skills__token">gRPC</span>
-                <span class="skills__token">React</span>
-                <span class="skills__token">Node.js</span>
-                <span class="skills__token">AWS</span>
-                <span class="skills__token">gcloud / GCP</span>
-                <span class="skills__token">OpenAPI</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Layer 2: Architect -->
-          <article class="skills__layer skills__layer--architect" data-animate="fade-up">
-            <div class="skills__layer-accent" aria-hidden="true"></div>
-            <div class="skills__layer-content">
-              <span class="skills__layer-label">architect</span>
-              <h3 class="skills__layer-title">Scalable platforms and AI-native systems.</h3>
-              <p class="skills__layer-proof">SDK platform handling 500M+ requests/year. Chain-of-tools agent architecture that cuts hallucination. Systems I built at Amazon still running 3+ years after I left.</p>
-              <div class="skills__layer-tokens">
-                <span class="skills__token">Platform Engineering</span>
-                <span class="skills__token">AI-native Architectures</span>
-                <span class="skills__token">MCP Servers</span>
-                <span class="skills__token">Agent Frameworks</span>
-                <span class="skills__token">LLM Tooling</span>
-                <span class="skills__token">SDKs</span>
-                <span class="skills__token">Microservices</span>
-                <span class="skills__token">Distributed Systems</span>
-                <span class="skills__token">System Design</span>
-                <span class="skills__token">Backend</span>
-                <span class="skills__token">Full-Stack</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Layer 3: Lead -->
-          <article class="skills__layer skills__layer--lead" data-animate="fade-up">
-            <div class="skills__layer-accent" aria-hidden="true"></div>
-            <div class="skills__layer-content">
-              <span class="skills__layer-label">lead</span>
-              <h3 class="skills__layer-title">Engineering leader and force multiplier.</h3>
-              <p class="skills__layer-proof">Trained hundreds on AI-powered development. Onboarded 6 engineers onto 50+ repositories. Hired tens of engineers through bar-raising interviews at Amazon and Expedia. Teaching programming since 2013.</p>
-              <div class="skills__layer-tokens">
-                <span class="skills__token">Engineering Leadership</span>
-                <span class="skills__token">Mentoring &amp; Coaching</span>
-                <span class="skills__token">Hiring &amp; Bar Raising</span>
-                <span class="skills__token">AI Advocacy</span>
-                <span class="skills__token">Training at Scale</span>
-                <span class="skills__token">Product Thinking</span>
-                <span class="skills__token">Strategic Planning</span>
-                <span class="skills__token">Knowledge Sharing</span>
-                <span class="skills__token">Cross-Team Influence</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-    <section id="recommendations" class="recommendations" aria-labelledby="recommendations-heading" data-section-accent="tertiary">
-      <div class="recommendations__container">
-        <h2 id="recommendations-heading" class="recommendations__heading">What People Say</h2>
-        <div class="recommendations__grid">
-          <!-- Card 1: Aamer Abbas -->
-          <article class="recommendations__card" data-animate="fade-up">
-            <div class="recommendations__pullquote" aria-hidden="true">
-              "Impressed with his ability to learn quickly and deliver under tight deadlines, an organized professional"
-            </div>
-            <div class="recommendations__body">
-              <blockquote class="recommendations__quote">
-                <p>"Noor was part of my team for about a year. I was impressed with <mark class="recommendations__highlight recommendations__highlight--primary">his ability to learn quickly and deliver under tight deadlines</mark>. He always came across as an organized professional and I could always rely on him to give a clear picture of his progress on a weekly basis. I'd happily recommend him as a motivated software engineer."</p>
-              </blockquote>
-              <span class="recommendations__ellipsis" aria-hidden="true"></span>
-            </div>
-            <footer class="recommendations__attribution">
-              <div class="recommendations__recommender">
-                <span class="recommendations__name">Aamer Abbas</span>
-                <span class="recommendations__meta">
-                  <span class="recommendations__title">Software Engineering Management</span>
-                  <span class="recommendations__context">Manager at Amazon · 2021</span>
-                </span>
-              </div>
-              <div class="recommendations__actions">
-                <button type="button" class="recommendations__toggle" aria-expanded="false" aria-label="Read full recommendation from Aamer Abbas">
-                  <span class="recommendations__toggle-text">Expand quote</span>
-                  <svg class="recommendations__toggle-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M4 6l4 4 4-4"/>
-                  </svg>
-                </button>
-                <a href="https://www.linkedin.com/in/mohnoor94/details/recommendations" target="_blank" rel="noopener" aria-label="View recommendations on LinkedIn" class="recommendations__linkedin-badge">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                  </svg>
-                </a>
-              </div>
-            </footer>
-          </article>
-          <!-- Card 2: Nagarajan Raju -->
-          <article class="recommendations__card" data-animate="fade-up">
-            <div class="recommendations__pullquote" aria-hidden="true">
-              "Noor is a rising star, an asset to any team anytime, anywhere"
-            </div>
-            <div class="recommendations__body">
-              <blockquote class="recommendations__quote">
-                <p>"<mark class="recommendations__highlight recommendations__highlight--tertiary">Noor is a rising star</mark>. He was less than a month old in the company when he took ownership of a time sensitive, business critical emerging market solution implementation for Amazon MENA customers. The solution was not only well defined but also involved making changes in multiple platform teams code base across Amazon. With little supervision and guidance he was able to work with different code bases and single handedly code completed, drove code reviews with remote teams and successfully executed the deployment on time. His passion for continuous learning and sharing knowledge are commendable. He is an asset to any team and will have him in the team anytime, anywhere."</p>
-              </blockquote>
-              <span class="recommendations__ellipsis" aria-hidden="true"></span>
-            </div>
-            <footer class="recommendations__attribution">
-              <div class="recommendations__recommender">
-                <span class="recommendations__name">Nagarajan Raju</span>
-                <span class="recommendations__meta">
-                  <span class="recommendations__title">Engineering Leader at Amazon</span>
-                  <span class="recommendations__context">Manager at Amazon · 2020</span>
-                </span>
-              </div>
-              <div class="recommendations__actions">
-                <button type="button" class="recommendations__toggle" aria-expanded="false" aria-label="Read full recommendation from Nagarajan Raju">
-                  <span class="recommendations__toggle-text">Expand quote</span>
-                  <svg class="recommendations__toggle-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M4 6l4 4 4-4"/>
-                  </svg>
-                </button>
-                <a href="https://www.linkedin.com/in/mohnoor94/details/recommendations" target="_blank" rel="noopener" aria-label="View recommendations on LinkedIn" class="recommendations__linkedin-badge">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                  </svg>
-                </a>
-              </div>
-            </footer>
-          </article>
-        </div>
-      </div>
-    </section>
-    <section id="teach" class="teach" aria-labelledby="teach-heading" data-section-accent="secondary">
-      <div class="teach__container">
-        <h2 id="teach-heading" class="teach__heading" data-animate="fade-up">Learn with me</h2>
-        <p class="teach__lede" data-animate="fade-up">Two Arabic-first tracks for beginners: the same patience I bring to onboarding engineers, recorded. Start with Python, then go deeper with C++.</p>
-        <div class="teach__grid" data-animate-stagger="100">
-          <article class="teach-card" data-animate="fade-up">
-            <div class="teach-card__embed">
-              <button type="button" class="teach-card__facade" data-facade="https://www.youtube-nocookie.com/embed/videoseries?list=PLaOfjyVFnPmW1sycl5qH3PH_vymkguOq8" data-title="Complete Python Masterclass in Arabic playlist" aria-label="Play Complete Python Masterclass in Arabic playlist">
-                <img src="/teach-python.jpg" alt="" width="640" height="360" loading="lazy" />
-                <span class="teach-card__scrim" aria-hidden="true"></span>
-                <span class="teach-card__badge-overlay">Complete Course · 70 Videos</span>
-                <span class="teach-card__play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
-              </button>
-            </div>
-            <div class="teach-card__body">
-              <div class="teach-card__meta">
-                <span class="teach-card__track">Foundations Track</span>
-                <span class="teach-card__lang-badge" lang="ar">بالعربية</span>
-              </div>
-              <h3 class="teach-card__title">Complete Python Masterclass</h3>
-              <p class="teach-card__title-ar" lang="ar" dir="rtl">كورس بايثون الشامل باللغة العربية</p>
-              <p class="teach-card__desc">From zero to confident: syntax, data structures, and problem-solving, all in Arabic.</p>
-              <ul class="teach-card__topics" aria-label="Topics covered">
-                <li class="teach-card__topic">Core Syntax</li>
-                <li class="teach-card__topic">Data Structures</li>
-                <li class="teach-card__topic">OOP &amp; Logic</li>
-              </ul>
-              <a class="teach-card__link" href="https://www.youtube.com/playlist?list=PLaOfjyVFnPmW1sycl5qH3PH_vymkguOq8" target="_blank" rel="noopener">
-                <span>Open the Python playlist</span>
-                <span class="teach-card__arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
-          <article class="teach-card" data-animate="fade-up">
-            <div class="teach-card__embed">
-              <button type="button" class="teach-card__facade" data-facade="https://www.youtube-nocookie.com/embed/videoseries?list=PLaOfjyVFnPmXYSeCeSuitSai8FuM-IacQ" data-title="C++ for Beginners in Arabic playlist" aria-label="Play C++ for Beginners in Arabic playlist">
-                <img src="/teach-cpp.jpg" alt="" width="640" height="360" loading="lazy" />
-                <span class="teach-card__scrim" aria-hidden="true"></span>
-                <span class="teach-card__badge-overlay">Beginner Track · Since 2013</span>
-                <span class="teach-card__play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
-              </button>
-            </div>
-            <div class="teach-card__body">
-              <div class="teach-card__meta">
-                <span class="teach-card__track">C++ Fundamentals</span>
-                <span class="teach-card__lang-badge" lang="ar">بالعربية</span>
-              </div>
-              <h3 class="teach-card__title">C++ for Beginners</h3>
-              <p class="teach-card__title-ar" lang="ar" dir="rtl">شرح لغة سي بلس بلس للمبتدئين</p>
-              <p class="teach-card__desc">Memory, pointers, and object-orientation explained slowly, in Arabic, for beginners.</p>
-              <ul class="teach-card__topics" aria-label="Topics covered">
-                <li class="teach-card__topic">Pointers &amp; Memory</li>
-                <li class="teach-card__topic">Object-Oriented</li>
-                <li class="teach-card__topic">Standard Library</li>
-              </ul>
-              <a class="teach-card__link" href="https://www.youtube.com/playlist?list=PLaOfjyVFnPmXYSeCeSuitSai8FuM-IacQ" target="_blank" rel="noopener">
-                <span>Open the C++ playlist</span>
-                <span class="teach-card__arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
-        </div>
-        <p class="teach__channel" data-animate="fade-up">Both live on <a href="https://www.youtube.com/c/CodeWithNoor" target="_blank" rel="noopener">Code with Noor</a>, with 18.7K subscribers, teaching since 2013.</p>
-      </div>
-    </section>
+    <Shipped />
+    <Journey />
+    <HowIWork />
+    <WhatPeopleSay />
+    <LearnWithMe />
+    <PrepKit />
     <WorkWithMe />
-    <section id="links" class="links" aria-labelledby="connect-heading" data-section-accent="quaternary">
-      <div class="links__container">
-        <h2 id="connect-heading" class="links__heading">Connect</h2>
-
-        <!-- The Invitation: framed around what I can help with -->
-        <div class="links__invitation" data-animate="fade-up">
-          <div class="links__invitation-content">
-            <p class="links__invitation-lead">Let's talk AI strategy, platform architecture, or your next big engineering challenge.</p>
-            <div class="links__invitation-actions">
-              <a href="https://cal.com/mohammad-noor" target="_blank" rel="noopener" class="links__cta">
-                <span>Book a conversation</span>
-                <svg class="links__cta-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </a>
-              <div class="links__secondary-actions">
-                <a href="mailto:hi@bynoor.io" class="links__email-fallback">
-                  or email me directly
-                </a>
-                <span class="links__action-sep" aria-hidden="true">·</span>
-                <a href="/mohammad-noor-abu-khlaif-software-engineer-resume.pdf" target="_blank" rel="noopener" class="links__resume-link">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                  <span>Resume</span>
-                </a>
-              </div>
-            </div>
-            <div class="links__meeting-meta">
-              <span class="links__meeting-tag">30-min strategy &amp; role discovery</span>
-              <span class="links__meeting-dot" aria-hidden="true">·</span>
-              <span class="links__meeting-tag">Direct with Noor</span>
-              <span class="links__meeting-dot" aria-hidden="true">·</span>
-              <span class="links__meeting-tag">Amman &amp; Remote</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Worlds: where I exist, framed by what you'll find there -->
-        <div class="links__worlds" data-animate-stagger="80">
-
-          <!-- Educator world -->
-          <a href="https://www.youtube.com/c/CodeWithNoor" target="_blank" rel="noopener" class="links__world links__world--youtube" data-animate="fade-up" aria-label="Code with Noor on YouTube: 18.7K subscribers, teaching since 2013">
-            <div class="links__world-accent" aria-hidden="true"></div>
-            <div class="links__world-header">
-              <svg class="links__world-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-              </svg>
-              <span class="links__world-platform">Code with Noor</span>
-            </div>
-            <p class="links__world-hook">Python, Java, C++ tutorials. Teaching predates the career</p>
-            <div class="links__world-proof">
-              <span class="links__world-stat">18.7K subscribers</span>
-              <span class="links__world-stat">760K+ views</span>
-              <span class="links__world-stat">Since 2013</span>
-            </div>
-          </a>
-
-          <!-- Personal account -->
-          <a href="https://www.instagram.com/bynoor.io" target="_blank" rel="noopener" class="links__world links__world--instagram" data-animate="fade-up" aria-label="Instagram: @bynoor.io">
-            <div class="links__world-accent" aria-hidden="true"></div>
-            <div class="links__world-header">
-              <svg class="links__world-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
-              </svg>
-              <span class="links__world-platform">Instagram</span>
-            </div>
-            <p class="links__world-hook">The account that shares this site's name, from the work and the teaching to the days between</p>
-            <div class="links__world-proof">
-              <span class="links__world-stat">@bynoor.io</span>
-            </div>
-          </a>
-
-          <!-- Professional story -->
-          <a href="https://www.linkedin.com/in/mohnoor94" target="_blank" rel="noopener" class="links__world links__world--linkedin" data-animate="fade-up" aria-label="LinkedIn: AI strategy posts and career deep-dives">
-            <div class="links__world-accent" aria-hidden="true"></div>
-            <div class="links__world-header">
-              <svg class="links__world-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 23.2 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-              </svg>
-              <span class="links__world-platform">LinkedIn</span>
-            </div>
-            <p class="links__world-hook">AI adoption stories, platform engineering deep-dives, and lessons from leading at scale</p>
-          </a>
-
-          <!-- Builder identity -->
-          <a href="https://github.com/mohnoor94" target="_blank" rel="noopener" class="links__world links__world--github" data-animate="fade-up" aria-label="GitHub: Personal profile, bynoorio product lab, and GoBanana AI agent tools">
-            <div class="links__world-accent" aria-hidden="true"></div>
-            <div class="links__world-header">
-              <svg class="links__world-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-              </svg>
-              <span class="links__world-platform">GitHub</span>
-            </div>
-            <p class="links__world-hook">Open source experiments, bynoorio product lab, and GoBanana AI agent tooling</p>
-            <div class="links__world-proof">
-              <span class="links__world-stat">@mohnoor94</span>
-              <span class="links__world-stat">@bynoorio</span>
-              <span class="links__world-stat">@GoBanana-io</span>
-            </div>
-          </a>
-
-          <!-- Public voice -->
-          <a href="https://x.com/mohnoor94" target="_blank" rel="noopener" class="links__world links__world--twitter" data-animate="fade-up" aria-label="Twitter / X: Engineering and AI thoughts">
-            <div class="links__world-accent" aria-hidden="true"></div>
-            <div class="links__world-header">
-              <svg class="links__world-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-              </svg>
-              <span class="links__world-platform">X</span>
-            </div>
-            <p class="links__world-hook">Engineering takes, AI tooling news, and the occasional hot take on developer culture</p>
-          </a>
-
-          <!-- StackOverflow: expertise signal -->
-          <a href="https://stackoverflow.com/users/2847543/mohammad-noor" target="_blank" rel="noopener" class="links__world links__world--stackoverflow" data-animate="fade-up" aria-label="StackOverflow profile">
-            <div class="links__world-accent" aria-hidden="true"></div>
-            <div class="links__world-header">
-              <svg class="links__world-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M15.725 0l-1.72 1.277 6.39 8.588 1.716-1.277L15.725 0zm-3.94 3.418l-1.369 1.644 8.225 6.85 1.369-1.644-8.225-6.85zm-3.15 4.465l-.905 1.94 9.702 4.517.904-1.94-9.701-4.517zm-1.85 4.86l-.44 2.093 10.473 2.2.44-2.092-10.473-2.2zM1.89 15.47V24h19.19v-8.53h-2.133v6.397H4.021v-6.396H1.89zm4.265 2.133v2.13h10.66v-2.13H6.154z"/>
-              </svg>
-              <span class="links__world-platform">StackOverflow</span>
-            </div>
-            <p class="links__world-hook">Where I answer questions on Java, system design, and backend architecture</p>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section id="prep-kit" class="prep-kit" aria-labelledby="prep-kit-heading" data-section-accent="septenary">
-      <div class="prep-kit__container">
-        <div class="prep-kit__card" data-animate="fade-up">
-          <div class="prep-kit__main">
-            <h2 id="prep-kit-heading" class="prep-kit__heading">Technical Interview Preparation Kit</h2>
-            <p class="prep-kit__desc">My personal collection of cheat sheets and notes for coding interviews. A practical refresher covering core data structures, sorting and searching algorithms, Big O complexities, and SOLID design principles.</p>
-            <div class="prep-kit__actions">
-              <a href="/technical-interview-preparation-kit/" class="prep-kit__link">
-                <span>Open Technical Interview Prep Kit</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-              <span class="prep-kit__free-tag">Free &amp; Open Access</span>
-            </div>
-          </div>
-          <div class="prep-kit__preview-panel" aria-hidden="true">
-            <div class="prep-kit__panel-header">
-              <span class="prep-kit__panel-dot"></span>
-              <span class="prep-kit__panel-title">Topics Covered</span>
-            </div>
-            <ol class="prep-kit__topic-list">
-              <li class="prep-kit__topic-item">
-                <span class="prep-kit__topic-name">Data Structures (Lists, Trees, Graphs)</span>
-              </li>
-              <li class="prep-kit__topic-item">
-                <span class="prep-kit__topic-name">Sort &amp; Search Algorithms</span>
-              </li>
-              <li class="prep-kit__topic-item">
-                <span class="prep-kit__topic-name">Big O, Bit Manipulation &amp; B.U.D.</span>
-              </li>
-              <li class="prep-kit__topic-item">
-                <span class="prep-kit__topic-name">SOLID Design Principles in OOP</span>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 </BaseLayout>

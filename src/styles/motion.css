@@ -1,54 +1,52 @@
 @layer motion {
-  @keyframes hero-fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
+  @keyframes page-scroll {
     to {
-      opacity: 1;
-      transform: none;
+      transform: translateY(calc(100cqh - 100%));
     }
   }
 
-  @keyframes hero-line-rise {
+  @keyframes rise-across {
     from {
-      transform: translateY(105%);
+      transform: translateX(-46vw);
     }
-    to {
-      transform: translateY(0);
+  }
+
+  @keyframes rise-up {
+    from {
+      transform: translateY(85vh) scale(0.55);
+    }
+  }
+
+  @keyframes light-up {
+    from {
+      opacity: 0.2;
+    }
+  }
+
+  /* Each part's icon does what the part does */
+  @keyframes skill-load {
+    from {
+      transform: scaleX(0.3);
+    }
+  }
+
+  @keyframes hook-stop {
+    40% {
+      transform: translateX(13px);
+    }
+    60% {
+      transform: translateX(8px);
+    }
+  }
+
+  @keyframes human-nod {
+    35% {
+      transform: translateY(5px);
     }
   }
 
   /* Every hidden starting state lives strictly inside no-preference */
   @media (prefers-reduced-motion: no-preference) {
-    .hero__byline-role,
-    .hero__portrait-wrap,
-    .hero__thesis,
-    .hero-proof {
-      animation: hero-fade-up 0.52s var(--ease) both;
-    }
-
-    .hero__line-inner {
-      animation: hero-line-rise 0.58s var(--ease) both;
-      animation-delay: 40ms;
-    }
-
-    .hero__portrait-wrap {
-      animation-delay: 100ms;
-    }
-
-    .hero__byline-role {
-      animation-delay: 150ms;
-    }
-
-    .hero__thesis {
-      animation-delay: 200ms;
-    }
-
-    .hero-proof {
-      animation-delay: 270ms;
-    }
-
     html.js-loaded [data-animate="fade-up"] {
       opacity: 0;
       transform: translateY(16px);
@@ -59,6 +57,276 @@
     [data-animate="fade-up"].animate-visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* Value pictures light up one mark at a time as they come into view */
+    .value__marks > :not(.is-unlit) {
+      transition: opacity 0.35s ease-out;
+      transition-delay: calc(0.25s + var(--i) * 0.9s);
+    }
+
+    html.js-loaded [data-animate="light"]:not(.animate-visible) .value__marks > :not(.is-unlit) {
+      opacity: 0.14;
+    }
+
+    /* The upgrade's track lights up step by step, in the order it really runs.
+       An animation, so its delays never slow down the hover below */
+    .upgrade__step::before,
+    .upgrade__step::after {
+      transition: opacity 0.25s ease, transform 0.25s var(--ease);
+    }
+
+    html.js-loaded .upgrade.animate-visible .upgrade__step::before,
+    html.js-loaded .upgrade.animate-visible .upgrade__step::after {
+      animation: light-up 0.4s ease-out calc(0.3s + var(--i) * 0.28s) backwards;
+    }
+
+    html.js-loaded .upgrade:not(.animate-visible) .upgrade__step::before,
+    html.js-loaded .upgrade:not(.animate-visible) .upgrade__step::after {
+      opacity: 0.2;
+    }
+
+    /* Booking: the light passes over a month while the calendar opens */
+    [data-cal-state='loading'] .cal-modal__days span {
+      animation: day-lit 1.8s ease-in-out calc(var(--d) * 0.11s) infinite;
+    }
+
+    @keyframes day-lit {
+      0%,
+      45%,
+      100% {
+        background-color: var(--surface-parchment);
+      }
+
+      18% {
+        background-color: #e0aa35;
+        box-shadow: 0 0 12px 3px rgba(224, 170, 53, 0.45);
+      }
+    }
+
+    /* Interview kit: the sheets are dealt out once, then lift when pointed at */
+    .sheet {
+      transition: transform 0.6s var(--ease), opacity 0.3s ease-out, box-shadow 0.25s ease;
+    }
+
+    html.js-loaded .sheets.animate-visible:not(:hover) .sheet {
+      transition-delay: calc((var(--n) - 1) * 70ms);
+    }
+
+    html.js-loaded .sheets:not(.animate-visible) .sheet {
+      opacity: 0;
+      transform: translate(calc((3 - var(--n)) * 60%), 40px) rotate(calc((var(--n) - 3) * 4deg));
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      html.js-loaded .sheets.animate-visible .sheet:hover {
+        z-index: 1;
+        transform: translateY(-12px) rotate(0deg);
+        transition-duration: 0.28s;
+        box-shadow: 0 2px 4px rgba(27, 23, 18, 0.12), 0 30px 44px -18px rgba(27, 23, 18, 0.5);
+      }
+
+      /* Still under the mouse after lifting away from it */
+      .sheet:hover .sheet__title a::after {
+        bottom: -16px;
+      }
+
+      /* An in-order walk visits the numbers from smallest to largest */
+      .sheet--night:hover .sheet__node circle {
+        animation: visit 2.4s ease-out calc(var(--i) * 0.26s) backwards;
+      }
+    }
+
+    @keyframes visit {
+      0% {
+        fill: var(--surface-pine-abyss);
+      }
+
+      12%,
+      45% {
+        fill: #b98a1f;
+      }
+    }
+
+    /* Journey: each year lights up when the visitor reaches it */
+    .chapter__year {
+      transition: color 0.6s ease;
+    }
+
+    .chapter.is-ahead .chapter__year {
+      color: color-mix(in oklch, var(--ink) 58%, var(--surface-stone));
+    }
+
+    /* How I work: the line draws itself once, and the light follows it, then
+       leaves. After that the light goes wherever the visitor is */
+    .moves__carrier {
+      transition: transform 0.8s var(--ease);
+    }
+
+    .moves__line {
+      --drawn: inset(-30% -100vw);
+      clip-path: var(--drawn);
+      transition: clip-path 1.8s cubic-bezier(0.77, 0, 0.175, 1) 0.2s;
+    }
+
+    html.js-loaded .moves:not(.animate-visible) .moves__line--wide {
+      clip-path: inset(-30% 100% -30% -100vw);
+    }
+
+    html.js-loaded .moves:not(.animate-visible) .moves__line--tall {
+      clip-path: inset(0 -100vw 100% -100vw);
+    }
+
+    /* What people say: the phrases worth keeping light up one after another */
+    .quote__lit {
+      transition-property: background-size, color, text-shadow;
+      transition-duration: 0.7s;
+      transition-timing-function: var(--ease);
+      transition-delay: 0.35s;
+    }
+
+    .quote__lit ~ .quote__lit {
+      transition-delay: 0.65s;
+    }
+
+    .quote__lit ~ .quote__lit ~ .quote__lit {
+      transition-delay: 0.95s;
+    }
+
+    html.js-loaded .quote:not(.animate-visible) .quote__lit {
+      background-size: 0 100%;
+      color: inherit;
+      text-shadow: none;
+    }
+
+    /* and the light rises over the horizon to be the full stop of "Noor is a
+       rising star." Up slows down while across doesn't, so it climbs in an
+       arc. Longhands, as below */
+    @supports (animation-timeline: view()) {
+      .night .quote__large {
+        view-timeline-name: --night;
+      }
+
+      .rise__across,
+      .rise__light {
+        animation-fill-mode: both;
+        animation-timeline: --night;
+        animation-range: cover 6% cover 50%;
+      }
+
+      .rise__across {
+        animation-name: rise-across;
+        animation-timing-function: linear;
+      }
+
+      .rise__light {
+        animation-name: rise-up;
+        animation-timing-function: cubic-bezier(0.3, 0.6, 0.5, 1);
+      }
+    }
+
+    /* Learn with me: the light drops in and becomes the dot of the ن */
+    .nour__letters {
+      transition: opacity 1.1s ease 0.55s;
+    }
+
+    .nour__lamp {
+      transition: transform 0.95s var(--ease), opacity 0.3s ease;
+    }
+
+    html.js-loaded .nour:not(.animate-visible) .nour__letters {
+      opacity: 0.14;
+    }
+
+    html.js-loaded .nour:not(.animate-visible) .nour__lamp {
+      opacity: 0;
+      transform: translateY(-420px);
+    }
+
+    /* A product's page scrolls in its window as the visitor scrolls past. It
+       waits until the window is well in view, so its headline is seen first */
+    @supports (animation-timeline: view()) {
+      .room--product .room__view {
+        view-timeline-name: --window;
+      }
+
+      .room--product .room__screen img {
+        /* Longhands on purpose: the build folds `animation` and its timeline
+           into one shorthand, which browsers then reject */
+        animation-name: page-scroll;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --window;
+        animation-range: contain 30% exit 45%;
+      }
+    }
+  }
+
+  /* Answers to a real pointer: each one shows something, none loops */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    /* Point at a step to see how far the upgrade has got */
+    .upgrade__step:hover::before {
+      transform: scale(1.5);
+    }
+
+    .upgrade__step:hover::after,
+    .upgrade__step:hover ~ .upgrade__step::before,
+    .upgrade__step:hover ~ .upgrade__step::after {
+      opacity: 0.2;
+    }
+
+    .parts__icon > * {
+      transform-box: fill-box;
+      transition: transform 0.3s var(--ease), fill 0.2s ease;
+    }
+
+    .parts__item--skills:hover .parts__icon > * {
+      transform-origin: left;
+      animation: skill-load 0.45s var(--ease) backwards;
+    }
+
+    .parts__item--skills:hover .parts__icon > :nth-child(2) {
+      animation-delay: 0.08s;
+    }
+
+    .parts__item--skills:hover .parts__icon > :nth-child(3) {
+      animation-delay: 0.16s;
+    }
+
+    .parts__item--mcp:hover .is-hollow,
+    .parts__item--evals:hover .is-hollow {
+      fill: var(--room-accent);
+      transition-delay: 0.15s;
+    }
+
+    .parts__item--hooks:hover .parts__icon > :first-child {
+      animation: hook-stop 0.5s var(--ease);
+    }
+
+    .parts__item--human:hover .parts__icon > :first-child {
+      animation: human-nod 0.45s ease-in-out;
+    }
+
+    .parts__item--unattended:hover .parts__icon > * {
+      transform: translateX(8px);
+    }
+
+    .room__view {
+      transition: transform 0.35s var(--ease);
+    }
+
+    .room__view:hover {
+      transform: translateY(-6px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .room__btn {
+      transition: background-color 160ms ease-out, color 160ms ease-out, transform 140ms var(--ease);
+    }
+
+    .room__btn:active {
+      transform: scale(0.97);
     }
   }
 
@@ -74,26 +342,6 @@
       animation: none !important;
     }
 
-    .hero__byline,
-    .hero__byline-role,
-    .hero__portrait-wrap,
-    #noor-name,
-    .hero__line-inner,
-    .hero__thesis,
-    .hero__tagline,
-    .hero__proof,
-    .hero__actions,
-    .hero__reassurance,
-    .hero-proof,
-    .hero-proof__item,
-    .hero-proof__arrow,
-    .hero__btn-arrow {
-      animation: none !important;
-      transition: none !important;
-      opacity: 1 !important;
-      transform: none !important;
-    }
-
     html.js-loaded [data-animate],
     html.js-loaded [data-animate="fade-up"],
     [data-animate],
@@ -106,43 +354,10 @@
     .hero__btn--primary,
     .hero__btn--primary:hover,
     .hero__btn--secondary,
-    .hero__btn--secondary:hover,
-    .workwith__item,
-    .workwith__item:hover,
-    .workwith__cta,
-    .workwith__cta:hover,
-    .workwith__hiring-btn,
-    .workwith__hiring-btn:hover,
-    .links__world,
-    .links__world:hover,
-    .footer__cta,
-    .footer__cta:hover,
-    .footer__cta-arrow,
-    .footer__status-dot,
-    .footer__site-card,
-    .footer__site-card:hover,
-    .footer__site-arrow,
-    .footer__guide-card,
-    .footer__guide-card:hover,
-    .footer__guide-arrow {
+    .hero__btn--secondary:hover {
       transform: none !important;
       animation: none !important;
       transition: none !important;
-    }
-
-    .journey__entries::after {
-      transform: scaleY(1);
-      background: var(--pine);
-    }
-
-    .journey__node {
-      background: var(--pine);
-      border-color: var(--pine-deep);
-    }
-
-    .journey__entry--featured .journey__node {
-      background: var(--brass-deep);
-      border-color: var(--brass-deep);
     }
   }
 }

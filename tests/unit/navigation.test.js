@@ -1,185 +1,105 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { initNavigation } from '../../src/scripts/navigation.js';
+import { lightAt } from '../../src/scripts/nav-light.js';
 
-let rafQueue;
-
-function stubRaf() {
-  rafQueue = [];
-  vi.stubGlobal(
-    'requestAnimationFrame',
-    vi.fn((cb) => {
-      rafQueue.push(cb);
-      return rafQueue.length;
-    })
-  );
-  vi.stubGlobal('cancelAnimationFrame', vi.fn());
-}
-
-function flushRaf() {
-  const pending = rafQueue.filter(Boolean);
-  rafQueue = [];
-  pending.forEach((cb) => cb());
-}
-
-function setScrollY(value) {
-  Object.defineProperty(window, 'scrollY', {
-    value,
-    configurable: true,
-    writable: true,
-  });
-}
+const $ = (selector) => document.querySelector(selector);
+const press = (key, options = {}) =>
+  document.dispatchEvent(new window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...options }));
 
 beforeEach(() => {
-  vi.restoreAllMocks();
-  stubRaf();
+  vi.stubGlobal('requestAnimationFrame', (cb) => cb());
+  document.body.className = '';
   document.body.innerHTML = `
     <header class="header">
-      <nav class="nav">
-        <button class="nav__hamburger" aria-expanded="false"></button>
-        <div id="nav-links">
-          <ul class="nav__links">
-            <li><a href="#highlights" class="nav__link">Proof</a></li>
-            <li class="nav__item nav__item--dropdown">
-              <button class="nav__dropdown-trigger" aria-expanded="false" id="nav-more-trigger">
-                More
-              </button>
-              <div class="nav__dropdown-menu">
-                <a href="/technical-interview-preparation-kit/" class="nav__dropdown-item">Technical Interview Prep Kit</a>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </nav>
+      <div class="nav__item--dropdown">
+        <button class="nav__dropdown-trigger" aria-expanded="false">More</button>
+        <div class="nav__dropdown-menu"><a href="#kit">Kit</a></div>
+      </div>
+      <button class="nav__hamburger" aria-expanded="false"><span data-menu-label>Menu</span></button>
     </header>
-    <div id="mobile-menu" aria-hidden="true">
-      <ul class="mobile-menu__links">
-        <li class="mobile-menu__item"><a href="#highlights" class="mobile-menu__link">Proof</a></li>
-        <li class="mobile-menu__item mobile-menu__item--accordion">
-          <button class="mobile-menu__accordion-trigger" aria-expanded="false">
-            More
-          </button>
-          <div class="mobile-menu__drawer">
-            <div class="mobile-menu__drawer-inner">
-              <a href="/technical-interview-preparation-kit/" class="mobile-menu__sublink">Technical Interview Prep Kit</a>
-            </div>
-          </div>
-        </li>
-      </ul>
-      <a href="https://cal.com/mohammad-noor" class="mobile-menu__cta">Book a conversation</a>
-    </div>`;
-  setScrollY(0);
+    <div id="mobile-menu" aria-hidden="true"><a href="#a" id="a">A</a><a href="#b" id="b">B</a></div>`;
+  window.scrollY = 0;
 });
 
-afterEach(() => {
-  vi.unstubAllGlobals();
-});
+afterEach(() => vi.unstubAllGlobals());
 
-describe('navigation scroll toggle', () => {
-  it('adds the scrolled pill past the threshold and removes it near the top', () => {
+describe('header', () => {
+  it('turns solid after scrolling and clear again at the top', () => {
     initNavigation();
-    const header = document.querySelector('.header');
-
-    setScrollY(200);
+    window.scrollY = 200;
     window.dispatchEvent(new window.Event('scroll'));
-    flushRaf();
-    expect(header.classList.contains('nav--scrolled')).toBe(true);
-
-    setScrollY(0);
+    expect($('.header').classList.contains('nav--scrolled')).toBe(true);
+    window.scrollY = 0;
     window.dispatchEvent(new window.Event('scroll'));
-    flushRaf();
-    expect(header.classList.contains('nav--scrolled')).toBe(false);
+    expect($('.header').classList.contains('nav--scrolled')).toBe(false);
   });
+});
 
-  it('never retriggers a reveal animation while scrolling', () => {
+describe('More panel', () => {
+  it('opens on click, and closes from outside, a link or Escape', () => {
     initNavigation();
-    const header = document.querySelector('.header');
+    const trigger = $('.nav__dropdown-trigger');
+    const isOpen = () => trigger.getAttribute('aria-expanded') === 'true' && $('.nav__item--dropdown').classList.contains('is-open');
 
-    setScrollY(500);
-    window.dispatchEvent(new window.Event('scroll'));
-    flushRaf();
-
-    for (const y of [490, 480, 470, 460]) {
-      setScrollY(y);
-      window.dispatchEvent(new window.Event('scroll'));
-      flushRaf();
+    for (const close of [() => document.body.click(), () => $('.nav__dropdown-menu a').click(), () => trigger.click()]) {
+      trigger.click();
+      expect(isOpen()).toBe(true);
+      close();
+      expect(isOpen()).toBe(false);
     }
-
-    expect(header.classList.contains('nav--reveal')).toBe(false);
+    trigger.click();
+    press('Escape');
+    expect(isOpen()).toBe(false);
+    expect(document.activeElement).toBe(trigger);
   });
 });
 
-describe('desktop More dropdown interaction', () => {
-  it('toggles dropdown on click and closes on click outside', () => {
+describe('phone menu', () => {
+  it('opens and closes, and the button says which', () => {
     initNavigation();
-    const trigger = document.querySelector('.nav__dropdown-trigger');
-    const dropdownItem = document.querySelector('.nav__item--dropdown');
-
-    expect(trigger.getAttribute('aria-expanded')).toBe('false');
-    expect(dropdownItem.classList.contains('is-open')).toBe(false);
-
-    // Click to open
-    trigger.click();
-    expect(trigger.getAttribute('aria-expanded')).toBe('true');
-    expect(dropdownItem.classList.contains('is-open')).toBe(true);
-
-    // Click outside to close
-    document.body.click();
-    expect(trigger.getAttribute('aria-expanded')).toBe('false');
-    expect(dropdownItem.classList.contains('is-open')).toBe(false);
+    const button = $('.nav__hamburger');
+    button.click();
+    expect($('#mobile-menu').getAttribute('aria-hidden')).toBe('false');
+    expect(button.textContent).toBe('Close');
+    $('#a').click();
+    expect($('#mobile-menu').getAttribute('aria-hidden')).toBe('true');
+    expect(button.textContent).toBe('Menu');
+    expect(document.body.classList.contains('menu-open')).toBe(false);
   });
 
-  it('closes dropdown on Escape key and focuses trigger', () => {
+  it('keeps keyboard focus on the button and the menu while open', () => {
     initNavigation();
-    const trigger = document.querySelector('.nav__dropdown-trigger');
-    const dropdownItem = document.querySelector('.nav__item--dropdown');
-
-    trigger.click();
-    expect(dropdownItem.classList.contains('is-open')).toBe(true);
-
-    const escapeEvent = new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true });
-    document.dispatchEvent(escapeEvent);
-
-    expect(trigger.getAttribute('aria-expanded')).toBe('false');
-    expect(dropdownItem.classList.contains('is-open')).toBe(false);
+    const button = $('.nav__hamburger');
+    button.click();
+    button.focus();
+    press('Tab');
+    expect(document.activeElement.id).toBe('a');
+    press('Tab');
+    press('Tab');
+    expect(document.activeElement).toBe(button);
+    press('Tab', { shiftKey: true });
+    expect(document.activeElement.id).toBe('b');
+    press('Escape');
+    expect(document.activeElement).toBe(button);
   });
 });
 
-describe('mobile More accordion interaction', () => {
-  it('toggles accordion on click without closing mobile menu', () => {
-    initNavigation();
-    const hamburger = document.querySelector('.nav__hamburger');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const accordionTrigger = document.querySelector('.mobile-menu__accordion-trigger');
-    const accordionItem = document.querySelector('.mobile-menu__item--accordion');
+describe('the light on the navbar', () => {
+  const stops = [
+    { y: 0, x: 100 },
+    { y: 1000, x: 200 },
+    { y: 3000, x: 300 },
+  ];
 
-    // Open mobile menu
-    hamburger.click();
-    expect(mobileMenu.getAttribute('aria-hidden')).toBe('false');
-
-    // Click accordion trigger
-    accordionTrigger.click();
-    expect(accordionTrigger.getAttribute('aria-expanded')).toBe('true');
-    expect(accordionItem.classList.contains('is-open')).toBe(true);
-    // Menu should still remain open!
-    expect(mobileMenu.getAttribute('aria-hidden')).toBe('false');
-
-    // Click accordion trigger again to close
-    accordionTrigger.click();
-    expect(accordionTrigger.getAttribute('aria-expanded')).toBe('false');
-    expect(accordionItem.classList.contains('is-open')).toBe(false);
-    expect(mobileMenu.getAttribute('aria-hidden')).toBe('false');
+  it('is on a link when its section arrives, and between links on the way', () => {
+    expect(lightAt(stops, 0)).toBe(100);
+    expect(lightAt(stops, 500)).toBe(150);
+    expect(lightAt(stops, 1000)).toBe(200);
+    expect(lightAt(stops, 2000)).toBe(250);
   });
 
-  it('closes mobile menu when clicking sublink', () => {
-    initNavigation();
-    const hamburger = document.querySelector('.nav__hamburger');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const sublink = document.querySelector('.mobile-menu__sublink');
-
-    hamburger.click();
-    expect(mobileMenu.getAttribute('aria-hidden')).toBe('false');
-
-    sublink.click();
-    expect(mobileMenu.getAttribute('aria-hidden')).toBe('true');
+  it('stays at the ends', () => {
+    expect(lightAt(stops, -50)).toBe(100);
+    expect(lightAt(stops, 9000)).toBe(300);
   });
 });

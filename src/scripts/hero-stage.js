@@ -1,402 +1,375 @@
-import { prefersReducedMotion, onMotionPreferenceChange } from './utils/reduced-motion.js';
+import { onMotionPreferenceChange } from './utils/reduced-motion.js';
 
-const RIBBON_COUNT = 16;
-const SAMPLE_POINTS = 64;
-const INTRO_SWEEP_MS = 1650;
-const TAP_FOCUS_MS = 2400;
+/**
+ * Hero light. "Noor" means light, so the full stop after the name is a lamp.
+ *
+ * A WebGL2 fragment shader paints the wall behind the hero. The heading's
+ * letters and the portrait are drawn into an occlusion mask at the exact spots
+ * the DOM renders them, and every pixel walks a short way towards the lamp to
+ * find out whether one of them stands in its light.
+ *
+ * The lamp follows the mouse, goes where a finger taps, and travels as the page
+ * scrolls. Frames are drawn only while it is moving. Under reduced motion the
+ * wall is painted once with the lamp at rest; without WebGL2 the CSS glow stays.
+ */
 
-function isReducedMotion() {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return false;
+const INTRO_MS = 1500;
+const HELD_LAMP_PX = 24;
+
+const VERTEX = `#version 300 es
+in vec2 aPos;
+void main() { gl_Position = vec4(aPos, 0.0, 1.0); }`;
+
+const FRAGMENT = `#version 300 es
+precision highp float;
+uniform sampler2D uMask;
+uniform vec2 uSize;    // hero size, CSS px
+uniform float uScale;  // drawing-buffer px per CSS px
+uniform vec2 uLamp;    // CSS px, y down
+uniform float uPower;
+uniform float uSpread; // light falloff radius, CSS px
+out vec4 outColor;
+
+const int STEPS = 44;
+const float REACH = 0.5; // letter height / lamp height: how far shadows run
+
+float noise(vec2 p) {
+  return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715))));
+}
+
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, uSize.y * uScale - gl_FragCoord.y) / uScale;
+  vec2 toLamp = uLamp - p;
+  float n = noise(gl_FragCoord.xy);
+
+  float shade = 0.0;
+  for (int i = 0; i < STEPS; i++) {
+    float t = (float(i) + n) / float(STEPS);
+    // Sampling blurrier mips further out gives the shadow its penumbra
+    float m = textureLod(uMask, (p + toLamp * t * REACH) / uSize, 0.6 + t * 4.2).r;
+    shade = max(shade, min(1.0, m * 1.5) * (1.0 - smoothstep(0.3, 1.0, t)));
   }
-  return prefersReducedMotion();
+
+  float x = length(toLamp) / uSpread;
+  float light = uPower * pow(1.0 + x * x, -1.35);
+  float lit = light * (1.0 - 0.88 * shade);
+
+  // Peak brightness is capped so the hero's smallest text keeps 4.5:1 right beside
+  // the lamp. Raising either term means measuring that again.
+  vec3 color = vec3(0.034, 0.078, 0.052)
+    + vec3(0.130, 0.225, 0.140) * lit
+    + vec3(0.285, 0.115, 0.005) * lit * lit;
+  outColor = vec4(color + (n - 0.5) / 160.0, 1.0);
+}`;
+
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+const mix = (a, b, t) => a + (b - a) * t;
+
+function createPainter(canvas) {
+  const gl = canvas.getContext?.('webgl2', { alpha: false, antialias: false });
+  if (!gl) return null;
+
+  const program = gl.createProgram();
+  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+  gl.useProgram(program);
+
+  // One triangle that covers the viewport
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(program, 'aPos');
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+
+  const u = (name) => gl.getUniformLocation(program, name);
+  const uniforms = {
+    size: u('uSize'), scale: u('uScale'), lamp: u('uLamp'), power: u('uPower'), spread: u('uSpread'),
+  };
+
+  return {
+    resize(width, height, mask, quality) {
+      // The light is soft, so it never needs the full device resolution
+      const scale = Math.min(0.75, 1000 / width) * quality;
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(uniforms.size, width, height);
+      gl.uniform1f(uniforms.scale, scale);
+      gl.uniform1f(uniforms.spread, clamp(Math.hypot(width, height) * 0.27, 230, 560));
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mask);
+      gl.generateMipmap(gl.TEXTURE_2D);
+    },
+    paint(x, y, power) {
+      gl.uniform2f(uniforms.lamp, x, y);
+      gl.uniform1f(uniforms.power, power);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    },
+  };
 }
 
-function clamp(value, min, max) {
-  return Math.max(min, Math.min(max, value));
-}
-
-function smoothstep(edge0, edge1, x) {
-  const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
-  return t * t * (3 - 2 * t);
-}
-
-/**
- * Computes the normalized Y target (0..1) for a ribbon point in the
- * converging light-field formation: dispersed complexity on the left
- * merging smoothly into one focused beam on the right.
- */
-function computeRibbonY(ribbonIdx, u, width, height, timeSec) {
-  const norm = (ribbonIdx / (RIBBON_COUNT - 1)) * 2 - 1; // -1..1
-  const breathe = Math.sin(timeSec * 0.45 + ribbonIdx * 0.42) * 0.008;
-  const convergence = smoothstep(0.05, 0.86, u);
-  const focalY = 0.46 + Math.sin(timeSec * 0.35) * 0.012;
-  const spreadLeft = height > width ? 0.38 : 0.44;
-  const spreadRight = 0.032;
-  const halfSpan = spreadLeft * (1 - convergence) + spreadRight * convergence;
-  const drift =
-    Math.sin(u * Math.PI * 1.8 - timeSec * 0.38 + ribbonIdx * 0.35) * 0.016 * (1 - convergence * 0.65);
-  return focalY + norm * halfSpan + drift + breathe;
-}
-
-/**
- * Restored first-version converging lines light field for the pine-green hero.
- * 16 parametric ribbons converge from left to right into a calm focal beam
- * behind the content, reacting softly to desktop pointer movement and taps.
- * Respects prefers-reduced-motion (single static frame, zero rAF loop) and
- * pauses when offscreen or in background tabs.
- */
 export function initHeroStage(root = document) {
-  const hero = root.getElementById?.('hero') || root.querySelector?.('#hero');
-  const canvas = hero?.querySelector?.('[data-hero-canvas]') || null;
+  const hero = root.querySelector('#hero');
+  const canvas = hero?.querySelector('[data-hero-canvas]');
+  const title = hero?.querySelector('.hero__title');
+  const stop = hero?.querySelector('[data-hero-stop]');
+  const portrait = hero?.querySelector('[data-hero-portrait]');
+  const lampEl = hero?.querySelector('[data-hero-lamp]');
+  const socketEl = hero?.querySelector('[data-hero-socket]');
+  const idle = { destroy() {} };
+  if (!canvas || !title || !stop || !portrait || !lampEl || !socketEl) return idle;
 
-  if (!hero || !canvas) {
-    return { getRibbonCount: () => RIBBON_COUNT, destroy() {} };
-  }
+  const painter = createPainter(canvas);
+  const mask = document.createElement('canvas');
+  const pen = painter && mask.getContext('2d');
+  if (!pen) return idle;
 
-  let ctx = null;
-  if (typeof canvas.getContext === 'function') {
-    try {
-      ctx = canvas.getContext('2d');
-    } catch {
-      ctx = null;
-    }
-  }
+  const events = new AbortController();
+  const listen = (target, type, fn) =>
+    target.addEventListener(type, fn, { passive: true, signal: events.signal });
 
-  const ribbonY = new Float32Array(RIBBON_COUNT * SAMPLE_POINTS);
-  let width = 0;
-  let height = 0;
-  let dpr = 1;
-  let initialized = false;
-  let startTime = 0;
+  let reduced = true;
+  let size = { width: 0, height: 0 };
+  let home = { x: 0, y: 0, d: 0 }; // the full stop's centre and diameter
+  const lamp = { x: 0, y: 0, power: 1 };
+  let mouse = null; // viewport coordinates while the mouse is over the hero
+  let tapped = null; // hero coordinates of the last tap
+  let overText = false;
+  let introStart = null;
+  let lastFrame = 0;
+  let quality = 1;
+  let slowFrames = 0;
+  let raf = null;
 
-  // Damped focal light coordinates (normalized 0..1)
-  let targetLightX = 0.84;
-  let targetLightY = 0.46;
-  let lightX = 0.14;
-  let lightY = 0.46;
-  let pointerInside = false;
-  let tapFocusUntil = 0;
+  /** Reads where the browser put each letter and redraws the occlusion mask. */
+  function measure() {
+    const box = hero.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    size = { width: box.width, height: box.height };
+    mask.width = Math.round(box.width);
+    mask.height = Math.round(box.height);
+    pen.fillStyle = '#000';
+    pen.fillRect(0, 0, mask.width, mask.height);
+    pen.fillStyle = '#fff';
 
-  let reduced = isReducedMotion();
-  let isVisible = true;
-  let rafId = null;
-  let observer = null;
-  let resizeObserver = null;
-  let detachMotion = null;
+    const range = document.createRange();
+    const texts = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      const node = texts.currentNode;
+      const parent = node.parentElement;
+      if (parent.closest('.sr-only, .hero__o')) continue;
+      const style = getComputedStyle(parent);
+      pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
 
-  const canTrackPointer =
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  function seedRibbons() {
-    for (let r = 0; r < RIBBON_COUNT; r++) {
-      for (let i = 0; i < SAMPLE_POINTS; i++) {
-        const u = i / (SAMPLE_POINTS - 1);
-        ribbonY[r * SAMPLE_POINTS + i] = computeRibbonY(r, u, width || 1200, height || 800, 0);
-      }
-    }
-    initialized = true;
-  }
-
-  function resizeCanvas() {
-    if (!ctx) return;
-    const rect = hero.getBoundingClientRect();
-    const nextW = Math.max(1, Math.round(rect.width));
-    const nextH = Math.max(1, Math.round(rect.height));
-    const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    if (nextW === width && nextH === height && nextDpr === dpr && initialized) {
-      return;
-    }
-
-    width = nextW;
-    height = nextH;
-    dpr = nextDpr;
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    if (!initialized) {
-      seedRibbons();
-    }
-
-    if (reduced) {
-      renderFrame(performance.now(), true);
-    }
-  }
-
-  function drawRibbonGlint(ribbonIdx, progress, color, radius) {
-    const floatIdx = clamp(progress, 0, 1) * (SAMPLE_POINTS - 1);
-    const i0 = Math.floor(floatIdx);
-    const i1 = Math.min(SAMPLE_POINTS - 1, i0 + 1);
-    const frac = floatIdx - i0;
-    const base = ribbonIdx * SAMPLE_POINTS;
-    const ny = ribbonY[base + i0] * (1 - frac) + ribbonY[base + i1] * frac;
-    const gx = progress * width;
-    const gy = ny * height;
-
-    const grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, radius);
-    grad.addColorStop(0, color);
-    grad.addColorStop(1, 'rgba(232, 196, 104, 0)');
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.arc(gx, gy, radius, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  function renderFrame(nowMs, isStatic = false) {
-    if (!ctx || width <= 0 || height <= 0) return;
-    if (!startTime) startTime = nowMs;
-
-    const elapsedMs = nowMs - startTime;
-    const timeSec = isStatic ? 0 : elapsedMs / 1000;
-    const tapActive = !isStatic && nowMs < tapFocusUntil;
-
-    // Opening calm light sweep from left to right focal point
-    if (!isStatic && !pointerInside && !tapActive) {
-      if (elapsedMs < INTRO_SWEEP_MS) {
-        const p = elapsedMs / INTRO_SWEEP_MS;
-        const eased = 1 - Math.pow(1 - p, 3);
-        targetLightX = 0.14 + (0.84 - 0.14) * eased;
-        targetLightY = 0.46;
-      } else {
-        targetLightX = 0.84;
-        targetLightY = 0.46;
-      }
-    }
-
-    if (isStatic) {
-      lightX = 0.84;
-      lightY = 0.46;
-    } else {
-      lightX += (targetLightX - lightX) * 0.055;
-      lightY += (targetLightY - lightY) * 0.055;
-    }
-
-    const lerpRate = isStatic ? 1 : 0.065;
-    const lxPx = lightX * width;
-    const lyPx = lightY * height;
-    const deflectRadius = Math.min(width, 960) * 0.24;
-
-    ctx.clearRect(0, 0, width, height);
-
-    // Subtle warm brass optical glow following the damped light source
-    const poolRadius = Math.max(width, height) * 0.42;
-    const glow = ctx.createRadialGradient(lxPx, lyPx, 0, lxPx, lyPx, poolRadius);
-    glow.addColorStop(0, 'rgba(232, 196, 104, 0.085)');
-    glow.addColorStop(0.45, 'rgba(147, 208, 169, 0.035)');
-    glow.addColorStop(1, 'rgba(12, 27, 19, 0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, width, height);
-
-    // Update and stroke parametric converging ribbons
-    for (let r = 0; r < RIBBON_COUNT; r++) {
-      const base = r * SAMPLE_POINTS;
-      const isHeroRibbon = r === 7 || r === 8 || r === 10;
-      const focusFactor = Math.abs((r / (RIBBON_COUNT - 1)) * 2 - 1);
-
-      ctx.beginPath();
-      for (let i = 0; i < SAMPLE_POINTS; i++) {
-        const u = i / (SAMPLE_POINTS - 1);
-        const targetY = computeRibbonY(r, u, width, height, timeSec);
-        const currentY = ribbonY[base + i] + (targetY - ribbonY[base + i]) * lerpRate;
-        ribbonY[base + i] = currentY;
-
-        const x = u * width;
-        let y = currentY * height;
-
-        // Gentle cursor/tap light refraction when active
-        if (!isStatic && (pointerInside || tapActive)) {
-          const dx = x - lxPx;
-          const dy = y - lyPx;
-          const dist = Math.hypot(dx, dy);
-          if (dist < deflectRadius && dist > 0.001) {
-            const pull = Math.pow(1 - dist / deflectRadius, 2);
-            y += Math.sign(dy || 1) * pull * 16;
-          }
-        }
-
-        if (i === 0) {
-          ctx.moveTo(x, y);
+      [...node.data].forEach((char, i) => {
+        if (!char.trim()) return;
+        range.setStart(node, i);
+        range.setEnd(node, i + 1);
+        const rect = range.getBoundingClientRect();
+        const m = pen.measureText(char);
+        const x = rect.left - box.left;
+        const baseline = rect.top - box.top + m.fontBoundingBoxAscent;
+        if (parent === stop) {
+          home = {
+            x: x + (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2,
+            y: baseline - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2,
+            d: m.actualBoundingBoxRight + m.actualBoundingBoxLeft,
+          };
         } else {
-          ctx.lineTo(x, y);
+          pen.fillText(char, x, baseline);
         }
-      }
-
-      // Compute ribbon warmth based on proximity to focal light coordinate
-      const sampleMidY = ribbonY[base + Math.round(lightX * (SAMPLE_POINTS - 1))] * height;
-      const vertProx = clamp(1 - Math.abs(sampleMidY - lyPx) / (height * 0.42), 0, 1);
-
-      const lineGrad = ctx.createLinearGradient(0, 0, width, 0);
-      const lowStop = clamp(lightX - 0.38, 0, 1);
-      const midStop = clamp(lightX, 0.05, 0.95);
-      const highStop = clamp(lightX + 0.32, 0, 1);
-
-      const baseAlpha = (isHeroRibbon ? 0.2 : 0.115) * (1 - focusFactor * 0.22);
-      const brassAlpha = (isHeroRibbon ? 0.44 : 0.24) * (0.35 + vertProx * 0.65);
-
-      lineGrad.addColorStop(0, `rgba(147, 208, 169, ${(baseAlpha * 0.35).toFixed(3)})`);
-      lineGrad.addColorStop(lowStop, `rgba(147, 208, 169, ${baseAlpha.toFixed(3)})`);
-      lineGrad.addColorStop(midStop, `rgba(232, 196, 104, ${brassAlpha.toFixed(3)})`);
-      lineGrad.addColorStop(highStop, `rgba(232, 196, 104, ${(brassAlpha * 0.55).toFixed(3)})`);
-      lineGrad.addColorStop(1, `rgba(147, 208, 169, ${(baseAlpha * 0.3).toFixed(3)})`);
-
-      ctx.strokeStyle = lineGrad;
-      ctx.lineWidth = isHeroRibbon ? 1.35 : 0.9;
-      ctx.stroke();
+      });
     }
 
-    // Subtle traveling light glints along focal converging ribbons (crisp & understated)
-    if (!isStatic && width >= 640) {
-      const g1 = (timeSec * 0.14 + 0.15) % 1;
-      const g2 = (timeSec * 0.1 + 0.62) % 1;
-      drawRibbonGlint(7, g1, 'rgba(244, 224, 152, 0.34)', 12);
-      drawRibbonGlint(8, g2, 'rgba(182, 226, 198, 0.28)', 10);
+    const face = portrait.getBoundingClientRect();
+    pen.beginPath();
+    pen.arc(face.left - box.left + face.width / 2, face.top - box.top + face.height / 2, face.width / 2, 0, Math.PI * 2);
+    pen.fill();
+
+    painter.resize(size.width, size.height, mask, quality);
+    for (const el of [lampEl, socketEl]) {
+      el.style.width = el.style.height = `${home.d}px`;
     }
+    socketEl.style.transform = `translate(${home.x - home.d / 2}px, ${home.y - home.d / 2}px)`;
   }
 
-  function stopLoop() {
-    if (rafId !== null) {
-      window.cancelAnimationFrame(rafId);
-      rafId = null;
-    }
+  /** Whether the bulb would touch something being read or clicked; it dims if so. */
+  function nearText(at) {
+    if (at.x === home.x && at.y === home.y) return false;
+    const box = hero.getBoundingClientRect();
+    const x = at.x + box.left;
+    const y = at.y + box.top;
+    const r = HELD_LAMP_PX * 0.75;
+    return [[0, 0], [0, r], [0, -r], [r, 0], [-r, 0]].some(([dx, dy]) =>
+      document.elementFromPoint(x + dx, y + dy)?.closest('#hero a, #hero button, #hero p'));
   }
 
-  function canRunLoop() {
-    return (
-      Boolean(ctx) &&
-      !reduced &&
-      isVisible &&
-      !(typeof document !== 'undefined' && document.hidden)
-    );
+  /** Where the lamp wants to be right now, in hero coordinates. */
+  function target() {
+    const top = hero.getBoundingClientRect().top;
+    if (mouse) return { x: mouse.x, y: mouse.y - top };
+    const from = tapped || home;
+    const scrolled = clamp(-top / size.height, 0, 1);
+    return { x: mix(from.x, size.width * 0.2, scrolled), y: mix(from.y, size.height, scrolled) };
+  }
+
+  function draw() {
+    painter.paint(lamp.x, lamp.y, lamp.power);
+    // Full-stop sized at home, bulb sized in the hand
+    const away = clamp(Math.hypot(lamp.x - home.x, lamp.y - home.y) / (home.d * 3), 0, 1);
+    const scale = mix(1, Math.min(1, HELD_LAMP_PX / home.d), away);
+    lampEl.style.transform =
+      `translate(${lamp.x - home.d / 2}px, ${lamp.y - home.d / 2}px) scale(${scale})`;
+    lampEl.style.opacity = overText ? '0.25' : '1';
+  }
+
+  /** Softens the light on machines that cannot keep up, rather than letting it lag. */
+  function easeLoad(elapsed) {
+    // Past 600ms the browser is throttling the tab, which says nothing about the GPU
+    slowFrames = elapsed > 30 && elapsed < 600 ? slowFrames + 1 : 0;
+    if (slowFrames < 6 || quality < 0.4) return;
+    quality *= 0.6;
+    slowFrames = 0;
+    painter.resize(size.width, size.height, mask, quality);
   }
 
   function tick(now) {
-    rafId = null;
-    if (!canRunLoop()) return;
-    renderFrame(now, false);
-    rafId = window.requestAnimationFrame(tick);
+    raf = null;
+    const elapsed = now - lastFrame;
+    lastFrame = now;
+    easeLoad(elapsed);
+
+    if (introStart !== null) {
+      // The lamp comes in from the left, along the name, and lands as its full stop
+      const t = clamp((now - introStart) / INTRO_MS, 0, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      lamp.x = mix(-0.08 * size.width, home.x, eased);
+      lamp.y = home.y - Math.sin(Math.PI * eased) * home.d * 3;
+      lamp.power = clamp(t * 2.5, 0, 1);
+      draw();
+      if (t < 1) return wake();
+      introStart = null;
+      return undefined;
+    }
+
+    const to = target();
+    const toPower = overText ? 0.6 : 1;
+    // Eased by real time, so the lamp arrives just as soon at any frame rate
+    const follow = 1 - Math.exp(-elapsed * 0.009);
+    lamp.x = mix(lamp.x, to.x, follow);
+    lamp.y = mix(lamp.y, to.y, follow);
+    lamp.power = mix(lamp.power, toPower, follow);
+
+    const settled =
+      Math.hypot(to.x - lamp.x, to.y - lamp.y) < 0.3 && Math.abs(toPower - lamp.power) < 0.005;
+    if (settled) Object.assign(lamp, to, { power: toPower });
+    draw();
+    return settled ? undefined : wake();
   }
 
-  function ensureLoop() {
-    if (!ctx) return;
+  function wake() {
+    if (reduced || raf !== null) return;
+    raf = requestAnimationFrame(tick);
+  }
+
+  function move() {
+    if (reduced) return;
+    introStart = null;
+    overText = nearText(target());
+    if (raf === null) lastFrame = performance.now();
+    wake();
+  }
+
+  function rest() {
+    Object.assign(lamp, { x: home.x, y: home.y, power: 1 });
+    draw();
+  }
+
+  listen(hero, 'pointermove', (e) => {
+    if (reduced || e.pointerType === 'touch') return;
+    mouse = { x: e.clientX - hero.getBoundingClientRect().left, y: e.clientY };
+    tapped = null;
+    move();
+  });
+  listen(hero, 'pointerleave', (e) => {
+    if (reduced || e.pointerType === 'touch') return;
+    mouse = null;
+    move();
+  });
+  listen(hero, 'click', (e) => {
+    if (reduced || mouse || e.target.closest?.('a, button')) return;
+    const box = hero.getBoundingClientRect();
+    tapped = { x: e.clientX - box.left, y: e.clientY - box.top };
+    move();
+  });
+  listen(window, 'scroll', () => {
+    if (reduced || hero.getBoundingClientRect().bottom < 0) return;
+    move();
+  });
+  listen(canvas, 'webglcontextlost', () => {
+    hero.classList.remove('hero--painted', 'hero--lit');
+    canvas.hidden = true;
+    destroy();
+  });
+
+  function relayout() {
+    measure();
     if (reduced) {
-      stopLoop();
-      renderFrame(performance.now(), true);
-      return;
-    }
-    if (canRunLoop() && rafId === null) {
-      rafId = window.requestAnimationFrame(tick);
+      rest();
+    } else if (introStart === null) {
+      Object.assign(lamp, target());
+      draw();
     }
   }
 
-  function handlePointerMove(e) {
-    if (reduced || !canTrackPointer) return;
-    const rect = hero.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    pointerInside = true;
-    targetLightX = clamp((e.clientX - rect.left) / rect.width, 0, 1);
-    targetLightY = clamp((e.clientY - rect.top) / rect.height, 0, 1);
-  }
+  const resizeObserver = new ResizeObserver(relayout);
 
-  function handlePointerLeave() {
-    pointerInside = false;
-  }
-
-  function handlePointerDown(e) {
-    if (reduced || e.target?.closest?.('a, button')) return;
-    const rect = hero.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    targetLightX = clamp(((e.clientX || 0) - rect.left) / rect.width, 0, 1);
-    targetLightY = clamp(((e.clientY || 0) - rect.top) / rect.height, 0, 1);
-    tapFocusUntil = performance.now() + TAP_FOCUS_MS;
-    ensureLoop();
-  }
-
-  function handleVisibilityChange() {
-    if (document.hidden) {
-      stopLoop();
-    } else {
-      ensureLoop();
-    }
-  }
-
-  function handleResize() {
-    resizeCanvas();
-  }
-
-  hero.addEventListener('pointermove', handlePointerMove, { passive: true });
-  hero.addEventListener('pointerleave', handlePointerLeave, { passive: true });
-  hero.addEventListener('pointerdown', handlePointerDown, { passive: true });
-
-  if (typeof document !== 'undefined') {
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-  }
-  if (typeof window !== 'undefined') {
-    window.addEventListener('resize', handleResize, { passive: true });
-  }
-
-  if (typeof ResizeObserver !== 'undefined' && ctx) {
-    resizeObserver = new ResizeObserver(() => resizeCanvas());
-    resizeObserver.observe(hero);
-  }
-
-  if (typeof IntersectionObserver !== 'undefined' && ctx) {
-    observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          isVisible = entry.isIntersecting;
-          if (isVisible) {
-            ensureLoop();
-          } else {
-            stopLoop();
-          }
-        });
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(hero);
-  }
-
-  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-    detachMotion = onMotionPreferenceChange((isNowReduced) => {
-      reduced = isNowReduced;
-      ensureLoop();
+  // The mask needs the real letterforms, so wait for the web font
+  document.fonts.ready.then(() => {
+    if (events.signal.aborted) return;
+    measure();
+    hero.classList.add('hero--painted');
+    onMotionPreferenceChange((isReduced) => {
+      if (events.signal.aborted) return;
+      const first = introStart === null && reduced && !isReduced && window.scrollY < 8;
+      reduced = isReduced;
+      hero.classList.toggle('hero--lit', !reduced);
+      if (reduced) {
+        cancelAnimationFrame(raf);
+        raf = null;
+        introStart = null;
+        mouse = tapped = null;
+        overText = false;
+        rest();
+      } else {
+        rest();
+        if (first) {
+          introStart = lastFrame = performance.now();
+          lamp.power = 0;
+          draw();
+        }
+        wake();
+      }
     });
+    resizeObserver.observe(hero);
+  });
+
+  function destroy() {
+    events.abort();
+    resizeObserver.disconnect();
+    if (raf !== null) cancelAnimationFrame(raf);
+    raf = null;
   }
 
-  if (ctx) {
-    resizeCanvas();
-    ensureLoop();
-  }
-
-  return {
-    getRibbonCount: () => RIBBON_COUNT,
-    destroy() {
-      stopLoop();
-      hero.removeEventListener('pointermove', handlePointerMove);
-      hero.removeEventListener('pointerleave', handlePointerLeave);
-      hero.removeEventListener('pointerdown', handlePointerDown);
-      if (typeof document !== 'undefined') {
-        document.removeEventListener('visibilitychange', handleVisibilityChange);
-      }
-      if (typeof window !== 'undefined') {
-        window.removeEventListener('resize', handleResize);
-      }
-      if (resizeObserver) {
-        resizeObserver.disconnect();
-        resizeObserver = null;
-      }
-      if (observer) {
-        observer.disconnect();
-        observer = null;
-      }
-      if (typeof detachMotion === 'function') {
-        detachMotion();
-        detachMotion = null;
-      }
-    },
-  };
+  return { destroy };
 }
