@@ -20,6 +20,20 @@ function initMorePanel() {
   }
 
   trigger.addEventListener('click', () => toggle(!isOpen()));
+
+  // The chosen page arrives with "More" lit: stay lit on the way there, so it
+  // doesn't go dark and light up again. Undone on leaving, for the back button.
+  const LIT = 'nav__dropdown-trigger--active';
+  if (!trigger.classList.contains(LIT)) {
+    item.addEventListener('click', (event) => {
+      const link = event.target.closest('.nav__dropdown-menu a');
+      if (!link || link.target === '_blank') return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      trigger.classList.add(LIT);
+    });
+    window.addEventListener('pagehide', () => trigger.classList.remove(LIT));
+  }
+
   document.addEventListener('click', (event) => {
     if (!item.contains(event.target) || event.target.closest('.nav__dropdown-menu a')) toggle(false);
   });

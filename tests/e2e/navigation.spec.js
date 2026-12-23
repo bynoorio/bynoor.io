@@ -56,6 +56,40 @@ for (const width of [900, 1024, 1440]) {
   });
 }
 
+test('More stays lit from choosing a guide until its page arrives', async ({ page }) => {
+  const kit = '/technical-interview-preparation-kit/';
+  const lit = 'rgb(236, 212, 149)';
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  const trigger = page.locator('.nav__dropdown-trigger');
+  await trigger.click();
+  await expect(trigger).toHaveCSS('color', lit);
+
+  // The page notes its own colours, as Playwright can't look while it is leaving
+  await trigger.evaluate((el) => {
+    const seen = new Set();
+    const look = () => {
+      seen.add(getComputedStyle(el).color);
+      sessionStorage.setItem('seen', JSON.stringify([...seen]));
+      requestAnimationFrame(look);
+    };
+    el.closest('.nav__item--dropdown').addEventListener('click', look);
+  });
+  // A slow page, long enough for any fade to show
+  await page.route(`**${kit}`, async (route) => {
+    await new Promise((done) => setTimeout(done, 800));
+    await route.continue();
+  });
+  await page.locator(`.nav__dropdown-menu a[href="${kit}"]`).click({ noWaitAfter: true });
+
+  await expect(page).toHaveURL(new RegExp(`${kit}$`));
+  await expect(trigger).toHaveCSS('color', lit);
+  expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem('seen')))).toEqual([lit]);
+
+  await page.goBack();
+  await expect(trigger).not.toHaveClass(/nav__dropdown-trigger--active/);
+});
+
 test('the light rests under each link when its section arrives, however tall the section', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
