@@ -1,4 +1,8 @@
 ---
+import { Image } from 'astro:assets';
+import teachPython from '../assets/teach-python.jpg';
+import teachCpp from '../assets/teach-cpp.jpg';
+
 // Free lessons in Arabic, slides from talks, and the name behind the light:
 // نور means light, and the dot of its first letter is the lamp.
 const courses = [
@@ -6,7 +10,7 @@ const courses = [
     id: 'python',
     playlist: 'PLaOfjyVFnPmW1sycl5qH3PH_vymkguOq8',
     playerTitle: 'Complete Python Masterclass in Arabic playlist',
-    image: '/teach-python.jpg',
+    image: teachPython,
     arabic: 'كورس بايثون الشامل باللغة العربية',
     title: 'Python, from zero',
     text: 'Start here, even if you’ve never written a line of code. 70 videos take you from the basics to data structures, objects and solving real problems.',
@@ -15,7 +19,7 @@ const courses = [
     id: 'cpp',
     playlist: 'PLaOfjyVFnPmXYSeCeSuitSai8FuM-IacQ',
     playerTitle: 'C++ for Beginners in Arabic playlist',
-    image: '/teach-cpp.jpg',
+    image: teachCpp,
     arabic: 'شرح لغة سي بلس بلس للمبتدئين',
     title: 'C++, for beginners',
     text: 'Then see what happens underneath. Memory, pointers, objects and the standard library, explained slowly. I’ve been teaching it since 2013.',
@@ -48,10 +52,15 @@ const nour = 'M106 247Q62 247 11 231Q-41 214 -87 174L-42 84Q-8 97 23 103Q55 109 
               <stop offset="0.38" stop-color="#8a6414" />
               <stop offset="1" stop-color="#1d1a14" />
             </radialGradient>
+            <radialGradient id="nour-halo">
+              <stop offset="0.44" stop-color="#e0aa35" stop-opacity="0.42" />
+              <stop offset="0.76" stop-color="#e0aa35" stop-opacity="0.13" />
+              <stop offset="1" stop-color="#e0aa35" stop-opacity="0" />
+            </radialGradient>
           </defs>
           <path class="nour__letters" d={nour} fill="url(#nour-light)" />
           <g data-nour-lamp transform="translate(1149 -629)">
-            <g class="nour__lamp"><circle class="nour__halo" r="210" /><circle class="nour__dot" r="95" /></g>
+            <g class="nour__lamp"><circle class="nour__halo" r="300" fill="url(#nour-halo)" /><circle class="nour__dot" r="95" /></g>
           </g>
         </svg>
         <figcaption class="nour__meaning">Noor, Arabic for light</figcaption>
@@ -63,7 +72,7 @@ const nour = 'M106 247Q62 247 11 231Q-41 214 -87 174L-42 84Q-8 97 23 103Q55 109 
         <article class="course" aria-labelledby={`course-${id}`}>
           <div class="course__screen">
             <button type="button" class="course__play" data-facade={`https://www.youtube-nocookie.com/embed/videoseries?list=${playlist}`} data-title={playerTitle} aria-label={`Play ${playerTitle}`}>
-              <img src={image} alt="" width="640" height="360" loading="lazy" />
+              <Image src={image} alt="" format="avif" loading="lazy" />
               <span class="course__bar">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
                 Play it here

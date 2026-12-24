@@ -1,5 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import WizardStory from './WizardStory.astro';
+import auraPreview from '../assets/aura-preview.webp';
+import nebulaPreview from '../assets/nebula-preview.webp';
+import areejPreview from '../assets/areej-preview.webp';
+import hirefoundPreview from '../assets/hirefound-preview.webp';
 
 // Every product gets a room in its own colours, and its page sits in a window
 // with its address, so Noor's words and the product's words never mix.
@@ -20,7 +25,7 @@ const products = [
     text: 'Aura listens to YouTube finance channels, picks out every stock call they make and scores how strong it is. So far, that’s 5,669 calls across 879 stocks.',
     stack: 'Built with Cloudflare Workers, Claude Sonnet 5.5, TypeSafe Jev, Python 3.13, FastAPI, Google Cloud Run, Supabase and Next.js 16.',
     links: [{ href: 'https://aura.bynoor.io', label: 'Open Aura' }],
-    image: { src: '/aura-preview.webp', height: 1938, alt: 'Aura homepage: “Every stock analyst. One clear signal.” above the strongest stock call right now and a map of bearish to bullish calls' },
+    image: { src: auraPreview, alt: 'Aura homepage: “Every stock analyst. One clear signal.” above the strongest stock call right now and a map of bearish to bullish calls' },
   },
   {
     id: 'nebula',
@@ -33,7 +38,7 @@ const products = [
       { href: 'https://nebula.bynoor.io', label: 'Open Nebula' },
       { href: 'https://github.com/bynoorio/nebula', label: 'View the code' },
     ],
-    image: { src: '/nebula-preview.webp', height: 1333, alt: 'Nebula homepage: “Steal the playbook” above a grid of startup stories, each with an English and an Arabic summary' },
+    image: { src: nebulaPreview, alt: 'Nebula homepage: “Steal the playbook” above a grid of startup stories, each with an English and an Arabic summary' },
   },
 ];
 
@@ -46,7 +51,7 @@ const clients = [
     text: 'For Areej Amer, a platform and observability leader, I did all of it: brand strategy, design, copywriting, motion and deployment, with booking built in.',
     stack: 'Built with React 19, TypeScript, Vite 8, GSAP, Lenis and Cloudflare Workers.',
     links: [{ href: 'https://areej.io/', label: 'Visit areej.io' }],
-    image: { src: '/areej-preview.webp', height: 750, alt: 'areej.io homepage: “I help engineering teams turn noisy systems into signals they trust” beside a portrait of Areej Amer' },
+    image: { src: areejPreview, alt: 'areej.io homepage: “I help engineering teams turn noisy systems into signals they trust” beside a portrait of Areej Amer' },
   },
   {
     id: 'hirefound',
@@ -56,7 +61,7 @@ const clients = [
     text: 'For Yasmin Blasi, a career matchmaker in MENA, I’m building a path for each side, a vacancy board, service tiers and WhatsApp-first contact. It’s moving to hirefound.com.',
     stack: 'Built with HTML, CSS and JavaScript on GitHub Pages, with AI assistance.',
     links: [{ href: 'https://mohnoor94.github.io/hire-found/', label: 'See the preview' }],
-    image: { src: '/hirefound-preview.webp', height: 750, alt: 'HireFound homepage: “You want a hire? We got you found.” beside a photo of Yasmin Blasi speaking on stage' },
+    image: { src: hirefoundPreview, alt: 'HireFound homepage: “You want a hire? We got you found.” beside a photo of Yasmin Blasi speaking on stage' },
   },
 ];
 
@@ -112,7 +117,7 @@ const rooms = [...products.map((room) => ({ ...room, tall: true })), ...clients.
         <a class="room__view" href={links[0].href} target="_blank" rel="noopener" tabindex="-1">
           <span class="room__address" aria-hidden="true">{address(links[0].href)}</span>
           <span class="room__screen">
-            <img src={image.src} alt={image.alt} width="1200" height={image.height} loading="lazy" />
+            <Image src={image.src} alt={image.alt} format="avif" widths={[800, 1200]} sizes={tall ? '(min-width: 900px) 55vw, 94vw' : '(min-width: 900px) 42vw, 94vw'} loading="lazy" />
           </span>
         </a>
       </article>
