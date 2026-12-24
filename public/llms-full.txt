@@ -125,7 +125,7 @@ Event organizers and engineering leaders can book Noor for custom talks or works
 
 5. **Applied Full-Stack & Edge AI Engineering**
    - Multi-stage LLM extraction and calibrated verification pipelines (Aura: Cloudflare Workers, Claude Sonnet 5.5, TypeSafe Jev, FastAPI on Google Cloud Run, Supabase, Next.js 16)
-   - Fast bilingual English/Arabic static edge publishing (Nebula: Astro 7 SSG, Cloudflare Workers)
+   - Fast bilingual English/Arabic static edge publishing (Nebula: https://nebula.bynoor.io/, AI catalog: https://nebula.bynoor.io/llms.txt, Astro 7 SSG, Cloudflare Workers)
 
 6. **Engineering Leadership, Hiring & Career Growth**
    - Bar-raising technical interviewing (Amazon and Expedia Group standards)
