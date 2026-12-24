@@ -34,6 +34,7 @@ const cards = {
       .hero__mark { position: absolute; left: 72px; top: 26px; }
       #hero .hero__stop { color: transparent; }
       #hero .hero__lamp { display: block; box-shadow: 0 0 50px 8px rgba(255, 220, 140, 0.5); }
+      #hero .hero__lamp::before { display: none; }
       .tagline { position: absolute; left: 64px; bottom: 116px; margin: 0; font: 400 54px/1 var(--font-display); letter-spacing: -0.024em; white-space: nowrap; }`,
     body: `
       <section id="hero" class="hero">

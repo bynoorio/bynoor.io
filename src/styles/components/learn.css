@@ -42,11 +42,6 @@
     fill: var(--brass);
   }
 
-  .nour__halo {
-    fill: rgba(224, 170, 53, 0.42);
-    filter: blur(46px);
-  }
-
   @media (min-width: 900px) {
     .teach__intro {
       grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);

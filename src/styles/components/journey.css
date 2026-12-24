@@ -177,8 +177,11 @@
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: var(--brass);
-    box-shadow: 0 0 0 3px var(--surface-stone), 0 0 18px 7px rgba(214, 168, 52, 0.55);
+    --disc: var(--brass);
+    --ring: 3px;
+    --ring-color: var(--surface-stone);
+    --glow: rgba(214, 168, 52, 0.4);
+    --glow-reach: 24px;
   }
 
   .timeline__key {

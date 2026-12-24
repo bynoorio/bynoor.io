@@ -66,13 +66,15 @@
   }
 
   .message__lamp {
+    position: relative;
     display: inline-block;
     width: 0.17em;
     height: 0.17em;
     margin-left: 0.09em;
     border-radius: 50%;
-    background: #fff3d2;
-    box-shadow: 0 0 0.35em 0.12em rgba(236, 212, 149, 0.75), 0 0 1.7em 0.45em rgba(236, 212, 149, 0.24);
+    --disc: #fff3d2;
+    --glow: rgba(236, 212, 149, 0.5);
+    --glow-reach: 0.45em;
   }
 
   /* --- Sending it --- */

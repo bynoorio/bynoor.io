@@ -6,6 +6,8 @@
 
   .night {
     --lit: #ecd495;
+    --rise: clamp(3.5rem, 9vw, 8rem);
+    --edge: 0.24; /* how far out in its glow the horizon sits */
     position: relative;
     isolation: isolate;
     overflow: clip;
@@ -19,10 +21,31 @@
     content: '';
     position: absolute;
     inset: auto -12% 0;
-    height: clamp(3.5rem, 9vw, 8rem);
+    height: var(--rise);
     border-radius: 50% 50% 0 0 / 100% 100% 0 0;
     background: var(--surface-stone);
-    box-shadow: 0 -2px 0 #fff3d2, 0 -14px 50px 6px rgba(255, 226, 150, 0.6), 0 -40px 150px 40px rgba(236, 200, 102, 0.38);
+    box-shadow: 0 -2px 0 #fff3d2;
+  }
+
+  /* Its glow, as a gradient: a blurred shadow this size stops the scroll the
+     first time a browser draws it */
+  .night::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(var(--rise) / var(--edge));
+    background: radial-gradient(
+      calc(62vw / var(--edge)) calc(var(--rise) / var(--edge)) at 50% 100%,
+      rgba(255, 226, 150, 0.7) calc(var(--edge) * 100%),
+      rgba(240, 206, 116, 0.2) calc((var(--edge) + (1 - var(--edge)) * 0.36) * 100%),
+      transparent
+    );
+  }
+
+  @media (min-width: 900px) {
+    .night {
+      --edge: 0.4;
+    }
   }
 
   .night .recommendations__heading {
@@ -160,7 +183,6 @@
   .rise__light {
     border-radius: 50%;
     background: #fff3d2;
-    box-shadow: 0 0 0.14em 0.05em rgba(255, 232, 170, 0.95);
   }
 
   /* A gradient, not a wide shadow: browsers paint those with visible corners */
@@ -169,15 +191,9 @@
     position: absolute;
     z-index: -1;
     inset: -1.7em;
-    background: radial-gradient(
-      closest-side,
-      #fff3d2 4.5%,
-      rgba(236, 212, 149, 0.62) 5.5%,
-      rgba(236, 212, 149, 0.3) 16%,
-      rgba(236, 205, 120, 0.13) 38%,
-      rgba(236, 200, 102, 0.04) 68%,
-      transparent
-    );
+    background:
+      radial-gradient(circle 0.27em, #fff3d2 31%, rgba(255, 232, 170, 0.6) 35%, transparent),
+      radial-gradient(closest-side, rgba(236, 212, 149, 0.4), rgba(236, 205, 120, 0.13) 38%, rgba(236, 200, 102, 0.04) 68%, transparent);
   }
 
   .recommendations__source {

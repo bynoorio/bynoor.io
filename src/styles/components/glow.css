@@ -1,0 +1,46 @@
+@layer components {
+  /* === A lamp: a disc, and the glow round it ===
+     The glow is a gradient, not a blurred box-shadow: the first time a browser
+     draws one of those on something round, the scroll stops for a tenth of a
+     second or more. So does a gradient of more than four colours, counting the
+     one it starts from, so keep these short.
+     Each lamp sets --disc, --glow (its colour at the edge) and --glow-reach;
+     --ring is a flat ring round the disc. */
+  .hero__lamp,
+  .timeline__lamp,
+  .moves__lamp,
+  .message__lamp,
+  .lamp__bulb {
+    --ring: 0px;
+  }
+
+  .hero__lamp::before,
+  .timeline__lamp::before,
+  .moves__lamp::before,
+  .message__lamp::before,
+  .lamp__bulb::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--glow-reach) * -1);
+    pointer-events: none;
+    background: radial-gradient(
+      closest-side,
+      var(--glow) calc(100% - var(--glow-reach) + var(--ring)),
+      color-mix(in srgb, var(--glow) 34%, transparent) calc(100% - var(--glow-reach) * 0.5),
+      transparent
+    );
+  }
+
+  .hero__lamp::after,
+  .timeline__lamp::after,
+  .moves__lamp::after,
+  .message__lamp::after,
+  .lamp__bulb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--disc);
+    box-shadow: 0 0 0 var(--ring) var(--ring-color, transparent);
+  }
+}
