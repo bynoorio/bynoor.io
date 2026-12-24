@@ -84,7 +84,7 @@ const cards = {
       .face { width: 76px; border-radius: 50%; }`,
     body: `
       <section id="work-with-me" class="workwith">
-        <p class="message">Hi Noor,<br>I’d like to talk<br>about <span class="message__need"><span class="message__phrase">an idea</span><span class="message__lamp"></span></span></p>
+        <p class="message">Let’s talk about <span class="message__need"><span class="message__phrase">your idea</span><span class="message__lamp"></span></span></p>
         ${foot(`${portrait('face')}Mohammad Noor Abu Khlaif`)}
       </section>`,
   },

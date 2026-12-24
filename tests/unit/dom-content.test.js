@@ -619,7 +619,7 @@ describe('Work With Me Section', () => {
 
   it('works without scripts: a finished sentence, a call and a started email', () => {
     expect(section().querySelector('.message').textContent.replace(/\s+/g, ' ').trim()).toBe(
-      'Hi Noor, I\u2019d like to talk about an idea.'
+      'Let\u2019s talk about your idea.'
     );
     expect(section().querySelectorAll('a[href^="https://cal.com"]').length).toBe(1);
     expect(section().querySelector('[data-email]').getAttribute('href')).toMatch(/^mailto:hi@bynoor\.io\?subject=.+&body=.+/);
