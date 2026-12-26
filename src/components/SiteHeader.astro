@@ -21,7 +21,7 @@ const onGuide = guides.some(({ key }) => key === active);
           <svg class="nav__dropdown-icon" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" /></svg>
         </button>
         <div class="nav__dropdown-menu" id="nav-more-menu">
-          <p class="more__title" id="more-guides">Guides</p>
+          <p class="more__title" id="more-guides">On this site</p>
           <ul aria-labelledby="more-guides">
             {guides.map(({ key, mark, label, desc, href }) => (
               <li><a href={href} class="more__link" aria-current={active === key ? "page" : undefined}><SiteMark name={mark} /><span><span class="more__name">{label}</span><span class="more__text">{desc}</span></span></a></li>

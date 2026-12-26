@@ -264,14 +264,14 @@ describe('Navigation', () => {
     expect(places).toEqual([...places].sort((a, b) => a - b));
   });
 
-  it('reaches the kit and every other site from both menus, each with its own drawing', () => {
+  it('reaches the speaking page, the kit and every other site from both menus, each with its own drawing', () => {
     for (const menu of ['.nav__dropdown-menu', '#mobile-menu']) {
       const el = document.querySelector(menu);
       expect(el.querySelector('a[href="/technical-interview-preparation-kit/"]'), menu).not.toBeNull();
-      expect(el.querySelector('a[href="/speaking/"]'), menu).toBeNull();
+      expect(el.querySelector('a[href="/speaking/"]'), menu).not.toBeNull();
       const drawings = Array.from(el.querySelectorAll('.mark'), (svg) => svg.innerHTML.trim());
       expect(drawings.every((drawing) => drawing.includes('mark__light')), menu).toBe(true);
-      expect(new Set(drawings).size, menu).toBe(6);
+      expect(new Set(drawings).size, menu).toBe(7);
       ['https://aura.bynoor.io', 'https://nebula.bynoor.io', 'https://present.bynoor.io', 'https://void.bynoor.io', 'https://resheh.com'].forEach((href) => {
         const link = el.querySelector(`a[href="${href}"]`);
         expect(link, `${menu} ${href}`).not.toBeNull();
@@ -284,6 +284,8 @@ describe('Navigation', () => {
   it('marks the page you are on', () => {
     for (const [path, href] of [
       ['technical-interview-preparation-kit', '/technical-interview-preparation-kit/'],
+      ['speaking', '/speaking/'],
+      ['ar/speaking', '/speaking/'],
       ['connect', '/#work-with-me'],
     ]) {
       const doc = new JSDOM(readFileSync(resolve(__dirname, `../../dist/${path}/index.html`), 'utf-8')).window.document;
