@@ -2,10 +2,14 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import ShareCard from "../../../components/ShareCard.astro";
 import SpokenAt from "../../../components/SpokenAt.astro";
+import TalkPhoto from "../../../components/TalkPhoto.astro";
+import { photoSchema, talkPhoto } from "../../../components/talk-photos.js";
 import "../../../styles/speaking.css";
 import { CAL_BASE, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, PRESENT_URL, SPEAKER_URL } from "../../../data/speaking.js";
 import { person, YOUTUBE_URL } from "../../../data/identity.js";
 import { ARABIC_URL, aiTalks, arabicPage as ar } from "../../../data/ai-talks.js";
+
+const photo = await talkPhoto("mohammad-noor-ai-software-engineer-talk-university-of-jordan-2026.jpg", { large: true });
 
 const schemas = [
   {
@@ -17,6 +21,7 @@ const schemas = [
     inLanguage: "ar",
     dateModified: "2026-12-26T00:00:00+00:00",
     mainEntity: person,
+    primaryImageOfPage: photoSchema(photo, ar.photo.caption, ar.photo.alt),
   },
   {
     "@type": "FAQPage",
@@ -83,6 +88,10 @@ const schemas = [
       <div class="speaking__container speaking__split">
         <div class="speaking__intro">
           <h2 id="about-heading" class="speaking__heading">من هو محمد نور أبو خليف؟</h2>
+          <figure class="speaking__photo">
+            <TalkPhoto photo={photo} alt={ar.photo.alt} sizes="(min-width: 1200px) 390px, (min-width: 900px) 34vw, 92vw" />
+            <figcaption>{ar.photo.caption}</figcaption>
+          </figure>
         </div>
         <div class="speaking__who">{ar.about.map((text) => <p>{text}</p>)}</div>
       </div>

@@ -203,7 +203,7 @@ export const publishedTalks = [
     dateLabel: 'Nov 2026',
     audience: 'Students & Engineers',
     place: 'University of Jordan, Amman',
-    photoCaption: 'Mohammad Noor speaking at the University of Jordan, Amman, November 2026',
+    photoCaption: 'Mohammad Noor speaking at IEEE SoftVerse, University of Jordan, Amman, November 2026',
     photos: [
       {
         file: 'mohammad-noor-ai-software-engineer-talk-university-of-jordan-2026.jpg',

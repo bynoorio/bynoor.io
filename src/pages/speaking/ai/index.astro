@@ -2,6 +2,8 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import ShareCard from "../../../components/ShareCard.astro";
 import SpokenAt from "../../../components/SpokenAt.astro";
+import TalkPhoto from "../../../components/TalkPhoto.astro";
+import { photoSchema, talkPhoto } from "../../../components/talk-photos.js";
 import "../../../styles/speaking.css";
 import { CAL_BASE, EMAIL, SPEAKER_URL } from "../../../data/speaking.js";
 import { person, PERSON_ID } from "../../../data/identity.js";
@@ -10,6 +12,10 @@ import { AI_URL, aiFaqs, aiTalks } from "../../../data/ai-talks.js";
 const pageTitle = "AI Guest & Keynote Speaker in Jordan | Mohammad Noor";
 const pageDesc =
   "Six talks on AI agents, LLMs, MCP and AI in software careers, by Mohammad Noor Abu Khlaif. For universities and teams in Amman, in Arabic or English.";
+
+const photo = await talkPhoto("mohammad-noor-ai-writes-code-university-of-jordan-2026.jpg");
+const photoAlt = "Mohammad Noor speaking in front of a slide that says “Writing syntax got you hired. AI writes it for free.”";
+const photoCaption = "Speaking about AI at IEEE SoftVerse, University of Jordan, November 2026";
 
 const schemas = [
   {
@@ -21,6 +27,7 @@ const schemas = [
     inLanguage: "en",
     isPartOf: { "@type": "WebSite", url: "https://bynoor.io/", name: "Mohammad Noor Abu Khlaif" },
     mainEntity: person,
+    primaryImageOfPage: photoSchema(photo, photoCaption, photoAlt),
     dateModified: "2026-12-26T00:00:00+00:00",
   },
   {
@@ -129,6 +136,10 @@ const schemas = [
       <div class="speaking__container speaking__split">
         <div class="speaking__intro">
           <h2 id="who-heading" class="speaking__heading">Who is speaking</h2>
+          <figure class="speaking__photo">
+            <TalkPhoto photo={photo} alt={photoAlt} sizes="(min-width: 1200px) 390px, (min-width: 900px) 34vw, 92vw" />
+            <figcaption>{photoCaption}</figcaption>
+          </figure>
         </div>
         <div class="speaking__who">
           <p>I am Mohammad Noor Abu Khlaif, a Software Development Engineer III at Expedia Group, formerly at Amazon. I created The Wizard, an internal AI platform that turned major Java upgrades from weeks of work into hours.</p>

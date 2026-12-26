@@ -870,6 +870,24 @@
   }
 
   /* === Who, and where before === */
+  .speaking__photo {
+    margin: 1.75rem 0 0;
+  }
+
+  .speaking__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .speaking__photo figcaption {
+    margin-top: 0.6rem;
+    font-size: var(--step-small);
+    line-height: 1.6;
+    color: var(--soft, var(--muted));
+  }
+
   .speaking__who p {
     max-width: 62ch;
     margin: 0;

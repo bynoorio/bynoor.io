@@ -1,5 +1,4 @@
 ---
-import { getImage } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ShareCard from "../../components/ShareCard.astro";
 import "../../styles/speaking.css";
@@ -27,6 +26,8 @@ import {
 import { person, YOUTUBE_URL } from "../../data/identity.js";
 import { AI_URL, ARABIC_URL } from "../../data/ai-talks.js";
 import SpokenAt from "../../components/SpokenAt.astro";
+import TalkPhoto from "../../components/TalkPhoto.astro";
+import { photoSchema, talkPhoto } from "../../components/talk-photos.js";
 
 const pageTitle = "AI & Tech Speaker in Jordan | Mohammad Noor Abu Khlaif";
 const pageDesc =
@@ -97,26 +98,9 @@ const serviceSchema = {
   availableLanguage: ["en", "ar"],
 };
 
-// One JPEG per photo is the <img>, the schema and the sitemap entry, so search
-// engines see a single image. Browsers get the smaller AVIFs
-const photoFiles = import.meta.glob("../../assets/talks/*.jpg", { eager: true, import: "default" });
 const talks = await Promise.all(publishedTalks.map(async (talk) => ({
   ...talk,
-  photos: await Promise.all((talk.photos ?? []).map(async ({ file, alt }, i) => {
-    const src = photoFiles[`../../assets/talks/${file}`];
-    const width = i === 0 ? 1200 : 800;
-    const jpeg = await getImage({ src, format: "jpg", width });
-    const avif = await getImage({ src, format: "avif", width, widths: i === 0 ? [480, 800, 1200] : [400, 800] });
-    return {
-      alt,
-      src: jpeg.src,
-      srcset: avif.srcSet.attribute,
-      sizes: i === 0 ? "(min-width: 1200px) 670px, (min-width: 900px) 58vw, 88vw" : "(min-width: 1200px) 330px, (min-width: 900px) 29vw, 43vw",
-      url: new URL(jpeg.src, Astro.site).href,
-      width: jpeg.attributes.width,
-      height: jpeg.attributes.height,
-    };
-  })),
+  photos: await Promise.all((talk.photos ?? []).map(async ({ file, alt }, i) => ({ alt, photo: await talkPhoto(file, { large: i === 0 }) }))),
 })));
 
 const talksListSchema = {
@@ -141,16 +125,7 @@ const talksListSchema = {
       author: { "@id": "https://bynoor.io/#person" },
       about: talk.about,
       ...(talk.photos.length > 0 && {
-        image: talk.photos.map(({ url, width, height, alt }) => ({
-          "@type": "ImageObject",
-          url,
-          contentUrl: url,
-          width,
-          height,
-          caption: talk.photoCaption,
-          description: alt,
-          about: { "@id": "https://bynoor.io/#person" },
-        })),
+        image: talk.photos.map(({ photo, alt }) => photoSchema(photo, talk.photoCaption, alt)),
       }),
     },
   })),
@@ -411,11 +386,8 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
               </div>
               {talk.photos.length > 0 && (
                 <figure class="deck__photos">
-                  {talk.photos.map(({ src, srcset, sizes, alt, width, height }) => (
-                    <picture>
-                      <source type="image/avif" srcset={srcset} sizes={sizes} />
-                      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
-                    </picture>
+                  {talk.photos.map(({ photo, alt }, i) => (
+                    <TalkPhoto photo={photo} alt={alt} sizes={i === 0 ? "(min-width: 1200px) 670px, (min-width: 900px) 58vw, 88vw" : "(min-width: 1200px) 330px, (min-width: 900px) 29vw, 43vw"} />
                   ))}
                   <figcaption>{talk.photoCaption}</figcaption>
                 </figure>

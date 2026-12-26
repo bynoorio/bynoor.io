@@ -9,6 +9,13 @@ const html = readFileSync(resolve(__dirname, '../../dist/speaking/index.html'), 
 const page = new JSDOM(html).window.document;
 const text = page.querySelector('main').textContent.replace(/\s+/g, ' ');
 
+/** The images the sitemap lists for a page */
+const listed = (path) => {
+  const sitemap = readFileSync(resolve(__dirname, '../../dist/sitemap.xml'), 'utf-8');
+  const entry = sitemap.split('<url>').find((url) => url.includes(`<loc>https://bynoor.io/${path}</loc>`));
+  return Array.from(entry.matchAll(/<image:loc>(.+?)<\/image:loc>/g), ([, loc]) => loc);
+};
+
 describe('speaking page content', () => {
   it('shows every topic, talk, answer and fact as text', () => {
     const lines = [
@@ -45,9 +52,18 @@ describe('speaking page content', () => {
     const shown = images.map((img) => new URL(img.getAttribute('src'), 'https://bynoor.io').href);
     const list = Array.from(page.querySelectorAll('script[type="application/ld+json"]'), (s) => JSON.parse(s.textContent)).find((s) => s['@type'] === 'ItemList');
     expect(list.itemListElement.flatMap(({ item }) => (item.image ?? []).map(({ contentUrl }) => contentUrl))).toEqual(shown);
-    const sitemap = readFileSync(resolve(__dirname, '../../dist/sitemap.xml'), 'utf-8');
-    const entry = sitemap.split('<url>').find((url) => url.includes('<loc>https://bynoor.io/speaking/</loc>'));
-    expect(Array.from(entry.matchAll(/<image:loc>(.+?)<\/image:loc>/g), ([, loc]) => loc)).toEqual(shown);
+    expect(listed('speaking/')).toEqual(shown);
+  });
+
+  it('shows one described talk photo on the homepage, the AI page and the Arabic page', () => {
+    for (const path of ['', 'speaking/ai/', 'ar/speaking/']) {
+      const doc = new JSDOM(readFileSync(resolve(__dirname, '../../dist', path, 'index.html'), 'utf-8')).window.document;
+      const photos = doc.querySelectorAll('figure img[src*="/mohammad-noor-"]');
+      expect(photos.length, path).toBe(1);
+      expect(photos[0].alt.length, path).toBeGreaterThan(20);
+      expect(photos[0].closest('figure').querySelector('figcaption').textContent, path).toContain('SoftVerse');
+      expect(listed(path), path).toContain(new URL(photos[0].getAttribute('src'), 'https://bynoor.io').href);
+    }
   });
 
   it('is about more than AI, in the words people search with', () => {

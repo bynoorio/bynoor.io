@@ -1,0 +1,8 @@
+---
+// One <picture> from a talk. `photo` comes from talkPhoto() in talk-photos.js
+const { photo, alt, sizes } = Astro.props;
+---
+<picture>
+  <source type="image/avif" srcset={photo.srcset} sizes={sizes} />
+  <img src={photo.src} alt={alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+</picture>
