@@ -28,6 +28,30 @@ describe('who Noor is', () => {
     }
   });
 
+  it('tells of the university classes in both languages and to AI readers', () => {
+    for (const path of ['speaking/', 'ar/speaking/']) expect(read(pages[path].querySelector('main')), path).toMatch(/2013.*150|150.*2013/s);
+    for (const file of ['llms.txt', 'llms-full.txt']) expect(readFileSync(resolve(__dirname, '../../dist', file), 'utf-8'), file).toContain('classes of about 150 students');
+  });
+
+  it('offers keynotes and panels, but never says they were given', () => {
+    const texts = [...files.map(html), ...['llms.txt', 'llms-full.txt'].map((file) => readFileSync(resolve(__dirname, '../../dist', file), 'utf-8'))];
+    texts.forEach((text) => expect(text).not.toMatch(/keynote speaker|experienced guest|delivers [^.]*keynotes|regularly speaks|bar-raising|متحدث رئيسي/i));
+  });
+
+  it('describes only what the interview kit has', () => {
+    const doc = pages['technical-interview-preparation-kit/'];
+    expect(html('technical-interview-preparation-kit/')).not.toMatch(/system design/i);
+    expect(doc.title.length).toBeLessThanOrEqual(60);
+    expect(doc.querySelector('meta[name="description"]').content.length).toBeLessThanOrEqual(160);
+    // The date in the markup is the date on the page
+    const [article] = all(schemas('technical-interview-preparation-kit/'), 'TechArticle');
+    const shown = doc.querySelector('.resources__updated').textContent.replace('Last updated', '').trim();
+    expect(new Date(article.dateModified).toDateString()).toBe(new Date(`${shown} UTC`).toDateString());
+    const ids = Array.from(doc.querySelectorAll('.kit-pages a[href^="/speaking/#"]'), (link) => link.getAttribute('href').split('#')[1]);
+    expect(ids.length).toBe(2);
+    ids.forEach((id) => expect(pages['speaking/'].getElementById(id), id).not.toBeNull());
+  });
+
   it('only marks up questions a visitor can read on the page', () => {
     for (const path of files) {
       const main = read(pages[path].querySelector('main'));

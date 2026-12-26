@@ -106,11 +106,11 @@ const schemas = [
     <section class="speaking__part speaking__part--after" aria-labelledby="talks-heading" id="spoken">
       <div class="speaking__container">
         <h2 id="talks-heading" class="speaking__heading">محاضرات قدّمها، مع الصور والشرائح</h2>
-        <p class="speaking__sub">كلتاهما عن الذكاء الاصطناعي، في عمّان عام 2026. ويمكنه تقديم أي منهما من جديد بما يناسب جمهورك.</p>
+        <p class="speaking__sub">أحدث محاضرتين عن الذكاء الاصطناعي، في عمّان عام 2026. ويمكنه تقديم أي من محاضراته من جديد بما يناسب جمهورك.</p>
         <ol class="decks" reversed>
           {talks.map((talk) => <TalkCard talk={talk} lang="ar" />)}
         </ol>
-        <p class="speaking__early">شرائح أقدم بالإنجليزية: {older.map(({ title, url }, i) => <>{i > 0 && "، "}<a href={url} target="_blank" rel="noopener" class="text-link"><bdi lang="en" dir="ltr">{title}</bdi><span class="sr-only"> (يفتح في نافذة جديدة)</span></a></>)}.</p>
+        <p class="speaking__early">ومحاضرات أقدم، شرائحها بالإنجليزية: {older.map(({ title, url }, i) => <>{i > 0 && "، "}<a href={url} target="_blank" rel="noopener" class="text-link"><bdi lang="en" dir="ltr">{title}</bdi><span class="sr-only"> (يفتح في نافذة جديدة)</span></a></>)}.</p>
         <p class="speaking__early">وحديث من البدايات: <bdi lang="en" dir="ltr">{early.session}</bdi> في <bdi lang="en" dir="ltr">{early.event}</bdi>، <time datetime={early.date}>{early.when.ar}</time>. <a href={early.proof.href} target="_blank" rel="noopener" class="text-link">{early.proof.ar}<span class="sr-only"> (يفتح في نافذة جديدة)</span></a></p>
       </div>
     </section>
