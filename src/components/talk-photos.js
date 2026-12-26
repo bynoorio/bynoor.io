@@ -1,4 +1,5 @@
 import { getImage } from 'astro:assets';
+import { appearances } from '../data/identity.js';
 
 const files = import.meta.glob('../assets/talks/*.jpg', { eager: true, import: 'default' });
 
@@ -32,3 +33,10 @@ export const photoSchema = ({ url, width, height }, caption, description) => ({
   description,
   about: { '@id': 'https://bynoor.io/#person' },
 });
+
+/** publishedTalks, with the photos built and what the organizer or Noor posted */
+export const talkCards = (talks) => Promise.all(talks.map(async (talk) => ({
+  ...talk,
+  posts: appearances.filter(({ slides }) => slides === talk.url).flatMap(({ proof, recap }) => [proof, recap]).filter(Boolean),
+  photos: await Promise.all((talk.photos ?? []).map(async ({ file, alt }, i) => ({ alt, photo: await talkPhoto(file, { large: i === 0 }) }))),
+})));

@@ -34,6 +34,12 @@ describe('Build Output Validation', () => {
     expect(listed.sort()).toEqual(pages.sort());
   });
 
+  it('sends the old AI page to the speaking page for good', () => {
+    const rules = readFileSync(join(DIST_DIR, '_redirects'), 'utf-8').split('\n').map((line) => line.trim().split(/\s+/));
+    for (const from of ['/speaking/ai', '/speaking/ai/']) expect(rules).toContainEqual([from, '/speaking/', '301']);
+    expect(existsSync(join(DIST_DIR, 'speaking', 'ai'))).toBe(false);
+  });
+
   it('dist/CNAME contains "bynoor.io"', () => {
     const filePath = join(DIST_DIR, 'CNAME');
     expect(existsSync(filePath)).toBe(true);
@@ -44,7 +50,6 @@ describe('Build Output Validation', () => {
   it.each([
     ['', 'home'],
     ['speaking/', 'speaking'],
-    ['speaking/ai/', 'speaking'],
     ['ar/speaking/', 'speaking'],
     ['connect/', 'connect'],
     ['technical-interview-preparation-kit/', 'interview-kit'],

@@ -43,7 +43,7 @@ for (const [width, height] of [[320, 568], [390, 844], [820, 1100], [1440, 900]]
   });
 }
 
-for (const path of ['/speaking/ai/', '/ar/speaking/']) {
+for (const path of ['/ar/speaking/']) {
   for (const [width, height] of [[320, 568], [390, 844], [820, 1100], [1440, 900]]) {
     test(`${path} fits and is readable at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height });

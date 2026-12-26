@@ -6,8 +6,7 @@
 
 - **LinkedIn:** https://www.linkedin.com/in/mohnoor94
 - **Professional Instagram:** @bynoor.io (https://www.instagram.com/bynoor.io)
-- **Speaker Profile (Jordan, Universities & Student Events):** https://bynoor.io/speaking/
-- **AI Talks (agents, LLMs, MCP, careers):** https://bynoor.io/speaking/ai/
+- **Speaker Profile (talks given with photos, topics he can prepare, and workshops, on AI and more):** https://bynoor.io/speaking/
 - **Speaker Profile in Arabic:** https://bynoor.io/ar/speaking/
 - **Website:** https://bynoor.io/
 - **Talks & Slide Decks:** https://present.bynoor.io
@@ -98,7 +97,6 @@ Open to select Senior, Staff, Principal, SDE III/IV, Engineering Manager, Head o
 
 - [Website](https://bynoor.io/)
 - [Speaker Profile (Jordan & Global)](https://bynoor.io/speaking/)
-- [AI Talks](https://bynoor.io/speaking/ai/)
 - [Speaker Profile in Arabic](https://bynoor.io/ar/speaking/)
 - [LinkedIn](https://www.linkedin.com/in/mohnoor94)
 - [Professional Instagram @bynoor.io](https://www.instagram.com/bynoor.io)

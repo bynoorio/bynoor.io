@@ -3,7 +3,7 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { JSDOM } from 'jsdom';
 import { initSpeaking } from '../../src/scripts/speaking.js';
-import { arabicFaqs, arabicTopics, habits, publishedTalks, quickFacts, shortBio, speakerFaqs, studentTopics, teamTopics, workshops } from '../../src/data/speaking.js';
+import { habits, publishedTalks, quickFacts, shortBio, speakerFaqs, studentTopics, teamTopics, workshops } from '../../src/data/speaking.js';
 
 const html = readFileSync(resolve(__dirname, '../../dist/speaking/index.html'), 'utf-8');
 const page = new JSDOM(html).window.document;
@@ -21,9 +21,7 @@ describe('speaking page content', () => {
     const lines = [
       shortBio,
       ...quickFacts.flatMap(({ label, value }) => [label, value]),
-      ...[...studentTopics, ...workshops, ...teamTopics].flatMap(({ title, summary }) => [title, summary]),
-      ...arabicTopics,
-      ...arabicFaqs.flatMap(({ question, answer }) => [question, answer]),
+      ...[...studentTopics, ...workshops, ...teamTopics].flatMap(({ title, summary, covers = [] }) => [title, summary, ...covers]),
       ...publishedTalks.flatMap(({ title, summary, audience, place = '', covers }) => [title, summary, audience, place, ...covers]),
       ...speakerFaqs.flatMap(({ question, answer }) => [question, answer]),
       ...habits.flatMap(({ claim, why }) => [claim, why]),
@@ -39,7 +37,7 @@ describe('speaking page content', () => {
     expect(talks.map(({ name }) => name)).toEqual(publishedTalks.map(({ title }) => title));
     talks.forEach((talk, i) => publishedTalks[i].covers.forEach((line) => expect(talk.abstract).toContain(line)));
     const questions = schemas.find((s) => s['@type'] === 'FAQPage').mainEntity;
-    expect(questions.map(({ name, acceptedAnswer }) => [name, acceptedAnswer.text])).toEqual([...speakerFaqs, ...arabicFaqs].map((f) => [f.question, f.answer]));
+    expect(questions.map(({ name, acceptedAnswer }) => [name, acceptedAnswer.text])).toEqual(speakerFaqs.map((f) => [f.question, f.answer]));
   });
 
   // The file names carry a hash. If this fails after changing a photo, copy the new address into public/sitemap.xml
@@ -55,19 +53,21 @@ describe('speaking page content', () => {
     expect(listed('speaking/')).toEqual(shown);
   });
 
-  it('shows one described talk photo on the homepage, the AI page and the Arabic page', () => {
-    for (const path of ['', 'speaking/ai/', 'ar/speaking/']) {
+  it('shows described talk photos on the homepage and the Arabic page', () => {
+    for (const [path, count] of [['', 1], ['ar/speaking/', 7]]) {
       const doc = new JSDOM(readFileSync(resolve(__dirname, '../../dist', path, 'index.html'), 'utf-8')).window.document;
-      const photos = doc.querySelectorAll('figure img[src*="/mohammad-noor-"]');
-      expect(photos.length, path).toBe(1);
-      expect(photos[0].alt.length, path).toBeGreaterThan(20);
-      expect(photos[0].closest('figure').querySelector('figcaption').textContent, path).toContain('SoftVerse');
-      expect(listed(path), path).toContain(new URL(photos[0].getAttribute('src'), 'https://bynoor.io').href);
+      const photos = Array.from(doc.querySelectorAll('figure img[src*="/mohammad-noor-"]'));
+      expect(photos.length, path).toBe(count);
+      photos.forEach((photo) => {
+        expect(photo.alt.length, path).toBeGreaterThan(20);
+        expect(photo.closest('figure').querySelector('figcaption').textContent, path).toMatch(/SoftVerse|SIGHT/);
+      });
+      expect(listed(path).filter((url) => url.includes('/mohammad-noor-')), path).toEqual(photos.map((photo) => new URL(photo.getAttribute('src'), 'https://bynoor.io').href));
     }
   });
 
-  it('leads from the other pages to a talk that is on this one', () => {
-    for (const path of ['', 'speaking/ai/']) {
+  it('leads from the homepage to a talk that is on this one', () => {
+    for (const path of ['']) {
       const doc = new JSDOM(readFileSync(resolve(__dirname, '../../dist', path, 'index.html'), 'utf-8')).window.document;
       const links = Array.from(doc.querySelectorAll('main a[href^="/speaking/#"]'), (a) => a.getAttribute('href').split('#')[1]);
       expect(links.length, path).toBeGreaterThan(0);

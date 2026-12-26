@@ -16,19 +16,15 @@ import {
   teamTopics,
   workshops,
   publishedTalks,
-  talkId,
   habits,
   audienceQuote,
   speakerFaqs,
   shortBio,
-  arabicTopics,
-  arabicFaqs,
 } from "../../data/speaking.js";
-import { appearances, person, YOUTUBE_URL } from "../../data/identity.js";
-import { AI_URL, ARABIC_URL } from "../../data/ai-talks.js";
-import SpokenAt from "../../components/SpokenAt.astro";
-import TalkPhoto from "../../components/TalkPhoto.astro";
-import { photoSchema, talkPhoto } from "../../components/talk-photos.js";
+import { appearances, fullPerson, person, YOUTUBE_URL } from "../../data/identity.js";
+import { ARABIC_URL } from "../../data/speaking-ar.js";
+import TalkCard from "../../components/TalkCard.astro";
+import { photoSchema, talkCards } from "../../components/talk-photos.js";
 
 const pageTitle = "AI & Tech Speaker in Jordan | Mohammad Noor Abu Khlaif";
 const pageDesc =
@@ -48,11 +44,10 @@ const profilePageSchema = {
     PRESENT_URL,
     CAL_BASE,
     "https://bynoor.io/connect/",
-    AI_URL,
     ARABIC_URL,
     YOUTUBE_URL,
   ],
-  mainEntity: { ...person, knowsAbout: [...studentTopics, ...workshops, ...teamTopics].map(({ title }) => title) },
+  mainEntity: { ...person, knowsAbout: fullPerson.knowsAbout },
 };
 
 const serviceSchema = {
@@ -99,12 +94,8 @@ const serviceSchema = {
   availableLanguage: ["en", "ar"],
 };
 
-const talks = await Promise.all(publishedTalks.map(async (talk) => ({
-  ...talk,
-  // What the organizer or Noor posted about it
-  posts: appearances.filter(({ slides }) => slides === talk.url).flatMap(({ proof, recap }) => [proof, recap]).filter(Boolean),
-  photos: await Promise.all((talk.photos ?? []).map(async ({ file, alt }, i) => ({ alt, photo: await talkPhoto(file, { large: i === 0 }) }))),
-})));
+const talks = await talkCards(publishedTalks);
+const early = appearances.find(({ slides }) => !slides);
 
 const talksListSchema = {
   "@context": "https://schema.org",
@@ -137,7 +128,7 @@ const talksListSchema = {
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [...speakerFaqs, ...arabicFaqs].map((faq) => ({
+  mainEntity: speakerFaqs.map((faq) => ({
     "@type": "Question",
     name: faq.question,
     acceptedAnswer: {
@@ -313,20 +304,34 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
       <div class="heard__crowd" aria-hidden="true"></div>
     </section>
 
-    <section class="speaking__part" aria-labelledby="students-heading">
+    <section class="speaking__part" aria-labelledby="talks-heading" id="spoken">
+      <div class="speaking__container">
+        <h2 id="talks-heading" class="speaking__heading">Talks, With Photos &amp; Slides</h2>
+        <p class="speaking__sub">
+          The two newest are about AI, both given in Amman in 2026. I can give either one again, fitted to the people in your room. Every deck is live on present.bynoor.io.
+        </p>
+        <ol class="decks" reversed>
+          {talks.map((talk) => <TalkCard talk={talk} />)}
+        </ol>
+        <p class="speaking__early">And an early one: “{early.session}” at {early.event}, <time datetime={early.date}>{early.when.en}</time>. <a href={early.proof.href} target="_blank" rel="noopener" class="text-link">{early.proof.en}<span class="sr-only"> (opens in a new tab)</span></a></p>
+      </div>
+    </section>
+
+    <section class="speaking__part speaking__part--after" aria-labelledby="students-heading">
       <div class="speaking__container speaking__split">
         <div class="speaking__intro">
           <h2 id="students-heading" class="speaking__heading">For University &amp; Student Events in Jordan</h2>
           <p>
-            If you are organizing a talk, workshop, career day, IEEE student branch event, hackathon, or developer club meetup in Amman or anywhere in Jordan, this track is built for students. As a University of Jordan Computer Engineering alumnus, SDE III at Expedia Group (ex-Amazon), first AI Champion at Expedia Group, and founder of Code with Noor (18.7K subscribers teaching programming since 2013), I turn real industry experience into honest, clear lessons students can apply tonight.
+            For talks, workshops, career days, hackathons, and IEEE student branch or developer club meetups in Amman and anywhere in Jordan. I studied Computer Engineering at the University of Jordan, work as an SDE III at Expedia Group (ex-Amazon), and have taught programming since 2013 on Code with Noor (18.7K subscribers).
           </p>
-          <p>Planning something on AI? <a href="/speaking/ai/" class="text-link">See the six AI talks</a>.</p>
+          <p>These are topics I can prepare for your event, each from something I have built, taught or led. <a href="#talks-heading" class="text-link">See my talks and slides</a>, or <a href={`mailto:${EMAIL}`} class="text-link">send me your own idea</a>.</p>
         </div>
           <ul class="speaking__topics">
             {studentTopics.map((topic) => (
-              <li>
+              <li id={topic.id}>
                 <h3>{topic.title}</h3>
                 <p>{topic.summary}</p>
+                {topic.covers && <ul class="speaking__covers">{topic.covers.map((line) => <li>{line}</li>)}</ul>}
               </li>
             ))}
           </ul>
@@ -356,83 +361,17 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
         <div class="speaking__intro">
           <h2 id="teams-heading" class="speaking__heading">For Conferences &amp; Engineering Teams</h2>
           <p>
-            I have built software at Expedia Group, Amazon, and Atypon since 2017: services for millions of users, SDKs handling millions of daily requests, and The Wizard (an internal AI platform that turned major Java upgrades from weeks of work into hours). I have also trained hundreds of engineers on AI-assisted development as Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026). Every session focuses on engineering patterns teams can ship on Monday.
+            I have built software at Expedia Group, Amazon, and Atypon since 2017: services for millions of users, SDKs handling millions of daily requests, and The Wizard (an internal AI platform that turned major Java upgrades from weeks of work into hours). I have also trained hundreds of engineers on AI-assisted development as Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026). I can prepare any of these for your team or conference.
           </p>
         </div>
           <ul class="speaking__topics">
             {teamTopics.map((topic) => (
-              <li>
+              <li id={topic.id}>
                 <h3>{topic.title}</h3>
                 <p>{topic.summary}</p>
               </li>
             ))}
           </ul>
-      </div>
-    </section>
-
-    <SpokenAt />
-
-    <section class="speaking__part speaking__part--after" aria-labelledby="talks-heading">
-      <div class="speaking__container">
-        <h2 id="talks-heading" class="speaking__heading">Published Talks &amp; Slide Decks</h2>
-        <p class="speaking__sub">
-          Browse live, interactive decks hosted on present.bynoor.io to preview my speaking style and technical depth.
-        </p>
-        <ol class="decks" reversed>
-          {talks.map((talk) => (
-            <li class="deck" id={talkId(talk.url)}>
-              <div class="deck__about">
-                <h3 class="deck__title"><a href={talk.url} target="_blank" rel="noopener">{talk.title}</a></h3>
-                <p class="deck__facts"><time datetime={talk.datePublished}>{talk.dateLabel}</time>{talk.place && <span>{talk.place}</span>}<span>{talk.audience}</span></p>
-                <p class="deck__summary">{talk.summary}</p>
-                <p class="deck__links">
-                  <a href={talk.url} target="_blank" rel="noopener" class="deck__link text-link" aria-label={`View slides on present.bynoor.io: ${talk.title}`}>View slides on present.bynoor.io</a>
-                  {talk.posts.map(({ href, en }) => <a href={href} target="_blank" rel="noopener" class="deck__link text-link">{en}<span class="sr-only"> (opens in a new tab)</span></a>)}
-                </p>
-              </div>
-              {talk.photos.length > 0 && (
-                <figure class="deck__photos">
-                  {talk.photos.map(({ photo, alt }, i) => (
-                    <TalkPhoto photo={photo} alt={alt} sizes={i === 0 ? "(min-width: 1200px) 670px, (min-width: 900px) 58vw, 88vw" : "(min-width: 1200px) 330px, (min-width: 900px) 29vw, 43vw"} />
-                  ))}
-                  <figcaption>{talk.photoCaption}</figcaption>
-                </figure>
-              )}
-              <div class="deck__covers">
-                <h4>What it covers</h4>
-                <ul>{talk.covers.map((line) => <li>{line}</li>)}</ul>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-
-    <section lang="ar" dir="rtl" class="speaking__arabic" aria-labelledby="arabic-speaker-heading">
-      <div class="speaking__container">
-        <h2 id="arabic-speaker-heading" class="speaking__arabic-title">متحدث ومدرب تقني في الأردن</h2>
-        <p class="speaking__arabic-body">
-          محمد نور أبو خليف مهندس برمجيات أول (SDE III) في شركة Expedia Group ومهندس سابق في Amazon، مقيم في عمّان، الأردن. متاح للمشاركة كمتحدث رئيسي في فعاليات الجامعات والطلاب في الأردن، فروع IEEE، أندية المطورين، الهاكاثونات، المؤتمرات التقنية، وورش العمل التطبيقية للفرق الهندسية باللغتين العربية والإنجليزية. حاصل على لقب أول GitHub Copilot Champion وAI Champion في Expedia Group، ومؤسس قناة Code with Noor لتعليم البرمجة على يوتيوب (18.7 ألف مشترك).
-        </p>
-        <h3 class="speaking__arabic-sub">مواضيع المحاضرات والورشات</h3>
-        <ul class="speaking__arabic-topics">
-          {arabicTopics.map((topic) => <li>{topic}</li>)}
-        </ul>
-        <dl class="speaking__arabic-faq">
-          {arabicFaqs.map(({ question, answer }) => (
-            <div>
-              <dt>{question}</dt>
-              <dd>{answer}</dd>
-            </div>
-          ))}
-        </dl>
-        <div class="speaking__arabic-links">
-          <a href="/ar/speaking/">الصفحة الكاملة بالعربية</a>
-          <a href={LINKEDIN_URL} target="_blank" rel="noopener">حساب LinkedIn</a>
-          <a href={INSTAGRAM_URL} target="_blank" rel="noopener">إنستغرام المهني @bynoor.io</a>
-          <a href={PRESENT_URL} target="_blank" rel="noopener">العروض التقديمية</a>
-          <a href={CAL_BASE} target="_blank" rel="noopener">احجز مكالمة للتنسيق</a>
-        </div>
       </div>
     </section>
 
@@ -449,6 +388,19 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
             </div>
           ))}
         </dl>
+      </div>
+    </section>
+
+    <section lang="ar" dir="rtl" class="speaking__arabic" aria-labelledby="arabic-speaker-heading">
+      <div class="speaking__container">
+        <h2 id="arabic-speaker-heading" class="speaking__arabic-title">متحدث ومدرب تقني في الأردن</h2>
+        <p class="speaking__arabic-body">
+          محمد نور أبو خليف مهندس برمجيات (SDE III) في Expedia Group ومهندس سابق في Amazon، مقيم في عمّان. يقدّم محاضرات وورشات عملية عن الذكاء الاصطناعي والبرمجة والمسار المهني، بالعربية أو الإنجليزية.
+        </p>
+        <div class="speaking__arabic-links">
+          <a href="/ar/speaking/">المحاضرات والمواضيع والأسئلة بالعربية</a>
+          <a href={CAL_BASE} target="_blank" rel="noopener">احجز مكالمة للتنسيق</a>
+        </div>
       </div>
     </section>
 

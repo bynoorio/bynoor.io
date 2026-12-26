@@ -216,7 +216,7 @@ describe('Projects Section', () => {
   });
 
   it('keeps an employer’s internal details out of everything the site publishes', () => {
-    const files = ['index.html', 'connect/index.html', 'speaking/index.html', 'speaking/ai/index.html', 'ar/speaking/index.html', 'llms.txt', 'llms-full.txt'];
+    const files = ['index.html', 'connect/index.html', 'speaking/index.html', 'ar/speaking/index.html', 'llms.txt', 'llms-full.txt'];
     files.forEach((file) => {
       const content = readFileSync(resolve(__dirname, '../../dist', file), 'utf-8');
       // Architecture, how telemetry is built, internal metrics and money
