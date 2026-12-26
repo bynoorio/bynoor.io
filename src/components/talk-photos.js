@@ -1,5 +1,6 @@
 import { getImage } from 'astro:assets';
 import { appearances } from '../data/identity.js';
+import { publishedTalks } from '../data/speaking.js';
 
 const files = import.meta.glob('../assets/talks/*.jpg', { eager: true, import: 'default' });
 
@@ -40,3 +41,15 @@ export const talkCards = (talks) => Promise.all(talks.map(async (talk) => ({
   posts: appearances.filter(({ slides }) => slides === talk.url).flatMap(({ proof, recap }) => [proof, recap]).filter(Boolean),
   photos: await Promise.all((talk.photos ?? []).map(async ({ file, alt }, i) => ({ alt, photo: await talkPhoto(file, { large: i === 0 }) }))),
 })));
+
+/** `person` or `fullPerson`, with the photos of each talk on the event it was given at */
+export const withEventPhotos = async (someone) => {
+  const talks = await talkCards(publishedTalks);
+  return {
+    ...someone,
+    performerIn: someone.performerIn.map((event, i) => {
+      const photos = talks.find(({ url }) => url === appearances[i].slides)?.photos ?? [];
+      return photos.length > 0 ? { ...event, image: photos.map(({ photo }) => photo.url) } : event;
+    }),
+  };
+};

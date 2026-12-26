@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ShareCard from "../../components/ShareCard.astro";
 import WorkWithMe from "../../components/WorkWithMe.astro";
+import { withEventPhotos } from "../../components/talk-photos.js";
 import { person } from "../../data/identity.js";
 
 const contactSchema = {
@@ -18,7 +19,7 @@ const contactSchema = {
     "https://present.bynoor.io",
     "mailto:hi@bynoor.io"
   ],
-  "mainEntity": person,
+  "mainEntity": await withEventPhotos(person),
 };
 ---
 <BaseLayout prefix="/" active="connect" logoHref="/">

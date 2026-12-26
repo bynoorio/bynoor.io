@@ -10,6 +10,7 @@ import Journey from '../components/Journey.astro';
 import Shipped from "../components/Shipped.astro";
 import HeroSystemStage from "../components/HeroSystemStage.astro";
 import ValueShowcase from "../components/ValueShowcase.astro";
+import { withEventPhotos } from "../components/talk-photos.js";
 import { fullPerson } from "../data/identity.js";
 ---
 <BaseLayout prefix="" active={null} logoHref="#hero" darkHero={true}>
@@ -49,7 +50,7 @@ import { fullPerson } from "../data/identity.js";
   <link rel="canonical" href="https://bynoor.io/">
 
   <!-- JSON-LD Structured Data -->
-  <script type="application/ld+json" is:inline set:html={JSON.stringify({ "@context": "https://schema.org", ...fullPerson })} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({ "@context": "https://schema.org", ...(await withEventPhotos(fullPerson)) })} />
 
   <!-- ProfilePage Schema -->
   <script type="application/ld+json" is:inline>

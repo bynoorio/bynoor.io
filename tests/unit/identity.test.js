@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import { resolve } from 'path';
 import { JSDOM } from 'jsdom';
 import { appearances, person } from '../../src/data/identity.js';
@@ -24,6 +24,24 @@ describe('who Noor is', () => {
       people.forEach((p) => {
         expect(p.name, path).toBe(person.name);
         if (p.sameAs) for (const key of ['jobTitle', 'image', 'sameAs', 'alternateName', 'worksFor']) expect(p[key], `${path} ${key}`).toEqual(person[key]);
+      });
+    }
+  });
+
+  it('describes each event in full, and never guesses a ticket price', () => {
+    for (const path of ['', 'speaking/', 'ar/speaking/', 'connect/']) {
+      const events = all(schemas(path), 'Event');
+      expect(events.map(({ name }) => name), path).toEqual(appearances.map(({ event }) => event));
+      events.forEach((event) => {
+        expect(event.endDate, path).toBe(event.startDate);
+        expect(event.eventStatus, path).toBe('https://schema.org/EventScheduled');
+        expect(event.performer, path).toMatchObject({ '@id': person['@id'], name: person.name });
+        expect(event, path).not.toHaveProperty('offers');
+        const images = [event.image].flat();
+        images.forEach((image) => {
+          expect(image, `${path} ${event.name}`).toMatch(/^https:/);
+          if (image.startsWith('https://bynoor.io/')) expect(existsSync(resolve(__dirname, '../../dist', new URL(image).pathname.slice(1))), image).toBe(true);
+        });
       });
     }
   });
