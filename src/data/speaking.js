@@ -442,3 +442,108 @@ export const speakerFaqs = [
 
 export const shortBio =
   "Mohammad Noor Abu Khlaif is an SDE III and Expedia Group's first AI Champion, formerly at Amazon. Based in Amman, he builds AI-powered engineering platforms, teaches 18.7K+ learners on Code with Noor, and speaks on programming, software careers, engineering, and practical AI.";
+
+/** Changes whenever the words on either speaking page do. Shown on the page, and in its markup */
+export const UPDATED = '2026-12-26';
+
+/** The photo at the top of both pages: he is on stage, and the slide says who he is */
+export const STAGE_PHOTO = 'mohammad-noor-hi-im-noor-ieee-softverse-2026.jpg';
+
+/** An email with the organizer's questions already in it */
+export const inviteLink = ({ subject, lines }) =>
+  `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+
+// Every word on /speaking/ that is not in a list above. SpeakingPage.astro draws
+// both languages, so arabicPage in speaking-ar.js has the same keys
+export const englishPage = {
+  lang: 'en',
+  url: SPEAKER_URL,
+  title: 'AI & Tech Speaker in Jordan | Mohammad Noor Abu Khlaif',
+  description:
+    'Invite Mohammad Noor to speak on AI, software engineering and careers in Amman or online. Talks, workshops and student events in Arabic and English.',
+  breadcrumb: 'Speaking & Workshops',
+  heading: 'AI & Tech Speaker and Trainer in Jordan',
+  lede: 'Talks and hands-on workshops on AI, programming, software careers, engineering, and leadership, for university student events, conferences, and teams.',
+  where: 'Amman, Jordan, or online. In English or Arabic.',
+  photo: {
+    alt: 'Mohammad Noor Abu Khlaif walking on stage with a microphone, in front of a slide that says “Hi, I’m Noor. Software engineer at Expedia Group.”',
+    caption: 'On stage at IEEE SoftVerse, University of Jordan, November 2026',
+  },
+  about: [
+    shortBio,
+    'At Expedia Group he created The Wizard, an internal AI platform that turned major Java upgrades from weeks of work into hours, and he has trained hundreds of engineers on AI-assisted development. He studied Computer Engineering at the University of Jordan, and from 2013 to 2017 he taught C++ there as a volunteer, to classes of about 150 students.',
+  ],
+  facts: quickFacts,
+  studentTopics,
+  workshops,
+  teamTopics,
+  habits,
+  faqs: speakerFaqs,
+  service: {
+    name: 'Tech Talks, Workshops & Training in Jordan',
+    description:
+      'Bilingual (English and Arabic) talks, workshops, and training on programming, software careers, engineering, leadership, and AI, for university student events in Amman and across Jordan, IEEE chapters, developer clubs, schools, hackathons, tech conferences, and companies.',
+    types: [
+      'Speaker for University & Student Events',
+      'Keynote & Tech Conference Speaking',
+      'Programming Workshops & Training',
+      'Technical Interview & Career Talks',
+      'Corporate Training for Software Teams',
+      'Hands-On AI Workshops',
+      'Podcast Guest & Technical Panelist',
+    ],
+    catalog: 'Talks and workshops',
+    talks: 'Published Talks by Mohammad Noor Abu Khlaif',
+  },
+  invite: {
+    subject: 'Invitation to speak',
+    lines: ['Hi Noor,', '', 'Event:', 'Date:', 'Place, or online:', 'Who will attend, and how many:', 'Language (English, Arabic or both):', 'Topic, if you have one:', ''],
+  },
+  words: {
+    skip: 'Skip to main content',
+    home: 'Back to bynoor.io',
+    book: 'Book a 30-min intro call',
+    email: 'Email me about your event',
+    newTab: '(opens in a new tab)',
+    onThisPage: 'On this page',
+    jump: { talks: 'Talks given', students: 'Student events', workshops: 'Workshops', teams: 'Conferences & teams', faq: 'Questions', invite: 'Invite me' },
+    who: 'Who is Mohammad Noor Abu Khlaif?',
+    facts: 'Speaker quick facts',
+    copyBio: 'Copy the bio',
+    bioCopied: 'Bio copied',
+    resume: 'View resume',
+    talks: 'Talks I Have Given',
+    talksIntro: 'The two newest are about AI, both given in Amman in 2026. I can give any of these again, fitted to the people in your room. The slides are all on present.bynoor.io.',
+    early: 'And an early one:',
+    at: 'at',
+    vote: 'Try a minute of my newest talk',
+    voteIntro: ['In', 'the whole room votes on ten habits. Here are four of them. What would you shout?'],
+    wrong: 'Wrong thing',
+    right: 'Right thing',
+    isWrong: 'It’s the wrong thing.',
+    isRight: 'It’s the right thing.',
+    score: 'You got {right} of {total}.',
+    heard: 'From someone who was in the room',
+    heardTalk: 'See the talk:',
+    students: 'For University & Student Events in Jordan',
+    studentsIntro: 'For talks, workshops, career days, hackathons, and IEEE student branch or developer club meetups in Amman and anywhere in Jordan. These are topics I can prepare for your event, each from something I have built, taught or led.',
+    seeTalks: 'See the talks I have given',
+    workshops: 'Hands-On Workshops & Training in Jordan',
+    workshopsIntro: 'For the days when listening is not enough. Everyone brings a laptop, builds something, and leaves with it working. At your university, school, club, or company, in Amman, anywhere in Jordan, or online.',
+    teams: 'For Conferences & Engineering Teams',
+    teamsIntro: 'I have built software at Expedia Group, Amazon, and Atypon since 2017: services for millions of users, SDKs handling millions of daily requests, and The Wizard. I can prepare any of these for your team or conference.',
+    ownIdea: 'Something else in mind?',
+    ownIdeaText: 'If your event needs something close to these, tell me about it and we can shape it together.',
+    ownIdeaLink: 'Send me your idea',
+    faq: 'Organizer FAQ',
+    faqMore: 'Is your question not here?',
+    faqLink: 'Ask me by email',
+    invite: 'Invite me to your event',
+    inviteText: 'Send the date, the place, who will attend, the language, and a topic if you have one. If you are not sure about the topic, we can choose it together on a short call.',
+    channels: 'Organizer contact channels',
+    channelNames: Object.fromEntries(organizerChannels.map(({ id, label }) => [id, label])),
+    connect: 'All ways to connect',
+    updated: 'Last updated',
+    updatedOn: '26 December 2026',
+  },
+};

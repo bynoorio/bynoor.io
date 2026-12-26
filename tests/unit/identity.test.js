@@ -4,7 +4,7 @@ import { resolve } from 'path';
 import { JSDOM } from 'jsdom';
 import { appearances, person } from '../../src/data/identity.js';
 import { arabicPage, arabicTalks } from '../../src/data/speaking-ar.js';
-import { publishedTalks, studentTopics, talkId, teamTopics, workshops } from '../../src/data/speaking.js';
+import { englishPage, habits, publishedTalks, studentTopics, talkId, teamTopics, workshops } from '../../src/data/speaking.js';
 
 const files = ['', 'speaking/', 'ar/speaking/', 'connect/', 'technical-interview-preparation-kit/'];
 const html = (path) => readFileSync(resolve(__dirname, '../../dist', path, 'index.html'), 'utf-8');
@@ -95,7 +95,8 @@ describe('the English and Arabic speaking pages', () => {
       const { length } = doc.querySelector('meta[name="description"]').content;
       expect(length, path).toBeGreaterThanOrEqual(50);
       expect(length, path).toBeLessThanOrEqual(160);
-      expect(html(path), path).not.toMatch(/—|&mdash;|&#8212;/);
+      // But the one Samira wrote
+      expect(html(path).replace(/2:00 lecture—/g, ''), path).not.toMatch(/—|&mdash;|&#8212;/);
     }
   });
 
@@ -108,11 +109,14 @@ describe('the English and Arabic speaking pages', () => {
     [...arabicPage.studentTopics, ...arabicPage.workshops, ...arabicPage.teamTopics].forEach(({ title, summary, covers = [] }) =>
       [title, summary, ...covers].forEach((line) => expect(arabic).toContain(line)));
     arabicPage.faqs.forEach(({ answer }) => expect(arabic).toContain(answer));
-    // Every talk with photos has its Arabic words, and an alt for each photo
-    const shown = publishedTalks.filter(({ photos }) => photos);
-    expect(Object.keys(arabicTalks).sort()).toEqual(shown.map(({ url }) => talkId(url)).sort());
-    shown.forEach(({ url, photos }) => {
-      const { alts, summary, covers } = arabicTalks[talkId(url)];
+    // Both pages are drawn from the same keys, so neither can miss a part
+    expect(Object.keys(arabicPage).sort()).toEqual(Object.keys(englishPage).sort());
+    Object.keys(englishPage.words).forEach((key) => expect(arabicPage.words, key).toHaveProperty(key));
+    expect(arabicPage.habits.map(({ right }) => right)).toEqual(habits.map(({ right }) => right));
+    // Every talk has its Arabic words, and an alt for each photo
+    expect(Object.keys(arabicTalks).sort()).toEqual(publishedTalks.map(({ url }) => talkId(url)).sort());
+    publishedTalks.forEach(({ url, photos = [] }) => {
+      const { alts = [], summary, covers } = arabicTalks[talkId(url)];
       expect(alts.length).toBe(photos.length);
       [summary, ...covers].forEach((line) => expect(arabic).toContain(line));
     });

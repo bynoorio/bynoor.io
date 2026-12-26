@@ -7,6 +7,8 @@ const GLIDE_MS = 90;
 /** The spotlight follows the mouse, or sweeps the audience once on a phone */
 function initHall(hall) {
   if (prefersReducedMotion()) return;
+  // The Arabic page draws the hall mirrored, so its light is measured from the right
+  const mirrored = Boolean(hall.closest('[dir="rtl"]'));
   // Set on the light alone, so the text over it is never styled again
   const light = hall.querySelector('[data-hall-light]');
   let at = parseFloat(getComputedStyle(light).getPropertyValue('--aim')) || 72;
@@ -34,7 +36,8 @@ function initHall(hall) {
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     hall.addEventListener('pointermove', (event) => {
       const box = hall.getBoundingClientRect();
-      aim((event.clientX - box.left) / box.width);
+      const share = (event.clientX - box.left) / box.width;
+      aim(mirrored ? 1 - share : share);
     });
     return;
   }
@@ -82,7 +85,7 @@ function initVote(list) {
       right += correct ? 1 : 0;
       live.textContent = why.textContent.trim();
       if (voted < items.length) return;
-      score.textContent = `You got ${right} of ${items.length}.`;
+      score.textContent = score.dataset.voteScore.replace('{right}', right).replace('{total}', items.length);
       score.hidden = false;
       live.textContent += ` ${score.textContent}`;
     });
@@ -97,6 +100,6 @@ export function initSpeaking() {
   if (vote) initVote(vote);
   if (copy) {
     copy.hidden = false;
-    copy.addEventListener('click', () => copyToClipboard(document.querySelector('[data-bio]').textContent.trim(), 'Bio copied'));
+    copy.addEventListener('click', () => copyToClipboard(document.querySelector('[data-bio]').textContent.trim(), copy.dataset.copyBio));
   }
 }

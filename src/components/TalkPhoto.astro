@@ -1,8 +1,10 @@
 ---
-// One <picture> from a talk. `photo` comes from talkPhoto() in talk-photos.js
-const { photo, alt, sizes } = Astro.props;
+// One <picture> from a talk. `photo` comes from talkPhoto() in talk-photos.js.
+// `first` is for the one photo on the first screen, which must not wait
+const { photo, alt, sizes, first = false } = Astro.props;
+const loading = first ? { fetchpriority: "high" } : { loading: "lazy", decoding: "async" };
 ---
 <picture>
   <source type="image/avif" srcset={photo.srcset} sizes={sizes} />
-  <img src={photo.src} alt={alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+  <img src={photo.src} alt={alt} width={photo.width} height={photo.height} {...loading} />
 </picture>

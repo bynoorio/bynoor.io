@@ -3,7 +3,7 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { JSDOM } from 'jsdom';
 import { initSpeaking } from '../../src/scripts/speaking.js';
-import { habits, publishedTalks, quickFacts, shortBio, speakerFaqs, studentTopics, teamTopics, workshops } from '../../src/data/speaking.js';
+import { habits, publishedTalks, UPDATED, quickFacts, shortBio, speakerFaqs, studentTopics, teamTopics, workshops } from '../../src/data/speaking.js';
 
 const html = readFileSync(resolve(__dirname, '../../dist/speaking/index.html'), 'utf-8');
 const page = new JSDOM(html).window.document;
@@ -50,7 +50,9 @@ describe('speaking page content', () => {
     const shown = images.map((img) => new URL(img.getAttribute('src'), 'https://bynoor.io').href);
     const list = Array.from(page.querySelectorAll('script[type="application/ld+json"]'), (s) => JSON.parse(s.textContent)).find((s) => s['@type'] === 'ItemList');
     expect(list.itemListElement.flatMap(({ item }) => (item.image ?? []).map(({ contentUrl }) => contentUrl))).toEqual(shown);
-    expect(listed('speaking/')).toEqual(shown);
+    // The photo on stage comes first, on the page and in the list
+    const stage = new URL(page.querySelector('.hall__photo img').getAttribute('src'), 'https://bynoor.io').href;
+    expect(listed('speaking/')).toEqual([stage, ...shown]);
   });
 
   it('shows described talk photos on the homepage and the Arabic page', () => {
@@ -72,6 +74,37 @@ describe('speaking page content', () => {
       const links = Array.from(doc.querySelectorAll('main a[href^="/speaking/#"]'), (a) => a.getAttribute('href').split('#')[1]);
       expect(links.length, path).toBeGreaterThan(0);
       links.forEach((id) => expect(page.getElementById(id)?.className, id).toBe('deck'));
+    }
+  });
+
+  it('opens with Noor on stage, loaded before anything else', () => {
+    for (const path of ['speaking/', 'ar/speaking/']) {
+      const doc = new JSDOM(readFileSync(resolve(__dirname, '../../dist', path, 'index.html'), 'utf-8')).window.document;
+      const [first, ...others] = doc.querySelectorAll('main img');
+      expect(first.closest('.hall__photo'), path).not.toBeNull();
+      expect([first.getAttribute('fetchpriority'), first.getAttribute('loading')], path).toEqual(['high', null]);
+      others.forEach((img) => expect(img.getAttribute('loading'), path).toBe('lazy'));
+      const schemas = Array.from(doc.querySelectorAll('script[type="application/ld+json"]'), (s) => JSON.parse(s.textContent));
+      const { primaryImageOfPage, speakable, dateModified } = schemas.find((s) => s['@type'] === 'ProfilePage');
+      expect(primaryImageOfPage.contentUrl, path).toBe(new URL(first.getAttribute('src'), 'https://bynoor.io').href);
+      speakable.cssSelector.forEach((selector) => expect(doc.querySelectorAll(selector).length, selector).toBe(1));
+      // The date in the markup and in the sitemap is the date on the page
+      expect(doc.querySelector('.invite__updated time').getAttribute('datetime'), path).toBe(UPDATED);
+      expect(dateModified, path).toContain(UPDATED);
+      const sitemap = readFileSync(resolve(__dirname, '../../dist/sitemap.xml'), 'utf-8').split('<url>').find((url) => url.includes(`<loc>https://bynoor.io/${path}</loc>`));
+      expect(sitemap, path).toContain(`<lastmod>${UPDATED}</lastmod>`);
+    }
+  });
+
+  it('leads every link on the page to something that is there, and starts the email for the organizer', () => {
+    for (const path of ['speaking/', 'ar/speaking/']) {
+      const doc = new JSDOM(readFileSync(resolve(__dirname, '../../dist', path, 'index.html'), 'utf-8')).window.document;
+      const here = Array.from(doc.querySelectorAll('main a[href^="#"]'), (a) => a.getAttribute('href').slice(1));
+      expect(here.length, path).toBeGreaterThan(6);
+      here.forEach((id) => expect(doc.getElementById(id), `${path}#${id}`).not.toBeNull());
+      const email = new URL(doc.querySelector('#invite a[href^="mailto:hi@bynoor.io?"]').href);
+      expect(email.searchParams.get('subject').length, path).toBeGreaterThan(5);
+      expect(email.searchParams.get('body').split('\n').length, path).toBeGreaterThan(6);
     }
   });
 

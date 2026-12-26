@@ -55,7 +55,7 @@ const cards = {
     css: `
       .hall { --aim: 77; --head: 84px; position: absolute; inset: 0; }
       .hall__beam { --half: 205px; }
-      .speaking__title { position: absolute; left: 64px; top: 48px; max-width: none; font-size: 104px; }
+      .speaking__title { position: absolute; left: 64px; top: 48px; max-width: none; margin: 0; font-size: 104px; line-height: 0.98; letter-spacing: -0.04em; }
       .where { position: absolute; left: 64px; top: 374px; margin: 0; font-size: 34px; color: var(--lit); }
       .speaker { position: absolute; left: calc(77% - 130px); top: 206px; width: 260px; border-radius: 50%; box-shadow: 0 0 70px rgba(255, 243, 210, 0.35); }
       .hall .foot { inset: 444px auto auto 64px; width: 680px; }`,
