@@ -56,7 +56,7 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
 // Odd pieces are English titles inside an Arabic answer, which keep their own direction
 const quoted = (text) => text.split(/(?<=«)([^»\u0600-\u06ff]+)(?=»)/);
 const invite = inviteLink(page.invite);
-const schemas = speakingSchemas(page, { talks, photo, other });
+const schemas = await speakingSchemas(page, { talks, photo, other });
 ---
 <BaseLayout prefix="/" active="speaking" logoHref="/" lang={lang}>
   <Fragment slot="head">

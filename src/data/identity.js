@@ -20,7 +20,7 @@ const contact = (contactType, url, more = {}) => ({
  * Events Noor has spoken at. `proof` is a page somebody else published about
  * it; leave it out until there is one, and never link a page that is not about
  * the event. `recap` is Noor's own post about it. Both must open without an
- * account.
+ * account. Each was over in a day, so `date` is also when it ended.
  */
 export const appearances = [
   {
@@ -31,6 +31,7 @@ export const appearances = [
     place: 'Applied Science University, Amman',
     placeAr: 'جامعة العلوم التطبيقية، عمّان',
     organizer: 'IEEE SIGHT, Applied Science University',
+    organizerUrl: 'https://www.instagram.com/ieee.sight.asu/',
     slides: 'https://present.bynoor.io/learn-right/',
     proof: {
       href: 'https://www.instagram.com/reel/Dhac3mKMQDF/',
@@ -46,6 +47,7 @@ export const appearances = [
     place: 'University of Jordan, Amman',
     placeAr: 'الجامعة الأردنية، عمّان',
     organizer: 'IEEE Computer Society, University of Jordan',
+    organizerUrl: 'https://www.linkedin.com/in/ieee-computer-society-uj-3bb5a3258',
     slides: 'https://present.bynoor.io/ai-swe-2026/',
     proof: {
       href: 'https://www.linkedin.com/posts/ieee-computer-society-uj-3bb5a3258_softverse-ieeecs-universityofjordan-activity-7529962150593880066-QUN3',
@@ -66,6 +68,8 @@ export const appearances = [
     place: 'Amman, Jordan',
     placeAr: 'عمّان، الأردن',
     organizer: 'TEDxYouth@Amman',
+    // A frame of the talk, from its video
+    image: 'https://i.ytimg.com/vi/r1UMTUTHRE4/sddefault.jpg',
     proof: {
       href: 'https://www.youtube.com/watch?v=r1UMTUTHRE4',
       en: 'Watch the talk on the TEDxYouth channel',
@@ -122,13 +126,19 @@ export const person = {
     contact('LinkedIn profile', 'https://www.linkedin.com/in/mohnoor94'),
     contact('Professional Instagram (@bynoor.io)', 'https://www.instagram.com/bynoor.io'),
   ],
-  performerIn: appearances.map(({ event, session, date, place, organizer, proof, slides }) => ({
+  // No `offers`: nobody has said what a ticket cost. Photos from a talk are
+  // added by withEventPhotos() in talk-photos.js
+  performerIn: appearances.map(({ event, session, date, place, organizer, organizerUrl, image, proof, slides }) => ({
     '@type': 'Event',
     name: event,
     description: `Talk: ${session}`,
     startDate: date,
+    endDate: date,
+    eventStatus: 'https://schema.org/EventScheduled',
+    ...(image && { image }),
     location: { '@type': 'Place', name: place, address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' } },
-    organizer: { '@type': 'Organization', name: organizer },
+    organizer: { '@type': 'Organization', name: organizer, ...(organizerUrl && { url: organizerUrl }) },
+    performer: { '@type': 'Person', '@id': PERSON_ID, name: 'Mohammad Noor Abu Khlaif', url: 'https://bynoor.io/' },
     url: proof?.href ?? slides,
   })),
 };

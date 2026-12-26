@@ -1,4 +1,4 @@
-import { photoSchema } from './talk-photos.js';
+import { photoSchema, withEventPhotos } from './talk-photos.js';
 import { fullPerson, person, YOUTUBE_URL } from '../data/identity.js';
 import { CAL_BASE, INSTAGRAM_URL, LINKEDIN_URL, PRESENT_URL, UPDATED } from '../data/speaking.js';
 
@@ -10,7 +10,7 @@ const noor = { '@id': person['@id'] };
  * the words on the page, in its language, so the two can never disagree. The
  * parts point at each other by @id.
  */
-export function speakingSchemas(page, { talks, photo, other }) {
+export async function speakingSchemas(page, { talks, photo, other }) {
   const { url, lang } = page;
   const image = photoSchema(photo, page.photo.caption, page.photo.alt);
 
@@ -30,7 +30,7 @@ export function speakingSchemas(page, { talks, photo, other }) {
       primaryImageOfPage: image,
       speakable: { '@type': 'SpeakableSpecification', cssSelector: ['#speaking-heading', '[data-bio]'] },
       significantLink: [LINKEDIN_URL, INSTAGRAM_URL, PRESENT_URL, CAL_BASE, `${HOME}connect/`, other.url, YOUTUBE_URL],
-      mainEntity: { ...person, knowsAbout: fullPerson.knowsAbout, hasOccupation: fullPerson.hasOccupation },
+      mainEntity: { ...(await withEventPhotos(person)), knowsAbout: fullPerson.knowsAbout, hasOccupation: fullPerson.hasOccupation },
     },
     {
       '@type': 'Service',
