@@ -127,7 +127,7 @@ Event organizers and engineering leaders can book Noor for custom talks or works
    - Fast bilingual English/Arabic static edge publishing (Nebula: https://nebula.bynoor.io/, AI catalog: https://nebula.bynoor.io/llms.txt, Astro 7 SSG, Cloudflare Workers)
 
 6. **Engineering Leadership, Hiring & Career Growth**
-   - Bar-raising technical interviewing (Amazon and Expedia Group standards)
+   - Technical interviewing and hiring (Amazon and Expedia Group)
    - Cracking the tech job market and interviews in MENA and globally
    - Arabic-first technical education and teaching at scale (Code with Noor, 18.7K subscribers, 760K+ views)
 
@@ -148,7 +148,7 @@ Event organizers and engineering leaders can book Noor for custom talks or works
   - **SDE III, Edge & API Platform, Gateway Foundations (Jul 2025 to Present):** Created and leads The Wizard, an internal AI developer platform. First AI Champion (2026).
   - **SDE III, Partner Developer Experience (Jul 2022 to Jun 2025):** Owned RAPID SDK platform (500M+ requests in 2023). 15-minute fix preventing millions in lost bookings. First GitHub Copilot Champion (2024) and 2024 Engineering Productivity MVP. Sole owner through reorg with zero incidents.
   - **SDE III, InsurTech (Dec 2021 to Jul 2022):** Full-stack travel insurance products (Kotlin, Java, GraphQL, Spring Boot, gRPC, AWS).
-- **Amazon (Sep 2019 to Dec 2021, Amman, Jordan):** Software Development Engineer. Built scalable services across US, UAE, KSA, Egypt, and China marketplaces. Architected "Kayl" TypeScript UX analytics library (still running 3+ years post-departure). Bar-raising interviewer.
+- **Amazon (Sep 2019 to Dec 2021, Amman, Jordan):** Software Development Engineer. Built scalable services across US, UAE, KSA, Egypt, and China marketplaces. Architected "Kayl" TypeScript UX analytics library (still running 3+ years post-departure). Experienced interviewer.
 - **Wiley / Atypon (Feb 2017 to Sep 2019, Amman, Jordan):** Software Engineer (Intern to Mid-Level). Built Atypon Insights and a Java/Selenium/AWS migration automation framework.
 - **Samsung Electronics (Jan 2017 to Mar 2017, Amman, Jordan):** Software Engineer Intern. Android and Spring backend; received full-time return offer.
 - **Code with Noor (Feb 2013 to Present):** YouTube programming educator. 18.7K subscribers, 760K+ views, teaching Python, Java, C++, and AI in Arabic.

@@ -31,7 +31,7 @@
   - **AI Agents, MCP Servers & Developer Platforms:** Building production agentic workflows, Model Context Protocol (MCP) servers, agent skills, and guardrails (lessons from The Wizard).
   - **Enterprise AI Adoption & Hands-On Workshops:** Training hundreds of engineers on GitHub Copilot, Claude, Codex, and Cursor; turning AI experiments into team-wide strategic roadmaps.
   - **Platform Engineering & High-Scale Systems:** Self-service SDK platforms (500M+ requests), API gateways, cloud-native Java/Kotlin/Spring Boot services, and incident resilience.
-  - **Engineering Leadership & Culture:** Leading through reorgs, mentoring engineers, bar-raising hiring loops (Amazon and Expedia Group), and making platform work invisible.
+  - **Engineering Leadership & Culture:** Leading through reorgs, mentoring engineers, interviewing and hiring (Amazon and Expedia Group), and making platform work invisible.
   - **Tech Careers, Interviews & Modern Java:** Cracking the tech job market, software engineering interview preparation, and modern Java evolution.
 
 ## Events and Independent References
@@ -54,7 +54,7 @@
 - **Frameworks & Infrastructure:** Spring Boot, Dropwizard, GraphQL, gRPC, AWS, GCP (Cloud Run via gcloud), Cloudflare Workers, React, Node.js, Next.js 16, OpenAPI, FastAPI, Supabase
 - **AI & LLM Tooling:** Model Context Protocol (MCP), Agentic Workflows, Agent Frameworks, Agent Skills & Hooks, LLM Tool-Use, RAG, GitHub Copilot Extensions, Autonomous Migration Agents, Chain-of-Tools Architecture, Claude Sonnet 5.5, TypeSafe Jev
 - **Platform Engineering:** API Gateways, SDK Platforms, Distributed Microservices, Self-Service Platform Design
-- **Leadership & Speaking:** Public speaking, technical workshops, engineering leadership, mentoring, bar-raising hiring, training at scale, AI advocacy
+- **Leadership & Speaking:** Public speaking, technical workshops, engineering leadership, mentoring, interviewing and hiring, training at scale, AI advocacy
 
 ## Shipped Platforms & Projects
 
@@ -67,7 +67,7 @@
 ## Career Highlights
 
 - **Expedia Group (2021 to Present):** SDE III, Creator & Lead Architect of The Wizard AI platform, sole owner of SDK platform (500M+ requests in 2023), prevented millions in lost bookings with a 15-minute fix, first GitHub Copilot Champion (2024), 2024 Engineering Productivity MVP, first AI Champion (2026).
-- **Amazon (2019 to 2021):** SDE, built scalable services across US, UAE, KSA, Egypt, and China marketplaces; architected "Kayl" TypeScript UX analytics library still running 3+ years post-departure; bar-raising interviewer.
+- **Amazon (2019 to 2021):** SDE, built scalable services across US, UAE, KSA, Egypt, and China marketplaces; architected "Kayl" TypeScript UX analytics library still running 3+ years post-departure; experienced interviewer.
 - **Wiley / Atypon (2017 to 2019):** Software Engineer, built Atypon Insights and a standalone Java/Selenium/AWS migration automation framework.
 - **Code with Noor (2013 to Present):** YouTube educator teaching Python, Java, C++, and AI (18.7K subscribers, 760K+ views).
 - **Volunteer teaching:** Programming instructor at the University of Jordan (Feb 2013 to Jan 2017): C++ to classes of about 150 students, and Java, data structures and algorithms to smaller groups. Python instructor at SHAI Club (Aug 2020 to Feb 2021). Listed on his [LinkedIn profile](https://www.linkedin.com/in/mohnoor94).
@@ -83,7 +83,7 @@
 - Framework Migration Automation
 - Websites, Personal Portfolios & Full-Stack Development
 - Technical Leadership, Advisory & Fractional CTO
-- Technical Interview Coaching (Amazon & Expedia Group bar-raising interviewer)
+- Technical Interview Coaching (experienced interviewer at Amazon and Expedia Group)
 
 ## Open to Work
 

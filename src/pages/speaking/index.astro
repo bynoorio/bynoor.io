@@ -306,9 +306,9 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
 
     <section class="speaking__part" aria-labelledby="talks-heading" id="spoken">
       <div class="speaking__container">
-        <h2 id="talks-heading" class="speaking__heading">Talks, With Photos &amp; Slides</h2>
+        <h2 id="talks-heading" class="speaking__heading">Talks I Have Given</h2>
         <p class="speaking__sub">
-          The two newest are about AI, both given in Amman in 2026. I can give either one again, fitted to the people in your room. Every deck is live on present.bynoor.io.
+          The two newest are about AI, both given in Amman in 2026. I can give any of these again, fitted to the people in your room. The slides are all on present.bynoor.io.
         </p>
         <ol class="decks" reversed>
           {talks.map((talk) => <TalkCard talk={talk} />)}
@@ -324,7 +324,7 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
           <p>
             For talks, workshops, career days, hackathons, and IEEE student branch or developer club meetups in Amman and anywhere in Jordan. I studied Computer Engineering at the University of Jordan and taught C++ there as a volunteer, to classes of about 150 students. Today I work as an SDE III at Expedia Group (ex-Amazon), and teach in Arabic on Code with Noor (18.7K subscribers).
           </p>
-          <p>These are topics I can prepare for your event, each from something I have built, taught or led. <a href="#talks-heading" class="text-link">See my talks and slides</a>, or <a href={`mailto:${EMAIL}`} class="text-link">send me your own idea</a>.</p>
+          <p>These are topics I can prepare for your event, each from something I have built, taught or led. <a href="#talks-heading" class="text-link">See the talks I have given</a>, or <a href={`mailto:${EMAIL}`} class="text-link">send me your own idea</a>.</p>
         </div>
           <ul class="speaking__topics">
             {studentTopics.map((topic) => (

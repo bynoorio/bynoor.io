@@ -35,7 +35,7 @@ describe('who Noor is', () => {
 
   it('offers keynotes and panels, but never says they were given', () => {
     const texts = [...files.map(html), ...['llms.txt', 'llms-full.txt'].map((file) => readFileSync(resolve(__dirname, '../../dist', file), 'utf-8'))];
-    texts.forEach((text) => expect(text).not.toMatch(/keynote speaker|experienced guest|delivers [^.]*keynotes|regularly speaks|متحدث رئيسي/i));
+    texts.forEach((text) => expect(text).not.toMatch(/keynote speaker|experienced guest|delivers [^.]*keynotes|regularly speaks|bar-raising|متحدث رئيسي/i));
   });
 
   it('describes only what the interview kit has', () => {
