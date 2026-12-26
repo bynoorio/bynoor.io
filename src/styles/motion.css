@@ -87,13 +87,19 @@
     }
 
     /* Running down the screen it is too tall to see at once, so there each
-       step lights up as the visitor reaches it */
+       step lights up as the visitor reaches it. `.upgrade` twice, to win over
+       the timed animation above. Longhands, since the build folds the timeline
+       into `animation`, which browsers then drop */
     @supports (animation-timeline: view()) {
       @media (max-width: 899px) {
-        html.js-loaded .upgrade .upgrade__step::before,
-        html.js-loaded .upgrade .upgrade__step::after {
+        html.js-loaded .upgrade.upgrade .upgrade__step::before,
+        html.js-loaded .upgrade.upgrade .upgrade__step::after {
           opacity: 1;
-          animation: light-up linear both;
+          animation-name: light-up;
+          animation-duration: auto;
+          animation-timing-function: linear;
+          animation-delay: 0s;
+          animation-fill-mode: both;
           animation-timeline: view();
           animation-range: cover 25% cover 42%;
         }
