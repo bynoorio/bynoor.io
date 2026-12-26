@@ -162,7 +162,7 @@ describe('Channels (#links)', () => {
     expect(links.map((a) => a.getAttribute('href'))).toEqual([
       'https://www.linkedin.com/in/mohnoor94',
       'https://www.instagram.com/bynoor.io',
-      'https://www.youtube.com/c/CodeWithNoor',
+      'https://www.youtube.com/@CodeWithNoor',
       'https://github.com/mohnoor94',
       'https://x.com/mohnoor94',
       'https://stackoverflow.com/users/2847543/mohammad-noor',
@@ -216,7 +216,7 @@ describe('Projects Section', () => {
   });
 
   it('keeps an employer’s internal details out of everything the site publishes', () => {
-    const files = ['index.html', 'connect/index.html', 'llms.txt', 'llms-full.txt'];
+    const files = ['index.html', 'connect/index.html', 'speaking/index.html', 'speaking/ai/index.html', 'ar/speaking/index.html', 'llms.txt', 'llms-full.txt'];
     files.forEach((file) => {
       const content = readFileSync(resolve(__dirname, '../../dist', file), 'utf-8');
       // Architecture, how telemetry is built, internal metrics and money
@@ -390,7 +390,7 @@ describe('SEO', () => {
 
   it('has valid JSON-LD across all pages with speaker, talks, LinkedIn, and @bynoor.io schema', () => {
     const indexScripts = Array.from(document.querySelectorAll('script[type="application/ld+json"]'));
-    expect(indexScripts.length).toBeGreaterThanOrEqual(7);
+    expect(indexScripts.length).toBeGreaterThanOrEqual(6);
     const indexSchemas = indexScripts.map((s) => JSON.parse(s.textContent));
 
     const person = indexSchemas[0];
@@ -401,7 +401,6 @@ describe('SEO', () => {
     expect(person.alternateName).toContain('Mohammad Noor AbuKhleif');
     expect(person.alternateName).toContain('@bynoor.io');
     expect(person.contactPoint.length).toBeGreaterThanOrEqual(3);
-    expect(person.seeks.map((s) => s.name)).toContain('Keynote Speaker');
 
     const talks = indexSchemas.find((s) => s['@type'] === 'ItemList' && s['@id'] === 'https://bynoor.io/#talks');
     expect(talks).toBeDefined();
@@ -413,14 +412,6 @@ describe('SEO', () => {
       'https://present.bynoor.io/interview/',
       'https://present.bynoor.io/java/',
     ]);
-
-    const faq = indexSchemas.find((s) => s['@type'] === 'FAQPage');
-    expect(faq).toBeDefined();
-    const faqText = JSON.stringify(faq);
-    expect(faqText).toContain('https://www.linkedin.com/in/mohnoor94');
-    expect(faqText).toContain('https://www.instagram.com/bynoor.io');
-    expect(faqText).toContain('@bynoor.io');
-    expect(faqText).toContain('https://present.bynoor.io');
 
     const connectDoc = new JSDOM(
       readFileSync(resolve(__dirname, '../../dist/connect/index.html'), 'utf-8')
@@ -435,7 +426,6 @@ describe('SEO', () => {
     );
     expect(connectTypes).toContain('ContactPage');
     expect(connectTypes).toContain('BreadcrumbList');
-    expect(connectTypes).toContain('FAQPage');
 
     const kitDoc = new JSDOM(
       readFileSync(resolve(__dirname, '../../dist/technical-interview-preparation-kit/index.html'), 'utf-8')

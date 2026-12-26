@@ -23,10 +23,13 @@ import {
   arabicTopics,
   arabicFaqs,
 } from "../../data/speaking.js";
+import { person, YOUTUBE_URL } from "../../data/identity.js";
+import { AI_URL, ARABIC_URL } from "../../data/ai-talks.js";
+import SpokenAt from "../../components/SpokenAt.astro";
 
-const pageTitle = "Tech Speaker & Trainer in Jordan | Mohammad Noor Abu Khlaif";
+const pageTitle = "AI & Tech Speaker in Jordan | Mohammad Noor Abu Khlaif";
 const pageDesc =
-  "Need a speaker or trainer in Jordan? Invite Mohammad Noor for student events, talks & workshops on programming, careers, leadership & AI, in Arabic or English.";
+  "Invite Mohammad Noor to speak on AI, software engineering and careers in Amman or online. Talks, workshops and student events in Arabic and English.";
 
 const profilePageSchema = {
   "@context": "https://schema.org",
@@ -35,69 +38,18 @@ const profilePageSchema = {
   url: SPEAKER_URL,
   name: pageTitle,
   description: pageDesc,
-  dateModified: "2026-12-23T00:00:00+00:00",
+  dateModified: "2026-12-26T00:00:00+00:00",
   significantLink: [
     LINKEDIN_URL,
     INSTAGRAM_URL,
     PRESENT_URL,
     CAL_BASE,
     "https://bynoor.io/connect/",
-    "https://www.youtube.com/c/CodeWithNoor",
+    AI_URL,
+    ARABIC_URL,
+    YOUTUBE_URL,
   ],
-  mainEntity: {
-    "@type": "Person",
-    "@id": "https://bynoor.io/#person",
-    name: "Mohammad Noor Abu Khlaif",
-    alternateName: [
-      "Noor Abu Khlaif",
-      "Mohammad Noor AbuKhleif",
-      "Noor AbuKhleif",
-      "Mohammad Noor Abu Khleif",
-      "محمد نور أبو خليف",
-      "Code with Noor",
-      "bynoor.io",
-      "@bynoor.io",
-    ],
-    url: "https://bynoor.io/",
-    image: "https://bynoor.io/profile-pic.webp",
-    jobTitle: "Software Development Engineer III | Tech Speaker & Workshop Trainer in Jordan",
-    knowsAbout: [...studentTopics, ...workshops, ...teamTopics].map(({ title }) => title),
-    homeLocation: {
-      "@type": "City",
-      name: "Amman, Jordan",
-    },
-    knowsLanguage: ["en", "ar"],
-    sameAs: [
-      LINKEDIN_URL,
-      INSTAGRAM_URL,
-      PRESENT_URL,
-      "https://www.youtube.com/c/CodeWithNoor",
-      "https://github.com/mohnoor94",
-      "https://x.com/mohnoor94",
-    ],
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        contactType: "Speaking, University Talks & Workshop Inquiries",
-        email: EMAIL,
-        url: SPEAKER_URL,
-        availableLanguage: ["en", "ar"],
-        areaServed: ["JO", "AE", "SA", "QA", "BH", "KW", "OM", "EU", "US", "CA", "AU", "Worldwide"],
-      },
-      {
-        "@type": "ContactPoint",
-        contactType: "LinkedIn Profile",
-        url: LINKEDIN_URL,
-        availableLanguage: ["en", "ar"],
-      },
-      {
-        "@type": "ContactPoint",
-        contactType: "Professional Instagram (@bynoor.io)",
-        url: INSTAGRAM_URL,
-        availableLanguage: ["en", "ar"],
-      },
-    ],
-  },
+  mainEntity: { ...person, knowsAbout: [...studentTopics, ...workshops, ...teamTopics].map(({ title }) => title) },
 };
 
 const serviceSchema = {
@@ -212,7 +164,6 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
     <title>{pageTitle}</title>
     <meta name="description" content={pageDesc} />
     <meta name="author" content="Mohammad Noor Abu Khlaif" />
-    <meta name="keywords" content="speaker in Jordan, tech speaker Jordan, speaker for student events Jordan, university guest speaker Amman, workshop trainer Jordan, programming trainer Amman, programming workshop Jordan, software engineering speaker, career talk speaker Jordan, technical interview workshop, leadership talk for students, IEEE student branch speaker Jordan, hackathon speaker and mentor Amman, GDG speaker Jordan, corporate trainer software teams Jordan, AI speaker Jordan, AI workshop Jordan, Arabic tech speaker, bilingual tech speaker MENA, Mohammad Noor Abu Khlaif, Mohammad Noor AbuKhleif, محمد نور أبو خليف, Code with Noor, bynoor.io, @bynoor.io, متحدث في الأردن, متحدث تقني عمان, مدرب برمجة الأردن, مدرب برمجة عمان, متحدث لفعالية طلابية, محاضر ضيف جامعات الأردن, ورشة عمل برمجة عمان, ورش عمل ذكاء اصطناعي" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
     <!-- Dublin Core Metadata -->
@@ -230,6 +181,9 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
     <meta name="ICBM" content="31.9454, 35.9284" />
 
     <link rel="canonical" href={SPEAKER_URL} />
+    <link rel="alternate" hreflang="en" href={SPEAKER_URL} />
+    <link rel="alternate" hreflang="ar" href={ARABIC_URL} />
+    <link rel="alternate" hreflang="x-default" href={SPEAKER_URL} />
 
     <ShareCard
       card="speaking"
@@ -267,11 +221,11 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
           Back to bynoor.io
         </a>
-        <h1 id="speaking-heading" class="speaking__title">Tech Speaker &amp; Workshop Trainer in Jordan</h1>
+        <h1 id="speaking-heading" class="speaking__title">AI &amp; Tech Speaker and Trainer in Jordan</h1>
         <p class="speaking__lede">
-          Talks and hands-on workshops on programming, software careers, engineering, leadership, and AI, for university student events, conferences, and teams.
+          Talks and hands-on workshops on AI, programming, software careers, engineering, and leadership, for university student events, conferences, and teams.
         </p>
-        <p class="speaking__where">Amman, Jordan, in English &amp; Arabic</p>
+        <p class="speaking__where">Amman, Jordan, in English &amp; Arabic. <a href="/ar/speaking/" lang="ar" dir="rtl" hreflang="ar">الصفحة بالعربية</a></p>
         <div class="speaking__actions">
           <a href={CAL_BASE} target="_blank" rel="noopener" class="speaking__cta" data-about="a talk or workshop">Book a 30-min intro call</a>
           <a href="/connect/" class="speaking__cta speaking__cta--quiet">All ways to connect</a>
@@ -353,6 +307,7 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
           <p>
             If you are organizing a talk, workshop, career day, IEEE student branch event, hackathon, or developer club meetup in Amman or anywhere in Jordan, this track is built for students. As a University of Jordan Computer Engineering alumnus, SDE III at Expedia Group (ex-Amazon), first AI Champion at Expedia Group, and founder of Code with Noor (18.7K subscribers teaching programming since 2013), I turn real industry experience into honest, clear lessons students can apply tonight.
           </p>
+          <p>Planning something on AI? <a href="/speaking/ai/" class="text-link">See the six AI talks</a>.</p>
         </div>
           <ul class="speaking__topics">
             {studentTopics.map((topic) => (
@@ -388,7 +343,7 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
         <div class="speaking__intro">
           <h2 id="teams-heading" class="speaking__heading">For Conferences &amp; Engineering Teams</h2>
           <p>
-            I have built software at Expedia Group, Amazon, and Atypon since 2017: services for millions of users, SDKs handling millions of daily requests, and The Wizard (an AI migration platform across five major versions and ~2,000 commits). I have also trained hundreds of engineers on AI-assisted development as Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026). Every session focuses on engineering patterns teams can ship on Monday.
+            I have built software at Expedia Group, Amazon, and Atypon since 2017: services for millions of users, SDKs handling millions of daily requests, and The Wizard (an internal AI platform that turned major Java upgrades from weeks of work into hours). I have also trained hundreds of engineers on AI-assisted development as Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026). Every session focuses on engineering patterns teams can ship on Monday.
           </p>
         </div>
           <ul class="speaking__topics">
@@ -402,7 +357,9 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
       </div>
     </section>
 
-    <section class="speaking__part" aria-labelledby="talks-heading">
+    <SpokenAt />
+
+    <section class="speaking__part speaking__part--after" aria-labelledby="talks-heading">
       <div class="speaking__container">
         <h2 id="talks-heading" class="speaking__heading">Published Talks &amp; Slide Decks</h2>
         <p class="speaking__sub">
@@ -446,6 +403,7 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
           ))}
         </dl>
         <div class="speaking__arabic-links">
+          <a href="/ar/speaking/">الصفحة الكاملة بالعربية</a>
           <a href={LINKEDIN_URL} target="_blank" rel="noopener">حساب LinkedIn</a>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener">إنستغرام المهني @bynoor.io</a>
           <a href={PRESENT_URL} target="_blank" rel="noopener">العروض التقديمية</a>

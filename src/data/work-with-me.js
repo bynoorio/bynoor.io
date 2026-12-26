@@ -74,7 +74,7 @@ export function messageLink(phrase = 'an idea') {
 export const channels = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mohnoor94' },
   { label: 'Instagram', href: 'https://www.instagram.com/bynoor.io' },
-  { label: 'YouTube', href: 'https://www.youtube.com/c/CodeWithNoor' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@CodeWithNoor' },
   { label: 'GitHub', href: 'https://github.com/mohnoor94' },
   { label: 'X', href: 'https://x.com/mohnoor94' },
   { label: 'Stack Overflow', href: 'https://stackoverflow.com/users/2847543/mohammad-noor' },

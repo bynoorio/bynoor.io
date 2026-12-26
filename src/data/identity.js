@@ -1,0 +1,178 @@
+/**
+ * Who Noor is, as search engines and AI assistants read it.
+ *
+ * Every page describes the same person with the same words, so they are written
+ * once, here. State only what a reader can check: on the page, on a profile in
+ * `sameAs`, or at a link in `appearances`.
+ */
+export const PERSON_ID = 'https://bynoor.io/#person';
+export const YOUTUBE_URL = 'https://www.youtube.com/@CodeWithNoor';
+
+const contact = (contactType, url, more = {}) => ({
+  '@type': 'ContactPoint',
+  contactType,
+  url,
+  availableLanguage: ['en', 'ar'],
+  ...more,
+});
+
+/**
+ * Events Noor has spoken at. `proof` is a page somebody else published about
+ * it; leave it out until there is one, and never link a page that is not about
+ * the event.
+ */
+export const appearances = [
+  {
+    event: 'IEEE SIGHT at Applied Science University (ASU)',
+    session: 'Are You Learning the Wrong Things?',
+    date: '2026-12',
+    when: { en: 'December 2026', ar: 'كانون الأول 2026' },
+    place: 'Applied Science University, Amman',
+    placeAr: 'جامعة العلوم التطبيقية، عمّان',
+    organizer: 'IEEE SIGHT, Applied Science University',
+    slides: 'https://present.bynoor.io/learn-right/',
+  },
+  {
+    event: 'IEEE SoftVerse',
+    session: 'The AI-Augmented Software Engineer: Beyond Code Generation',
+    date: '2026-11',
+    when: { en: 'November 2026', ar: 'تشرين الثاني 2026' },
+    place: 'University of Jordan, Amman',
+    placeAr: 'الجامعة الأردنية، عمّان',
+    organizer: 'IEEE Computer Society, University of Jordan',
+    slides: 'https://present.bynoor.io/ai-swe-2026/',
+    proof: {
+      href: 'https://www.linkedin.com/posts/ieee-computer-society-uj-3bb5a3258_softverse-ieeecs-universityofjordan-activity-7529962150593880066-QUN3',
+      en: 'Announcement by IEEE Computer Society UJ',
+      ar: 'إعلان IEEE Computer Society في الجامعة الأردنية',
+    },
+  },
+  {
+    event: 'TEDxYouth@Amman',
+    session: '14 new discoveries in math',
+    date: '2011-11-19',
+    when: { en: 'November 2011', ar: 'تشرين الثاني 2011' },
+    place: 'Amman, Jordan',
+    placeAr: 'عمّان، الأردن',
+    organizer: 'TEDxYouth@Amman',
+    proof: {
+      href: 'https://www.youtube.com/watch?v=r1UMTUTHRE4',
+      en: 'Watch the talk on the TEDxYouth channel',
+      ar: 'شاهد الحديث على قناة TEDxYouth',
+    },
+  },
+];
+
+/** The same few facts on every page about Noor. The homepage adds the rest. */
+export const person = {
+  '@type': 'Person',
+  '@id': PERSON_ID,
+  name: 'Mohammad Noor Abu Khlaif',
+  givenName: 'Mohammad Noor',
+  familyName: 'Abu Khlaif',
+  alternateName: [
+    'محمد نور أبو خليف',
+    'Noor Abu Khlaif',
+    'Mohammad Noor AbuKhleif',
+    'Mohammad Noor Abu Khleif',
+    'Noor AbuKhleif',
+    'Code with Noor',
+    'mohnoor94',
+    'bynoor.io',
+    '@bynoor.io',
+  ],
+  url: 'https://bynoor.io/',
+  image: {
+    '@type': 'ImageObject',
+    '@id': 'https://bynoor.io/#portrait',
+    url: 'https://bynoor.io/profile-pic.webp',
+    contentUrl: 'https://bynoor.io/profile-pic.webp',
+    width: 400,
+    height: 400,
+    caption: 'Mohammad Noor Abu Khlaif',
+  },
+  jobTitle: 'Software Development Engineer III',
+  description:
+    'Software engineer (SDE III) at Expedia Group, formerly at Amazon, and a bilingual Arabic and English speaker on AI, software engineering and tech careers, based in Amman, Jordan. Expedia Group’s first GitHub Copilot Champion (2024) and first AI Champion (2026). Teaches programming in Arabic on YouTube as Code with Noor.',
+  worksFor: { '@type': 'Organization', name: 'Expedia Group', url: 'https://www.expediagroup.com' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' },
+  knowsLanguage: ['ar', 'en'],
+  sameAs: [
+    'https://www.linkedin.com/in/mohnoor94',
+    'https://www.instagram.com/bynoor.io',
+    'https://present.bynoor.io',
+    YOUTUBE_URL,
+    'https://github.com/mohnoor94',
+    'https://x.com/mohnoor94',
+    'https://stackoverflow.com/users/2847543/mohammad-noor',
+  ],
+  contactPoint: [
+    contact('Speaking, workshop and training inquiries', 'https://bynoor.io/speaking/', { email: 'hi@bynoor.io' }),
+    contact('LinkedIn profile', 'https://www.linkedin.com/in/mohnoor94'),
+    contact('Professional Instagram (@bynoor.io)', 'https://www.instagram.com/bynoor.io'),
+  ],
+  performerIn: appearances.map(({ event, session, date, place, organizer, proof, slides }) => ({
+    '@type': 'Event',
+    name: event,
+    description: `Talk: ${session}`,
+    startDate: date,
+    location: { '@type': 'Place', name: place, address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' } },
+    organizer: { '@type': 'Organization', name: organizer },
+    url: proof?.href ?? slides,
+  })),
+};
+
+/** Everything else the homepage says about him */
+export const fullPerson = {
+  ...person,
+  mainEntityOfPage: 'https://bynoor.io/',
+  email: 'mailto:hi@bynoor.io',
+  nationality: { '@type': 'Country', name: 'Jordan' },
+  knowsAbout: [
+    'Generative AI', 'Large Language Models', 'AI Agents', 'Model Context Protocol (MCP)', 'Agent Skills',
+    'AI-Augmented Software Engineering', 'AI Developer Platforms', 'Enterprise AI Adoption', 'AI Developer Productivity',
+    'Software Engineering', 'Platform Engineering', 'SDK Platform Design', 'API Design', 'Automated Framework Migrations',
+    'Java', 'Kotlin', 'Python', 'TypeScript', 'Spring Boot', 'GraphQL', 'gRPC', 'AWS',
+    'Engineering Leadership', 'Technical Interview Preparation', 'Software Engineering Careers',
+    'Programming Education', 'Arabic Tech Education', 'Public Speaking',
+  ],
+  hasOccupation: [
+    {
+      '@type': 'Occupation',
+      name: 'Software Development Engineer III, Edge & API Platform',
+      description: 'Builds AI-powered infrastructure and core platforms at Expedia Group. Created The Wizard, an internal AI developer platform.',
+      occupationLocation: { '@type': 'City', name: 'Amman, Jordan' },
+    },
+    {
+      '@type': 'Occupation',
+      name: 'Tech Speaker, Workshop Trainer & Educator',
+      description: 'Talks and hands-on workshops in Arabic and English for universities, student branches, conferences and engineering teams.',
+      occupationLocation: { '@type': 'City', name: 'Amman, Jordan' },
+    },
+  ],
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'University of Jordan', url: 'https://www.ju.edu.jo' },
+    { '@type': 'Organization', name: 'Amazon' },
+    { '@type': 'Organization', name: 'Wiley (Atypon)' },
+    { '@type': 'Organization', name: 'Samsung Electronics' },
+  ],
+  award: [
+    "Expedia Group's First AI Champion (2026)",
+    "Expedia Group's First GitHub Copilot Champion (2024)",
+    'Engineering Productivity MVP, Expedia Group (2024)',
+  ],
+  hasCredential: [
+    {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'B.Sc. Computer Engineering',
+      credentialCategory: 'degree',
+      recognizedBy: { '@type': 'CollegeOrUniversity', name: 'University of Jordan', url: 'https://www.ju.edu.jo' },
+    },
+    {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'Certificate in Computer and Data Science',
+      credentialCategory: 'certificate',
+      recognizedBy: { '@type': 'CollegeOrUniversity', name: 'MIT (ReACT Hub)', url: 'https://www.mit.edu' },
+    },
+  ],
+};
