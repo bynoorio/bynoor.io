@@ -11,6 +11,9 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:4173',
     headless: true,
+    // The whole browser, not the cut-down headless one, whose smooth scrolls can
+    // stop halfway, even on an empty page
+    channel: executablePath ? undefined : 'chromium',
     launchOptions: executablePath ? { executablePath, args: ['--no-sandbox', '--disable-setuid-sandbox'] } : undefined,
   },
   projects: [

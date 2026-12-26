@@ -50,3 +50,21 @@ test('on a phone the diagram stays in view and follows the stage being read', as
     await expect(button(page, n)).toBeInViewport({ ratio: 0.95 });
   }
 });
+
+test('on a phone, each step of the upgrade lights up as the visitor reaches it', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const steps = page.locator('.upgrade__step');
+  const lit = (i) => steps.nth(i).evaluate((el) => Number(getComputedStyle(el, '::before').opacity));
+  const reach = (i) => steps.nth(i).evaluate((el) => {
+    window.scrollBy({ top: el.getBoundingClientRect().top - window.innerHeight * 0.45, behavior: 'instant' });
+  });
+
+  await reach(0);
+  await expect.poll(() => lit(0)).toBe(1);
+  // Longer than the timed version takes, which the wide layout has
+  await page.waitForTimeout(2000);
+  expect(await lit(4)).toBeLessThan(0.5);
+  await reach(4);
+  await expect.poll(() => lit(4)).toBe(1);
+});
