@@ -34,6 +34,7 @@ const cards = {
       .hero__mark { position: absolute; left: 72px; top: 26px; }
       #hero .hero__stop { color: transparent; }
       #hero .hero__lamp { display: block; box-shadow: 0 0 50px 8px rgba(255, 220, 140, 0.5); }
+      #hero .hero__lamp::before { display: none; }
       .tagline { position: absolute; left: 64px; bottom: 116px; margin: 0; font: 400 54px/1 var(--font-display); letter-spacing: -0.024em; white-space: nowrap; }`,
     body: `
       <section id="hero" class="hero">
@@ -84,7 +85,7 @@ const cards = {
       .face { width: 76px; border-radius: 50%; }`,
     body: `
       <section id="work-with-me" class="workwith">
-        <p class="message">Hi Noor,<br>I’d like to talk<br>about <span class="message__need"><span class="message__phrase">an idea</span><span class="message__lamp"></span></span></p>
+        <p class="message">Let’s talk about <span class="message__need"><span class="message__phrase">your idea</span><span class="message__lamp"></span></span></p>
         ${foot(`${portrait('face')}Mohammad Noor Abu Khlaif`)}
       </section>`,
   },

@@ -63,8 +63,9 @@
   }
 
   .hero__lamp {
-    background: radial-gradient(circle, #fffaf0 0 30%, var(--lamp) 72%);
-    box-shadow: 0 0 1.5rem 0.25rem rgba(255, 220, 140, 0.45);
+    --disc: radial-gradient(circle, #fffaf0 30%, var(--lamp) 72%);
+    --glow: rgba(255, 220, 140, 0.4);
+    --glow-reach: 1.6rem;
     will-change: transform;
     transition: opacity 200ms ease-out;
   }

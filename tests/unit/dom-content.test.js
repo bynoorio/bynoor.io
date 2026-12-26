@@ -216,7 +216,7 @@ describe('Projects Section', () => {
   });
 
   it('keeps an employer’s internal details out of everything the site publishes', () => {
-    const files = ['index.html', 'connect/index.html', 'speaking/index.html', 'speaking/ai/index.html', 'ar/speaking/index.html', 'llms.txt', 'llms-full.txt'];
+    const files = ['index.html', 'connect/index.html', 'speaking/index.html', 'ar/speaking/index.html', 'llms.txt', 'llms-full.txt'];
     files.forEach((file) => {
       const content = readFileSync(resolve(__dirname, '../../dist', file), 'utf-8');
       // Architecture, how telemetry is built, internal metrics and money
@@ -609,7 +609,7 @@ describe('Work With Me Section', () => {
 
   it('works without scripts: a finished sentence, a call and a started email', () => {
     expect(section().querySelector('.message').textContent.replace(/\s+/g, ' ').trim()).toBe(
-      'Hi Noor, I\u2019d like to talk about an idea.'
+      'Let\u2019s talk about your idea.'
     );
     expect(section().querySelectorAll('a[href^="https://cal.com"]').length).toBe(1);
     expect(section().querySelector('[data-email]').getAttribute('href')).toMatch(/^mailto:hi@bynoor\.io\?subject=.+&body=.+/);

@@ -1,10 +1,10 @@
 import { prefersReducedMotion } from './utils/reduced-motion.js';
-import { messageLink } from '../data/work-with-me.js';
+import { messageLink, saidBack } from '../data/work-with-me.js';
 
 const NOTHING_PICKED = 'an idea';
 
 /**
- * "Hi Noor, I'd like to talk about ...": picking a need finishes the sentence
+ * "Let's talk about ...": picking a need finishes the sentence
  * and starts the email. A mouse passing over a need tries it on; leaving goes
  * back to what was picked. On phones, where the sentence stays in view, scrolling
  * through the needs tries them on the same way until one is picked. Without JS the sentence and the email still work.
@@ -23,7 +23,8 @@ export function initWorkWithMe(root = document) {
   let picked = NOTHING_PICKED;
   let reading = null; // the need the scroll position is at
 
-  function say(words) {
+  function say(topic) {
+    const words = saidBack(topic === NOTHING_PICKED ? '' : topic);
     if (phrase.textContent === words) return;
     const before = lamp.getBoundingClientRect();
     phrase.textContent = words;

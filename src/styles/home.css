@@ -6,6 +6,7 @@
 @import './tokens.css';
 @import './chapters.css';
 @import './components/header.css';
+@import './components/glow.css';
 @import './components/hero.css';
 @import './components/highlights.css';
 @import './components/projects.css';

@@ -3,9 +3,10 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { JSDOM } from 'jsdom';
 import { appearances, person } from '../../src/data/identity.js';
-import { aiFaqs, aiTalks, arabicPage } from '../../src/data/ai-talks.js';
+import { arabicPage, arabicTalks } from '../../src/data/speaking-ar.js';
+import { publishedTalks, studentTopics, talkId, teamTopics, workshops } from '../../src/data/speaking.js';
 
-const files = ['', 'speaking/', 'speaking/ai/', 'ar/speaking/', 'connect/', 'technical-interview-preparation-kit/'];
+const files = ['', 'speaking/', 'ar/speaking/', 'connect/', 'technical-interview-preparation-kit/'];
 const html = (path) => readFileSync(resolve(__dirname, '../../dist', path, 'index.html'), 'utf-8');
 const pages = Object.fromEntries(files.map((path) => [path, new JSDOM(html(path)).window.document]));
 const schemas = (path) => Array.from(pages[path].querySelectorAll('script[type="application/ld+json"]'), (s) => JSON.parse(s.textContent));
@@ -39,20 +40,20 @@ describe('who Noor is', () => {
   });
 
   it('shows where he has spoken, and links to whoever wrote about it', () => {
-    for (const path of ['speaking/', 'speaking/ai/', 'ar/speaking/']) {
+    for (const path of ['speaking/', 'ar/speaking/']) {
       const spoken = pages[path].querySelector('#spoken');
-      appearances.forEach(({ event, session, proof, slides }) => {
-        expect(read(spoken), path).toContain(event);
+      appearances.forEach(({ event, session, proof, recap, slides }) => {
+        if (path === 'speaking/') expect(read(spoken), path).toContain(event);
         expect(read(spoken), path).toContain(session);
-        [proof?.href, slides].filter(Boolean).forEach((href) => expect(spoken.querySelector(`a[href="${href}"]`), href).not.toBeNull());
+        [proof?.href, recap?.href, slides].filter(Boolean).forEach((href) => expect(spoken.querySelector(`a[href="${href}"]`), href).not.toBeNull());
       });
     }
   });
 });
 
-describe('the AI and Arabic pages', () => {
+describe('the English and Arabic speaking pages', () => {
   it('says "AI" and "Jordan" where a search result shows it', () => {
-    for (const path of ['speaking/', 'speaking/ai/']) {
+    for (const path of ['speaking/']) {
       const doc = pages[path];
       for (const text of [doc.title, doc.querySelector('h1').textContent]) {
         expect(text, path).toMatch(/\bAI\b/);
@@ -62,7 +63,7 @@ describe('the AI and Arabic pages', () => {
   });
 
   it('has one heading, its own address, and a title and description that fit', () => {
-    for (const path of ['speaking/ai/', 'ar/speaking/']) {
+    for (const path of ['ar/speaking/']) {
       const doc = pages[path];
       expect(doc.querySelectorAll('h1').length, path).toBe(1);
       expect(doc.querySelector('link[rel="canonical"]').href, path).toBe(`https://bynoor.io/${path}`);
@@ -74,16 +75,35 @@ describe('the AI and Arabic pages', () => {
     }
   });
 
-  it('shows every talk and answer', () => {
-    const english = read(pages['speaking/ai/'].querySelector('main'));
+  it('says in Arabic everything the English page offers', () => {
     const arabic = read(pages['ar/speaking/'].querySelector('main'));
-    aiTalks.forEach(({ id, en, ar }) => {
-      [en.title, en.audience, en.summary, ...en.covers].forEach((line) => expect(english).toContain(line));
-      [ar.title, ar.audience, ar.summary].forEach((line) => expect(arabic).toContain(line));
-      expect(pages['speaking/ai/'].getElementById(id)).not.toBeNull();
+    const ids = (list) => list.map(({ id }) => id).sort();
+    expect(ids(arabicPage.studentTopics)).toEqual(ids(studentTopics));
+    expect(ids(arabicPage.workshops)).toEqual(ids(workshops));
+    expect(ids(arabicPage.teamTopics)).toEqual(ids(teamTopics));
+    [...arabicPage.studentTopics, ...arabicPage.workshops, ...arabicPage.teamTopics].forEach(({ title, summary, covers = [] }) =>
+      [title, summary, ...covers].forEach((line) => expect(arabic).toContain(line)));
+    arabicPage.faqs.forEach(({ answer }) => expect(arabic).toContain(answer));
+    // Every talk with photos has its Arabic words, and an alt for each photo
+    const shown = publishedTalks.filter(({ photos }) => photos);
+    expect(Object.keys(arabicTalks).sort()).toEqual(shown.map(({ url }) => talkId(url)).sort());
+    shown.forEach(({ url, photos }) => {
+      const { alts, summary, covers } = arabicTalks[talkId(url)];
+      expect(alts.length).toBe(photos.length);
+      [summary, ...covers].forEach((line) => expect(arabic).toContain(line));
     });
-    aiFaqs.forEach(({ answer }) => expect(english).toContain(answer));
-    arabicPage.workshops.forEach(({ text }) => expect(arabic).toContain(text));
+  });
+
+  it('never shows a topic as a talk that was given', () => {
+    for (const path of ['speaking/', 'ar/speaking/']) {
+      const cards = Array.from(pages[path].querySelectorAll('.deck'), ({ id }) => id);
+      [...studentTopics, ...teamTopics].forEach(({ id }) => {
+        expect(cards, path).not.toContain(id);
+        expect(pages[path].getElementById(id), `${path} ${id}`).not.toBeNull();
+      });
+    }
+    // Shown with photos, so it happened, under the name it was announced with
+    publishedTalks.filter(({ photos }) => photos).forEach(({ url, title }) => expect(appearances.find(({ slides }) => slides === url)?.session).toBe(title));
   });
 
   it('is an Arabic page in Arabic, paired with the English one', () => {
@@ -97,6 +117,6 @@ describe('the AI and Arabic pages', () => {
   });
 
   it('can be reached from the speaking page', () => {
-    for (const href of ['/speaking/ai/', '/ar/speaking/']) expect(pages['speaking/'].querySelector(`main a[href="${href}"]`), href).not.toBeNull();
+    for (const href of ['/ar/speaking/']) expect(pages['speaking/'].querySelector(`main a[href="${href}"]`), href).not.toBeNull();
   });
 });

@@ -644,6 +644,21 @@
     color: var(--soft, var(--ink-soft));
   }
 
+  .speaking__covers {
+    display: grid;
+    gap: 0.4rem;
+    max-width: 60ch;
+    margin: 0.8rem 0 0;
+    padding-inline-start: 1.15rem;
+    list-style: disc;
+    line-height: 1.55;
+    color: var(--soft, var(--ink-soft));
+  }
+
+  .speaking__covers li::marker {
+    color: var(--brass);
+  }
+
   /* === Talks === */
   .decks {
     display: grid;
@@ -719,11 +734,44 @@
     line-height: 1.65;
   }
 
+  .deck__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin: 0.5rem 0 0;
+  }
+
   .deck__link {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    margin-top: 0.5rem;
+  }
+
+  /* One large photo, with two small ones under it or beside it */
+  .deck__photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin: 0;
+  }
+
+  .deck__photos picture:first-child,
+  .deck__photos figcaption {
+    grid-column: 1 / -1;
+  }
+
+  .deck__photos img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .deck__photos figcaption {
+    font-size: var(--step-small);
+    line-height: 1.5;
+    color: var(--soft, var(--muted));
   }
 
   .deck__covers h4 {
@@ -736,7 +784,7 @@
     display: grid;
     gap: 0.5rem;
     margin: 0;
-    padding-left: 1.15rem;
+    padding-inline-start: 1.15rem;
     list-style: disc;
   }
 
@@ -843,6 +891,24 @@
   }
 
   /* === Who, and where before === */
+  .speaking__photo {
+    margin: 1.75rem 0 0;
+  }
+
+  .speaking__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .speaking__photo figcaption {
+    margin-top: 0.6rem;
+    font-size: var(--step-small);
+    line-height: 1.6;
+    color: var(--soft, var(--muted));
+  }
+
   .speaking__who p {
     max-width: 62ch;
     margin: 0;
@@ -891,11 +957,11 @@
     text-underline-offset: 0.35em;
   }
 
-  .deck__given {
-    max-width: 50ch;
-    margin: 0.8rem 0 0;
-    font-size: var(--step-small);
-    line-height: 1.6;
+  .speaking__early {
+    max-width: 70ch;
+    margin: 1.75rem 0 0;
+    line-height: 1.8;
+    color: var(--ink-soft);
   }
 
   /* Follows a band of the same colour, which already ends with the space */
@@ -914,7 +980,7 @@
   }
 
   /* Arabic letters join, so they are never tightened, and they stand taller */
-  .speaking--ar :is(.speaking__title, .speaking__heading, .speaking__bio-text, h2, h3, dt) {
+  .speaking--ar :is(.speaking__title, .speaking__heading, .speaking__bio-text, h2, h3, h4, dt) {
     font-family: var(--font-arabic);
     letter-spacing: 0;
     line-height: 1.45;
@@ -1065,6 +1131,28 @@
     .deck {
       grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
       gap: 3rem;
+    }
+
+    .deck__photos {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      grid-template-columns: 2fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .deck__photos picture:first-child {
+      grid-column: 1;
+      grid-row: 1 / 3;
+    }
+
+    /* The large photo sets the height, the small ones share it */
+    .deck__photos picture:not(:first-child) {
+      position: relative;
+    }
+
+    .deck__photos picture:not(:first-child) img {
+      position: absolute;
+      inset: 0;
     }
 
     .speaking__bio-text {

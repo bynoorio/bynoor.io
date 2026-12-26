@@ -2,7 +2,13 @@ export const CAL_BASE = 'https://cal.com/mohammad-noor';
 export const EMAIL = 'hi@bynoor.io';
 export const RESUME_HREF = '/mohammad-noor-abu-khlaif-software-engineer-resume.pdf';
 
-/** phrase completes "Hi Noor, I'd like to talk about ..." */
+/** What the page says before anything is picked: "Let's talk about your idea" */
+const NO_TOPIC = 'your idea';
+
+/** The visitor's words, said back to them: "my next interview" is "your next interview" */
+export const saidBack = (topic) => (topic ? topic.replace(/\bmy\b/g, 'your') : NO_TOPIC);
+
+/** phrase is in the visitor's words, as their email and booking notes say it */
 export const needs = [
   {
     phrase: 'a website',

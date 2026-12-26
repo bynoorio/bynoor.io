@@ -19,7 +19,8 @@ const contact = (contactType, url, more = {}) => ({
 /**
  * Events Noor has spoken at. `proof` is a page somebody else published about
  * it; leave it out until there is one, and never link a page that is not about
- * the event.
+ * the event. `recap` is Noor's own post about it. Both must open without an
+ * account.
  */
 export const appearances = [
   {
@@ -31,11 +32,16 @@ export const appearances = [
     placeAr: 'جامعة العلوم التطبيقية، عمّان',
     organizer: 'IEEE SIGHT, Applied Science University',
     slides: 'https://present.bynoor.io/learn-right/',
+    proof: {
+      href: 'https://www.instagram.com/reel/Dhac3mKMQDF/',
+      en: 'Video by IEEE SIGHT ASU',
+      ar: 'فيديو من IEEE SIGHT في جامعة العلوم التطبيقية',
+    },
   },
   {
     event: 'IEEE SoftVerse',
     session: 'The AI-Augmented Software Engineer: Beyond Code Generation',
-    date: '2026-11',
+    date: '2026-11-24',
     when: { en: 'November 2026', ar: 'تشرين الثاني 2026' },
     place: 'University of Jordan, Amman',
     placeAr: 'الجامعة الأردنية، عمّان',
@@ -45,6 +51,11 @@ export const appearances = [
       href: 'https://www.linkedin.com/posts/ieee-computer-society-uj-3bb5a3258_softverse-ieeecs-universityofjordan-activity-7529962150593880066-QUN3',
       en: 'Announcement by IEEE Computer Society UJ',
       ar: 'إعلان IEEE Computer Society في الجامعة الأردنية',
+    },
+    recap: {
+      href: 'https://www.linkedin.com/posts/mohnoor94_ai-softwareengineering-jordantech-activity-7532113864289579010-Kx5u',
+      en: 'My photos and recap on LinkedIn',
+      ar: 'صور وملخّص على LinkedIn',
     },
   },
   {

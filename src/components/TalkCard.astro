@@ -1,0 +1,37 @@
+---
+// One talk, on /speaking/ and in Arabic on /ar/speaking/. `talk` is an entry of
+// publishedTalks, with `posts` and `photos` from talkCards() in talk-photos.js
+import TalkPhoto from "./TalkPhoto.astro";
+import { talkId } from "../data/speaking.js";
+
+const { talk, lang = "en" } = Astro.props;
+const words = {
+  en: { slides: "View slides on present.bynoor.io", newTab: "(opens in a new tab)", covers: "What it covers" },
+  ar: { slides: "شاهد الشرائح", newTab: "(يفتح في نافذة جديدة)", covers: "ماذا تغطّي" },
+}[lang];
+// Titles stay in English, the language the talk was announced in
+const ltr = lang === "ar" ? { lang: "en", dir: "ltr" } : {};
+const large = "(min-width: 1200px) 670px, (min-width: 900px) 58vw, 88vw";
+const small = "(min-width: 1200px) 330px, (min-width: 900px) 29vw, 43vw";
+---
+<li class="deck" id={talkId(talk.url)}>
+  <div class="deck__about">
+    <h3 class="deck__title"><a href={talk.url} target="_blank" rel="noopener"><bdi {...ltr}>{talk.title}</bdi></a></h3>
+    <p class="deck__facts"><time datetime={talk.datePublished}>{talk.dateLabel}</time>{talk.place && <span>{talk.place}</span>}{talk.audience && <span>{talk.audience}</span>}</p>
+    <p class="deck__summary">{talk.summary}</p>
+    <p class="deck__links">
+      <a href={talk.url} target="_blank" rel="noopener" class="deck__link text-link">{words.slides}<span class="sr-only">: {talk.title} {words.newTab}</span></a>
+      {talk.posts.map((post) => <a href={post.href} target="_blank" rel="noopener" class="deck__link text-link">{post[lang]}<span class="sr-only"> {words.newTab}</span></a>)}
+    </p>
+  </div>
+  {talk.photos.length > 0 && (
+    <figure class="deck__photos">
+      {talk.photos.map(({ photo, alt }, i) => <TalkPhoto photo={photo} alt={alt} sizes={i === 0 ? large : small} />)}
+      <figcaption>{talk.photoCaption}</figcaption>
+    </figure>
+  )}
+  <div class="deck__covers">
+    <h4>{words.covers}</h4>
+    <ul>{talk.covers.map((line) => <li>{line}</li>)}</ul>
+  </div>
+</li>

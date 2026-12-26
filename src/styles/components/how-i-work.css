@@ -95,8 +95,11 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: var(--brass);
-    box-shadow: 0 0 0 4px var(--surface-parchment), 0 0 26px 10px rgba(214, 168, 52, 0.55);
+    --disc: var(--brass);
+    --ring: 4px;
+    --ring-color: var(--surface-parchment);
+    --glow: rgba(214, 168, 52, 0.4);
+    --glow-reach: 34px;
   }
 
   .moves__carrier[data-at='1'] { transform: translate(50%, 12%); }

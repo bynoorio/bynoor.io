@@ -56,7 +56,7 @@ test('picking a need finishes the sentence and starts the email; picking it agai
   await talk.focus();
   await page.keyboard.press('Enter');
   await expect(talk).toHaveAttribute('aria-pressed', 'false');
-  await expect(phrase).toHaveText('an idea');
+  await expect(phrase).toHaveText('your idea');
 });
 
 test('changing the sentence never moves the page', async ({ page }) => {

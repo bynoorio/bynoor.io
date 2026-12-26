@@ -1,5 +1,5 @@
 import EmbedSnippet from '@calcom/embed-snippet';
-import { CAL_BASE, EMAIL } from '../data/work-with-me.js';
+import { CAL_BASE, EMAIL, saidBack } from '../data/work-with-me.js';
 
 export const CAL_ORIGIN = 'https://app.cal.com';
 export const CAL_SCRIPT_URL = 'https://app.cal.com/embed/embed.js';
@@ -31,7 +31,6 @@ const CSS_VARS_LIGHT = {
 };
 
 const DEFAULT_LENGTH = '30min';
-const NO_TOPIC = 'your idea';
 
 /** The time in Amman: as words, and as an hour from 0 to 24 */
 export function ammanTime(date = new Date()) {
@@ -43,8 +42,7 @@ export function ammanTime(date = new Date()) {
 /** Where that hour sits on the wave drawn in CalBookingModal.astro */
 export const onTheWave = (hour) => ({ x: hour * 10, y: 32 + 24 * Math.cos((hour / 12) * Math.PI) });
 
-/** "my next interview" is the visitor's; seen from Noor's side it is "your" */
-export const titleFor = (topic) => `Let\u2019s talk about ${topic ? topic.replace(/\bmy\b/g, 'your') : NO_TOPIC}`;
+export const titleFor = (topic) => `Let\u2019s talk about ${saidBack(topic)}`;
 
 /** Which of Noor's meetings a Cal.com address means, 30 minutes unless it says */
 export function lengthFrom(href) {

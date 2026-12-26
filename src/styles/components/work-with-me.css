@@ -27,8 +27,7 @@
   /* --- The sentence. Its height is fixed, so changing it never moves the page --- */
   .message {
     margin: 1.25rem 0 0;
-    min-height: 3.12em;
-    max-width: 17em;
+    min-height: 2.08em;
     font-family: var(--font-display);
     font-weight: 600;
     font-size: clamp(2.35rem, 6.6vw, 5.4rem);
@@ -37,20 +36,15 @@
     color: var(--ink-on-pine);
   }
 
+  /* What it's about always has the last line, so no line sits empty */
   .message__need {
+    display: block;
     white-space: nowrap;
   }
 
   @media (max-width: 370px) {
     .message {
       font-size: 2rem;
-    }
-  }
-
-  /* Phones: what it's about always has the last line, so no line sits empty */
-  @media (max-width: 699px) {
-    .message__need {
-      display: block;
     }
   }
 
@@ -62,15 +56,8 @@
       z-index: 1;
       margin-inline: calc(var(--gutter) * -1);
       padding: 0.6rem var(--gutter) 1.4rem;
-      max-width: none;
-      min-height: calc(3.12em + 2rem);
+      min-height: calc(2.08em + 2rem);
       background: linear-gradient(var(--surface-pine-abyss) 88%, transparent);
-    }
-  }
-
-  @media (min-width: 700px) {
-    .message {
-      min-height: 2.08em;
     }
   }
 
@@ -79,13 +66,15 @@
   }
 
   .message__lamp {
+    position: relative;
     display: inline-block;
     width: 0.17em;
     height: 0.17em;
     margin-left: 0.09em;
     border-radius: 50%;
-    background: #fff3d2;
-    box-shadow: 0 0 0.35em 0.12em rgba(236, 212, 149, 0.75), 0 0 1.7em 0.45em rgba(236, 212, 149, 0.24);
+    --disc: #fff3d2;
+    --glow: rgba(236, 212, 149, 0.5);
+    --glow-reach: 0.45em;
   }
 
   /* --- Sending it --- */

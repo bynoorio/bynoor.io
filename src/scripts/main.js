@@ -30,7 +30,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initWorkWithMe();
   initFooterLight();
   initCalModal();
-  initHeroStage();
+
+  // Starting WebGL can hold a cold browser up for half a second: the page shows
+  // and answers first. Safari has no requestIdleCallback
+  if (window.requestIdleCallback) requestIdleCallback(() => initHeroStage(), { timeout: 1000 });
+  else setTimeout(initHeroStage, 100);
 
   // Set current year in footer
   const yearEl = document.getElementById('year');
