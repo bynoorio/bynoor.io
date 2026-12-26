@@ -5,7 +5,7 @@ import SpokenAt from "../../../components/SpokenAt.astro";
 import TalkPhoto from "../../../components/TalkPhoto.astro";
 import { photoSchema, talkPhoto } from "../../../components/talk-photos.js";
 import "../../../styles/speaking.css";
-import { CAL_BASE, EMAIL, SPEAKER_URL } from "../../../data/speaking.js";
+import { CAL_BASE, EMAIL, SPEAKER_URL, talkId } from "../../../data/speaking.js";
 import { person, PERSON_ID } from "../../../data/identity.js";
 import { AI_URL, aiFaqs, aiTalks } from "../../../data/ai-talks.js";
 
@@ -14,7 +14,7 @@ const pageDesc =
   "Six talks on AI agents, LLMs, MCP and AI in software careers, by Mohammad Noor Abu Khlaif. For universities and teams in Amman, in Arabic or English.";
 
 const photo = await talkPhoto("mohammad-noor-ai-writes-code-university-of-jordan-2026.jpg");
-const photoAlt = "Mohammad Noor speaking in front of a slide that says “Writing syntax got you hired. AI writes it for free.”";
+const photoAlt = "Mohammad Noor holding out a hand to the audience, in front of a slide that says “Writing syntax got you hired. AI writes it for free.”";
 const photoCaption = "Speaking about AI at IEEE SoftVerse, University of Jordan, November 2026";
 
 const schemas = [
@@ -120,7 +120,7 @@ const schemas = [
                 <h3 class="deck__title">{en.title}</h3>
                 <p class="deck__facts"><span>{en.audience}</span></p>
                 <p class="deck__summary">{en.summary}</p>
-                {given && <p class="deck__given">{given.en}. <a href={given.url} target="_blank" rel="noopener" class="text-link">See the slides<span class="sr-only">: {en.title} (opens in a new tab)</span></a></p>}
+                {given && <p class="deck__given">{given.en}. <a href={given.url} target="_blank" rel="noopener" class="text-link">See the slides<span class="sr-only">: {en.title} (opens in a new tab)</span></a> or <a href={`/speaking/#${talkId(given.url)}`} class="text-link">the photos<span class="sr-only"> from {en.title}</span></a>.</p>}
               </div>
               <div class="deck__covers">
                 <h4>What it covers</h4>

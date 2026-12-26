@@ -719,11 +719,17 @@
     line-height: 1.65;
   }
 
+  .deck__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin: 0.5rem 0 0;
+  }
+
   .deck__link {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    margin-top: 0.5rem;
   }
 
   /* One large photo, with two small ones under it or beside it */

@@ -41,10 +41,10 @@ describe('who Noor is', () => {
   it('shows where he has spoken, and links to whoever wrote about it', () => {
     for (const path of ['speaking/', 'speaking/ai/', 'ar/speaking/']) {
       const spoken = pages[path].querySelector('#spoken');
-      appearances.forEach(({ event, session, proof, slides }) => {
+      appearances.forEach(({ event, session, proof, recap, slides }) => {
         expect(read(spoken), path).toContain(event);
         expect(read(spoken), path).toContain(session);
-        [proof?.href, slides].filter(Boolean).forEach((href) => expect(spoken.querySelector(`a[href="${href}"]`), href).not.toBeNull());
+        [proof?.href, recap?.href, slides].filter(Boolean).forEach((href) => expect(spoken.querySelector(`a[href="${href}"]`), href).not.toBeNull());
       });
     }
   });

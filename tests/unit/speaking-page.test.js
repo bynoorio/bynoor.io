@@ -66,6 +66,15 @@ describe('speaking page content', () => {
     }
   });
 
+  it('leads from the other pages to a talk that is on this one', () => {
+    for (const path of ['', 'speaking/ai/']) {
+      const doc = new JSDOM(readFileSync(resolve(__dirname, '../../dist', path, 'index.html'), 'utf-8')).window.document;
+      const links = Array.from(doc.querySelectorAll('main a[href^="/speaking/#"]'), (a) => a.getAttribute('href').split('#')[1]);
+      expect(links.length, path).toBeGreaterThan(0);
+      links.forEach((id) => expect(page.getElementById(id)?.className, id).toBe('deck'));
+    }
+  });
+
   it('is about more than AI, in the words people search with', () => {
     const topics = [...studentTopics, ...workshops, ...teamTopics];
     expect(topics.filter(({ title }) => /\bAI\b/.test(title)).length).toBeLessThan(topics.length / 2);

@@ -16,6 +16,7 @@ import {
   teamTopics,
   workshops,
   publishedTalks,
+  talkId,
   habits,
   audienceQuote,
   speakerFaqs,
@@ -23,7 +24,7 @@ import {
   arabicTopics,
   arabicFaqs,
 } from "../../data/speaking.js";
-import { person, YOUTUBE_URL } from "../../data/identity.js";
+import { appearances, person, YOUTUBE_URL } from "../../data/identity.js";
 import { AI_URL, ARABIC_URL } from "../../data/ai-talks.js";
 import SpokenAt from "../../components/SpokenAt.astro";
 import TalkPhoto from "../../components/TalkPhoto.astro";
@@ -100,6 +101,8 @@ const serviceSchema = {
 
 const talks = await Promise.all(publishedTalks.map(async (talk) => ({
   ...talk,
+  // What the organizer or Noor posted about it
+  posts: appearances.filter(({ slides }) => slides === talk.url).flatMap(({ proof, recap }) => [proof, recap]).filter(Boolean),
   photos: await Promise.all((talk.photos ?? []).map(async ({ file, alt }, i) => ({ alt, photo: await talkPhoto(file, { large: i === 0 }) }))),
 })));
 
@@ -377,12 +380,15 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
         </p>
         <ol class="decks" reversed>
           {talks.map((talk) => (
-            <li class="deck">
+            <li class="deck" id={talkId(talk.url)}>
               <div class="deck__about">
                 <h3 class="deck__title"><a href={talk.url} target="_blank" rel="noopener">{talk.title}</a></h3>
                 <p class="deck__facts"><time datetime={talk.datePublished}>{talk.dateLabel}</time>{talk.place && <span>{talk.place}</span>}<span>{talk.audience}</span></p>
                 <p class="deck__summary">{talk.summary}</p>
-                <a href={talk.url} target="_blank" rel="noopener" class="deck__link text-link" aria-label={`View slides on present.bynoor.io: ${talk.title}`}>View slides on present.bynoor.io</a>
+                <p class="deck__links">
+                  <a href={talk.url} target="_blank" rel="noopener" class="deck__link text-link" aria-label={`View slides on present.bynoor.io: ${talk.title}`}>View slides on present.bynoor.io</a>
+                  {talk.posts.map(({ href, en }) => <a href={href} target="_blank" rel="noopener" class="deck__link text-link">{en}<span class="sr-only"> (opens in a new tab)</span></a>)}
+                </p>
               </div>
               {talk.photos.length > 0 && (
                 <figure class="deck__photos">

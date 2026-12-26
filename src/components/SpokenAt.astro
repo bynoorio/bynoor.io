@@ -16,13 +16,13 @@ const ltr = lang === "ar" ? { lang: "en", dir: "ltr" } : {};
       <p>{words.sub}</p>
     </div>
     <ul class="speaking__topics spoken">
-      {appearances.map(({ event, session, date, when, place, placeAr, slides, proof }) => (
+      {appearances.map(({ event, session, date, when, place, placeAr, slides, proof, recap }) => (
         <li>
           <h3><bdi {...ltr}>{event}</bdi></h3>
           <p><bdi {...ltr}>{session}</bdi></p>
           <p class="spoken__facts"><time datetime={date}>{when[lang]}</time><span>{lang === "ar" ? placeAr : place}</span></p>
           <p class="spoken__links">
-            {proof && <a href={proof.href} target="_blank" rel="noopener" class="text-link">{proof[lang]}<span class="sr-only"> {words.newTab}</span></a>}
+            {[proof, recap].filter(Boolean).map((page) => <a href={page.href} target="_blank" rel="noopener" class="text-link">{page[lang]}<span class="sr-only"> {words.newTab}</span></a>)}
             {slides && <a href={slides} target="_blank" rel="noopener" class="text-link">{words.slides}<span class="sr-only">: {session} {words.newTab}</span></a>}
           </p>
         </li>

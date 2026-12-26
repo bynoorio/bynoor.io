@@ -244,10 +244,15 @@
     color: var(--ink-soft);
   }
 
-  .talks__photo .text-link {
+  .talks__photo-links {
     display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+
+  .talks__photo .text-link {
+    display: inline-flex;
     align-items: center;
-    width: fit-content;
     min-height: 44px;
   }
 
@@ -256,6 +261,7 @@
     .talks {
       display: grid;
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      grid-template-rows: auto 1fr;
       column-gap: clamp(2.5rem, 5vw, 4.5rem);
     }
 

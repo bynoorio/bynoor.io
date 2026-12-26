@@ -159,6 +159,9 @@ export const teamTopics = [
   },
 ];
 
+/** Where a talk is on /speaking/, from the address of its slides */
+export const talkId = (url) => new URL(url).pathname.replaceAll('/', '');
+
 // `covers` comes from the slides themselves. `photos` are in
 // src/assets/talks, the large one first
 export const publishedTalks = [
@@ -211,11 +214,11 @@ export const publishedTalks = [
       },
       {
         file: 'mohammad-noor-ai-writes-code-university-of-jordan-2026.jpg',
-        alt: 'Mohammad Noor speaking in front of a slide that says “Writing syntax got you hired. AI writes it for free.”',
+        alt: 'Mohammad Noor holding out a hand to the audience, in front of a slide that says “Writing syntax got you hired. AI writes it for free.”',
       },
       {
-        file: 'mohammad-noor-explaining-apis-university-of-jordan-2026.jpg',
-        alt: 'Mohammad Noor explaining how apps call each other through APIs, with status codes on the slide behind him.',
+        file: 'mohammad-noor-opening-ai-talk-university-of-jordan-2026.jpg',
+        alt: 'Mohammad Noor beside the lectern, looking up at the opening slide, “Hi, I’m Noor. Software engineer at Expedia Group.”',
       },
     ],
     summary:
