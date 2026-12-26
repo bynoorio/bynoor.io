@@ -150,7 +150,7 @@ export const teamTopics = [
   {
     title: 'Building Production AI Developer Platforms & MCP Servers',
     summary:
-      'Architectural lessons from The Wizard: moving from a chat box to a unified team plugin with server-routed skills, built-in MCP tools, fail-open hooks, and deterministic build validation.',
+      'Architectural lessons from The Wizard: moving from a chat box to one team plugin with skills, built-in MCP tools and hooks, and checking every change with a real build.',
   },
   {
     title: 'Applied Full-Stack & Edge AI Pipelines',

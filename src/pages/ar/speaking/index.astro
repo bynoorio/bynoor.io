@@ -1,0 +1,157 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ShareCard from "../../../components/ShareCard.astro";
+import SpokenAt from "../../../components/SpokenAt.astro";
+import "../../../styles/speaking.css";
+import { CAL_BASE, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, PRESENT_URL, SPEAKER_URL } from "../../../data/speaking.js";
+import { person, YOUTUBE_URL } from "../../../data/identity.js";
+import { ARABIC_URL, aiTalks, arabicPage as ar } from "../../../data/ai-talks.js";
+
+const schemas = [
+  {
+    "@type": "ProfilePage",
+    "@id": `${ARABIC_URL}#profile`,
+    url: ARABIC_URL,
+    name: ar.title,
+    description: ar.description,
+    inLanguage: "ar",
+    dateModified: "2026-12-26T00:00:00+00:00",
+    mainEntity: person,
+  },
+  {
+    "@type": "FAQPage",
+    inLanguage: "ar",
+    mainEntity: ar.faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "bynoor.io", item: "https://bynoor.io/" },
+      { "@type": "ListItem", position: 2, name: "محاضرات وورشات", item: ARABIC_URL },
+    ],
+  },
+];
+---
+<BaseLayout prefix="/" active="speaking" logoHref="/" lang="ar">
+  <Fragment slot="head">
+    <title>{ar.title}</title>
+    <meta name="description" content={ar.description} />
+    <meta name="author" content="محمد نور أبو خليف" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href={ARABIC_URL} />
+    <link rel="alternate" hreflang="en" href={SPEAKER_URL} />
+    <link rel="alternate" hreflang="ar" href={ARABIC_URL} />
+    <link rel="alternate" hreflang="x-default" href={SPEAKER_URL} />
+
+    <ShareCard
+      card="speaking"
+      alt="محمد نور أبو خليف تحت ضوء المسرح أمام الجمهور"
+      title="متحدث عن الذكاء الاصطناعي في الأردن"
+      description="محاضرات وورشات عملية، بالعربية أو الإنجليزية."
+      type="profile"
+      locale="ar_JO"
+      altLocale="en_US"
+    />
+
+    {schemas.map((schema) => <script type="application/ld+json" is:inline set:html={JSON.stringify({ "@context": "https://schema.org", ...schema })} />)}
+  </Fragment>
+
+  <Fragment slot="pre">
+    <a href="#main-content" class="skip-nav">انتقل إلى المحتوى</a>
+  </Fragment>
+
+  <main id="main-content" class="speaking speaking--ar" dir="rtl">
+    <header class="hall">
+      <div class="hall__light" aria-hidden="true">
+        <div class="hall__beam"><span></span></div>
+        <div class="hall__row"><div class="hall__spot"><span></span></div></div>
+        <div class="hall__row"><div class="hall__spot"><span></span></div></div>
+      </div>
+      <div class="speaking__container hall__inner">
+        <a href="/speaking/" class="speaking__back" lang="en" dir="ltr" hreflang="en">This page in English</a>
+        <h1 id="speaking-heading" class="speaking__title">{ar.heading}</h1>
+        <p class="speaking__lede">{ar.lede}</p>
+        <p class="speaking__where">{ar.where}</p>
+        <div class="speaking__actions">
+          <a href={CAL_BASE} target="_blank" rel="noopener" class="speaking__cta">احجز مكالمة مجانية</a>
+          <a href={`mailto:${EMAIL}`} class="speaking__cta speaking__cta--quiet" dir="ltr">{EMAIL}</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="speaking__part" aria-labelledby="about-heading">
+      <div class="speaking__container speaking__split">
+        <div class="speaking__intro">
+          <h2 id="about-heading" class="speaking__heading">من هو محمد نور أبو خليف؟</h2>
+        </div>
+        <div class="speaking__who">{ar.about.map((text) => <p>{text}</p>)}</div>
+      </div>
+    </section>
+
+    <section class="speaking__part speaking__part--pine" aria-labelledby="talks-heading">
+      <div class="speaking__container speaking__split">
+        <div class="speaking__intro">
+          <h2 id="talks-heading" class="speaking__heading">محاضرات عن الذكاء الاصطناعي</h2>
+          <p>ستة مواضيع جاهزة، يمكن تقديم كل منها كمحاضرة مع أسئلة، أو كورشة أطول.</p>
+        </div>
+        <ul class="speaking__topics">
+          {aiTalks.map(({ given, ar: talk }) => (
+            <li>
+              <h3>{talk.title}</h3>
+              <p>{talk.summary}</p>
+              <p>{talk.audience}</p>
+              {given && <p>{given.ar}. <a href={given.url} target="_blank" rel="noopener" class="text-link">شاهد الشرائح<span class="sr-only">: {talk.title} (يفتح في نافذة جديدة)</span></a></p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="speaking__part speaking__part--night" aria-labelledby="workshops-heading">
+      <div class="speaking__container">
+        <h2 id="workshops-heading" class="speaking__heading">ورشات عملية</h2>
+        <p class="speaking__sub">يحضر كل مشارك جهازه، ويبني شيئًا، ويخرج به وهو يعمل. في جامعتك أو ناديك أو شركتك، أو عن بُعد.</p>
+        <ul class="shops">
+          {ar.workshops.map(({ title, text }) => (
+            <li>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <SpokenAt lang="ar" />
+
+    <section class="speaking__part speaking__part--after" aria-labelledby="faq-heading">
+      <div class="speaking__container speaking__split">
+        <div class="speaking__intro">
+          <h2 id="faq-heading" class="speaking__heading">أسئلة المنظّمين</h2>
+        </div>
+        <dl class="speaking__faq">
+          {ar.faqs.map(({ question, answer }) => (
+            <div>
+              <dt>{question}</dt>
+              <dd>{answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="speaking__bio" aria-labelledby="invite-heading">
+      <div class="speaking__container">
+        <h2 id="invite-heading">للتواصل والتنسيق</h2>
+        <p class="speaking__bio-text">أرسل الموعد والمكان وعدد الحضور واللغة، ونختار الموضوع معًا.</p>
+        <div class="speaking__actions">
+          <a href={CAL_BASE} target="_blank" rel="noopener" class="speaking__cta speaking__cta--ink">احجز مكالمة مجانية</a>
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener" class="speaking__cta speaking__cta--quiet">LinkedIn</a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener" class="speaking__cta speaking__cta--quiet">Instagram</a>
+          <a href={YOUTUBE_URL} target="_blank" rel="noopener" class="speaking__cta speaking__cta--quiet">YouTube</a>
+          <a href={PRESENT_URL} target="_blank" rel="noopener" class="speaking__cta speaking__cta--quiet">الشرائح</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -5,10 +5,13 @@ import SiteFooter from "../components/SiteFooter.astro";
 import CalBookingModal from "../components/CalBookingModal.astro";
 import "../styles/home.css";
 
-const { prefix = "", active = null, logoHref = "#hero", darkHero = false } = Astro.props;
+const { prefix = "", active = null, logoHref = "#hero", darkHero = false, lang = "en" } = Astro.props;
+// The menus and the footer are in English on every page
+const Chrome = lang === "en" ? Fragment : "div";
+const chrome = lang === "en" ? {} : { lang: "en", dir: "ltr", class: "chrome" };
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -32,7 +35,7 @@ const { prefix = "", active = null, logoHref = "#hero", darkHero = false } = Ast
   <link rel="me" href="https://www.linkedin.com/in/mohnoor94" />
   <link rel="me" href="https://www.instagram.com/bynoor.io" />
   <link rel="me" href="https://present.bynoor.io" />
-  <link rel="me" href="https://www.youtube.com/c/CodeWithNoor" />
+  <link rel="me" href="https://www.youtube.com/@CodeWithNoor" />
   <link rel="me" href="https://github.com/mohnoor94" />
   <link rel="me" href="https://x.com/mohnoor94" />
   <link rel="alternate" type="text/markdown" href="https://bynoor.io/llms.txt" title="Mohammad Noor Abu Khlaif: AI Profile and Speaker Summary" />
@@ -41,12 +44,16 @@ const { prefix = "", active = null, logoHref = "#hero", darkHero = false } = Ast
   </head>
   <body>
     <slot name="pre" />
-    <SiteHeader prefix={prefix} active={active} logoHref={logoHref} darkHero={darkHero} />
-    <MobileMenu prefix={prefix} active={active} />
+    <Chrome {...chrome}>
+      <SiteHeader prefix={prefix} active={active} logoHref={logoHref} darkHero={darkHero} />
+      <MobileMenu prefix={prefix} active={active} />
+    </Chrome>
     <slot />
     <slot name="post" />
-    <SiteFooter active={active} logoHref={logoHref} />
-    <CalBookingModal />
+    <Chrome {...chrome}>
+      <SiteFooter active={active} logoHref={logoHref} />
+      <CalBookingModal />
+    </Chrome>
     <script>
       import "../scripts/main.js";
     </script>
