@@ -1,6 +1,6 @@
 ---
 title: Technical Interview Preparation Kit
-description: Data structures, algorithms, and system design. All in one place.
+description: Data structures, algorithms, and SOLID principles. All in one place.
 updated: Sep 7, 2023
 ---
 
@@ -18,7 +18,7 @@ If I can afford only one book to prepare for my technical interviews, I will def
 
 ### Before You Continue
 
-> Check my new presentation on [Cracking the Tech Job Interview](https://present.bynoor.io/tech-interview/) to get a better understanding of the technical interview process, and what you can do to prepare for it - on the technical and non-technical sides.
+> Check my new presentation on [Cracking the Tech Job Interview](https://present.bynoor.io/interview/) to get a better understanding of the technical interview process, and what you can do to prepare for it - on the technical and non-technical sides.
 
 ---
 

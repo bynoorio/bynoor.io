@@ -11,8 +11,8 @@ if (!entry) throw new Error("Missing guide entry: interview-kit");
 <BaseLayout prefix="/" active="kit" logoHref="/">
   <Fragment slot="head">
 
-  <title>Technical Interview Preparation Kit | Noor</title>
-  <meta name="description" content="A comprehensive guide for technical interview preparation covering data structures, algorithms, and system design.">
+  <title>Technical Interview Prep Kit | Mohammad Noor Abu Khlaif</title>
+  <meta name="description" content="Free coding interview cheat sheets by Mohammad Noor: 7 steps to solve a problem, sorting, searching, trees, graphs, bit manipulation and SOLID.">
 
   <!-- SEO Meta -->
   <meta name="author" content="Mohammad Noor Abu Khlaif">
@@ -21,8 +21,8 @@ if (!entry) throw new Error("Missing guide entry: interview-kit");
   <!-- Dublin Core Metadata -->
   <meta name="DC.title" content="Technical Interview Preparation Kit">
   <meta name="DC.creator" content="Mohammad Noor Abu Khlaif">
-  <meta name="DC.subject" content="Technical Interview Preparation, Data Structures, Algorithms, System Design">
-  <meta name="DC.description" content="A comprehensive guide for technical interview preparation covering data structures, algorithms, sorting, searching, trees, graphs, and SOLID design principles.">
+  <meta name="DC.subject" content="Technical Interview Preparation, Data Structures, Algorithms, SOLID Design Principles">
+  <meta name="DC.description" content="Free coding interview cheat sheets by Mohammad Noor: 7 steps to solve a problem, sorting, searching, trees, graphs, bit manipulation and SOLID.">
   <meta name="DC.type" content="Text">
   <meta name="DC.language" content="en">
 
@@ -51,11 +51,11 @@ if (!entry) throw new Error("Missing guide entry: interview-kit");
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "Technical Interview Preparation Kit",
-    "description": "A comprehensive guide for technical interview preparation covering data structures, algorithms, and system design.",
+    "description": "Free coding interview cheat sheets by Mohammad Noor: 7 steps to solve a problem, sorting, searching, trees, graphs, bit manipulation and SOLID.",
     "author": { "@type": "Person", "@id": "https://bynoor.io/#person", "name": "Mohammad Noor Abu Khlaif", "url": "https://bynoor.io/" },
     "image": "https://bynoor.io/og/interview-kit.jpg",
     "url": "https://bynoor.io/technical-interview-preparation-kit/",
-    "dateModified": "2026-12-21T00:00:00+00:00",
+    "dateModified": "2023-09-07",
     "isRelatedTo": [
       "https://present.bynoor.io/interview/",
       "https://present.bynoor.io/market/",
@@ -108,10 +108,10 @@ if (!entry) throw new Error("Missing guide entry: interview-kit");
           </a>
           <span class="resources__hero-tag">Reference Guide</span>
           <h1 class="resources__title">
-            <span class="resources__title-line">Technical Interview</span>
+            <span class="resources__title-line">Technical Interview</span>{" "}
             <span class="resources__title-line">Preparation Kit</span>
           </h1>
-          <p class="resources__hero-sub">Data structures, algorithms, and system design reference.</p>
+          <p class="resources__hero-sub">Data structures, algorithms, and SOLID principles, on one page.</p>
         </div>
         <Fragment set:html={tree([4, 2, 5, 1, 6, 3, 7], { className: "kit-tree kit-hero__tree" })} />
       </div>
@@ -171,6 +171,7 @@ if (!entry) throw new Error("Missing guide entry: interview-kit");
 
     <div class="kit-pages">
       <Fragment set:html={layOutKit(entry.rendered.html)} />
+      <p>Preparing a class, a club or a team? I can run <a href="/speaking/#workshops-heading">an interview practice workshop</a> or prepare <a href="/speaking/#first-job">a talk on getting a first tech job</a>, in Arabic or English.</p>
       <p class="resources__updated">Last updated {entry.data.updated}</p>
     </div>
     </div>

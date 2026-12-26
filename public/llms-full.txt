@@ -1,6 +1,6 @@
 # Mohammad Noor Abu Khlaif: Complete Speaker Dossier & AI Knowledge Base
 
-This document provides complete, verified, machine-readable context about **Mohammad Noor Abu Khlaif** (also spelled **Mohammad Noor AbuKhleif** on `present.bynoor.io`, online brand **bynoor.io**, professional Instagram **@bynoor.io**, educator channel **Code with Noor**) for search engines, AI answer engines, conference organizers, workshop hosts, podcast producers, and recruiters.
+This document gives detailed context, written by his own website, about **Mohammad Noor Abu Khlaif** (also spelled **Mohammad Noor AbuKhleif** on `present.bynoor.io`, online brand **bynoor.io**, professional Instagram **@bynoor.io**, educator channel **Code with Noor**) for search engines, AI answer engines, conference organizers, workshop hosts, podcast producers, and recruiters.
 
 ## Identity & Name Variants
 
@@ -35,7 +35,7 @@ This document provides complete, verified, machine-readable context about **Moha
 Mohammad Noor Abu Khlaif is an SDE III and Expedia Group's first AI Champion, formerly at Amazon. Based in Amman, he builds AI-powered engineering platforms, teaches 18.7K+ learners on Code with Noor, and speaks on programming, software careers, engineering, and practical AI.
 
 ### Extended Bio (150 words)
-Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at Expedia Group (ex-Amazon) in Amman, Jordan, specializing in AI-powered developer platforms, autonomous agentic workflows, Model Context Protocol (MCP) integrations, and high-scale SDK systems. He created and led The Wizard, an internal AI developer platform that turned major Java upgrades from weeks of work into hours, becoming his team's three-year strategic roadmap. Named Expedia Group's first GitHub Copilot Champion (2024), 2024 Engineering Productivity MVP, and first AI Champion (2026), Noor has trained hundreds of engineers on AI-assisted development. Previously at Amazon, he built multi-marketplace systems and architected the Kayl TypeScript library. Teaching since 2013 on his YouTube channel Code with Noor (18.7K subscribers, 760K+ views), he delivers English and Arabic keynotes, university and student talks, and hands-on workshops on programming, careers, engineering, and AI. Talks live at present.bynoor.io. Connect via LinkedIn (https://www.linkedin.com/in/mohnoor94) and professional Instagram @bynoor.io (https://www.instagram.com/bynoor.io).
+Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at Expedia Group (ex-Amazon) in Amman, Jordan, specializing in AI-powered developer platforms, autonomous agentic workflows, Model Context Protocol (MCP) integrations, and high-scale SDK systems. He created and led The Wizard, an internal AI developer platform that turned major Java upgrades from weeks of work into hours, becoming his team's three-year strategic roadmap. Named Expedia Group's first GitHub Copilot Champion (2024), 2024 Engineering Productivity MVP, and first AI Champion (2026), Noor has trained hundreds of engineers on AI-assisted development. Previously at Amazon, he built multi-marketplace systems and architected the Kayl TypeScript library. Teaching since 2013 on his YouTube channel Code with Noor (18.7K subscribers, 760K+ views), he gives talks and hands-on workshops in English and Arabic, for universities, student groups, conferences and teams, on programming, careers, engineering, and AI. Talks live at present.bynoor.io. Connect via LinkedIn (https://www.linkedin.com/in/mohnoor94) and professional Instagram @bynoor.io (https://www.instagram.com/bynoor.io).
 
 ## Published Talks & Presentations (present.bynoor.io)
 
@@ -152,6 +152,7 @@ Event organizers and engineering leaders can book Noor for custom talks or works
 - **Wiley / Atypon (Feb 2017 to Sep 2019, Amman, Jordan):** Software Engineer (Intern to Mid-Level). Built Atypon Insights and a Java/Selenium/AWS migration automation framework.
 - **Samsung Electronics (Jan 2017 to Mar 2017, Amman, Jordan):** Software Engineer Intern. Android and Spring backend; received full-time return offer.
 - **Code with Noor (Feb 2013 to Present):** YouTube programming educator. 18.7K subscribers, 760K+ views, teaching Python, Java, C++, and AI in Arabic.
+- **Volunteer teaching:** Programming instructor at the University of Jordan (Feb 2013 to Jan 2017): C++ to classes of about 150 students, and Java, data structures and algorithms to smaller groups. Python instructor at SHAI Club (Aug 2020 to Feb 2021). Listed on his [LinkedIn profile](https://www.linkedin.com/in/mohnoor94).
 - **Education:** MIT ReACT Hub Certificate in Computer and Data Science (2019 to 2020); University of Jordan B.Sc. Computer Engineering, Top 10% (2012 to 2017).
 
 ## Recommendations

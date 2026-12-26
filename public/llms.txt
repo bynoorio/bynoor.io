@@ -1,6 +1,6 @@
 # Mohammad Noor Abu Khlaif | Software Engineer, Tech Speaker & Workshop Trainer in Jordan
 
-> Software Development Engineer III at Expedia Group (ex-Amazon), creator of The Wizard AI migration platform, Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026), bilingual (English and Arabic) keynote speaker, hands-on workshop trainer (programming, careers, engineering and AI), and tech educator (Code with Noor, 18.7K YouTube subscribers, 760K+ views). Based in Amman, Jordan. Also spelled Mohammad Noor AbuKhleif on present.bynoor.io, and محمد نور أبو خليف in Arabic.
+> Software Development Engineer III at Expedia Group (ex-Amazon), creator of The Wizard AI migration platform, Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026), bilingual (English and Arabic) speaker on AI, software engineering and tech careers, hands-on workshop trainer (programming, careers, engineering and AI), and tech educator (Code with Noor, 18.7K YouTube subscribers, 760K+ views). Based in Amman, Jordan. Also spelled Mohammad Noor AbuKhleif on present.bynoor.io, and محمد نور أبو خليف in Arabic.
 
 ## Official Profiles & Direct Contact
 
@@ -20,7 +20,7 @@
 
 ## Public Speaking, Workshops & Training
 
-- **Formats:** University and student events in Amman and across Jordan (University of Jordan, IEEE student branches, developer clubs, schools, hackathons, bootcamps), hands-on programming, career and AI workshops, training for software teams (run on the team's real codebase), conference keynotes, technical sessions, fireside chats, panels, and podcast interviews.
+- **Formats he is available for:** University and student events in Amman and across Jordan (University of Jordan, IEEE student branches, developer clubs, schools, hackathons, bootcamps), hands-on programming, career and AI workshops, training for software teams (run on the team's real codebase), conference keynotes, technical sessions, fireside chats, panels, and podcast interviews.
 - **Languages:** English (professional working fluency) and Arabic (native).
 - **Regions:** In-person in Amman, Jordan, UAE (Dubai, Abu Dhabi), Saudi Arabia (Riyadh, Jeddah), Qatar (Doha), Bahrain, Kuwait, Oman, broader MENA/GCC, Europe, and North America; virtual worldwide.
 - **Speaking Topics:**
@@ -54,7 +54,7 @@
 - **Frameworks & Infrastructure:** Spring Boot, Dropwizard, GraphQL, gRPC, AWS, GCP (Cloud Run via gcloud), Cloudflare Workers, React, Node.js, Next.js 16, OpenAPI, FastAPI, Supabase
 - **AI & LLM Tooling:** Model Context Protocol (MCP), Agentic Workflows, Agent Frameworks, Agent Skills & Hooks, LLM Tool-Use, RAG, GitHub Copilot Extensions, Autonomous Migration Agents, Chain-of-Tools Architecture, Claude Sonnet 5.5, TypeSafe Jev
 - **Platform Engineering:** API Gateways, SDK Platforms, Distributed Microservices, Self-Service Platform Design
-- **Leadership & Speaking:** Keynote speaking, technical workshops, engineering leadership, mentoring, bar-raising hiring, training at scale, AI advocacy
+- **Leadership & Speaking:** Public speaking, technical workshops, engineering leadership, mentoring, bar-raising hiring, training at scale, AI advocacy
 
 ## Shipped Platforms & Projects
 
@@ -70,6 +70,7 @@
 - **Amazon (2019 to 2021):** SDE, built scalable services across US, UAE, KSA, Egypt, and China marketplaces; architected "Kayl" TypeScript UX analytics library still running 3+ years post-departure; bar-raising interviewer.
 - **Wiley / Atypon (2017 to 2019):** Software Engineer, built Atypon Insights and a standalone Java/Selenium/AWS migration automation framework.
 - **Code with Noor (2013 to Present):** YouTube educator teaching Python, Java, C++, and AI (18.7K subscribers, 760K+ views).
+- **Volunteer teaching:** Programming instructor at the University of Jordan (Feb 2013 to Jan 2017): C++ to classes of about 150 students, and Java, data structures and algorithms to smaller groups. Python instructor at SHAI Club (Aug 2020 to Feb 2021). Listed on his [LinkedIn profile](https://www.linkedin.com/in/mohnoor94).
 
 ## Consulting & Services
 

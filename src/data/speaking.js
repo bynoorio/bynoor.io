@@ -416,12 +416,12 @@ export const speakerFaqs = [
   {
     question: 'Do you present in Arabic, English, or both?',
     answer:
-      'Both. Mohammad Noor is a native Arabic speaker with professional working fluency in English. He teaches 18.7K+ learners in Arabic on YouTube (Code with Noor) and tailors university talks, keynotes, and team workshops to Arabic, English, or bilingual audiences.',
+      'Both. Mohammad Noor is a native Arabic speaker with professional working fluency in English. He teaches 18.7K+ learners in Arabic on YouTube (Code with Noor) and can give a talk or workshop in Arabic, English, or a mix of both.',
   },
   {
     question: 'I am looking for a programming trainer or workshop instructor in Amman. Can you help?',
     answer:
-      'Yes. Mohammad Noor has taught programming since 2013, online and in person, in Arabic and English. He is available for hands-on workshops at student clubs, universities, schools, bootcamps, and companies in Amman and across Jordan, on programming basics, Git, backend development, interview practice, and practical AI. Tell him who will attend and what they should be able to do afterwards, and the workshop is planned around that.',
+      'Yes. Mohammad Noor has taught programming since 2013, online and in person, in Arabic and English. From 2013 to 2017 he was a volunteer programming instructor at the University of Jordan, teaching C++ to classes of about 150 students, and Java, data structures, and algorithms to smaller groups. In 2020 and 2021 he taught Python for SHAI Club. He is available for hands-on workshops at student clubs, universities, schools, bootcamps, and companies in Amman and across Jordan, on programming basics, Git, backend development, interview practice, and practical AI. Tell him who will attend and what they should be able to do afterwards, and the workshop is planned around that.',
   },
   {
     question: 'How do I invite Mohammad Noor to an event in Jordan, and what should I send?',
