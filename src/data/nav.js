@@ -10,6 +10,13 @@ export const sections = [
 /** `key` matches the page's `active`, `mark` its drawing in SiteMark.astro */
 export const guides = [
   {
+    key: 'speaking',
+    mark: 'Speaking',
+    label: 'Speaking',
+    desc: 'Invite me to give a talk or run a workshop',
+    href: '/speaking/',
+  },
+  {
     key: 'kit',
     mark: 'Kit',
     label: 'Interview prep kit',

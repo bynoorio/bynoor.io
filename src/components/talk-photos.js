@@ -8,7 +8,7 @@ const files = import.meta.glob('../assets/talks/*.jpg', { eager: true, import: '
  * one JPEG is the <img>, the schema and the sitemap entry, so they all name the
  * same image. Browsers get the smaller AVIFs, as many `widths` as the slot needs.
  */
-export async function talkPhoto(file, { large = false, widths = large ? [480, 800, 1200] : [400, 800] } = {}) {
+export async function talkPhoto(file, { large = false, widths = large ? [800, 1200] : [400, 800] } = {}) {
   const src = files[`../assets/talks/${file}`];
   if (!src) throw new Error(`No talk photo named ${file}`);
   const width = large ? 1200 : 800;

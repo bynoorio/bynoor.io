@@ -14,7 +14,7 @@ const { prefix = "", active = null } = Astro.props;
       ))}
     </ul>
 
-    <p class="mobile-menu__title" id="menu-guides">Guides</p>
+    <p class="mobile-menu__title" id="menu-guides">On this site</p>
     <ul aria-labelledby="menu-guides">
       {guides.map(({ key, mark, label, href }) => (
         <li><a href={href} class="mobile-menu__sublink" aria-current={active === key ? "page" : undefined}><SiteMark name={mark} />{label}</a></li>
