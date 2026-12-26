@@ -12,6 +12,9 @@
   .speaking {
     --lit: #ecd495;
     --bulb: #fff3d2;
+    --gold: #ecc866;
+    --gold-ink: #2b2008;
+    --gap: clamp(2.5rem, 6vw, 5rem);
     color: var(--ink);
     background: var(--surface-stone);
   }
@@ -23,15 +26,14 @@
   }
 
   /* Every band runs from edge to edge; the container holds the text */
-  .speaking > :is(section, article) {
+  .speaking > section {
     width: auto;
     max-width: none;
     margin: 0;
     padding-inline: 0;
   }
 
-  .speaking a:focus-visible,
-  .speaking button:focus-visible {
+  .speaking :is(a, button, summary):focus-visible {
     outline: 2px solid var(--focus, var(--pine));
     outline-offset: 3px;
   }
@@ -39,17 +41,41 @@
   /* === The hall === */
   .hall {
     --focus: var(--lit);
-    --head: clamp(3rem, 5.2vw, 4.6rem);
+    --head: clamp(2.4rem, 5.2vw, 4.6rem);
     position: relative;
     isolation: isolate;
     overflow: clip;
-    background: linear-gradient(var(--surface-pine-abyss) 55%, var(--surface-pine-deep));
+    background: var(--surface-pine-abyss);
     color: var(--ink-on-pine);
   }
 
+  /* Phones: the scene first, then the words */
+  .hall__scene {
+    position: relative;
+    height: clamp(13.5rem, 64vw, 28rem);
+    overflow: clip;
+  }
+
+  .hall__photo,
+  .hall__photo picture {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+
+  .hall__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 58%;
+  }
+
+  .hall__photo figcaption {
+    display: none;
+  }
+
   .hall__inner {
-    padding-top: calc(var(--header-h) + 1.5rem);
-    padding-bottom: calc(var(--head) * 1.9 + 3rem);
+    padding-block: 1rem 2.75rem;
   }
 
   /* The light only ever moves by transform: its blur, its masks and the people
@@ -57,7 +83,6 @@
   .hall__light {
     position: absolute;
     inset: 0;
-    z-index: -1;
     container-type: size;
   }
 
@@ -85,7 +110,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(rgba(255, 243, 210, 0.55), rgba(236, 212, 149, 0.24) 50%, rgba(236, 212, 149, 0.16));
+    background: linear-gradient(rgba(255, 243, 210, 0.5), rgba(236, 212, 149, 0.16) 50%, rgba(236, 212, 149, 0.1));
     clip-path: polygon(calc(50% - 0.5rem) 0, calc(50% + 0.5rem) 0, 100% 100%, 0 100%);
   }
 
@@ -135,46 +160,67 @@
     will-change: transform;
   }
 
-  .speaking__back {
+  .hall__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .hall__top a {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     min-height: 44px;
-    margin-bottom: clamp(1.25rem, 4vw, 2.75rem);
     font-size: var(--step-small);
     font-weight: 600;
     color: var(--ink-on-pine-soft);
     text-decoration: none;
   }
 
+  .hall__top .hall__other {
+    font-size: 1rem;
+    color: var(--lit);
+    text-decoration: underline 1px;
+    text-underline-offset: 0.35em;
+  }
+
+  .hall__other[lang='ar'] {
+    font-family: var(--font-arabic);
+  }
+
+  .hall__other[lang='en'] {
+    font-family: var(--font-body);
+  }
+
   @media (hover: hover) and (pointer: fine) {
-    .speaking__back:hover {
-      color: var(--lit);
+    .hall__top a:hover {
+      color: var(--bulb);
     }
   }
 
   .speaking__title {
-    max-width: 13ch;
     margin: 0;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(2.6rem, 7vw, 5.75rem);
-    line-height: 0.98;
-    letter-spacing: -0.04em;
+    font-size: clamp(2rem, 9.2vw, 3.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
     text-wrap: balance;
     color: var(--ink-on-pine);
   }
 
   .speaking__lede {
-    max-width: 44ch;
-    margin: 1.4rem 0 0;
-    font-size: var(--step-statement);
+    max-width: 40ch;
+    margin: 1.1rem 0 0;
+    font-size: clamp(1.0625rem, 1.55vw, 1.3rem);
     line-height: 1.5;
     color: var(--ink-on-pine);
   }
 
   .speaking__where {
-    margin: 0.6rem 0 0;
+    margin: 0.75rem 0 0;
     color: var(--lit);
   }
 
@@ -236,69 +282,345 @@
     display: none;
   }
 
-  /* === Facts and ways to reach out === */
-  .speaking__about {
-    display: grid;
-    gap: 2.5rem;
-    padding-block: clamp(2.5rem, 5vw, 4rem);
+  .speaking__cta--pine {
+    border-color: var(--pine);
+    background: var(--pine);
+    color: #fff;
   }
 
-  .speaking__facts {
+  @media (hover: hover) and (pointer: fine) {
+    .speaking__cta--pine:hover {
+      background: var(--surface-pine);
+    }
+  }
+
+  .speaking__cta--ink {
+    border-color: var(--gold-ink);
+    background: var(--gold-ink);
+    color: var(--bulb);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .speaking__cta--ink:hover {
+      background: #493810;
+    }
+  }
+
+  /* === On this page === */
+  .jump {
+    --focus: var(--lit);
+    background: var(--surface-pine);
+    color: var(--ink-on-pine);
+  }
+
+  .jump ul {
     display: grid;
-    gap: 1.4rem 2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    padding-block: 0.75rem;
+    list-style: none;
+  }
+
+  .jump a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    font-weight: 600;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .jump li:last-child a {
+    color: var(--lit);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .jump a:hover {
+      text-decoration: underline var(--lit) 2px;
+      text-underline-offset: 0.35em;
+    }
+  }
+
+  /* === Parts === */
+  .speaking__part {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  /* Follows a band of the same colour, which already ends with the space */
+  .speaking__part--after {
+    padding-top: 0;
+  }
+
+  .speaking__part--pine {
+    --focus: var(--lit);
+    --soft: var(--ink-on-pine-soft);
+    background: var(--surface-pine);
+    color: var(--ink-on-pine);
+  }
+
+  .speaking__part--night {
+    --focus: var(--lit);
+    --soft: var(--ink-on-pine-soft);
+    background: var(--surface-pine-abyss);
+    color: var(--ink-on-pine);
+  }
+
+  .speaking__heading {
     margin: 0;
-  }
-
-  .speaking__facts dt,
-  .speaking__reach h2 {
-    margin: 0 0 0.2rem;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.25rem;
-    letter-spacing: -0.015em;
+    font-size: clamp(1.85rem, 4.2vw, 3.35rem);
+    line-height: 1.06;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
   }
 
-  .speaking__facts dd {
-    margin: 0;
-    line-height: 1.55;
-    color: var(--ink-soft);
+  .speaking__intro {
+    display: grid;
+    gap: 1.1rem var(--gap);
   }
 
-  .speaking__reach ul {
+  .speaking__intro p {
+    max-width: 60ch;
     margin: 0;
+    line-height: 1.7;
+  }
+
+  .speaking :is(.topic, .shops, .teams, .deck__title, .faq) h3,
+  h3.deck__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.375rem;
+    line-height: 1.22;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+
+  .speaking .speaking__part--pine .text-link,
+  .deck:first-child .text-link {
+    color: inherit;
+  }
+
+  /* === Who === */
+  .who {
+    display: grid;
+    gap: 1.75rem var(--gap);
+  }
+
+  .who__words p {
+    max-width: 62ch;
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .who__words .who__bio {
+    max-width: 46ch;
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .who__words p + p {
+    margin-top: 1.1rem;
+  }
+
+  .who__facts {
+    display: grid;
+    gap: 1.4rem 2rem;
+    align-content: start;
+    margin: 0;
+    padding: clamp(1.4rem, 3vw, 2rem);
+    border-radius: 12px;
+    background: var(--surface-parchment);
+  }
+
+  .who__facts dt {
+    font-weight: 700;
+  }
+
+  .who__facts dd {
+    margin: 0.15rem 0 0;
+    line-height: 1.6;
+  }
+
+  /* === Talks === */
+  .decks {
+    display: grid;
+    gap: clamp(2.75rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3rem);
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
     padding: 0;
     list-style: none;
   }
 
-  .speaking__reach a {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0 1rem;
-    min-height: 44px;
-    color: var(--ink-soft);
+  .deck {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  }
+
+  /* The newest one is still on stage. On a phone it reaches both edges */
+  .deck:first-child {
+    --focus: var(--lit);
+    --soft: var(--ink-on-pine-soft);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 2.25rem var(--gutter);
+    background: var(--surface-pine-abyss);
+    color: var(--ink-on-pine);
+  }
+
+  .deck__title a {
+    color: inherit;
     text-decoration: none;
   }
 
-  .speaking__reach strong {
-    color: var(--ink);
-    text-decoration: underline var(--brass) 2px;
-    text-underline-offset: 0.2em;
+  @media (hover: hover) and (pointer: fine) {
+    .deck__title a:hover {
+      text-decoration: underline var(--brass) 2px;
+      text-underline-offset: 0.15em;
+    }
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .speaking__reach a:hover strong {
-      text-decoration-color: currentColor;
-    }
+  .deck[data-shown] .deck__title {
+    font-size: clamp(1.375rem, 2vw, 1.6rem);
+  }
+
+  .deck__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1.25rem;
+    margin: 0.7rem 0 0;
+    font-size: var(--step-small);
+    color: var(--soft, var(--muted));
+  }
+
+  .deck__facts time {
+    font-weight: 700;
+    color: var(--brass-deep);
+  }
+
+  .deck:first-child time {
+    color: var(--lit);
+  }
+
+  .deck__summary {
+    max-width: 56ch;
+    margin: 0.7rem 0 0;
+    line-height: 1.65;
+  }
+
+  .deck__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin: 0.4rem 0 0;
+  }
+
+  .deck__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* One large photo, with two small ones under it */
+  .deck__photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    align-content: start;
+    margin: 0;
+  }
+
+  .deck__photos picture {
+    border-radius: 8px;
+  }
+
+  .deck__photos picture:first-child,
+  .deck__photos figcaption {
+    grid-column: 1 / -1;
+  }
+
+  .deck__photos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+
+  .deck__photos figcaption {
+    font-size: var(--step-small);
+    line-height: 1.5;
+    color: var(--soft, var(--muted));
+  }
+
+  .deck__covers h4 {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  /* The older talks keep theirs folded, so the page stays short on a phone */
+  details.deck__covers summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  details.deck__covers summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details.deck__covers h4 {
+    margin: 0;
+  }
+
+  details.deck__covers svg {
+    color: var(--pine);
+  }
+
+  details.deck__covers ul {
+    padding-block: 0.4rem 0.25rem;
+  }
+
+  .deck__covers ul,
+  .topic__covers {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding-inline-start: 1.15rem;
+    list-style: disc;
+  }
+
+  .deck__covers li,
+  .topic__covers li {
+    max-width: 60ch;
+    line-height: 1.55;
+  }
+
+  :is(.deck__covers, .topic__covers) li::marker {
+    color: var(--brass);
+  }
+
+  .speaking__early {
+    max-width: 70ch;
+    margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+    line-height: 1.8;
   }
 
   /* === A minute of the newest talk === */
   .vote {
-    padding-block: clamp(3rem, 6vw, 5rem);
-    background: #ecc866;
-    color: #2b2008;
-    --focus: #2b2008;
+    --focus: var(--gold-ink);
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+    background: var(--gold);
+    color: var(--gold-ink);
   }
 
   .vote__inner {
@@ -306,38 +628,29 @@
     gap: 2rem;
   }
 
-  .speaking__heading {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(2.1rem, 4.2vw, 3.35rem);
-    line-height: 1.04;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
-  }
-
   .vote__intro p {
     max-width: 42ch;
     margin: 1rem 0 0;
-    font-size: 1.125rem;
-    line-height: 1.55;
+    line-height: 1.6;
   }
 
   .vote__intro a {
     color: inherit;
     font-weight: 700;
+    text-decoration: underline;
     text-underline-offset: 0.2em;
   }
 
-  .vote__score {
-    margin: 0;
+  .vote__intro .vote__score {
+    margin-top: 1.5rem;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.75rem;
+    font-size: 1.85rem;
+    line-height: 1.2;
     letter-spacing: -0.02em;
   }
 
-  .vote__score[hidden] {
+  .vote__intro .vote__score[hidden] {
     display: none;
   }
 
@@ -427,46 +740,36 @@
   .heard {
     --focus: var(--lit);
     --head: clamp(3rem, 5.2vw, 4.6rem);
-    padding-block: clamp(3.5rem, 7vw, 6rem) 0;
+    padding-block: clamp(4rem, 8vw, 7rem) 0;
     overflow: clip;
-    background: linear-gradient(var(--surface-pine-abyss) 55%, var(--surface-pine-deep));
+    background: var(--surface-pine-abyss);
     color: var(--ink-on-pine);
-  }
-
-  .heard__heading {
-    margin: 0;
-    font-size: 1.125rem;
-    font-weight: 700;
-    color: var(--lit);
   }
 
   .heard__quote {
     display: grid;
-    gap: 2rem;
-    margin: 1.25rem 0 0;
+    gap: 2rem var(--gap);
+    margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
   }
 
   .heard__words {
-    display: grid;
-    gap: 1.5rem clamp(2.5rem, 6vw, 5rem);
     margin: 0;
   }
 
   .heard__words p {
-    max-width: 58ch;
-    margin: 0;
-    font-size: 1.125rem;
+    max-width: 60ch;
+    margin: 1.4rem 0 0;
     line-height: 1.7;
     text-wrap: pretty;
   }
 
   .heard__words p:first-child {
-    max-width: 30ch;
+    max-width: 34ch;
+    margin: 0;
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(1.75rem, 4.2vw, 3.35rem);
-    line-height: 1.14;
-    letter-spacing: -0.03em;
+    font-size: clamp(1.4rem, 2.7vw, 2.2rem);
+    line-height: 1.32;
+    letter-spacing: -0.02em;
   }
 
   .heard__words p:first-child::before {
@@ -484,8 +787,9 @@
 
   .heard__by {
     display: grid;
-    gap: 0.1rem;
-    line-height: 1.5;
+    gap: 0.2rem;
+    align-content: start;
+    line-height: 1.6;
   }
 
   .heard__by a {
@@ -494,12 +798,16 @@
     text-underline-offset: 0.25em;
   }
 
-  .heard__talk {
+  .heard__by strong a {
     display: inline-flex;
     align-items: center;
-    justify-self: start;
     min-height: 44px;
-    margin-top: 0.5rem;
+    font-size: 1.125rem;
+  }
+
+  .heard__talk {
+    margin-top: 0.75rem;
+    padding-block: 0.6rem;
     font-weight: 600;
   }
 
@@ -507,11 +815,6 @@
     .heard__by a:hover {
       color: var(--lit);
     }
-  }
-
-  .heard__by span:not(.sr-only) {
-    font-size: var(--step-small);
-    color: var(--ink-on-pine-soft);
   }
 
   /* The hall's front row again, with one person in the light */
@@ -551,46 +854,53 @@
     width: var(--head);
   }
 
-  /* === Topics === */
-  .speaking__part {
-    padding-block: clamp(3.5rem, 7vw, 6rem);
-  }
-
-  .speaking__part--pine {
-    --focus: var(--lit);
-    background: var(--surface-pine);
-    color: var(--ink-on-pine);
-  }
-
-  .speaking__part--night {
-    --focus: var(--lit);
-    --soft: var(--ink-on-pine-soft);
-    background: radial-gradient(52rem 26rem at 14% 0, rgba(236, 212, 149, 0.15), transparent 72%), var(--surface-pine-abyss);
-    color: var(--ink-on-pine);
-  }
-
-  .shops {
+  /* === Student topics: two in full, the others as a programme === */
+  .topics {
     display: grid;
-    gap: 2.5rem clamp(2rem, 4vw, 3.5rem);
-    margin: 2.75rem 0 0;
+    gap: 1.75rem;
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .topic {
+    display: grid;
+    gap: 0.5rem var(--gap);
+    align-content: start;
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .topic > p {
+    max-width: 62ch;
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  .topic--main {
+    gap: 0.9rem;
+    padding: clamp(1.4rem, 3vw, 2.25rem);
+    border-radius: 12px;
+    background: var(--surface-parchment);
+  }
+
+  /* === Workshops and team topics === */
+  .shops,
+  .teams {
+    display: grid;
+    gap: 2.25rem clamp(2rem, 4vw, 3.5rem);
+    margin: clamp(2rem, 4vw, 3.25rem) 0 0;
     padding: 0;
     list-style: none;
   }
 
   .shops h3 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(1.3rem, 2vw, 1.55rem);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
     color: var(--lit);
   }
 
-  .shops p {
-    margin: 0.6rem 0 0;
-    line-height: 1.6;
+  :is(.shops, .teams) p {
+    max-width: 58ch;
+    margin: 0.55rem 0 0;
+    line-height: 1.65;
   }
 
   .shops .shops__for {
@@ -598,375 +908,383 @@
     color: var(--soft);
   }
 
-  .speaking__split {
-    display: grid;
-    gap: 2rem;
+  .teams > li {
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
   }
 
-  .speaking__intro p,
-  .speaking__sub {
-    max-width: 58ch;
-    margin: 1.1rem 0 0;
-    line-height: 1.7;
-    color: var(--soft, var(--ink-soft));
-  }
-
-  .speaking__part--pine {
-    --soft: var(--ink-on-pine-soft);
-  }
-
-  .speaking__topics {
-    display: grid;
-    gap: 2rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .speaking__topics h3 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(1.3rem, 2vw, 1.6rem);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-
-  .speaking__part--pine h3 {
-    color: var(--lit);
-  }
-
-  .speaking__topics p {
-    max-width: 60ch;
-    margin: 0.6rem 0 0;
-    line-height: 1.65;
-    color: var(--soft, var(--ink-soft));
-  }
-
-  .speaking__covers {
-    display: grid;
-    gap: 0.4rem;
-    max-width: 60ch;
-    margin: 0.8rem 0 0;
-    padding-inline-start: 1.15rem;
-    list-style: disc;
-    line-height: 1.55;
-    color: var(--soft, var(--ink-soft));
-  }
-
-  .speaking__covers li::marker {
-    color: var(--brass);
-  }
-
-  /* === Talks === */
-  .decks {
-    display: grid;
-    gap: 1.25rem;
-    margin: 2.5rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .deck {
-    display: grid;
-    gap: 1.5rem;
-    padding: clamp(1.4rem, 3.2vw, 2.5rem);
+  .teams__idea {
+    --focus: var(--gold-ink);
+    padding: 1.5rem;
     border-radius: 12px;
-    background: #fffefa;
-    box-shadow: 0 1px 2px rgba(27, 23, 18, 0.1), 0 16px 30px -22px rgba(27, 23, 18, 0.45);
+    background: var(--lit);
+    color: var(--gold-ink);
   }
 
-  .deck:first-child {
-    --focus: var(--lit);
-    --soft: var(--ink-on-pine-soft);
-    background: radial-gradient(38rem 20rem at 12% 0, rgba(236, 212, 149, 0.2), transparent 75%), var(--surface-pine-abyss);
-    color: var(--ink-on-pine);
-  }
-
-  .deck__title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(1.6rem, 2.8vw, 2.2rem);
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-  }
-
-  .deck__title a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .deck__title a:hover {
-      text-decoration: underline var(--brass) 2px;
-      text-underline-offset: 0.15em;
-    }
-  }
-
-  .deck:first-child .deck__title {
-    font-size: clamp(2rem, 4vw, 3rem);
-  }
-
-  .deck__facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.1rem 1.25rem;
-    margin: 0.8rem 0 0;
-    font-size: var(--step-small);
-    color: var(--soft, var(--muted));
-  }
-
-  .deck__facts time {
-    font-weight: 700;
-    color: var(--brass-deep);
-  }
-
-  .deck:first-child time {
-    color: var(--lit);
-  }
-
-  .deck__summary {
-    max-width: 50ch;
-    margin: 0.8rem 0 0;
-    line-height: 1.65;
-  }
-
-  .deck__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.5rem;
-    margin: 0.5rem 0 0;
-  }
-
-  .deck__link {
+  .teams__idea .text-link {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    margin-top: 0.4rem;
   }
 
-  /* One large photo, with two small ones under it or beside it */
-  .deck__photos {
+  /* === Questions. Every answer is in the page, open or not === */
+  .faq {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.6rem;
-    margin: 0;
+    gap: 1.75rem var(--gap);
   }
 
-  .deck__photos picture:first-child,
-  .deck__photos figcaption {
-    grid-column: 1 / -1;
+  .faq__more {
+    max-width: 34ch;
+    margin: 1rem 0 0;
+    line-height: 1.7;
   }
 
-  .deck__photos img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 8px;
-  }
-
-  .deck__photos figcaption {
-    font-size: var(--step-small);
-    line-height: 1.5;
-    color: var(--soft, var(--muted));
-  }
-
-  .deck__covers h4 {
-    margin: 0 0 0.6rem;
-    font-size: 1rem;
-    font-weight: 700;
-  }
-
-  .deck__covers ul {
+  .faq__list {
     display: grid;
     gap: 0.5rem;
+  }
+
+  .faq details {
+    border-radius: 10px;
+    background: var(--surface-parchment);
+  }
+
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-height: 60px;
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .speaking .faq h3 {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  .speaking summary svg {
+    flex: none;
+    color: var(--pine);
+  }
+
+  .fold__plus {
+    transform-origin: 50% 50%;
+  }
+
+  details[open] .fold__plus {
+    transform: scaleY(0);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .faq summary:hover {
+      background: color-mix(in oklch, var(--surface-parchment) 94%, var(--ink));
+    }
+  }
+
+  .faq details p {
+    max-width: 68ch;
     margin: 0;
-    padding-inline-start: 1.15rem;
-    list-style: disc;
+    padding: 0.1rem 1.25rem 1.35rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
   }
 
-  .deck__covers li {
-    max-width: 60ch;
-    line-height: 1.55;
-    color: var(--soft, var(--ink-soft));
-  }
-
-  .deck__covers li::marker {
-    color: var(--brass);
-  }
-
-  /* === Arabic === */
+  /* === The same page in Arabic === */
   .speaking__arabic {
     --focus: var(--lit);
-    padding-block: clamp(3.5rem, 7vw, 6rem);
-    background: radial-gradient(50rem 26rem at 82% 10%, rgba(236, 212, 149, 0.16), transparent 72%), var(--surface-pine-abyss);
+    padding-block: clamp(2.75rem, 5vw, 4rem);
+    background: var(--surface-pine-abyss);
     color: var(--ink-on-pine);
     font-family: var(--font-arabic);
   }
 
+  .speaking__arabic .speaking__container {
+    display: grid;
+    gap: 0.75rem var(--gap);
+    justify-items: start;
+  }
+
   .speaking__arabic-title {
-    max-width: 22ch;
     margin: 0;
     font-family: var(--font-arabic);
     font-weight: 600;
-    font-size: clamp(1.8rem, 4vw, 3.1rem);
-    line-height: 1.4;
-    letter-spacing: 0;
+    font-size: 1.85rem;
+    line-height: 1.5;
     color: var(--lit);
   }
 
   .speaking__arabic-body {
     max-width: 68ch;
-    margin: 1.4rem 0 0;
-    font-size: 1.0625rem;
-    line-height: 2.05;
-  }
-
-  .speaking__arabic-sub {
-    margin: 2.25rem 0 0;
-    font-family: var(--font-arabic);
-    font-weight: 600;
-    font-size: 1.375rem;
-    letter-spacing: 0;
-    color: var(--lit);
-  }
-
-  .speaking__arabic-topics {
-    display: grid;
-    gap: 0.35rem 2.5rem;
-    margin: 0.9rem 0 0;
-    padding: 0 1.25rem 0 0;
-    list-style: disc;
-    line-height: 1.9;
-  }
-
-  .speaking__arabic-topics li::marker {
-    color: var(--lit);
-  }
-
-  .speaking__arabic-faq {
-    display: grid;
-    gap: 1.5rem 2.5rem;
-    margin: 2.25rem 0 0;
-  }
-
-  .speaking__arabic-faq dt {
-    font-weight: 600;
-    font-size: 1.125rem;
-    line-height: 1.7;
-  }
-
-  .speaking__arabic-faq dd {
-    max-width: 60ch;
-    margin: 0.35rem 0 0;
+    margin: 0 0 0.5rem;
     line-height: 1.95;
-    color: var(--ink-on-pine-soft);
-    overflow-wrap: anywhere;
   }
 
-  .speaking__arabic-links {
+  /* === The invitation === */
+  .invite {
+    --focus: var(--gold-ink);
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+    background: var(--gold);
+    color: var(--gold-ink);
+  }
+
+  .invite__inner {
+    display: grid;
+    gap: 2.5rem var(--gap);
+  }
+
+  .invite__text {
+    max-width: 48ch;
+    margin: 1.1rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .invite__channels {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .invite__channels a {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 2rem;
-    margin-top: 1.25rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1rem;
+    min-height: 48px;
+    color: inherit;
+    text-decoration: none;
   }
 
-  .speaking__arabic-links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: inherit;
-    font-weight: 600;
-    text-decoration: underline var(--lit) 2px;
-    text-underline-offset: 0.4em;
+  .invite__channels strong {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.25em;
+  }
+
+  .invite__updated {
+    margin: 1rem 0 0;
+    font-size: var(--step-small);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .speaking__arabic-links a:hover {
-      color: var(--lit);
+    .invite .speaking__cta--quiet:hover {
+      background: rgba(43, 32, 8, 0.1);
+    }
+
+    .invite__channels a:hover strong {
+      text-decoration-thickness: 3px;
     }
   }
 
-  /* === Who, and where before === */
-  .speaking__photo {
-    margin: 1.75rem 0 0;
+  @media (min-width: 600px) {
+    .jump ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .who__facts,
+    .shops,
+    .teams,
+    .vote__habits {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .deck:first-child {
+      margin-inline: 0;
+      padding: clamp(1.75rem, 3.4vw, 2.5rem);
+      border-radius: 14px;
+    }
   }
 
-  .speaking__photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-  }
+  @media (min-width: 900px) {
+    /* The words on one side, the stage on the other, one audience before both */
+    .hall__scene {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      height: auto;
+    }
 
-  .speaking__photo figcaption {
-    margin-top: 0.6rem;
-    font-size: var(--step-small);
-    line-height: 1.6;
-    color: var(--soft, var(--muted));
-  }
+    .hall__photo {
+      inset-inline: 49% 0;
+    }
 
-  .speaking__who p {
-    max-width: 62ch;
-    margin: 0;
-    font-size: 1.125rem;
-    line-height: 1.7;
-  }
+    .hall__photo picture {
+      bottom: calc(var(--head) * 0.4);
+      mask-image: linear-gradient(to right, transparent, #000 34%);
+    }
 
-  .speaking__who p + p {
-    margin-top: 1.1rem;
-  }
+    .speaking--ar .hall__photo picture {
+      mask-image: linear-gradient(to left, transparent, #000 34%);
+    }
 
-  .speaking__who a,
-  .spoken__links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin-inline-end: 1.5rem;
-  }
+    .hall__photo img {
+      object-position: 60% 50%;
+    }
 
-  .speaking__topics .spoken__facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.1rem 1.25rem;
-    font-size: var(--step-small);
-  }
+    .hall__photo figcaption {
+      display: block;
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      z-index: 1; /* over the beam, so it stays easy to read */
+      padding: 0.5rem 1.25rem;
+      border-end-start-radius: 8px;
+      background: var(--surface-pine-abyss);
+      font-size: var(--step-small);
+      color: var(--ink-on-pine);
+    }
 
-  .spoken__facts time {
-    font-weight: 700;
-    color: var(--brass-deep);
-  }
+    .hall__inner {
+      display: flex;
+      flex-direction: column;
+      min-height: min(100svh - var(--header-h), 54rem);
+      padding-block: 1.25rem calc(var(--head) * 1.5 + 2rem);
+    }
 
-  .speaking__topics .spoken__links {
-    margin-top: 0.25rem;
-  }
+    .hall__top {
+      justify-content: flex-start;
+      gap: 2rem;
+      margin-bottom: auto;
+    }
 
-  .speaking .speaking__part--pine .text-link,
-  .deck:first-child .text-link {
-    color: inherit;
-  }
+    .speaking__title {
+      max-width: 11.5em;
+      margin-top: 1.5rem;
+      font-size: clamp(2.6rem, 4.35vw, 3.95rem);
+    }
 
-  .speaking__where a {
-    display: inline-block;
-    padding-block: 0.6rem;
-    font-family: var(--font-arabic);
-    color: inherit;
-    text-underline-offset: 0.35em;
-  }
+    .speaking__lede {
+      max-width: 34ch;
+    }
 
-  .speaking__early {
-    max-width: 70ch;
-    margin: 1.75rem 0 0;
-    line-height: 1.8;
-    color: var(--ink-soft);
-  }
+    .hall .speaking__actions {
+      margin-bottom: auto;
+    }
 
-  /* Follows a band of the same colour, which already ends with the space */
-  .speaking__part--after {
-    padding-top: 0;
+    .jump ul {
+      display: flex;
+      justify-content: space-between;
+      padding-block: 0.4rem;
+    }
+
+    .speaking__intro {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+      align-items: start;
+    }
+
+    .who {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    }
+
+    .who .speaking__heading {
+      grid-column: 1 / -1;
+    }
+
+    .who__facts,
+    .shops {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .shops,
+    .decks {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Photos on one side, everything about the talk beside them */
+    .deck[data-shown] {
+      grid-column: 1 / -1;
+      grid-template: 'photos about' auto 'photos covers' 1fr / minmax(0, 7fr) minmax(0, 5fr);
+      gap: 1.5rem clamp(2rem, 4vw, 3rem);
+    }
+
+    .deck[data-shown] + .deck[data-shown] {
+      grid-template: 'about photos' auto 'covers photos' 1fr / minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .deck[data-shown] .deck__photos {
+      grid-area: photos;
+    }
+
+    .deck[data-shown] .deck__about {
+      grid-area: about;
+    }
+
+    .deck[data-shown] .deck__covers {
+      grid-area: covers;
+    }
+
+    .vote__inner {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+      gap: var(--gap);
+    }
+
+    .heard__quote,
+    .invite__inner {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+    }
+
+    /* On the Arabic page too, her words start on the left */
+    .speaking--ar .heard__quote {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    }
+
+    .speaking--ar .heard__words {
+      grid-column: 2;
+    }
+
+    .speaking--ar .heard__by {
+      grid-area: 1 / 1;
+    }
+
+    .topics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1.25rem;
+    }
+
+    .topic:not(.topic--main) {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: baseline;
+    }
+
+    .topic--main + .topic:not(.topic--main) {
+      margin-top: 1rem;
+    }
+
+    .faq {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      align-items: start;
+    }
+
+    /* Stays beside the questions */
+    .faq__intro {
+      position: sticky;
+      top: calc(var(--header-h) + 2.5rem);
+    }
+
+    .speaking__arabic .speaking__container {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .speaking__arabic-title {
+      grid-column: 1 / -1;
+    }
+
+    .speaking__arabic-body {
+      margin: 0;
+    }
   }
 
   /* === The Arabic page === */
@@ -980,24 +1298,39 @@
   }
 
   /* Arabic letters join, so they are never tightened, and they stand taller */
-  .speaking--ar :is(.speaking__title, .speaking__heading, .speaking__bio-text, h2, h3, h4, dt) {
+  .speaking.speaking--ar :is(.speaking__title, .speaking__heading, .habit__claim, .vote__score, h2, h3, h4) {
     font-family: var(--font-arabic);
     letter-spacing: 0;
     line-height: 1.45;
   }
 
   .speaking--ar .speaking__title {
-    max-width: 20ch;
-    font-size: clamp(2rem, 4.8vw, 3.9rem);
-    line-height: 1.5;
+    font-size: clamp(1.7rem, 7.4vw, 3rem);
   }
 
-  .speaking--ar :is(p, dd) {
-    line-height: 1.95;
+  .speaking--ar .speaking__heading {
+    font-size: clamp(1.7rem, 3.6vw, 2.9rem);
   }
 
-  .speaking--ar .speaking__back {
+  .speaking--ar :is(p, dd, .deck__covers li, .topic__covers li) {
+    line-height: 1.9;
+  }
+
+  /* English quoted on the Arabic page keeps its own letters */
+  .speaking--ar .heard__words p {
     font-family: var(--font-body);
+    line-height: 1.7;
+  }
+
+  .speaking--ar .heard__words p:first-child,
+  .speaking--ar .deck__title bdi {
+    font-family: 'Fraunces', Georgia, serif;
+    line-height: 1.3;
+    letter-spacing: -0.018em;
+  }
+
+  .speaking--ar .speaking__back svg {
+    transform: scaleX(-1);
   }
 
   /* The lamp hangs over the other side, away from the words */
@@ -1005,158 +1338,9 @@
     transform: scaleX(-1);
   }
 
-  /* === Questions === */
-  .speaking__faq {
-    display: grid;
-    gap: 2.25rem;
-    margin: 0;
-  }
-
-  .speaking__faq dt {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(1.25rem, 1.9vw, 1.5rem);
-    line-height: 1.25;
-    letter-spacing: -0.018em;
-    text-wrap: balance;
-  }
-
-  .speaking__faq dd {
-    max-width: 66ch;
-    margin: 0.6rem 0 0;
-    line-height: 1.7;
-    color: var(--ink-soft);
-    overflow-wrap: anywhere;
-  }
-
-  /* === Bio === */
-  .speaking__bio {
-    --focus: #2b2008;
-    padding-block: clamp(3rem, 6vw, 5rem);
-    background: #ecc866;
-    color: #2b2008;
-  }
-
-  .speaking__bio h2 {
-    margin: 0;
-    font-size: 1.125rem;
-    font-weight: 700;
-  }
-
-  .speaking__bio-text {
-    max-width: 38ch;
-    margin: 0.9rem 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.45rem, 2.9vw, 2.25rem);
-    line-height: 1.32;
-    letter-spacing: -0.02em;
-    text-wrap: pretty;
-  }
-
-  .speaking__cta--ink {
-    border-color: #2b2008;
-    background: #2b2008;
-    color: #fff3d2;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .speaking__cta--ink:hover {
-      background: #493810;
-    }
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .speaking__bio .speaking__cta--quiet:hover {
-      background: rgba(43, 32, 8, 0.1);
-    }
-  }
-
-  @media (min-width: 600px) {
-    .speaking__facts,
-    .shops,
-    .speaking__arabic-topics,
-    .vote__habits {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
   @media (min-width: 900px) {
-    .shops {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .speaking__arabic-faq {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .speaking__about {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-      gap: 5rem;
-    }
-
-    .vote__inner,
-    .speaking__split {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-      gap: clamp(2.5rem, 6vw, 5rem);
-      align-items: start;
-    }
-
-    /* The rest of her words, with who she is beside them */
-    .heard__quote {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: 2.5rem clamp(2.5rem, 6vw, 5rem);
-    }
-
-    .heard__words {
-      display: contents;
-    }
-
-    .heard__words p:first-child {
-      grid-column: 1 / -1;
-      text-indent: -0.42em; /* hang the mark, so the words line up */
-    }
-
-    .vote__score {
-      grid-column: 2;
-      margin-top: calc(clamp(2.5rem, 6vw, 5rem) * -0.6);
-    }
-
-    /* Stays beside the list it introduces */
-    .vote__intro,
-    .speaking__intro {
-      position: sticky;
-      top: calc(var(--header-h) + 2.5rem);
-    }
-
-    .deck {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
-      gap: 3rem;
-    }
-
-    .deck__photos {
-      grid-row: 2;
-      grid-column: 1 / -1;
-      grid-template-columns: 2fr 1fr;
-      gap: 0.75rem;
-    }
-
-    .deck__photos picture:first-child {
-      grid-column: 1;
-      grid-row: 1 / 3;
-    }
-
-    /* The large photo sets the height, the small ones share it */
-    .deck__photos picture:not(:first-child) {
-      position: relative;
-    }
-
-    .deck__photos picture:not(:first-child) img {
-      position: absolute;
-      inset: 0;
-    }
-
-    .speaking__bio-text {
-      max-width: 44ch;
+    .speaking--ar .speaking__title {
+      font-size: clamp(1.9rem, 3.2vw, 2.9rem);
     }
   }
 }
@@ -1177,6 +1361,65 @@
 
     .hall__spot span {
       animation-name: seats-stay;
+    }
+
+    /* Going between the two languages, the stage changes sides */
+    @view-transition {
+      navigation: auto;
+    }
+
+    .hall__photo picture {
+      view-transition-name: stage;
+    }
+
+    /* Tied to the scroll and to transform alone, so nothing is ever hidden. In
+       long form: the build folds the timeline into `animation`, which browsers drop */
+    @supports (animation-timeline: view()) {
+      .hall__photo picture {
+        animation-name: stage-drift;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll();
+        animation-range: 0 100svh;
+      }
+
+      :is(.speaking__intro, .who > *, .deck__about, .deck__covers, .habit, .heard__quote, .topic, .shops > li, .teams > li, .faq__list, .invite__inner > div) {
+        animation-name: come-up;
+        animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 90%;
+      }
+
+      .deck__photos picture {
+        overflow: clip;
+      }
+
+      .deck__photos img {
+        animation-name: settle;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 55%;
+      }
+    }
+
+    .fold__plus {
+      transition: transform 0.25s var(--ease);
+    }
+
+    .speaking details {
+      interpolate-size: allow-keywords;
+    }
+
+    .speaking details::details-content {
+      overflow: clip;
+      block-size: 0;
+      transition: block-size 0.3s var(--ease), content-visibility 0.3s allow-discrete;
+    }
+
+    .speaking details[open]::details-content {
+      block-size: auto;
     }
 
     .habit__why {
@@ -1205,6 +1448,24 @@
   @keyframes seats-stay {
     from {
       transform: translateX(calc(var(--reach) - 8cqw));
+    }
+  }
+
+  @keyframes come-up {
+    from {
+      transform: translateY(2rem);
+    }
+  }
+
+  @keyframes settle {
+    from {
+      transform: scale(1.09);
+    }
+  }
+
+  @keyframes stage-drift {
+    to {
+      transform: translateY(5%);
     }
   }
 }

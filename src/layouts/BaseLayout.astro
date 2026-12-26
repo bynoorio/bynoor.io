@@ -29,7 +29,7 @@ const chrome = lang === "en" ? {} : { lang: "en", dir: "ltr", class: "chrome" };
     gtag('config', 'G-XHXB3G7XDR');
     (()=>{let l=()=>{if(l.d)return;l.d=1;let s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XHXB3G7XDR';document.head.appendChild(s)};['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,l,{passive:true,once:true}));'requestIdleCallback'in window?requestIdleCallback(l,{timeout:3000}):setTimeout(l,3000)})();
   </script>
-  <link rel="preload" as="font" href="/fonts/fraunces-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href={lang === "ar" ? "/fonts/readex-pro-arabic.woff2" : "/fonts/fraunces-normal.woff2"} type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="/fonts/dm-sans-variable.woff2" type="font/woff2" crossorigin>
   <link rel="author" href="https://bynoor.io/" />
   <link rel="me" href="https://www.linkedin.com/in/mohnoor94" />

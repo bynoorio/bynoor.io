@@ -1,0 +1,318 @@
+---
+// /speaking/ and /ar/speaking/. One page, drawn once: `page` holds every word in
+// its language, `other` the same page in the other one
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Plus from "./Plus.astro";
+import ShareCard from "./ShareCard.astro";
+import TalkCard from "./TalkCard.astro";
+import TalkPhoto from "./TalkPhoto.astro";
+import { talkCards, talkPhoto } from "./talk-photos.js";
+import { speakingSchemas } from "./speaking-schema.js";
+import "../styles/speaking.css";
+import {
+  audienceQuote,
+  CAL_BASE,
+  EMAIL,
+  inviteLink,
+  organizerChannels,
+  publishedTalks,
+  RESUME_HREF,
+  SPEAKER_URL,
+  STAGE_PHOTO,
+  talkId,
+  UPDATED,
+} from "../data/speaking.js";
+import { appearances } from "../data/identity.js";
+import { ARABIC_URL, arabicTalks } from "../data/speaking-ar.js";
+
+const { page, other, share } = Astro.props;
+const { lang, words } = page;
+const arabic = lang === "ar";
+// What stays in English on the Arabic page: titles, events and quoted words
+const ltr = arabic ? { lang: "en", dir: "ltr" } : {};
+
+const photo = await talkPhoto(STAGE_PHOTO, { widths: [800, 1200] });
+const talks = (await talkCards(publishedTalks)).map((talk) => {
+  if (!arabic) return talk;
+  const { alts = [], ...translated } = arabicTalks[talkId(talk.url)];
+  return { ...talk, ...translated, photos: talk.photos.map(({ photo }, i) => ({ photo, alt: alts[i] })) };
+});
+const newest = publishedTalks[0];
+const early = appearances.find(({ slides }) => !slides);
+
+const mainTopics = page.studentTopics.filter(({ covers }) => covers);
+const moreTopics = page.studentTopics.filter(({ covers }) => !covers);
+const jumps = [
+  ["talks-heading", words.jump.talks],
+  ["students-heading", words.jump.students],
+  ["workshops-heading", words.jump.workshops],
+  ["teams-heading", words.jump.teams],
+  ["faq-heading", words.jump.faq],
+  ["invite-heading", words.jump.invite],
+];
+
+// Odd pieces are the lit phrases
+const pieces = (text) => text.split(/\[\[|\]\]/);
+// Odd pieces are English titles inside an Arabic answer, which keep their own direction
+const quoted = (text) => text.split(/(?<=«)([^»\u0600-\u06ff]+)(?=»)/);
+const invite = inviteLink(page.invite);
+const schemas = speakingSchemas(page, { talks, photo, other });
+---
+<BaseLayout prefix="/" active="speaking" logoHref="/" lang={lang}>
+  <Fragment slot="head">
+    <title>{page.title}</title>
+    <meta name="description" content={page.description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href={page.url} />
+    <link rel="alternate" hreflang="en" href={SPEAKER_URL} />
+    <link rel="alternate" hreflang="ar" href={ARABIC_URL} />
+    <link rel="alternate" hreflang="x-default" href={SPEAKER_URL} />
+    <ShareCard card="speaking" type="profile" {...share} />
+    <slot name="head" />
+
+    <!-- JSON-LD Structured Data -->
+    {schemas.map((schema) => <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />)}
+  </Fragment>
+
+  <Fragment slot="pre">
+    <a href="#main-content" class="skip-nav">{words.skip}</a>
+  </Fragment>
+
+  <main id="main-content" class:list={["speaking", { "speaking--ar": arabic }]} dir={arabic ? "rtl" : undefined}>
+    <!-- The hall: Noor on a real stage, the audience in front of him, and a
+         spotlight that follows the visitor -->
+    <header class="hall" data-hall>
+      <div class="hall__scene">
+        <figure class="hall__photo">
+          <TalkPhoto photo={photo} alt={page.photo.alt} sizes="(min-width: 900px) 52vw, 100vw" first />
+          <figcaption>{page.photo.caption}</figcaption>
+        </figure>
+        <div class="hall__light" data-hall-light aria-hidden="true">
+          <div class="hall__beam"><span></span></div>
+          <div class="hall__row"><div class="hall__spot"><span></span></div></div>
+          <div class="hall__row"><div class="hall__spot"><span></span></div></div>
+        </div>
+      </div>
+      <div class="speaking__container hall__inner">
+        <p class="hall__top">
+          <a href="/" class="speaking__back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+            {words.home}
+          </a>
+          <a href={new URL(other.url).pathname} class="hall__other" lang={other.lang} dir={arabic ? "ltr" : "rtl"} hreflang={other.lang}>{arabic ? "English" : "العربية"}</a>
+        </p>
+        <h1 id="speaking-heading" class="speaking__title">{page.heading}</h1>
+        <p class="speaking__lede">{page.lede}</p>
+        <p class="speaking__where">{page.where}</p>
+        <div class="speaking__actions">
+          <a href={CAL_BASE} target="_blank" rel="noopener" class="speaking__cta" data-about="a talk or workshop">{words.book}</a>
+          <a href={invite} class="speaking__cta speaking__cta--quiet">{words.email}</a>
+        </div>
+      </div>
+    </header>
+
+    <nav class="jump" aria-label={words.onThisPage}>
+      <ul class="speaking__container">
+        {jumps.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+      </ul>
+    </nav>
+
+    <section class="speaking__part" aria-labelledby="who-heading">
+      <div class="speaking__container who">
+        <h2 id="who-heading" class="speaking__heading">{words.who}</h2>
+        <div class="who__words">
+          <p class="who__bio" data-bio>{page.about[0]}</p>
+          {page.about.slice(1).map((text) => <p>{text}</p>)}
+          <div class="speaking__actions">
+            <button type="button" class="speaking__cta speaking__cta--pine" data-copy-bio={words.bioCopied} hidden>{words.copyBio}</button>
+            <a href={RESUME_HREF} target="_blank" rel="noopener" class="speaking__cta speaking__cta--quiet">{words.resume}</a>
+          </div>
+        </div>
+        <dl class="who__facts" aria-label={words.facts}>
+          {page.facts.map(({ label, value }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="speaking__part speaking__part--after" aria-labelledby="talks-heading" id="spoken">
+      <div class="speaking__container">
+        <div class="speaking__intro">
+          <h2 id="talks-heading" class="speaking__heading">{words.talks}</h2>
+          <p>{words.talksIntro}</p>
+        </div>
+        <ol class="decks" reversed>
+          {talks.map((talk) => <TalkCard talk={talk} lang={lang} />)}
+        </ol>
+        <p class="speaking__early">{words.early} <bdi {...ltr}>“{early.session}”</bdi> {words.at} <bdi {...ltr}>{early.event}</bdi>{arabic ? "،" : ","} <time datetime={early.date}>{early.when[lang]}</time>. <a href={early.proof.href} target="_blank" rel="noopener" class="text-link">{early.proof[lang]}<span class="sr-only"> {words.newTab}</span></a></p>
+      </div>
+    </section>
+
+    <section class="vote" aria-labelledby="vote-heading">
+      <div class="speaking__container vote__inner">
+        <div class="vote__intro">
+          <h2 id="vote-heading" class="speaking__heading">{words.vote}</h2>
+          <p>{words.voteIntro[0]} <a href={newest.url} target="_blank" rel="noopener"><bdi {...ltr}>{newest.title}</bdi></a> {words.voteIntro[1]}</p>
+          <p class="vote__score" data-vote-score={words.score} hidden></p>
+          <p class="sr-only" role="status" data-vote-live></p>
+        </div>
+        <ol class="vote__habits" data-vote>
+          {page.habits.map(({ claim, right, why }) => (
+            <li class="habit" data-right={String(right)}>
+              <p class="habit__claim">{arabic ? `«${claim}»` : `“${claim}”`}</p>
+              <div class="habit__pick" data-pick hidden>
+                <button type="button" data-says="false">{words.wrong}</button>
+                <button type="button" data-says="true">{words.right}</button>
+              </div>
+              <p class="habit__why" data-why><strong>{right ? words.isRight : words.isWrong}</strong> {why}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- One person in the dark hall, lit: the one who wrote this -->
+    <section class="heard" aria-labelledby="heard-heading">
+      <div class="speaking__container">
+        <h2 id="heard-heading" class="speaking__heading">{words.heard}</h2>
+        <figure class="heard__quote">
+          <blockquote class="heard__words" {...ltr}>
+            {audienceQuote.paragraphs.map((text) => (
+              <p>{pieces(text).map((piece, n) => n % 2 ? <mark>{piece}</mark> : piece)}</p>
+            ))}
+          </blockquote>
+          <figcaption class="heard__by">
+            <strong><a href={audienceQuote.profile} target="_blank" rel="noopener"><bdi {...ltr}>{audienceQuote.name}</bdi><span class="sr-only"> LinkedIn {words.newTab}</span></a></strong>
+            <span>{words.heardRole ?? audienceQuote.role}</span>
+            <span>{words.heardContext ?? audienceQuote.context}</span>
+            <a class="heard__talk" href={audienceQuote.talk.url} target="_blank" rel="noopener">{words.heardTalk} <bdi {...ltr}>{audienceQuote.talk.title}</bdi><span class="sr-only"> {words.newTab}</span></a>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="heard__crowd" aria-hidden="true"></div>
+    </section>
+
+    <section class="speaking__part" aria-labelledby="students-heading">
+      <div class="speaking__container">
+        <div class="speaking__intro">
+          <h2 id="students-heading" class="speaking__heading">{words.students}</h2>
+          <p>{words.studentsIntro} <a href="#talks-heading" class="text-link">{words.seeTalks}</a></p>
+        </div>
+        <ul class="topics">
+          {mainTopics.map(({ id, title, summary, covers }) => (
+            <li id={id} class="topic topic--main">
+              <h3>{title}</h3>
+              <p>{summary}</p>
+              <ul class="topic__covers">{covers.map((line) => <li>{line}</li>)}</ul>
+            </li>
+          ))}
+          {moreTopics.map(({ id, title, summary }) => (
+            <li id={id} class="topic">
+              <h3>{title}</h3>
+              <p>{summary}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="speaking__part speaking__part--night" aria-labelledby="workshops-heading">
+      <div class="speaking__container">
+        <div class="speaking__intro">
+          <h2 id="workshops-heading" class="speaking__heading">{words.workshops}</h2>
+          <p>{words.workshopsIntro}</p>
+        </div>
+        <ul class="shops">
+          {page.workshops.map(({ title, summary, audience }) => (
+            <li>
+              <h3>{title}</h3>
+              <p>{summary}</p>
+              <p class="shops__for">{audience}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="speaking__part speaking__part--pine" aria-labelledby="teams-heading">
+      <div class="speaking__container">
+        <div class="speaking__intro">
+          <h2 id="teams-heading" class="speaking__heading">{words.teams}</h2>
+          <p>{words.teamsIntro}</p>
+        </div>
+        <ul class="teams">
+          {page.teamTopics.map(({ id, title, summary }) => (
+            <li id={id}>
+              <h3>{title}</h3>
+              <p>{summary}</p>
+            </li>
+          ))}
+          <li class="teams__idea">
+            <h3>{words.ownIdea}</h3>
+            <p>{words.ownIdeaText}</p>
+            <a href={invite} class="text-link">{words.ownIdeaLink}</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="speaking__part" aria-labelledby="faq-heading">
+      <div class="speaking__container faq">
+        <div class="faq__intro">
+          <h2 id="faq-heading" class="speaking__heading">{words.faq}</h2>
+          <p class="faq__more">{words.faqMore} <a href={`mailto:${EMAIL}`} class="text-link">{words.faqLink}</a></p>
+        </div>
+        <div class="faq__list">
+          {page.faqs.map(({ question, answer }, i) => (
+            <details open={i === 0}>
+              <summary>
+                <h3>{question}</h3>
+                <Plus />
+              </summary>
+              <p>{quoted(answer).map((piece, n) => n % 2 ? <bdi lang="en" dir="ltr">{piece}</bdi> : piece)}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <slot name="other-language" />
+
+    <section class="invite" id="invite" aria-labelledby="invite-heading">
+      <div class="speaking__container invite__inner">
+        <div>
+          <h2 id="invite-heading" class="speaking__heading">{words.invite}</h2>
+          <p class="invite__text">{words.inviteText}</p>
+          <div class="speaking__actions">
+            <a href={invite} class="speaking__cta speaking__cta--ink">{words.email}</a>
+            <a href={CAL_BASE} target="_blank" rel="noopener" class="speaking__cta speaking__cta--quiet" data-about="a talk or workshop">{words.book}</a>
+          </div>
+        </div>
+        <div>
+          <ul class="invite__channels" aria-label={words.channels}>
+            {organizerChannels.map(({ id, handle, href, external }) => (
+              <li>
+                <a href={href} {...(external ? { target: "_blank", rel: "noopener" } : {})}>
+                  <span>{words.channelNames[id]}</span> <strong {...ltr}>{handle}</strong>
+                </a>
+              </li>
+            ))}
+            <li><a href="/connect/"><strong>{words.connect}</strong></a></li>
+          </ul>
+          <p class="invite__updated">{words.updated} <time datetime={UPDATED}>{words.updatedOn}</time></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Fragment slot="post">
+    <script>
+      import { initSpeaking } from "../scripts/speaking.js";
+      initSpeaking();
+    </script>
+  </Fragment>
+</BaseLayout>

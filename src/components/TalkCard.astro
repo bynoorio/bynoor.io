@@ -1,20 +1,22 @@
 ---
 // One talk, on /speaking/ and in Arabic on /ar/speaking/. `talk` is an entry of
-// publishedTalks, with `posts` and `photos` from talkCards() in talk-photos.js
+// publishedTalks, with `posts` and `photos` from talkCards() in talk-photos.js.
+// A talk with photos takes the whole row, the older ones share one
+import Plus from "./Plus.astro";
 import TalkPhoto from "./TalkPhoto.astro";
 import { talkId } from "../data/speaking.js";
 
 const { talk, lang = "en" } = Astro.props;
 const words = {
-  en: { slides: "View slides on present.bynoor.io", newTab: "(opens in a new tab)", covers: "What it covers" },
+  en: { slides: "View the slides", newTab: "(opens in a new tab)", covers: "What it covers" },
   ar: { slides: "شاهد الشرائح", newTab: "(يفتح في نافذة جديدة)", covers: "ماذا تغطّي" },
 }[lang];
 // Titles stay in English, the language the talk was announced in
 const ltr = lang === "ar" ? { lang: "en", dir: "ltr" } : {};
-const large = "(min-width: 1200px) 670px, (min-width: 900px) 58vw, 88vw";
-const small = "(min-width: 1200px) 330px, (min-width: 900px) 29vw, 43vw";
+const large = "(min-width: 1200px) 620px, (min-width: 900px) 55vw, 92vw";
+const small = "(min-width: 1200px) 305px, (min-width: 900px) 27vw, 45vw";
 ---
-<li class="deck" id={talkId(talk.url)}>
+<li class="deck" id={talkId(talk.url)} data-shown={talk.photos.length > 0 ? "" : undefined}>
   <div class="deck__about">
     <h3 class="deck__title"><a href={talk.url} target="_blank" rel="noopener"><bdi {...ltr}>{talk.title}</bdi></a></h3>
     <p class="deck__facts"><time datetime={talk.datePublished}>{talk.dateLabel}</time>{talk.place && <span>{talk.place}</span>}{talk.audience && <span>{talk.audience}</span>}</p>
@@ -30,8 +32,15 @@ const small = "(min-width: 1200px) 330px, (min-width: 900px) 29vw, 43vw";
       <figcaption>{talk.photoCaption}</figcaption>
     </figure>
   )}
-  <div class="deck__covers">
-    <h4>{words.covers}</h4>
-    <ul>{talk.covers.map((line) => <li>{line}</li>)}</ul>
-  </div>
+  {talk.photos.length > 0 ? (
+    <div class="deck__covers">
+      <h4>{words.covers}</h4>
+      <ul>{talk.covers.map((line) => <li>{line}</li>)}</ul>
+    </div>
+  ) : (
+    <details class="deck__covers">
+      <summary><h4>{words.covers}<span class="sr-only">: {talk.title}</span></h4><Plus /></summary>
+      <ul>{talk.covers.map((line) => <li>{line}</li>)}</ul>
+    </details>
+  )}
 </li>

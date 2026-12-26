@@ -14,10 +14,39 @@ test('the spotlight follows the mouse', async ({ page }) => {
   await expect.poll(spots).toEqual([288, 288]);
 });
 
+test('on the Arabic page, where the hall is mirrored, it follows the mouse too', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/ar/speaking/');
+  await expect.poll(() => aim(page)).toBe(72);
+  await page.mouse.move(288, 500);
+  const spots = () => page.locator('.hall__spot').evaluateAll((all) => all.map((el) => el.getBoundingClientRect()).map((box) => Math.round(box.x + box.width / 2)));
+  await expect.poll(spots).toEqual([288, 288]);
+});
+
+test('the Arabic vote counts and speaks in Arabic', async ({ page }) => {
+  await page.goto('/ar/speaking/');
+  const habits = page.locator('.habit');
+  for (let i = 0; i < 4; i += 1) await habits.nth(i).getByRole('button', { name: 'صحيحة' }).click();
+  await expect(page.locator('.vote__score')).toHaveText('أصبت في 2 من 4.');
+});
+
+for (const path of ['/speaking/', '/ar/speaking/']) {
+  test(`${path} opens a question, and the bio can be copied`, async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(path);
+    const second = page.locator('.faq details').nth(1);
+    await expect(second.locator('p')).toBeHidden();
+    await second.locator('summary').click();
+    await expect(second.locator('p')).toBeVisible();
+    await page.locator('[data-copy-bio]').click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe((await page.locator('[data-bio]').textContent()).trim());
+  });
+}
+
 test('the intro call opens the booking window about a talk', async ({ page }) => {
   await page.route('https://app.cal.com/**', (route) => route.abort());
   await page.goto('/speaking/');
-  await page.getByRole('link', { name: 'Book a 30-min intro call' }).click();
+  await page.locator('.hall').getByRole('link', { name: 'Book a 30-min intro call' }).click();
   await expect(page.locator('#cal-modal-title')).toHaveText('Let’s talk about a talk or workshop');
 });
 
