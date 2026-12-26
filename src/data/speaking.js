@@ -159,7 +159,8 @@ export const teamTopics = [
   },
 ];
 
-// `covers` comes from the slides themselves
+// `covers` comes from the slides themselves. `photos` are in
+// src/assets/talks, the large one first
 export const publishedTalks = [
   {
     title: 'Are You Learning the Wrong Things?',
@@ -168,6 +169,21 @@ export const publishedTalks = [
     dateLabel: 'Dec 2026',
     audience: 'Students',
     place: 'IEEE SIGHT, Applied Science University (ASU), Amman',
+    photoCaption: 'Mohammad Noor speaking at IEEE SIGHT, Applied Science University (ASU), Amman, December 2026',
+    photos: [
+      {
+        file: 'mohammad-noor-learn-right-talk-asu-amman-2026.jpg',
+        alt: 'Mohammad Noor Abu Khlaif beside a slide that crosses out “Finish the full course first. Then start a real project.” as wrong.',
+      },
+      {
+        file: 'mohammad-noor-junior-engineer-skills-asu-amman-2026.jpg',
+        alt: 'Mohammad Noor explaining a slide about the skills that got junior engineers hired in 2023.',
+      },
+      {
+        file: 'mohammad-noor-talking-with-students-asu-amman-2026.jpg',
+        alt: 'Mohammad Noor leaning on the lectern and talking with a student in the front row.',
+      },
+    ],
     summary: 'Use AI like an engineer. Build skills and solutions that actually matter.',
     about: ['AI-Augmented Software Engineering', 'Learning to Code with AI', 'Software Engineering Careers'],
     covers: [
@@ -187,6 +203,21 @@ export const publishedTalks = [
     dateLabel: 'Nov 2026',
     audience: 'Students & Engineers',
     place: 'University of Jordan, Amman',
+    photoCaption: 'Mohammad Noor speaking at the University of Jordan, Amman, November 2026',
+    photos: [
+      {
+        file: 'mohammad-noor-ai-software-engineer-talk-university-of-jordan-2026.jpg',
+        alt: 'Mohammad Noor Abu Khlaif on stage with a microphone, in front of a slide that says “Frameworks get old.”',
+      },
+      {
+        file: 'mohammad-noor-ai-writes-code-university-of-jordan-2026.jpg',
+        alt: 'Mohammad Noor speaking in front of a slide that says “Writing syntax got you hired. AI writes it for free.”',
+      },
+      {
+        file: 'mohammad-noor-explaining-apis-university-of-jordan-2026.jpg',
+        alt: 'Mohammad Noor explaining how apps call each other through APIs, with status codes on the slide behind him.',
+      },
+    ],
     summary:
       'How to stay valuable when writing code becomes free. Covers the shifted 2026 junior engineering bar, the AI stack in plain words (LLMs, MCP, Skills, Agents), engineering judgment, and The Wizard.',
     about: [

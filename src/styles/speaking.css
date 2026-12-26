@@ -726,6 +726,33 @@
     margin-top: 0.5rem;
   }
 
+  /* One large photo, with two small ones under it or beside it */
+  .deck__photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin: 0;
+  }
+
+  .deck__photos picture:first-child,
+  .deck__photos figcaption {
+    grid-column: 1 / -1;
+  }
+
+  .deck__photos img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .deck__photos figcaption {
+    font-size: var(--step-small);
+    line-height: 1.5;
+    color: var(--soft, var(--muted));
+  }
+
   .deck__covers h4 {
     margin: 0 0 0.6rem;
     font-size: 1rem;
@@ -1065,6 +1092,28 @@
     .deck {
       grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
       gap: 3rem;
+    }
+
+    .deck__photos {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      grid-template-columns: 2fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .deck__photos picture:first-child {
+      grid-column: 1;
+      grid-row: 1 / 3;
+    }
+
+    /* The large photo sets the height, the small ones share it */
+    .deck__photos picture:not(:first-child) {
+      position: relative;
+    }
+
+    .deck__photos picture:not(:first-child) img {
+      position: absolute;
+      inset: 0;
     }
 
     .speaking__bio-text {

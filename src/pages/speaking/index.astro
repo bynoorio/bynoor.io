@@ -1,4 +1,5 @@
 ---
+import { getImage } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ShareCard from "../../components/ShareCard.astro";
 import "../../styles/speaking.css";
@@ -96,6 +97,28 @@ const serviceSchema = {
   availableLanguage: ["en", "ar"],
 };
 
+// One JPEG per photo is the <img>, the schema and the sitemap entry, so search
+// engines see a single image. Browsers get the smaller AVIFs
+const photoFiles = import.meta.glob("../../assets/talks/*.jpg", { eager: true, import: "default" });
+const talks = await Promise.all(publishedTalks.map(async (talk) => ({
+  ...talk,
+  photos: await Promise.all((talk.photos ?? []).map(async ({ file, alt }, i) => {
+    const src = photoFiles[`../../assets/talks/${file}`];
+    const width = i === 0 ? 1200 : 800;
+    const jpeg = await getImage({ src, format: "jpg", width });
+    const avif = await getImage({ src, format: "avif", width, widths: i === 0 ? [480, 800, 1200] : [400, 800] });
+    return {
+      alt,
+      src: jpeg.src,
+      srcset: avif.srcSet.attribute,
+      sizes: i === 0 ? "(min-width: 1200px) 670px, (min-width: 900px) 58vw, 88vw" : "(min-width: 1200px) 330px, (min-width: 900px) 29vw, 43vw",
+      url: new URL(jpeg.src, Astro.site).href,
+      width: jpeg.attributes.width,
+      height: jpeg.attributes.height,
+    };
+  })),
+})));
+
 const talksListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
@@ -103,7 +126,7 @@ const talksListSchema = {
   name: "Published Talks by Mohammad Noor Abu Khlaif",
   url: PRESENT_URL,
   numberOfItems: publishedTalks.length,
-  itemListElement: publishedTalks.map((talk, idx) => ({
+  itemListElement: talks.map((talk, idx) => ({
     "@type": "ListItem",
     position: idx + 1,
     item: {
@@ -117,6 +140,18 @@ const talksListSchema = {
       audience: { "@type": "Audience", audienceType: talk.audience },
       author: { "@id": "https://bynoor.io/#person" },
       about: talk.about,
+      ...(talk.photos.length > 0 && {
+        image: talk.photos.map(({ url, width, height, alt }) => ({
+          "@type": "ImageObject",
+          url,
+          contentUrl: url,
+          width,
+          height,
+          caption: talk.photoCaption,
+          description: alt,
+          about: { "@id": "https://bynoor.io/#person" },
+        })),
+      }),
     },
   })),
 };
@@ -366,7 +401,7 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
           Browse live, interactive decks hosted on present.bynoor.io to preview my speaking style and technical depth.
         </p>
         <ol class="decks" reversed>
-          {publishedTalks.map((talk) => (
+          {talks.map((talk) => (
             <li class="deck">
               <div class="deck__about">
                 <h3 class="deck__title"><a href={talk.url} target="_blank" rel="noopener">{talk.title}</a></h3>
@@ -374,6 +409,17 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
                 <p class="deck__summary">{talk.summary}</p>
                 <a href={talk.url} target="_blank" rel="noopener" class="deck__link text-link" aria-label={`View slides on present.bynoor.io: ${talk.title}`}>View slides on present.bynoor.io</a>
               </div>
+              {talk.photos.length > 0 && (
+                <figure class="deck__photos">
+                  {talk.photos.map(({ src, srcset, sizes, alt, width, height }) => (
+                    <picture>
+                      <source type="image/avif" srcset={srcset} sizes={sizes} />
+                      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+                    </picture>
+                  ))}
+                  <figcaption>{talk.photoCaption}</figcaption>
+                </figure>
+              )}
               <div class="deck__covers">
                 <h4>What it covers</h4>
                 <ul>{talk.covers.map((line) => <li>{line}</li>)}</ul>

@@ -35,6 +35,21 @@ describe('speaking page content', () => {
     expect(questions.map(({ name, acceptedAnswer }) => [name, acceptedAnswer.text])).toEqual([...speakerFaqs, ...arabicFaqs].map((f) => [f.question, f.answer]));
   });
 
+  // The file names carry a hash. If this fails after changing a photo, copy the new address into public/sitemap.xml
+  it('shows one address per talk photo to people, the schema and the sitemap', () => {
+    const withPhotos = publishedTalks.filter(({ photos }) => photos);
+    const figures = Array.from(page.querySelectorAll('.deck__photos'));
+    expect(figures.map((f) => f.querySelector('figcaption').textContent)).toEqual(withPhotos.map(({ photoCaption }) => photoCaption));
+    const images = figures.flatMap((f) => Array.from(f.querySelectorAll('img')));
+    expect(images.map(({ alt }) => alt)).toEqual(withPhotos.flatMap(({ photos }) => photos.map(({ alt }) => alt)));
+    const shown = images.map((img) => new URL(img.getAttribute('src'), 'https://bynoor.io').href);
+    const list = Array.from(page.querySelectorAll('script[type="application/ld+json"]'), (s) => JSON.parse(s.textContent)).find((s) => s['@type'] === 'ItemList');
+    expect(list.itemListElement.flatMap(({ item }) => (item.image ?? []).map(({ contentUrl }) => contentUrl))).toEqual(shown);
+    const sitemap = readFileSync(resolve(__dirname, '../../dist/sitemap.xml'), 'utf-8');
+    const entry = sitemap.split('<url>').find((url) => url.includes('<loc>https://bynoor.io/speaking/</loc>'));
+    expect(Array.from(entry.matchAll(/<image:loc>(.+?)<\/image:loc>/g), ([, loc]) => loc)).toEqual(shown);
+  });
+
   it('is about more than AI, in the words people search with', () => {
     const topics = [...studentTopics, ...workshops, ...teamTopics];
     expect(topics.filter(({ title }) => /\bAI\b/.test(title)).length).toBeLessThan(topics.length / 2);
