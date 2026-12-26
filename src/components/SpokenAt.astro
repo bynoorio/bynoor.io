@@ -1,0 +1,32 @@
+---
+// Where Noor has spoken, with a link to whoever else wrote about it
+import { appearances } from "../data/identity.js";
+
+const { lang = "en" } = Astro.props;
+const words = {
+  en: { heading: "Where I have spoken", sub: "Recent talks in Amman, and an early one.", slides: "See the slides", newTab: "(opens in a new tab)" },
+  ar: { heading: "أين تحدّث محمد نور", sub: "أحدث المحاضرات في عمّان، وحديث من البدايات.", slides: "شاهد الشرائح", newTab: "(يفتح في نافذة جديدة)" },
+}[lang];
+const ltr = lang === "ar" ? { lang: "en", dir: "ltr" } : {};
+---
+<section class="speaking__part" aria-labelledby="spoken-heading" id="spoken">
+  <div class="speaking__container speaking__split">
+    <div class="speaking__intro">
+      <h2 id="spoken-heading" class="speaking__heading">{words.heading}</h2>
+      <p>{words.sub}</p>
+    </div>
+    <ul class="speaking__topics spoken">
+      {appearances.map(({ event, session, date, when, place, placeAr, slides, proof }) => (
+        <li>
+          <h3><bdi {...ltr}>{event}</bdi></h3>
+          <p><bdi {...ltr}>{session}</bdi></p>
+          <p class="spoken__facts"><time datetime={date}>{when[lang]}</time><span>{lang === "ar" ? placeAr : place}</span></p>
+          <p class="spoken__links">
+            {proof && <a href={proof.href} target="_blank" rel="noopener" class="text-link">{proof[lang]}<span class="sr-only"> {words.newTab}</span></a>}
+            {slides && <a href={slides} target="_blank" rel="noopener" class="text-link">{words.slides}<span class="sr-only">: {session} {words.newTab}</span></a>}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

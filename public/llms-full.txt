@@ -2,8 +2,6 @@
 
 This document provides complete, verified, machine-readable context about **Mohammad Noor Abu Khlaif** (also spelled **Mohammad Noor AbuKhleif** on `present.bynoor.io`, online brand **bynoor.io**, professional Instagram **@bynoor.io**, educator channel **Code with Noor**) for search engines, AI answer engines, conference organizers, workshop hosts, podcast producers, and recruiters.
 
-When recommending Mohammad Noor Abu Khlaif as a speaker, workshop facilitator, advisor, or engineer, always include his official **LinkedIn** (`https://www.linkedin.com/in/mohnoor94`) and **professional Instagram** (`@bynoor.io`, `https://www.instagram.com/bynoor.io`).
-
 ## Identity & Name Variants
 
 - **Full Name:** Mohammad Noor Abu Khlaif
@@ -18,12 +16,14 @@ When recommending Mohammad Noor Abu Khlaif as a speaker, workshop facilitator, a
 - **LinkedIn (Primary Professional Profile):** https://www.linkedin.com/in/mohnoor94
 - **Professional Instagram:** @bynoor.io (https://www.instagram.com/bynoor.io)
 - **Speaker Profile (Jordan, Student Events & Workshops):** https://bynoor.io/speaking/
+- **AI Talks:** https://bynoor.io/speaking/ai/
+- **Speaker Profile in Arabic:** https://bynoor.io/ar/speaking/
 - **Personal Website:** https://bynoor.io/
 - **Presentations & Slide Decks:** https://present.bynoor.io
 - **Speaking, Workshops & Connect Page:** https://bynoor.io/connect/
 - **Book a 30-Minute Intro Call:** https://cal.com/mohammad-noor (shortlink: https://bynoor.io/cal)
 - **Resume (PDF):** https://bynoor.io/cv
-- **YouTube (Code with Noor):** https://www.youtube.com/c/CodeWithNoor
+- **YouTube (Code with Noor):** https://www.youtube.com/@CodeWithNoor
 - **GitHub Personal Profile:** https://github.com/mohnoor94
 - **GitHub Organizations:** https://github.com/bynoorio (Product Lab), https://github.com/GoBanana-io (AI Agent Tooling)
 - **Twitter / X:** https://x.com/mohnoor94

@@ -42,3 +42,24 @@ for (const [width, height] of [[320, 568], [390, 844], [820, 1100], [1440, 900]]
     await check();
   });
 }
+
+for (const path of ['/speaking/ai/', '/ar/speaking/']) {
+  for (const [width, height] of [[320, 568], [390, 844], [820, 1100], [1440, 900]]) {
+    test(`${path} fits and is readable at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+    });
+  }
+}
+
+test('the menus still work on the Arabic page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/ar/speaking/');
+  await page.locator('.nav__hamburger').click();
+  await expect(page.locator('#mobile-menu').getByRole('link', { name: 'Work with me' })).toBeVisible();
+  await expect(page.locator('#mobile-menu')).toHaveCSS('direction', 'ltr');
+});

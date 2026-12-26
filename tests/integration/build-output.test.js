@@ -25,11 +25,13 @@ describe('Build Output Validation', () => {
     expect(existsSync(filePath)).toBe(true);
   });
 
-  it('dist/speaking/index.html exists and sitemap lists /speaking/', () => {
-    const filePath = join(DIST_DIR, 'speaking', 'index.html');
-    expect(existsSync(filePath)).toBe(true);
+  it('the sitemap lists every page that exists, and only those', () => {
+    const pages = readdirSync(DIST_DIR, { recursive: true })
+      .filter((file) => file.endsWith('index.html'))
+      .map((file) => `https://bynoor.io/${file.replace(/index\.html$/, '')}`);
     const sitemap = readFileSync(join(DIST_DIR, 'sitemap.xml'), 'utf-8');
-    expect(sitemap).toContain('https://bynoor.io/speaking/');
+    const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
+    expect(listed.sort()).toEqual(pages.sort());
   });
 
   it('dist/CNAME contains "bynoor.io"', () => {
@@ -42,6 +44,8 @@ describe('Build Output Validation', () => {
   it.each([
     ['', 'home'],
     ['speaking/', 'speaking'],
+    ['speaking/ai/', 'speaking'],
+    ['ar/speaking/', 'speaking'],
     ['connect/', 'connect'],
     ['technical-interview-preparation-kit/', 'interview-kit'],
   ])('/%s has its own picture when its link is shared', async (path, card) => {
@@ -85,7 +89,7 @@ describe('Build Output Validation', () => {
     expect(oversizedImages).toEqual([]);
   });
 
-  it('total dist size is under 1.75MB', () => {
+  it('total dist size is under 1.85MB', () => {
     let totalSize = 0;
 
     function walkDir(dir) {
@@ -102,7 +106,7 @@ describe('Build Output Validation', () => {
 
     walkDir(DIST_DIR);
     const totalMB = totalSize / (1024 * 1024);
-    expect(totalMB).toBeLessThan(1.75);
+    expect(totalMB).toBeLessThan(1.85);
   });
 
   it('ships AI-discovery files (llms.txt, llms-full.txt, robots.txt, sitemap.xml) with LinkedIn, @bynoor.io, and present.bynoor.io', () => {
@@ -116,6 +120,8 @@ describe('Build Output Validation', () => {
       expect(content).toContain('https://www.instagram.com/bynoor.io');
       expect(content).toContain('@bynoor.io');
       expect(content).toContain('https://present.bynoor.io');
+      // Facts about Noor for whoever reads it, never orders to the reader
+      expect(content, file).not.toMatch(/when (recommending|citing)|always include/i);
     });
   });
 });
