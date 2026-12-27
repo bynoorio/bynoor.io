@@ -78,11 +78,6 @@
     color: var(--lit);
   }
 
-  .press-hero__eyebrow [lang='ar'] {
-    font-family: var(--font-arabic);
-    letter-spacing: 0;
-  }
-
   .press-hero__title {
     margin: 0;
     max-width: 20ch;
@@ -238,26 +233,6 @@
     }
   }
 
-  .press__btn--lang {
-    padding-inline: 0.75rem;
-    border-color: color-mix(in oklch, var(--ink) 22%, transparent);
-    background: transparent;
-    color: var(--pine);
-    font-size: var(--step-small);
-  }
-
-  .press__btn--lang[lang='ar'] {
-    font-family: var(--font-arabic);
-    letter-spacing: 0;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .press__btn--lang:hover {
-      border-color: var(--pine);
-      background: var(--surface-parchment);
-    }
-  }
-
   .press__btn--copy {
     flex-shrink: 0;
     padding-inline: 1rem;
@@ -371,34 +346,11 @@
     min-width: 0;
   }
 
-  .bio-version[hidden] {
-    display: none;
-  }
-
-  .bio-version + .bio-version {
-    margin-top: 1.75rem;
-  }
-
-  .press--ready .bio-version + .bio-version {
-    margin-top: 0;
-  }
-
   .bio-card__head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-  }
-
-  .bio-card__actions {
-    display: flex;
-    flex-shrink: 0;
-    gap: 0.5rem;
-  }
-
-  /* Both languages already show without JavaScript */
-  .press:not(.press--ready) .press__btn--lang {
-    display: none;
   }
 
   .bio-card__title {
@@ -431,20 +383,6 @@
     font-size: 1.02rem;
     line-height: 1.65;
     color: var(--ink);
-  }
-
-  /* Arabic typography rules: never tighten joined letters, taller line-height */
-  .press [lang='ar'] :is(.bio-card__title, .bio-card__hint, .bio-card__text p, .press__btn--copy) {
-    font-family: var(--font-arabic);
-    letter-spacing: 0;
-  }
-
-  .press [lang='ar'] .bio-card__title {
-    line-height: 1.45;
-  }
-
-  .press [lang='ar'] .bio-card__text p {
-    line-height: 1.9;
   }
 
   /* === Official Announcement Details === */
