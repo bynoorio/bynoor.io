@@ -34,8 +34,10 @@ export async function resolvePressPhotos(items) {
       if (source.type === 'press') {
         const src = pressFiles[`../assets/press/${source.file}`];
         if (!src) throw new Error(`No press photo named ${source.file}`);
-        const jpeg = await getImage({ src, format: 'jpg', width: 1600, quality: 70 });
-        const avif = await getImage({ src, format: 'avif', width: 1200, widths: [600, 1200] });
+        const width = source.width ?? 1600;
+        const avifWidths = [...new Set([Math.min(600, width), Math.min(1200, width)])];
+        const jpeg = await getImage({ src, format: 'jpg', width, quality: width > 1000 ? 70 : 82 });
+        const avif = await getImage({ src, format: 'avif', width: avifWidths.at(-1), widths: avifWidths });
         return {
           ...item,
           previewSrc: jpeg.src,

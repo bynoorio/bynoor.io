@@ -515,9 +515,7 @@
   }
 
   .press-foot {
-    margin-top: 2.5rem;
-    padding-top: 1.75rem;
-    border-top: 1px solid color-mix(in oklch, var(--ink-on-pine) 16%, transparent);
+    margin-top: 2rem;
     display: flex;
     flex-direction: column;
     gap: 1rem;

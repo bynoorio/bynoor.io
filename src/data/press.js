@@ -30,6 +30,15 @@ export const pressPhotos = [
     alt: 'Outdoor color portrait of Mohammad Noor Abu Khlaif smiling in a black jacket and glasses.',
   },
   {
+    id: 'headshot-color',
+    source: { type: 'press', file: 'mohammad-noor-color-headshot.jpg', width: 816 },
+    downloadName: 'mohammad-noor-color-headshot.jpg',
+    title: 'Color headshot',
+    ratio: '1:1',
+    bestFor: 'Podcast covers, Instagram posts, LinkedIn speaker cards',
+    alt: 'Indoor color headshot of Mohammad Noor Abu Khlaif smiling in a black shirt with a lapel microphone.',
+  },
+  {
     id: 'headshot-circle',
     source: { type: 'public', path: '/press/mohammad-noor-headshot-circle.png', width: 1024, height: 1024 },
     downloadName: 'mohammad-noor-headshot-circle.png',
@@ -49,6 +58,15 @@ export const pressPhotos = [
     alt: 'Black-and-white transparent cutout portrait of Mohammad Noor Abu Khlaif smiling.',
     framed: true,
     transparent: true,
+  },
+  {
+    id: 'stage-square',
+    source: { type: 'talk', file: 'mohammad-noor-hi-im-noor-ieee-softverse-2026.jpg' },
+    downloadName: 'mohammad-noor-stage-square.jpg',
+    title: 'On stage (square)',
+    ratio: '1:1',
+    bestFor: 'Instagram & LinkedIn announcements, any talk topic',
+    alt: 'Mohammad Noor Abu Khlaif walking on stage with a microphone in front of a slide that says Hi, I am Noor.',
   },
   {
     id: 'stage-mic',
