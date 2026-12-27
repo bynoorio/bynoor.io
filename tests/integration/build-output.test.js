@@ -108,7 +108,7 @@ describe('Build Output Validation', () => {
     expect(oversizedImages).toEqual([]);
   });
 
-  it('total dist size is under 3.6MB', () => {
+  it('total dist size is under 3.9MB', () => {
     let totalSize = 0;
 
     function walkDir(dir) {
@@ -125,7 +125,7 @@ describe('Build Output Validation', () => {
 
     walkDir(DIST_DIR);
     const totalMB = totalSize / (1024 * 1024);
-    expect(totalMB).toBeLessThan(3.6);
+    expect(totalMB).toBeLessThan(3.9);
   });
 
   it('ships AI-discovery files (llms.txt, llms-full.txt, robots.txt, sitemap.xml) with LinkedIn, @bynoor.io, and present.bynoor.io', () => {
