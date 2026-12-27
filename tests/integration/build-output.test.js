@@ -25,13 +25,26 @@ describe('Build Output Validation', () => {
     expect(existsSync(filePath)).toBe(true);
   });
 
-  it('the sitemap lists every page that exists, and only those', () => {
+  it('the sitemap lists every indexable page that exists, and only those', () => {
     const pages = readdirSync(DIST_DIR, { recursive: true })
       .filter((file) => file.endsWith('index.html'))
+      .filter((file) => {
+        const html = readFileSync(join(DIST_DIR, file), 'utf-8');
+        return !/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
+      })
       .map((file) => `https://bynoor.io/${file.replace(/index\.html$/, '')}`);
     const sitemap = readFileSync(join(DIST_DIR, 'sitemap.xml'), 'utf-8');
     const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
     expect(listed.sort()).toEqual(pages.sort());
+  });
+
+  it('dist/press/index.html exists, is noindex, and is excluded from sitemap.xml', () => {
+    const filePath = join(DIST_DIR, 'press', 'index.html');
+    expect(existsSync(filePath)).toBe(true);
+    const html = readFileSync(filePath, 'utf-8');
+    expect(html).toMatch(/<meta\s+name="robots"\s+content="noindex,\s*follow"/i);
+    const sitemap = readFileSync(join(DIST_DIR, 'sitemap.xml'), 'utf-8');
+    expect(sitemap).not.toContain('https://bynoor.io/press/');
   });
 
   it('sends the old AI page to the speaking page for good', () => {
@@ -51,6 +64,7 @@ describe('Build Output Validation', () => {
     ['', 'home'],
     ['speaking/', 'speaking'],
     ['ar/speaking/', 'speaking'],
+    ['press/', 'speaking'],
     ['connect/', 'connect'],
     ['technical-interview-preparation-kit/', 'interview-kit'],
   ])('/%s has its own picture when its link is shared', async (path, card) => {
@@ -94,7 +108,7 @@ describe('Build Output Validation', () => {
     expect(oversizedImages).toEqual([]);
   });
 
-  it('total dist size is under 2.7MB', () => {
+  it('total dist size is under 3.6MB', () => {
     let totalSize = 0;
 
     function walkDir(dir) {
@@ -111,7 +125,7 @@ describe('Build Output Validation', () => {
 
     walkDir(DIST_DIR);
     const totalMB = totalSize / (1024 * 1024);
-    expect(totalMB).toBeLessThan(2.7);
+    expect(totalMB).toBeLessThan(3.6);
   });
 
   it('ships AI-discovery files (llms.txt, llms-full.txt, robots.txt, sitemap.xml) with LinkedIn, @bynoor.io, and present.bynoor.io', () => {

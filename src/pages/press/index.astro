@@ -1,0 +1,254 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ShareCard from "../../components/ShareCard.astro";
+import { resolvePressPhotos } from "../../components/press-photos.js";
+import "../../styles/press.css";
+import {
+  announcementDetails,
+  EMAIL,
+  PRESENT_URL,
+  PRESS_URL,
+  pressBios,
+  pressPhotos,
+  RESUME_HREF,
+} from "../../data/press.js";
+
+const photos = await resolvePressPhotos(pressPhotos);
+const wordCount = (bio, key) => {
+  const count = bio.paragraphs.join(" ").split(/\s+/).length;
+  if (key === "en") return `${count} words`;
+  // Arabic counts ending in 3 to 10 take the plural, larger ones the singular
+  const few = count % 100 >= 3 && count % 100 <= 10;
+  return `${count} ${few ? "كلمات" : "كلمة"}`;
+};
+const bioLanguages = [
+  { key: "en", copyLabel: "Copy", doneLabel: "Copied", lang: "en", dir: "ltr", other: "ar", otherLabel: "العربية" },
+  { key: "ar", copyLabel: "نسخ", doneLabel: "تم النسخ", lang: "ar", dir: "rtl", other: "en", otherLabel: "English" },
+];
+const bioCards = pressBios.en.map(({ id }) => ({
+  id,
+  versions: bioLanguages.map((language) => ({
+    ...language,
+    bio: pressBios[language.key].find((bio) => bio.id === id),
+    otherBio: pressBios[language.other].find((bio) => bio.id === id),
+  })),
+}));
+---
+<BaseLayout prefix="/" active="press" logoHref="/" lang="en">
+  <Fragment slot="head">
+    <title>Speaker Press Kit | Mohammad Noor Abu Khlaif</title>
+    <meta
+      name="description"
+      content="Photos ready to download, English and Arabic bios, and links to tag when announcing a talk or workshop with Mohammad Noor Abu Khlaif."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={PRESS_URL} />
+    <link rel="preload" as="font" href="/fonts/readex-pro-arabic.woff2" type="font/woff2" crossorigin />
+    <ShareCard
+      card="speaking"
+      alt="Mohammad Noor Abu Khlaif speaker kit: photos and ready-to-use bios."
+      title="Speaker Press Kit | Mohammad Noor Abu Khlaif"
+      description="Photos ready to download, English and Arabic bios, and links to tag when announcing a talk or workshop."
+    />
+  </Fragment>
+
+  <Fragment slot="pre">
+    <a href="#main-content" class="skip-nav">Skip to main content</a>
+  </Fragment>
+
+  <main id="main-content" class="press">
+    <header class="press-hero">
+      <div class="press__container">
+        <p class="press-hero__top">
+          <a href="/speaking/" class="press-hero__back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            Back to Speaking
+          </a>
+          <a href="/" class="press-hero__home">bynoor.io</a>
+        </p>
+
+        <p class="press-hero__eyebrow">
+          For event organizers &middot; English &amp; <span lang="ar" dir="rtl">العربية</span>
+        </p>
+        <h1 class="press-hero__title">Everything you need to announce our session</h1>
+        <p class="press-hero__lede">
+          Thanks for having me! Download a photo, copy a bio in English or Arabic, and grab the links to tag.
+        </p>
+
+        <nav class="press-hero__jumps" aria-label="On this page">
+          <a href="#photos" class="press__btn press__btn--lit">Photos</a>
+          <a href="#bios" class="press__btn press__btn--quiet">Bios (EN &amp; AR)</a>
+          <a href="#details" class="press__btn press__btn--quiet">Name &amp; tags</a>
+        </nav>
+      </div>
+    </header>
+
+    <section id="photos" class="press__band" aria-labelledby="photos-heading">
+      <div class="press__container">
+        <div class="press__intro">
+          <h2 id="photos-heading" class="press__heading">Photos you can use</h2>
+          <p class="press__sub">
+            Pick whichever fits your poster or post. Each preview shows the whole photo you will get.
+          </p>
+        </div>
+
+        <div class="press-photos">
+          {photos.map((photo, index) => (
+            <article class="photo-card">
+              <div class:list={["photo-card__media", { "photo-card__media--framed": photo.framed, "photo-card__media--transparent": photo.transparent }]}>
+                <picture>
+                  {photo.previewSrcset && (
+                    <source type="image/avif" srcset={photo.previewSrcset} sizes="(min-width: 760px) 46vw, 94vw" />
+                  )}
+                  <img
+                    src={photo.previewSrc}
+                    alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
+                    fetchpriority={index === 0 ? "high" : undefined}
+                    loading={index === 0 ? undefined : "lazy"}
+                    decoding={index === 0 ? undefined : "async"}
+                  />
+                </picture>
+              </div>
+              <div class="photo-card__body">
+                <h3 class="photo-card__title">{photo.title}</h3>
+                <p class="photo-card__meta">
+                  {photo.ratio} &middot; {photo.width} &times; {photo.height} &middot; {photo.format}
+                </p>
+                <p class="photo-card__hint">{photo.bestFor}</p>
+                <div class="photo-card__actions">
+                  <a href={photo.downloadSrc} download={photo.downloadName} class="press__btn press__btn--pine">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span>Download {photo.format}</span>
+                  </a>
+                  <a href={photo.downloadSrc} target="_blank" rel="noopener" class="press__btn press__btn--text">
+                    Open full size<span class="sr-only"> ({photo.title}, opens in a new tab)</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="bios" class="press__band press__band--parchment" aria-labelledby="bios-heading">
+      <div class="press__container">
+        <div class="press__intro">
+          <h2 id="bios-heading" class="press__heading">Ready-to-use bios</h2>
+          <p class="press__sub">Pick the length that fits, in English or Arabic, and feel free to tweak it to match your tone.</p>
+        </div>
+
+        <div class="bio-grid">
+          {bioCards.map((card) => (
+            <article class="bio-card" data-bio-card={card.id}>
+              {card.versions.map(({ key, lang, dir, bio, copyLabel, doneLabel, other, otherLabel, otherBio }) => (
+                <div class="bio-version" data-bio-version={key} lang={lang} dir={dir}>
+                  <header class="bio-card__head">
+                    <h3 class="bio-card__title">{bio.label}</h3>
+                    <div class="bio-card__actions">
+                      <button
+                        type="button"
+                        class="press__btn press__btn--lang"
+                        lang={other}
+                        data-bio-switch={other}
+                        aria-label={`${otherLabel}: ${otherBio.label}`}
+                      >
+                        {otherLabel}
+                      </button>
+                      <button
+                        type="button"
+                        class="press__btn press__btn--pine press__btn--copy"
+                        data-copy-bio-card
+                        data-copy-done={doneLabel}
+                        data-copy-toast={key === "ar" ? `تم نسخ ${bio.label}` : `Copied ${bio.label}`}
+                        aria-label={`${copyLabel} ${bio.label}`}
+                      >
+                        <span data-copy-label>{copyLabel}</span>
+                      </button>
+                    </div>
+                  </header>
+                  <p class="bio-card__hint">{bio.hint} &middot; <span class="bio-card__count">{wordCount(bio, key)}</span></p>
+                  <div class="bio-card__text" data-bio-text>
+                    {bio.paragraphs.map((text) => <p>{text}</p>)}
+                  </div>
+                </div>
+              ))}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="details" class="press__band press__band--pine" aria-labelledby="details-heading">
+      <div class="press__container">
+        <div class="press__intro">
+          <h2 id="details-heading" class="press__heading">Name, title &amp; tags</h2>
+          <p class="press__sub">Check the spelling here. On Instagram, add me as a collaborator so the post reaches my followers too.</p>
+        </div>
+
+        <ul class="details-list">
+          {announcementDetails.map((item) => (
+            <li class="details-list__item">
+              <div class="details-list__meta">
+                <span class="details-list__label">{item.label}</span>
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    class="details-list__value details-list__link"
+                    target={item.href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel={item.href.startsWith("mailto:") ? undefined : "noopener"}
+                  >
+                    <bdi lang={item.lang} dir={item.dir}>{item.value}</bdi>
+                  </a>
+                ) : (
+                  <span class="details-list__value">
+                    <bdi lang={item.lang} dir={item.dir}>{item.value}</bdi>
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                class="press__btn press__btn--quiet-pine press__btn--copy"
+                data-copy-value={item.value}
+                data-copy-done="Copied"
+                data-copy-toast={`Copied ${item.label}`}
+                aria-label={`Copy ${item.label}`}
+              >
+                <span data-copy-label>Copy</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <div class="press-foot">
+          <p>Need a different crop, a tailored bio, or a session summary? Just reach out.</p>
+          <div class="press-foot__links">
+            <a href={`mailto:${EMAIL}`} class="press__btn press__btn--lit">Email {EMAIL}</a>
+            <a href={PRESENT_URL} target="_blank" rel="noopener" class="press__btn press__btn--quiet">
+              Slide decks<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a href="/speaking/" class="press__btn press__btn--quiet">View Speaking &amp; Workshops</a>
+            <a href={RESUME_HREF} target="_blank" rel="noopener" class="press__btn press__btn--quiet">
+              Resume (PDF)<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Fragment slot="post">
+    <script>
+      import { initPress } from "../../scripts/press.js";
+      initPress();
+    </script>
+  </Fragment>
+</BaseLayout>
