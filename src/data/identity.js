@@ -68,6 +68,7 @@ export const appearances = [
     place: 'Amman, Jordan',
     placeAr: 'عمّان، الأردن',
     organizer: 'TEDxYouth@Amman',
+    organizerUrl: 'https://www.ted.com/about/programs-initiatives/tedx-program',
     // A frame of the talk, from its video
     image: 'https://i.ytimg.com/vi/r1UMTUTHRE4/sddefault.jpg',
     proof: {
