@@ -26,24 +26,14 @@ describe('press kit page content', () => {
     });
   });
 
-  it('renders every bio in English and Arabic, both visible without JS', () => {
-    for (const key of ['en', 'ar']) {
-      pressBios[key].forEach((bio) => {
-        const version = doc.querySelector(`[data-bio-card="${bio.id}"] [data-bio-version="${key}"]`);
-        expect(version.hidden).toBe(false);
-        expect(version.getAttribute('lang')).toBe(key);
-        expect(version.getAttribute('dir')).toBe(key === 'ar' ? 'rtl' : 'ltr');
-        bio.paragraphs.forEach((paragraph) => expect(version.textContent).toContain(paragraph));
-      });
-    }
-  });
-
-  it('offers the same bios in both languages, each with its word count', () => {
-    expect(pressBios.ar.map(({ id }) => id)).toEqual(pressBios.en.map(({ id }) => id));
-    expect(pressBios.en.map(({ id }) => id)).toContain('stage-intro');
-    const counts = Array.from(doc.querySelectorAll('.bio-card__count')).map((el) => parseInt(el.textContent, 10));
-    const words = pressBios.en.flatMap((bio, i) => [bio, pressBios.ar[i]]).map((bio) => bio.paragraphs.join(' ').split(/\s+/).length);
-    expect(counts).toEqual(words);
+  it('renders every bio with its word count', () => {
+    const cards = Array.from(doc.querySelectorAll('[data-bio-card]'));
+    expect(cards.map((card) => card.dataset.bioCard)).toEqual(['one-liner', 'short', 'full', 'stage-intro']);
+    pressBios.forEach((bio, i) => {
+      bio.paragraphs.forEach((paragraph) => expect(cards[i].textContent).toContain(paragraph));
+      const words = bio.paragraphs.join(' ').split(/\s+/).length;
+      expect(cards[i].querySelector('.bio-card__count').textContent).toBe(`${words} words`);
+    });
   });
 
   it('includes every official announcement detail with a copy control', () => {
@@ -73,25 +63,11 @@ describe('press kit interactions', () => {
     initPress(document);
   });
 
-  it('opens every card in English and switches one card at a time', () => {
-    const shown = () => Array.from(document.querySelectorAll('[data-bio-card]'), (card) =>
-      card.querySelector('[data-bio-version]:not([hidden])').dataset.bioVersion);
-    expect(shown()).toEqual(['en', 'en', 'en', 'en']);
-
-    const card = document.querySelector('[data-bio-card="short"]');
-    card.querySelector('[data-bio-switch="ar"]').click();
-    expect(shown()).toEqual(['en', 'ar', 'en', 'en']);
-    expect(document.activeElement).toBe(card.querySelector('[data-bio-switch="en"]'));
-
-    document.activeElement.click();
-    expect(shown()).toEqual(['en', 'en', 'en', 'en']);
-  });
-
   it('copies the full joined bio text when clicking a bio copy button', async () => {
-    const fullBioCard = document.querySelector('[data-bio-card="full"] [data-bio-version="en"]');
+    const fullBioCard = document.querySelector('[data-bio-card="full"]');
     fullBioCard.querySelector('[data-copy-bio-card]').click();
 
     await Promise.resolve();
-    expect(writeText).toHaveBeenCalledWith(pressBios.en[2].paragraphs.join('\n\n'));
+    expect(writeText).toHaveBeenCalledWith(pressBios[2].paragraphs.join('\n\n'));
   });
 });

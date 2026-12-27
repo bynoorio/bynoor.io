@@ -20,40 +20,12 @@ function flashButtonLabel(button, doneLabel) {
   }, 2000);
 }
 
-/**
- * Wires up the language button on each bio card and the 1-click copy buttons
- * for bios and announcement details on /press/.
- *
- * Without JavaScript every card shows both languages; once initialized, each
- * card opens in English and switches on its own.
- */
+/** Wires up the 1-click copy buttons for bios and announcement details on /press/. */
 export function initPress(root = document) {
-  const main = root.querySelector('.press') || root;
-  main.classList?.add('press--ready');
-
-  root.querySelectorAll('[data-bio-card]').forEach((card) => {
-    const versions = Array.from(card.querySelectorAll('[data-bio-version]'));
-    const show = (key) => {
-      versions.forEach((version) => {
-        version.hidden = version.dataset.bioVersion !== key;
-      });
-    };
-
-    show('en');
-
-    card.querySelectorAll('[data-bio-switch]').forEach((button) => {
-      button.addEventListener('click', () => {
-        show(button.dataset.bioSwitch);
-        // The pressed button is now hidden, so keep focus on its counterpart
-        card.querySelector('[data-bio-version]:not([hidden]) [data-bio-switch]')?.focus();
-      });
-    });
-  });
-
   root.querySelectorAll('[data-copy-bio-card]').forEach((button) => {
     button.addEventListener('click', async () => {
-      const version = button.closest('[data-bio-version]');
-      const text = Array.from(version?.querySelectorAll('[data-bio-text] p') || [])
+      const card = button.closest('[data-bio-card]');
+      const text = Array.from(card?.querySelectorAll('[data-bio-text] p') || [])
         .map((p) => p.textContent.trim())
         .filter(Boolean)
         .join('\n\n');
