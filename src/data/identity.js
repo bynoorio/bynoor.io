@@ -168,7 +168,7 @@ export const fullPerson = {
     {
       '@type': 'Occupation',
       name: 'Tech Speaker, Workshop Trainer & Educator',
-      description: 'Talks and hands-on workshops in Arabic and English for universities, student branches, conferences and engineering teams.',
+      description: 'Talks and hands-on workshops in Arabic and English for students, universities, tech communities, conferences, and engineering teams.',
       occupationLocation: { '@type': 'City', name: 'Amman, Jordan' },
     },
   ],

@@ -40,7 +40,7 @@ export const organizerChannels = [
 export const quickFacts = [
   { label: 'Based in', value: 'Amman, Jordan' },
   { label: 'Languages', value: 'English & Arabic (native)' },
-  { label: 'Formats', value: 'University and student talks, workshops, training, keynotes, panels, podcasts' },
+  { label: 'Formats', value: 'University and student events, tech community meetups, hands-on workshops, team training, keynotes, panels, podcasts' },
   { label: 'Regions', value: 'Jordan, GCC (UAE, KSA, Qatar), MENA, Europe, Virtual worldwide' },
 ];
 
@@ -444,7 +444,7 @@ export const shortBio =
   "Mohammad Noor Abu Khlaif is an SDE III and Expedia Group's first AI Champion, formerly at Amazon. Based in Amman, he builds AI-powered engineering platforms, teaches 18.7K+ learners on Code with Noor, and speaks on programming, software careers, engineering, and practical AI.";
 
 /** Changes whenever the words on either speaking page do. Shown on the page, and in its markup */
-export const UPDATED = '2026-12-26';
+export const UPDATED = '2026-12-27';
 
 /** The photo at the top of both pages: he is on stage, and the slide says who he is */
 export const STAGE_PHOTO = 'mohammad-noor-hi-im-noor-ieee-softverse-2026.jpg';
@@ -460,10 +460,10 @@ export const englishPage = {
   url: SPEAKER_URL,
   title: 'AI & Tech Speaker in Jordan | Mohammad Noor Abu Khlaif',
   description:
-    'Invite Mohammad Noor to speak on AI, software engineering and careers in Amman or online. Talks, workshops and student events in Arabic and English.',
+    'Invite Mohammad Noor for AI, software & career talks and workshops in Amman or online: student events, communities, conferences & teams. Arabic & English.',
   breadcrumb: 'Speaking & Workshops',
   heading: 'AI & Tech Speaker and Trainer in Jordan',
-  lede: 'Talks and hands-on workshops on AI, programming, software careers, engineering, and leadership, for university student events, conferences, and teams.',
+  lede: 'Talks and hands-on workshops on AI, programming, software careers, engineering, and leadership, for students, universities, tech communities, conferences, and engineering teams.',
   where: 'Amman, Jordan, or online. In English or Arabic.',
   photo: {
     alt: 'Mohammad Noor Abu Khlaif walking on stage with a microphone, in front of a slide that says “Hi, I’m Noor. Software engineer at Expedia Group.”',
@@ -482,15 +482,23 @@ export const englishPage = {
   service: {
     name: 'Tech Talks, Workshops & Training in Jordan',
     description:
-      'Bilingual (English and Arabic) talks, workshops, and training on programming, software careers, engineering, leadership, and AI, for university student events in Amman and across Jordan, IEEE chapters, developer clubs, schools, hackathons, tech conferences, and companies.',
+      'Bilingual (English and Arabic) talks, workshops, and training on programming, software careers, engineering, leadership, and AI, for students, universities, and student events in Amman and across Jordan, IEEE chapters, developer clubs, tech communities, schools, bootcamps, hackathons, tech conferences, and engineering teams.',
     types: [
       'Speaker for University & Student Events',
+      'Tech Community & Developer Meetup Talks',
       'Keynote & Tech Conference Speaking',
       'Programming Workshops & Training',
       'Technical Interview & Career Talks',
       'Corporate Training for Software Teams',
       'Hands-On AI Workshops',
       'Podcast Guest & Technical Panelist',
+    ],
+    audiences: [
+      'University and Computer Science Students in Jordan',
+      'IEEE Student Branches, Student Clubs, and Schools',
+      'Tech Communities, Developer Meetups, Bootcamps, and Hackathons',
+      'Tech Conference Organizers and Attendees',
+      'Software Engineering Teams, Companies, and Engineering Leaders',
     ],
     catalog: 'Talks and workshops',
     talks: 'Published Talks by Mohammad Noor Abu Khlaif',
@@ -544,6 +552,6 @@ export const englishPage = {
     channelNames: Object.fromEntries(organizerChannels.map(({ id, label }) => [id, label])),
     connect: 'All ways to connect',
     updated: 'Last updated',
-    updatedOn: '26 December 2026',
+    updatedOn: '27 December 2026',
   },
 };

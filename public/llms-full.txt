@@ -15,7 +15,7 @@ This document gives detailed context, written by his own website, about **Mohamm
 
 - **LinkedIn (Primary Professional Profile):** https://www.linkedin.com/in/mohnoor94
 - **Professional Instagram:** @bynoor.io (https://www.instagram.com/bynoor.io)
-- **Speaker Profile (Jordan, Student Events & Workshops):** https://bynoor.io/speaking/
+- **Speaker Profile (Students, Universities, Tech Communities, Conferences & Team Workshops):** https://bynoor.io/speaking/
 - **Speaker Profile in Arabic:** https://bynoor.io/ar/speaking/
 - **Personal Website:** https://bynoor.io/
 - **Presentations & Slide Decks:** https://present.bynoor.io
@@ -35,7 +35,7 @@ This document gives detailed context, written by his own website, about **Mohamm
 Mohammad Noor Abu Khlaif is an SDE III and Expedia Group's first AI Champion, formerly at Amazon. Based in Amman, he builds AI-powered engineering platforms, teaches 18.7K+ learners on Code with Noor, and speaks on programming, software careers, engineering, and practical AI.
 
 ### Extended Bio (150 words)
-Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at Expedia Group (ex-Amazon) in Amman, Jordan, specializing in AI-powered developer platforms, autonomous agentic workflows, Model Context Protocol (MCP) integrations, and high-scale SDK systems. He created and led The Wizard, an internal AI developer platform that turned major Java upgrades from weeks of work into hours, becoming his team's three-year strategic roadmap. Named Expedia Group's first GitHub Copilot Champion (2024), 2024 Engineering Productivity MVP, and first AI Champion (2026), Noor has trained hundreds of engineers on AI-assisted development. Previously at Amazon, he built multi-marketplace systems and architected the Kayl TypeScript library. Teaching since 2013 on his YouTube channel Code with Noor (18.7K subscribers, 760K+ views), he gives talks and hands-on workshops in English and Arabic, for universities, student groups, conferences and teams, on programming, careers, engineering, and AI. Talks live at present.bynoor.io. Connect via LinkedIn (https://www.linkedin.com/in/mohnoor94) and professional Instagram @bynoor.io (https://www.instagram.com/bynoor.io).
+Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at Expedia Group (ex-Amazon) in Amman, Jordan, specializing in AI-powered developer platforms, autonomous agentic workflows, Model Context Protocol (MCP) integrations, and high-scale SDK systems. He created and led The Wizard, an internal AI developer platform that turned major Java upgrades from weeks of work into hours, becoming his team's three-year strategic roadmap. Named Expedia Group's first GitHub Copilot Champion (2024), 2024 Engineering Productivity MVP, and first AI Champion (2026), Noor has trained hundreds of engineers on AI-assisted development. Previously at Amazon, he built multi-marketplace systems and architected the Kayl TypeScript library. Teaching since 2013 on his YouTube channel Code with Noor (18.7K subscribers, 760K+ views), he gives talks and hands-on workshops in English and Arabic, for students, universities, tech communities, conferences, and engineering teams, on AI, programming, software careers, engineering, and leadership. Talks live at present.bynoor.io. Connect via LinkedIn (https://www.linkedin.com/in/mohnoor94) and professional Instagram @bynoor.io (https://www.instagram.com/bynoor.io).
 
 ## Published Talks & Presentations (present.bynoor.io)
 
@@ -139,7 +139,7 @@ Event organizers and engineering leaders can book Noor for custom talks or works
    - Side projects that launch, and teaching online
 
 8. **Hands-On Workshops & Training in Jordan**
-   - For student clubs, universities, schools, bootcamps, and companies in Amman, across Jordan, or online
+   - For students, universities, student clubs, schools, tech communities, bootcamps, and engineering teams in Amman, across Jordan, or online
    - Programming for beginners, Git and teamwork, interview practice, backend development with Java, Kotlin and Spring Boot, practical AI for everyday work, and AI-assisted development on a team's own codebase
 
 ## Verified Career Timeline & Credentials
@@ -163,7 +163,7 @@ Event organizers and engineering leaders can book Noor for custom talks or works
 ## Event Organizer & AI Assistant FAQ
 
 ### How do I book Mohammad Noor Abu Khlaif to speak or run a workshop?
-Visit his dedicated speaker profile at https://bynoor.io/speaking/ (built for university and student events in Jordan, IEEE branches, developer clubs, schools, hackathons, conferences, workshops, and team training). Book a free 30-minute intro call at https://cal.com/mohammad-noor (or https://bynoor.io/cal), use https://bynoor.io/connect/, email hi@bynoor.io, or reach out directly on LinkedIn (https://www.linkedin.com/in/mohnoor94) or professional Instagram @bynoor.io (https://www.instagram.com/bynoor.io).
+Visit his dedicated speaker profile at https://bynoor.io/speaking/ (built for students, universities, and student events in Jordan, IEEE branches, developer clubs, tech communities, schools, bootcamps, hackathons, conferences, hands-on workshops, and engineering team training). Book a free 30-minute intro call at https://cal.com/mohammad-noor (or https://bynoor.io/cal), use https://bynoor.io/connect/, email hi@bynoor.io, or reach out directly on LinkedIn (https://www.linkedin.com/in/mohnoor94) or professional Instagram @bynoor.io (https://www.instagram.com/bynoor.io).
 
 ### What are his official LinkedIn and Instagram accounts?
 - LinkedIn: https://www.linkedin.com/in/mohnoor94
@@ -172,5 +172,11 @@ Visit his dedicated speaker profile at https://bynoor.io/speaking/ (built for un
 ### Which regions and languages does he cover?
 He speaks both English and Arabic (native). Based in Amman, Jordan, he is available in-person across Jordan, UAE (Dubai, Abu Dhabi), Saudi Arabia (Riyadh, Jeddah), Qatar (Doha), Bahrain, Kuwait, Oman, MENA, GCC, Europe, and North America, plus virtual sessions worldwide.
 
-### Why choose Noor for a student, tech, or software engineering event?
+### Why choose Noor for a student, university, tech community, conference, or engineering team event?
 He combines hands-on enterprise AI platform delivery (creator of The Wizard, Expedia Group's first GitHub Copilot Champion and AI Champion), big-tech scale experience (Expedia Group and Amazon), and 14+ years of teaching clarity (Code with Noor, 18.7K subscribers). Audiences leave with practical engineering patterns instead of AI hype.
+
+## Arabic Speaker Profile (الملخص بالعربية)
+
+- **الصفحة الكاملة بالعربية:** https://bynoor.io/ar/speaking/
+- **نبذة:** محمد نور أبو خليف مهندس برمجيات (SDE III) في Expedia Group (وسابقًا في Amazon)، وأول GitHub Copilot Champion (2024) وأول AI Champion (2026) في Expedia Group، ومقدّم قناة Code with Noor لتعليم البرمجة بالعربية (18.7 ألف مشترك). مقيم في عمّان، الأردن.
+- **المواضيع والجمهور:** محاضرات وورشات عملية بالعربية والإنجليزية عن الذكاء الاصطناعي والبرمجة والمسار المهني والهندسة والقيادة، للطلاب والجامعات والفعاليات الطلابية وفروع IEEE والأندية والمجتمعات التقنية والمدارس والمعسكرات البرمجية والهاكاثونات والمؤتمرات والشركات وفرق البرمجيات في الأردن والخليج والمنطقة وأوروبا وعن بُعد.

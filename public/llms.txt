@@ -20,9 +20,11 @@
 
 ## Public Speaking, Workshops & Training
 
-- **Formats he is available for:** University and student events in Amman and across Jordan (University of Jordan, IEEE student branches, developer clubs, schools, hackathons, bootcamps), hands-on programming, career and AI workshops, training for software teams (run on the team's real codebase), conference keynotes, technical sessions, fireside chats, panels, and podcast interviews.
+- **Audiences:** Students, universities and student events (IEEE branches, student clubs, career days), schools, tech communities, developer meetups, bootcamps, hackathons, tech conferences, and software engineering teams.
+- **Formats he is available for:** University and student events in Amman and across Jordan (University of Jordan, IEEE student branches, developer clubs, schools, hackathons, bootcamps), tech communities and developer meetups, hands-on programming, career and AI workshops, training for software teams (run on the team's real codebase), conference keynotes, technical sessions, fireside chats, panels, and podcast interviews.
 - **Languages:** English (professional working fluency) and Arabic (native).
 - **Regions:** In-person in Amman, Jordan, UAE (Dubai, Abu Dhabi), Saudi Arabia (Riyadh, Jeddah), Qatar (Doha), Bahrain, Kuwait, Oman, broader MENA/GCC, Europe, and North America; virtual worldwide.
+- **Arabic Speaker Profile (بالعربية):** https://bynoor.io/ar/speaking/ (متحدث ومدرب في الذكاء الاصطناعي والبرمجة في عمّان، الأردن: محاضرات وورشات عملية للطلاب والجامعات والمجتمعات التقنية والمؤتمرات والشركات، بالعربية أو الإنجليزية).
 - **Speaking Topics:**
   - **Programming & Problem Solving:** Starting from zero with Python, C++ or Java, practising well, data structures and algorithms, and going from lessons to real projects.
   - **Careers & Interviews:** The tech job market in Jordan, CVs, LinkedIn, internships, choosing a path (frontend, backend, platform, AI), and technical interviews.
