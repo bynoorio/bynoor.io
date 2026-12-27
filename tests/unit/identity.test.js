@@ -36,6 +36,7 @@ describe('who Noor is', () => {
         expect(event.endDate, path).toBe(event.startDate);
         expect(event.eventStatus, path).toBe('https://schema.org/EventScheduled');
         expect(event.performer, path).toMatchObject({ '@id': person['@id'], name: person.name });
+        expect(event.organizer.url, `${path} ${event.name}`).toMatch(/^https:\/\//);
         expect(event, path).not.toHaveProperty('offers');
         const images = [event.image].flat();
         images.forEach((image) => {
