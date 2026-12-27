@@ -28,7 +28,7 @@ export async function speakingSchemas(page, { talks, photo, other }) {
       [lang === 'en' ? 'workTranslation' : 'translationOfWork']: { '@type': 'ProfilePage', '@id': `${other.url}#profile`, url: other.url, inLanguage: other.lang },
       breadcrumb: { '@id': `${url}#breadcrumb` },
       primaryImageOfPage: image,
-      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['#speaking-heading', '[data-bio]'] },
+      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['#speaking-heading', '.speaking__lede', '[data-bio]'] },
       significantLink: [LINKEDIN_URL, INSTAGRAM_URL, PRESENT_URL, CAL_BASE, `${HOME}connect/`, other.url, YOUTUBE_URL],
       mainEntity: { ...(await withEventPhotos(person)), knowsAbout: fullPerson.knowsAbout, hasOccupation: fullPerson.hasOccupation },
     },
@@ -50,11 +50,7 @@ export async function speakingSchemas(page, { talks, photo, other }) {
         })),
       },
       availableChannel: { '@type': 'ServiceChannel', serviceUrl: `${url}#invite`, availableLanguage: ['en', 'ar'] },
-      audience: [
-        { '@type': 'Audience', audienceType: 'University and Computer Science Students in Jordan' },
-        { '@type': 'Audience', audienceType: 'IEEE Student Branches and Tech Clubs' },
-        { '@type': 'Audience', audienceType: 'Software Engineers and Engineering Leaders' },
-      ],
+      audience: page.service.audiences.map((audienceType) => ({ '@type': 'Audience', audienceType })),
       areaServed: [
         { '@type': 'City', name: 'Amman' },
         ...['Jordan', 'United Arab Emirates', 'Saudi Arabia', 'Qatar'].map((name) => ({ '@type': 'Country', name })),
