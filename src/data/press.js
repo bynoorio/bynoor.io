@@ -110,7 +110,7 @@ export const pressBios = [
     label: 'Stage intro',
     hint: 'For the host to read aloud',
     paragraphs: [
-      'Our next speaker started teaching programming as a student volunteer in 2013, and never stopped. Today he is a Senior Software Engineer and the first AI Champion at Expedia Group and has trained hundreds of engineers in AI-assisted development. More than 18,000 people follow his channel, Code with Noor. Please welcome Mohammad Noor!',
+      'Our next speaker started teaching programming as a student volunteer in 2013, and never stopped. Today he is a Senior Software Engineer and the first AI Champion at Expedia Group and has trained hundreds of engineers in AI-assisted development. More than 18,000 people follow his channel, Code with Noor. Please welcome Mohammad Noor Abu Khlaif!',
     ],
   },
 ];
