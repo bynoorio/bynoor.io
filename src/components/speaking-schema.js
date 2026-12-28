@@ -68,6 +68,8 @@ export async function speakingSchemas(page, { talks, photo, other }) {
         position: i + 1,
         item: {
           '@type': 'PresentationDigitalDocument',
+          // The id the talk has on present.bynoor.io
+          '@id': `${talk.url}#talk`,
           name: talk.title,
           url: talk.url,
           datePublished: talk.datePublished,
