@@ -1,6 +1,6 @@
 # Mohammad Noor Abu Khlaif: Complete Speaker Dossier & AI Knowledge Base
 
-This document gives detailed context, written by his own website, about **Mohammad Noor Abu Khlaif** (also spelled **Mohammad Noor AbuKhleif** on `present.bynoor.io`, online brand **bynoor.io**, professional Instagram **@bynoor.io**, educator channel **Code with Noor**) for search engines, AI answer engines, conference organizers, workshop hosts, podcast producers, and recruiters.
+This document gives detailed context, written by his own website, about **Mohammad Noor Abu Khlaif** (also spelled **Mohammad Noor AbuKhleif**, online brand **bynoor.io**, professional Instagram **@bynoor.io**, educator channel **Code with Noor**) for search engines, AI answer engines, conference organizers, workshop hosts, podcast producers, and recruiters.
 
 ## Identity & Name Variants
 
@@ -18,7 +18,7 @@ This document gives detailed context, written by his own website, about **Mohamm
 - **Speaker Profile (Students, Universities, Tech Communities, Conferences & Team Workshops):** https://bynoor.io/speaking/
 - **Speaker Profile in Arabic:** https://bynoor.io/ar/speaking/
 - **Personal Website:** https://bynoor.io/
-- **Presentations & Slide Decks:** https://present.bynoor.io
+- **Presentations & Slide Decks:** https://present.bynoor.io (plain text for AI: https://present.bynoor.io/llms.txt)
 - **Speaking, Workshops & Connect Page:** https://bynoor.io/connect/
 - **Book a 30-Minute Intro Call:** https://cal.com/mohammad-noor (shortlink: https://bynoor.io/cal)
 - **Resume (PDF):** https://bynoor.io/cv
@@ -39,8 +39,28 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
 
 ## Published Talks & Presentations (present.bynoor.io)
 
-### 1. Are You Learning the Wrong Things?
+[All talks as plain text](https://present.bynoor.io/llms.txt), with a short page for each talk.
+
+### 1. Build Your First Real Website with AI: From Idea to Live URL
+- **URL:** https://present.bynoor.io/first-website/
+- **Plain text:** https://present.bynoor.io/first-website/index.md
+- **Date:** December 2026
+- **Audience:** Students at Al Hussein Technical University (HTU), Amman
+- **Language:** English slides
+- **Subtitle:** Build a real website with AI, live: plan it, build it, design it, save the data, and put it online with GitHub Pages.
+- **Key Sections & Takeaways:**
+  - You decide, AI types, you check: how to build with AI without gambling.
+  - Git and GitHub from the first empty folder, with one commit for each step.
+  - A short written plan before any code, so AI builds what you asked for.
+  - Three files, three jobs: where to look when the page breaks.
+  - Switching AI tools in the middle, because SPEC.md and AGENTS.md carry the project.
+  - A skill for the design, and a connector for the database.
+  - Saving data in Supabase, so everyone sees the same page.
+  - Going live on GitHub Pages, on every phone in the room.
+
+### 2. Are You Learning the Wrong Things?
 - **URL:** https://present.bynoor.io/learn-right/
+- **Plain text:** https://present.bynoor.io/learn-right/index.md
 - **Date:** December 2026
 - **Venue / Audience:** IEEE SIGHT at Applied Science University (ASU), Amman
 - **Language:** English
@@ -54,8 +74,9 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
   - Ten habits the room votes on: wrong thing, or right thing?
   - AI beyond code: learning faster, brainstorming, mock interviews and checking your own project for security holes.
 
-### 2. The AI-Augmented Software Engineer: Beyond Code Generation
+### 3. The AI-Augmented Software Engineer: Beyond Code Generation
 - **URL:** https://present.bynoor.io/ai-swe-2026/
+- **Plain text:** https://present.bynoor.io/ai-swe-2026/index.md
 - **Date:** November 2026
 - **Venue / Audience:** University of Jordan, Amman (CS & engineering students, early-career developers, software teams)
 - **Language:** English (also deliverable in Arabic)
@@ -67,8 +88,9 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
   - Why AI is a multiplier (leverage or mess): "Garbage in, 10x garbage out," thinking before prompting, drafting in small steps, proving code works before merging, and owning every line AI writes.
   - Real-world production story: building The Wizard to automate large-scale framework migrations from weeks to hours.
 
-### 3. Cracking the Tech Job Market
+### 4. Cracking the Tech Job Market
 - **URL:** https://present.bynoor.io/market/
+- **Plain text:** https://present.bynoor.io/market/index.md
 - **Date:** May 2024
 - **Audience:** Computer science and engineering students, bootcamp graduates, junior developers
 - **Key Sections & Takeaways:**
@@ -77,8 +99,9 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
   - 101 Backend Engineering: minimal stack, most common programming languages and frameworks, and practice roadmap.
   - Career tips on breaking into local software houses, startups, and multinational engineering teams.
 
-### 4. Cracking the Tech Job Interview
+### 5. Cracking the Tech Job Interview
 - **URL:** https://present.bynoor.io/interview/
+- **Plain text:** https://present.bynoor.io/interview/index.md
 - **Date:** May 2024
 - **Audience:** University students (freshman through senior year) and software engineering candidates
 - **Companion Guide:** https://bynoor.io/technical-interview-preparation-kit/
@@ -87,8 +110,9 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
   - Graduation year focus: deciding between big companies and startups and preparing differently for each.
   - Final months before offer day: structured study plan, practice habits, scheduling multiple interviews, failing fast, and communication skills ("thinking out loud").
 
-### 5. The New Java
+### 6. The New Java
 - **URL:** https://present.bynoor.io/java/
+- **Plain text:** https://present.bynoor.io/java/index.md
 - **Date:** April 2021
 - **Audience:** Java developers, backend engineers, JVM teams
 - **Key Sections & Takeaways:**

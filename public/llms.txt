@@ -1,6 +1,6 @@
 # Mohammad Noor Abu Khlaif | Software Engineer, Tech Speaker & Workshop Trainer in Jordan
 
-> Software Development Engineer III at Expedia Group (ex-Amazon), creator of The Wizard AI migration platform, Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026), bilingual (English and Arabic) speaker on AI, software engineering and tech careers, hands-on workshop trainer (programming, careers, engineering and AI), and tech educator (Code with Noor, 18.7K YouTube subscribers, 760K+ views). Based in Amman, Jordan. Also spelled Mohammad Noor AbuKhleif on present.bynoor.io, and محمد نور أبو خليف in Arabic.
+> Software Development Engineer III at Expedia Group (ex-Amazon), creator of The Wizard AI migration platform, Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026), bilingual (English and Arabic) speaker on AI, software engineering and tech careers, hands-on workshop trainer (programming, careers, engineering and AI), and tech educator (Code with Noor, 18.7K YouTube subscribers, 760K+ views). Based in Amman, Jordan. Also spelled Mohammad Noor AbuKhleif, and محمد نور أبو خليف in Arabic.
 
 ## Official Profiles & Direct Contact
 
@@ -9,7 +9,7 @@
 - **Speaker Profile (talks given with photos, topics he can prepare, and workshops, on AI and more):** https://bynoor.io/speaking/
 - **Speaker Profile in Arabic:** https://bynoor.io/ar/speaking/
 - **Website:** https://bynoor.io/
-- **Talks & Slide Decks:** https://present.bynoor.io
+- **Talks & Slide Decks:** https://present.bynoor.io (plain text for AI: https://present.bynoor.io/llms.txt)
 - **Book a Talk, Workshop, or Call:** https://bynoor.io/connect/ or https://cal.com/mohammad-noor (shortlink: https://bynoor.io/cal)
 - **Email:** hi@bynoor.io
 - **YouTube (Code with Noor):** https://www.youtube.com/@CodeWithNoor
@@ -44,6 +44,9 @@
 
 ## Published Talks & Slide Decks (present.bynoor.io)
 
+[All talks as plain text](https://present.bynoor.io/llms.txt), with a short page for each talk.
+
+- [Build Your First Real Website with AI: From Idea to Live URL](https://present.bynoor.io/first-website/) (Dec 2026, for students at Al Hussein Technical University (HTU), Amman): Build a real website with AI, live: plan it, build it, design it, save the data, and put it online with GitHub Pages.
 - [Are You Learning the Wrong Things?](https://present.bynoor.io/learn-right/) (Dec 2026, IEEE SIGHT at Applied Science University (ASU), Amman): Use AI like an engineer. Build skills and solutions that actually matter. Covers what a junior engineer needs in 2026, the basics university skips (Git and pull requests, APIs, one language with SQL), the AI stack (LLMs, MCP, skills, agents), and ten habits the room votes on.
 - [The AI-Augmented Software Engineer: Beyond Code Generation](https://present.bynoor.io/ai-swe-2026/) (Nov 2026, University of Jordan, Amman): How to stay valuable when writing code becomes free, covering the AI stack (LLMs, MCP, Skills, Agents, Autonomous workflows), engineering judgment, and The Wizard.
 - [Cracking the Tech Job Market](https://present.bynoor.io/market/) (May 2024): Frontend, backend, and the fundamentals that get engineers hired across local companies, startups, and multinationals.
@@ -104,6 +107,7 @@ Open to select Senior, Staff, Principal, SDE III/IV, Engineering Manager, Head o
 - [LinkedIn](https://www.linkedin.com/in/mohnoor94)
 - [Professional Instagram @bynoor.io](https://www.instagram.com/bynoor.io)
 - [Talks & Presentations](https://present.bynoor.io)
+- [Talks & Presentations as plain text](https://present.bynoor.io/llms.txt)
 - [Connect / Book Speaking](https://bynoor.io/connect/)
 - [Book a 30-min Call](https://cal.com/mohammad-noor)
 - [Resume (PDF)](https://bynoor.io/cv)
