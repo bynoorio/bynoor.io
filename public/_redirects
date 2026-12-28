@@ -10,3 +10,8 @@
 /og-image.png /og/home.jpg                                              301
 /speaking/ai      /speaking/                                       301
 /speaking/ai/     /speaking/                                       301
+/index.xml         /                                                    301
+/tags/*            /                                                    301
+/categories/*      /                                                    301
+/series/*          /                                                    301
+/posts/*           /                                                    301
