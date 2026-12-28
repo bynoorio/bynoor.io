@@ -408,6 +408,7 @@ describe('SEO', () => {
     expect(talks).toBeDefined();
     const talkUrls = talks.itemListElement.map((el) => el.item.url);
     expect(talkUrls).toEqual([
+      'https://present.bynoor.io/first-website/',
       'https://present.bynoor.io/learn-right/',
       'https://present.bynoor.io/ai-swe-2026/',
       'https://present.bynoor.io/market/',
