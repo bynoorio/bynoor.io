@@ -215,7 +215,7 @@ export const publishedTalks = [
     dateLabel: 'Dec 2026',
     audience: 'Students',
     place: 'IEEE SIGHT at Applied Science University (ASU), Amman',
-    photoCaption: 'Mohammad Noor speaking at IEEE SIGHT, Applied Science University (ASU), Amman, December 2026',
+    photoCaption: 'Mohammad Noor Abu Khlaif speaking at IEEE SIGHT, Applied Science University (ASU), Amman, December 2026',
     photos: [
       {
         file: 'mohammad-noor-learn-right-talk-asu-amman-2026.jpg',
@@ -223,11 +223,11 @@ export const publishedTalks = [
       },
       {
         file: 'mohammad-noor-junior-engineer-skills-asu-amman-2026.jpg',
-        alt: 'Mohammad Noor explaining a slide about the skills that got junior engineers hired in 2023.',
+        alt: 'Mohammad Noor Abu Khlaif explaining a slide about the skills that got junior engineers hired in 2023.',
       },
       {
         file: 'mohammad-noor-talking-with-students-asu-amman-2026.jpg',
-        alt: 'Mohammad Noor leaning on the lectern and talking with a student in the front row.',
+        alt: 'Mohammad Noor Abu Khlaif leaning on the lectern and talking with a student in the front row.',
       },
     ],
     summary: 'Use AI like an engineer. Build skills and solutions that actually matter.',
@@ -249,7 +249,7 @@ export const publishedTalks = [
     dateLabel: 'Nov 2026',
     audience: 'Students & Engineers',
     place: 'IEEE SoftVerse, University of Jordan, Amman',
-    photoCaption: 'Mohammad Noor speaking at IEEE SoftVerse, University of Jordan, Amman, November 2026',
+    photoCaption: 'Mohammad Noor Abu Khlaif speaking at IEEE SoftVerse, University of Jordan, Amman, November 2026',
     photos: [
       {
         file: 'mohammad-noor-ai-software-engineer-talk-university-of-jordan-2026.jpg',
@@ -257,11 +257,11 @@ export const publishedTalks = [
       },
       {
         file: 'mohammad-noor-ai-writes-code-university-of-jordan-2026.jpg',
-        alt: 'Mohammad Noor holding out a hand to the audience, in front of a slide that says “Writing syntax got you hired. AI writes it for free.”',
+        alt: 'Mohammad Noor Abu Khlaif holding out a hand to the audience, in front of a slide that says “Writing syntax got you hired. AI writes it for free.”',
       },
       {
         file: 'mohammad-noor-opening-ai-talk-university-of-jordan-2026.jpg',
-        alt: 'Mohammad Noor beside the lectern, looking up at the opening slide, “Hi, I’m Noor. Software engineer at Expedia Group.”',
+        alt: 'Mohammad Noor Abu Khlaif beside the lectern, looking up at the opening slide, “Hi, I’m Noor. Software engineer at Expedia Group.”',
       },
     ],
     summary:
@@ -396,7 +396,7 @@ export const speakerFaqs = [
   {
     question: 'Do you speak at university and student events in Jordan?',
     answer:
-      'Yes. In 2026 Mohammad Noor gave two AI talks in Amman: "The AI-Augmented Software Engineer: Beyond Code Generation" at IEEE SoftVerse, University of Jordan, in November, and "Are You Learning the Wrong Things?" with IEEE SIGHT at Applied Science University (ASU) in December. He is a University of Jordan Computer Engineering alumnus, has been teaching students programming since 2013, and is available for university events, IEEE student branches, developer clubs, schools, hackathons, and bootcamps across Jordan.',
+      'Yes. In 2026 Mohammad Noor Abu Khlaif gave two AI talks in Amman: "The AI-Augmented Software Engineer: Beyond Code Generation" at IEEE SoftVerse, University of Jordan, in November, and "Are You Learning the Wrong Things?" with IEEE SIGHT at Applied Science University (ASU) in December. He is a University of Jordan Computer Engineering alumnus, has been teaching students programming since 2013, and is available for university events, IEEE student branches, developer clubs, schools, hackathons, and bootcamps across Jordan.',
   },
   {
     question: 'What is your newest talk, "Are You Learning the Wrong Things?", about?',
@@ -416,15 +416,15 @@ export const speakerFaqs = [
   {
     question: 'Do you present in Arabic, English, or both?',
     answer:
-      'Both. Mohammad Noor is a native Arabic speaker with professional working fluency in English. He teaches 18.7K+ learners in Arabic on YouTube (Code with Noor) and can give a talk or workshop in Arabic, English, or a mix of both.',
+      'Both. Mohammad Noor Abu Khlaif is a native Arabic speaker with professional working fluency in English. He teaches 18.7K+ learners in Arabic on YouTube (Code with Noor) and can give a talk or workshop in Arabic, English, or a mix of both.',
   },
   {
     question: 'I am looking for a programming trainer or workshop instructor in Amman. Can you help?',
     answer:
-      'Yes. Mohammad Noor has taught programming since 2013, online and in person, in Arabic and English. From 2013 to 2017 he was a volunteer programming instructor at the University of Jordan, teaching C++ to classes of about 150 students, and Java, data structures, and algorithms to smaller groups. In 2020 and 2021 he taught Python for SHAI Club. He is available for hands-on workshops at student clubs, universities, schools, bootcamps, and companies in Amman and across Jordan, on programming basics, Git, backend development, interview practice, and practical AI. Tell him who will attend and what they should be able to do afterwards, and the workshop is planned around that.',
+      'Yes. Mohammad Noor Abu Khlaif has taught programming since 2013, online and in person, in Arabic and English. From 2013 to 2017 he was a volunteer programming instructor at the University of Jordan, teaching C++ to classes of about 150 students, and Java, data structures, and algorithms to smaller groups. In 2020 and 2021 he taught Python for SHAI Club. He is available for hands-on workshops at student clubs, universities, schools, bootcamps, and companies in Amman and across Jordan, on programming basics, Git, backend development, interview practice, and practical AI. Tell him who will attend and what they should be able to do afterwards, and the workshop is planned around that.',
   },
   {
-    question: 'How do I invite Mohammad Noor to an event in Jordan, and what should I send?',
+    question: 'How do I invite Mohammad Noor Abu Khlaif to an event in Jordan, and what should I send?',
     answer:
       'Send the date, the place, who will attend, the language you prefer, and the topic if you have one, to hi@bynoor.io, or book a free 30-minute call at https://cal.com/mohammad-noor. If you are not sure about the topic, the call is a good place to choose it.',
   },
@@ -460,7 +460,7 @@ export const englishPage = {
   url: SPEAKER_URL,
   title: 'AI & Tech Speaker in Jordan | Mohammad Noor Abu Khlaif',
   description:
-    'Invite Mohammad Noor for AI, software & career talks and workshops in Amman or online: student events, communities, conferences & teams. Arabic & English.',
+    'Invite Mohammad Noor Abu Khlaif for AI, software & career talks & workshops in Amman or online: student events, meetups, conferences & teams. Arabic & English.',
   breadcrumb: 'Speaking & Workshops',
   heading: 'AI & Tech Speaker and Trainer in Jordan',
   lede: 'Talks and hands-on workshops on AI, programming, software careers, engineering, and leadership, for students, universities, tech communities, conferences, and engineering teams.',
