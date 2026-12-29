@@ -47,6 +47,13 @@ describe('Build Output Validation', () => {
     expect(sitemap).not.toContain('https://bynoor.io/press/');
   });
 
+  it('dist/404.html exists, is noindex, and is what the host serves for a missing page', () => {
+    const html = readFileSync(join(DIST_DIR, '404.html'), 'utf-8');
+    expect(html).toMatch(/<meta\s+name="robots"\s+content="noindex,\s*follow"/i);
+    const config = readFileSync(join(process.cwd(), 'wrangler.jsonc'), 'utf-8');
+    expect(config).toMatch(/"not_found_handling":\s*"404-page"/);
+  });
+
   it('sends the old AI page to the speaking page for good', () => {
     const rules = readFileSync(join(DIST_DIR, '_redirects'), 'utf-8').split('\n').map((line) => line.trim().split(/\s+/));
     for (const from of ['/speaking/ai', '/speaking/ai/']) expect(rules).toContainEqual([from, '/speaking/', '301']);

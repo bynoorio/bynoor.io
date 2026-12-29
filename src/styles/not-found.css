@@ -1,0 +1,68 @@
+/* Whichever stylesheet loads first sets the order, so every one states it */
+@layer reset, tokens, chapters, components, motion;
+
+@layer components {
+  /* === 404: ٤٠٤ from edge to edge, lit by its own zero === */
+  #hero.hero.lost {
+    /* The digits are about 1.3em wide, and 0.68em tall */
+    --word: min((100vw - 2 * var(--gutter)) / 1.42, 72svh, 30rem);
+  }
+
+  @media (min-width: 1024px) {
+    #hero.hero.lost {
+      /* Whatever height the rest of the fold leaves */
+      --word: clamp(21rem, (100svh - 32rem) * 1.42, 40rem);
+    }
+  }
+
+  .lost__number {
+    display: grid;
+    gap: clamp(1.75rem, 4.5vh, 3rem);
+  }
+
+  /* Beside the greeting on the homepage, on a line of its own here */
+  .lost .lost__meaning {
+    position: static;
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .lost .lost__digits {
+    display: flex;
+    justify-content: space-between;
+    /* Trims the space the font leaves round the digits */
+    height: 0.69em;
+    margin-inline: -0.075em -0.045em;
+    font-family: var(--font-arabic);
+    font-weight: 400;
+    font-size: var(--word);
+    line-height: 0.68em;
+    letter-spacing: 0;
+    user-select: none;
+  }
+
+  /* The font draws the zero as a diamond. A lamp is round, so until the real one
+     is lit (or if it never is) a disc sits in the same spot */
+  .lost .hero__stop {
+    position: relative;
+    font-weight: 700; /* a bigger lamp than the digits' own weight would give */
+    color: transparent;
+  }
+
+  .lost:not(.hero--lit) .hero__stop::before {
+    content: '';
+    position: absolute;
+    top: 0.4425em;
+    left: 50%;
+    width: 0.234em;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffaf0 30%, var(--lamp) 72%);
+    transform: translate(-50%, -50%);
+  }
+
+  .lost .lost__title {
+    font-weight: 600;
+    max-width: 19ch;
+  }
+}
