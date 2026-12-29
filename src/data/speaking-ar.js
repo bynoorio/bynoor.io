@@ -313,6 +313,8 @@ export const arabicPage = {
     // Her role and where she was, in Arabic. Her words stay as she wrote them
     heardRole: 'طالبة علم حاسوب',
     heardContext: 'بين الحضور في جامعة العلوم التطبيقية، كانون الأول 2026',
+    organizerRole: 'رئيسة IEEE Computer Society في الجامعة الأردنية',
+    organizerContext: 'منظّمة فعالية IEEE SoftVerse، الجامعة الأردنية، تشرين الثاني 2026',
     memoryRole: 'مديرة مشاريع في Sulzer',
     memoryContext: 'طالبة سابقة في دروس سي++، الجامعة الأردنية',
     memoryTaught: 'دروس سي++، الجامعة الأردنية',

@@ -1,5 +1,5 @@
 ---
-import { audienceQuote, memoryQuote } from '../data/speaking.js';
+import { audienceQuote, memoryQuote, organizerQuote } from '../data/speaking.js';
 import QuoteAge from './QuoteAge.astro';
 
 // Two recommendations from LinkedIn, in full, and parts of a message from a
@@ -8,6 +8,7 @@ import QuoteAge from './QuoteAge.astro';
 // The first is told at night, where the light rises to be its full stop; the
 // others come after the horizon, in daylight.
 const [stayed, comeBack] = audienceQuote.paragraphs;
+const [beyondCode, realWorld] = organizerQuote.paragraphs;
 const quotes = [
   {
     id: 'nagarajan',
@@ -46,6 +47,19 @@ const quotes = [
     ],
   },
   {
+    id: 'hala',
+    name: organizerQuote.name,
+    profile: organizerQuote.profile,
+    title: organizerQuote.role,
+    context: organizerQuote.context,
+    time: 'day',
+    parts: [
+      { text: beyondCode },
+      // Large words are loud enough without a highlight
+      { large: true, text: realWorld.replace(/\[\[|\]\]/g, '') },
+    ],
+  },
+  {
     id: 'farah',
     name: memoryQuote.name,
     profile: memoryQuote.profile,
@@ -76,7 +90,7 @@ const withoutStop = (text) => text.replace(/\.$/, '');
         {time === 'night' && (
           <>
             <h2 id="recommendations-heading" class="recommendations__heading">What People Say</h2>
-            <p class="recommendations__sub">Two of my managers at Amazon, a student from my newest talk, and a former C++ student, in their own words.</p>
+            <p class="recommendations__sub">Two of my managers at Amazon, an event organizer, and two students from my talks and classes, in their own words.</p>
           </>
         )}
         <figure class:list={['quote', `quote--${id}`, { 'quote--echo': echo }]} data-animate="light">
@@ -102,6 +116,11 @@ const withoutStop = (text) => text.replace(/\.$/, '');
         {id === 'samira' && (
           <p class="recommendations__source">
             <a class="text-link" href={audienceQuote.talk.url} target="_blank" rel="noopener">See the talk: {audienceQuote.talk.title}<span class="sr-only"> (opens in a new tab)</span></a>
+          </p>
+        )}
+        {id === 'hala' && (
+          <p class="recommendations__source">
+            <a class="text-link" href={organizerQuote.talk.url} target="_blank" rel="noopener">See the talk: {organizerQuote.talk.title}<span class="sr-only"> (opens in a new tab)</span></a>
           </p>
         )}
         {id === 'farah' && (

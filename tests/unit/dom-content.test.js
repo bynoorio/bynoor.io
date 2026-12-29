@@ -587,6 +587,7 @@ describe('What People Say Section', () => {
     nagarajan: 'Noor is a rising star. He was less than a month old in the company when he took ownership of a time sensitive, business critical emerging market solution implementation for Amazon MENA customers. The solution was not only well defined but also involved making changes in multiple platform teams code base across Amazon. With little supervision and guidance he was able to work with different code bases and single handedly code completed, drove code reviews with remote teams and successfully executed the deployment on time. His passion for continuous learning and sharing knowledge are commendable. He is an asset to any team and will have him in the team anytime, anywhere.',
     aamer: "Noor was part of my team for about a year. I was impressed with his ability to learn quickly and deliver under tight deadlines. He always came across as an organized professional and I could always rely on him to give a clear picture of his progress on a weekly basis. I'd happily recommend him as a motivated software engineer.",
     samira: 'I was at your session at ASU today and honestly, it was so good that I stayed till the end even though it made me 15 minutes late to my 2:00 lecture—totally worth it. … It felt like we barely scratched the surface in just an hour, so if you’re ever down to come back for a deeper dive into any topic you’re into, we’d love to have you. Speaking as one of the attendees, I know a lot of my peers there would say the same',
+    hala: 'What made it particularly special was how you connected the rapid advancements in AI with the evolving role of software engineers, going beyond code generation to explore how AI can become a valuable partner in the development process. Your ability to bring real-world industry perspectives into the discussion made the session especially valuable for our attendees.',
     farah: 'I still remember the exceptional C++ classes!',
   };
 
@@ -599,13 +600,18 @@ describe('What People Say Section', () => {
   });
 
   it('puts no other sentence in quotation marks', () => {
-    expect(document.querySelectorAll('#recommendations blockquote')).toHaveLength(4);
+    expect(document.querySelectorAll('#recommendations blockquote')).toHaveLength(5);
     expect(document.querySelector('#recommendations').textContent).not.toMatch(/["“”]/);
   });
 
   it('links Samira and the talk she was at', () => {
     const links = Array.from(document.querySelectorAll('#recommendations .quote--samira a, #recommendations .quote--samira ~ p a'), (a) => a.getAttribute('href'));
     expect(links).toEqual(['https://www.linkedin.com/in/samira-sweidan-003223391/', 'https://present.bynoor.io/learn-right/']);
+  });
+
+  it('links Hala and the talk she organized', () => {
+    const links = Array.from(document.querySelectorAll('#recommendations .quote--hala a, #recommendations .quote--hala ~ p a'), (a) => a.getAttribute('href'));
+    expect(links).toEqual(['https://www.linkedin.com/in/hala-shanak-5a86023ab/', 'https://present.bynoor.io/ai-swe-2026/']);
   });
 
   it('links Farah, her comment, and shows the years between the classes and the comment', () => {
