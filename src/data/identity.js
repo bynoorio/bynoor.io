@@ -171,8 +171,9 @@ export const fullPerson = {
   mainEntityOfPage: 'https://bynoor.io/',
   email: 'mailto:hi@bynoor.io',
   nationality: { '@type': 'Country', name: 'Jordan' },
+  homeLocation: { '@type': 'City', name: 'Amman', address: person.address },
   knowsAbout: [
-    'Generative AI', 'Large Language Models', 'AI Agents', 'Model Context Protocol (MCP)', 'Agent Skills',
+    'Generative AI', 'Large Language Models', 'GitHub Copilot', 'AI Agents', 'Model Context Protocol (MCP)', 'Agent Skills',
     'AI-Augmented Software Engineering', 'AI Developer Platforms', 'Enterprise AI Adoption', 'AI Developer Productivity',
     'Software Engineering', 'Platform Engineering', 'SDK Platform Design', 'API Design', 'Automated Framework Migrations',
     'Java', 'Kotlin', 'Python', 'TypeScript', 'Spring Boot', 'GraphQL', 'gRPC', 'AWS',
