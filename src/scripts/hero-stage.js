@@ -2,7 +2,10 @@ import { onMotionPreferenceChange } from './utils/reduced-motion.js';
 
 /**
  * Hero light. "Noor" means light, so the full stop after the name is a lamp. On
- * the 404 page it is the zero of ٤٠٤, and there is no portrait.
+ * the 404 page it is the zero of ٤٠٤, and there is no portrait. Its digits float
+ * in front of the wall, and data-shadow says what they cast on it: each ٤ throws
+ * a 4. The room gets darker as the lamp is carried off, and notes on the wall
+ * (data-hero-notes) can only be read close to it.
  *
  * A WebGL2 fragment shader paints the wall behind the hero. The heading's
  * letters and any portrait are drawn into an occlusion mask at the exact spots
@@ -17,12 +20,51 @@ import { onMotionPreferenceChange } from './utils/reduced-motion.js';
 const INTRO_MS = 1500;
 const HELD_LAMP_PX = 24; // unless the lamp's data-held says otherwise
 const INTRO_ARC_PX = 170;
+const TURN_MS = 1100; // a shadow turning into its data-shadow
 
 const VERTEX = `#version 300 es
 in vec2 aPos;
 void main() { gl_Position = vec4(aPos, 0.0, 1.0); }`;
 
-const FRAGMENT = `#version 300 es
+// Letters standing on the wall: their shadows start at their feet
+const STANDING = `
+const int STEPS = 44;
+const float REACH = 0.5; // letter height / lamp height: how far shadows run
+
+float shadow(vec2 p, vec2 toLamp, float n) {
+  float shade = 0.0;
+  for (int i = 0; i < STEPS; i++) {
+    float t = (float(i) + n) / float(STEPS);
+    // Sampling blurrier mips further out gives the shadow its penumbra
+    float m = textureLod(uMask, (p + toLamp * t * REACH) / uSize, 0.6 + t * 4.2).r;
+    shade = max(shade, min(1.0, m * 1.5) * (1.0 - smoothstep(0.3, 1.0, t)));
+  }
+  return shade;
+}`;
+
+// Letters floating off the wall: their shadows are whole, larger, and further
+// from the lamp. Red holds the letters, green what they cast.
+const FLOATING = `
+uniform float uTurn; // 0: the letters' own shadows, 1: what they cast instead
+
+const int TAPS = 20;
+const float THROW = 1.72; // lamp to wall / lamp to letter: how much shadows grow
+
+float shadow(vec2 p, vec2 toLamp, float n) {
+  // Out of focus halfway through the turn, so neither shape is seen dissolving
+  float blur = uSize.x * 0.0012 + 2.0 + 13.0 * sin(3.14159 * uTurn);
+  float shade = 0.0;
+  for (int i = 0; i < TAPS; i++) {
+    float r = sqrt((float(i) + 0.5) / float(TAPS)) * blur;
+    float a = float(i) * 2.39996 + n * 6.28318;
+    vec2 at = uLamp + (p + r * vec2(cos(a), sin(a)) - uLamp) / THROW;
+    vec2 m = textureLod(uMask, at / uSize, 0.8).rg;
+    shade += mix(m.r, m.g, uTurn);
+  }
+  return shade / float(TAPS);
+}`;
+
+const fragment = (shadow) => `#version 300 es
 precision highp float;
 uniform sampler2D uMask;
 uniform vec2 uSize;    // hero size, CSS px
@@ -32,25 +74,17 @@ uniform float uPower;
 uniform float uSpread; // light falloff radius, CSS px
 out vec4 outColor;
 
-const int STEPS = 44;
-const float REACH = 0.5; // letter height / lamp height: how far shadows run
-
 float noise(vec2 p) {
   return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715))));
 }
+${shadow}
 
 void main() {
   vec2 p = vec2(gl_FragCoord.x, uSize.y * uScale - gl_FragCoord.y) / uScale;
   vec2 toLamp = uLamp - p;
   float n = noise(gl_FragCoord.xy);
 
-  float shade = 0.0;
-  for (int i = 0; i < STEPS; i++) {
-    float t = (float(i) + n) / float(STEPS);
-    // Sampling blurrier mips further out gives the shadow its penumbra
-    float m = textureLod(uMask, (p + toLamp * t * REACH) / uSize, 0.6 + t * 4.2).r;
-    shade = max(shade, min(1.0, m * 1.5) * (1.0 - smoothstep(0.3, 1.0, t)));
-  }
+  float shade = shadow(p, toLamp, n);
 
   float x = length(toLamp) / uSpread;
   float light = uPower * pow(1.0 + x * x, -1.35);
@@ -67,12 +101,12 @@ void main() {
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const mix = (a, b, t) => a + (b - a) * t;
 
-function createPainter(canvas) {
+function createPainter(canvas, floating) {
   const gl = canvas.getContext?.('webgl2', { alpha: false, antialias: false });
   if (!gl) return null;
 
   const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, fragment(floating ? FLOATING : STANDING)]]) {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
@@ -97,7 +131,10 @@ function createPainter(canvas) {
   const u = (name) => gl.getUniformLocation(program, name);
   const uniforms = {
     size: u('uSize'), scale: u('uScale'), lamp: u('uLamp'), power: u('uPower'), spread: u('uSpread'),
+    turn: u('uTurn'),
   };
+
+  let spread = 0;
 
   return {
     resize(width, height, mask, quality) {
@@ -108,13 +145,15 @@ function createPainter(canvas) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(uniforms.size, width, height);
       gl.uniform1f(uniforms.scale, scale);
-      gl.uniform1f(uniforms.spread, clamp(Math.hypot(width, height) * 0.27, 230, 560));
+      spread = clamp(Math.hypot(width, height) * 0.27, 230, 560);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mask);
       gl.generateMipmap(gl.TEXTURE_2D);
     },
-    paint(x, y, power) {
+    paint(x, y, power, reach, turn) {
+      gl.uniform1f(uniforms.spread, spread * reach);
       gl.uniform2f(uniforms.lamp, x, y);
       gl.uniform1f(uniforms.power, power);
+      gl.uniform1f(uniforms.turn, turn);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
   };
@@ -127,12 +166,14 @@ export function initHeroStage(root = document) {
   const stop = hero?.querySelector('[data-hero-stop]');
   const portrait = hero?.querySelector('[data-hero-portrait]');
   const lampEl = hero?.querySelector('[data-hero-lamp]');
+  const notesEl = hero?.querySelector('[data-hero-notes]');
   const socketEl = hero?.querySelector('[data-hero-socket]');
   const idle = { destroy() {} };
   if (!canvas || !title || !stop || !lampEl || !socketEl) return idle;
 
   const held = Number(lampEl.dataset.held) || HELD_LAMP_PX;
-  const painter = createPainter(canvas);
+  const floating = Boolean(title.querySelector('[data-shadow]'));
+  const painter = createPainter(canvas, floating);
   const mask = document.createElement('canvas');
   const pen = painter && mask.getContext('2d');
   if (!pen) return idle;
@@ -148,11 +189,30 @@ export function initHeroStage(root = document) {
   let mouse = null; // viewport coordinates while the mouse is over the hero
   let tapped = null; // hero coordinates of the last tap
   let overText = false;
+  let turn = floating ? 0 : 1; // how far the shadows are from the letters' own
+  let litAt = []; // elements lit through CSS, and where they are
   let introStart = null;
   let lastFrame = 0;
   let quality = 1;
   let slowFrames = 0;
   let raf = null;
+
+  /** Draws what a letter casts, in green, as tall as the letter and centred on it. */
+  function drawCast(el, { x, y, height }) {
+    pen.save();
+    pen.globalCompositeOperation = 'lighter';
+    pen.fillStyle = '#0f0';
+    const font = (px) => `600 ${px}px ${getComputedStyle(hero).getPropertyValue('--display')}`;
+    pen.font = font(100);
+    pen.font = font((100 * height) / pen.measureText(el.dataset.shadow).actualBoundingBoxAscent);
+    const m = pen.measureText(el.dataset.shadow);
+    pen.fillText(
+      el.dataset.shadow,
+      x - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2,
+      y + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2,
+    );
+    pen.restore();
+  }
 
   /** Reads where the browser put each letter and redraws the occlusion mask. */
   function measure() {
@@ -163,7 +223,11 @@ export function initHeroStage(root = document) {
     mask.height = Math.round(box.height);
     pen.fillStyle = '#000';
     pen.fillRect(0, 0, mask.width, mask.height);
-    pen.fillStyle = '#fff';
+    pen.fillStyle = floating ? '#f00' : '#fff';
+    litAt = [floating && title, notesEl].filter(Boolean).map((el) => {
+      const at = el.getBoundingClientRect();
+      return { el, x: at.left - box.left, y: at.top - box.top };
+    });
 
     const range = document.createRange();
     const texts = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
@@ -190,6 +254,11 @@ export function initHeroStage(root = document) {
           };
         } else {
           pen.fillText(char, x, baseline);
+          if (parent.dataset.shadow) drawCast(parent, {
+            x: x + (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2,
+            y: baseline - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2,
+            height: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent,
+          });
         }
       });
     }
@@ -216,7 +285,7 @@ export function initHeroStage(root = document) {
     const y = at.y + box.top;
     const r = held * 0.75;
     return [[0, 0], [0, r], [0, -r], [r, 0], [-r, 0]].some(([dx, dy]) =>
-      document.elementFromPoint(x + dx, y + dy)?.closest('#hero a, #hero button, #hero p'));
+      document.elementFromPoint(x + dx, y + dy)?.closest('#hero a, #hero button, #hero p, [data-hero-notes] span'));
   }
 
   /** Where the lamp wants to be right now, in hero coordinates. */
@@ -229,9 +298,15 @@ export function initHeroStage(root = document) {
   }
 
   function draw() {
-    painter.paint(lamp.x, lamp.y, lamp.power);
     // Full-stop sized at home, bulb sized in the hand
     const away = clamp(Math.hypot(lamp.x - home.x, lamp.y - home.y) / (home.d * 3), 0, 1);
+    // Whole shadows fall further out, so at home the light has to reach them
+    const reach = floating ? mix(1.2, 0.85, away) : 1;
+    painter.paint(lamp.x, lamp.y, lamp.power, reach, turn * turn * (3 - 2 * turn));
+    for (const { el, x, y } of litAt) {
+      el.style.setProperty('--lamp-x', `${(lamp.x - x).toFixed(1)}px`);
+      el.style.setProperty('--lamp-y', `${(lamp.y - y).toFixed(1)}px`);
+    }
     const scale = mix(1, Math.min(1, held / home.d), away);
     lampEl.style.transform =
       `translate(${lamp.x - home.d / 2}px, ${lamp.y - home.d / 2}px) scale(${scale})`;
@@ -264,8 +339,9 @@ export function initHeroStage(root = document) {
       draw();
       if (t < 1) return wake();
       introStart = null;
-      return undefined;
+      return turn < 1 ? wake() : undefined;
     }
+    turn = Math.min(1, turn + Math.min(elapsed, 100) / TURN_MS);
 
     const to = target();
     const toPower = overText ? 0.6 : 1;
@@ -279,7 +355,7 @@ export function initHeroStage(root = document) {
       Math.hypot(to.x - lamp.x, to.y - lamp.y) < 0.3 && Math.abs(toPower - lamp.power) < 0.005;
     if (settled) Object.assign(lamp, to, { power: toPower });
     draw();
-    return settled ? undefined : wake();
+    return settled && turn === 1 ? undefined : wake();
   }
 
   function wake() {
@@ -355,6 +431,7 @@ export function initHeroStage(root = document) {
         introStart = null;
         mouse = tapped = null;
         overText = false;
+        turn = 1;
         rest();
       } else {
         rest();

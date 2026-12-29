@@ -1,16 +1,13 @@
 ---
 // 404 in Arabic digits is ٤٠٤, and an Arabic zero is a dot. Everywhere else on
-// this site a dot is the light, so here the zero is the lamp. It is the
-// homepage's hero with other letters: hero-stage.js moves the lamp.
+// this site a dot is the light, so here the zero is the lamp, and what it throws
+// on the wall behind each ٤ is a 4. It is the homepage's hero with other letters:
+// hero-stage.js moves the lamp, draws the shadows and finds the notes on the wall,
+// not-found.js reads the address.
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { guides } from "../data/nav.js";
+import LostMap from "../components/LostMap.astro";
 import { EMAIL } from "../data/work-with-me.js";
 import "../styles/not-found.css";
-
-const places = [
-  ...guides,
-  { label: "Work with me", desc: "Book a free 30-minute call, or send me an email", href: "/connect/" },
-];
 ---
 <BaseLayout prefix="/" logoHref="/" darkHero={true}>
   <Fragment slot="head">
@@ -32,8 +29,15 @@ const places = [
 
       <div class="hero__container">
         <div class="lost__number">
-          <p class="hero__meaning lost__meaning">This is 404 in Arabic. The zero is a dot, so I made it a light.{' '}<span class="hero__invite hero__invite--mouse">Move it around.</span><span class="hero__invite hero__invite--touch">Tap to move it.</span></p>
-          <div class="hero__title lost__digits" lang="ar" dir="ltr" aria-hidden="true"><span>٤</span><span class="hero__stop" data-hero-stop>٠</span><span>٤</span></div>
+          <p class="hero__meaning lost__meaning">This is 404 in Arabic. The zero is a light<span class="lost__cast">, and the shadows are in English</span>.{' '}<span class="hero__invite hero__invite--mouse">Move it to find the writing on the wall.</span><span class="hero__invite hero__invite--touch">Tap around the walls.</span></p>
+          <div class="lost__notes" data-hero-notes aria-hidden="true">
+            <span>I looked behind this 4. No page here.</span>
+            <span>Noor means light. You are holding it.</span>
+            <span>Not here either. Good light, though.</span>
+            <span class="lost__short">Nothing here.</span>
+            <span class="lost__short">Not here either.</span>
+          </div>
+          <div class="hero__title lost__digits" lang="ar" dir="ltr" aria-hidden="true"><span data-shadow="4">٤</span><span class="hero__stop" data-hero-stop>٠</span><span data-shadow="4">٤</span></div>
         </div>
 
         <div class="hero__thesis">
@@ -41,29 +45,25 @@ const places = [
 
           <div class="hero__pitch">
             <div class="hero__bio">
-              <p>The address may have a typo, or the page may have moved. You can find everything from the homepage.</p>
+              <p data-lost-message>The address may have a typo, or the page may have moved.</p>
             </div>
             <div class="hero__actions">
-              <a href="/" class="hero__btn hero__btn--primary">Go to the homepage</a>
+              <a href="/" data-lost-home class="hero__btn hero__btn--primary">Go to the homepage</a>
             </div>
             <p class="hero__reassurance">
               <span>Did a link bring you here? Tell me at</span>
-              <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Broken link on bynoor.io")}`} class="hero__email-link"><span class="hero__copy-inline-email">{EMAIL}</span></a>
+              <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Broken link on bynoor.io")}`} data-lost-email class="hero__email-link"><span class="hero__copy-inline-email">{EMAIL}</span></a>
             </p>
           </div>
         </div>
 
-        <nav class="hero-proof" aria-label="Other pages to try">
-          <div class="hero-proof__grid">
-            {places.map(({ label, desc, href }) => (
-              <a href={href} class="hero-proof__item">
-                <span class="hero-proof__value">{label}</span>
-                <span class="hero-proof__detail">{desc}</span>
-              </a>
-            ))}
-          </div>
-        </nav>
+        <LostMap />
       </div>
     </div>
   </main>
+
+  <script>
+    import { initNotFound } from "../scripts/not-found.js";
+    initNotFound();
+  </script>
 </BaseLayout>

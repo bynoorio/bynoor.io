@@ -1,0 +1,32 @@
+---
+// The real pages as a constellation, and the missing one as the star that is not
+// part of it. not-found.js names that star and, when it can tell which page was
+// meant, draws the way there.
+import { ROW, drift, place, stars } from "../data/lost-pages.js";
+
+const count = stars.length + 1;
+const runs = [
+  { run: "across", viewBox: `0 0 ${count} 72` },
+  { run: "down", viewBox: `0 0 56 ${count * ROW}` },
+];
+const line = (run) => `M${stars.map((_, i) => place(i, run).join(" ")).join("L")}`;
+const at = (i) => `--drop: ${drift.across[i]}px; --in: ${drift.down[i]}px`;
+---
+<nav class="map" aria-label="Other pages to try" style={`--stars: ${count}; --row: ${ROW}px`}>
+  {runs.map(({ run, viewBox }) => (
+    <svg class={`map__sky map__sky--${run}`} viewBox={viewBox} preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path class="map__line" d={line(run)} />
+      <path class="map__way" data-map-way={run} />
+    </svg>
+  ))}
+  <ul class="map__stars">
+    {stars.map(({ name, href }, i) => (
+      <li style={at(i)}>
+        <a href={href} class="map__star" data-map-star><span class="map__light" aria-hidden="true"></span><span class="map__name">{name}</span></a>
+      </li>
+    ))}
+    <li style={at(stars.length)} aria-hidden="true">
+      <span class="map__star map__star--lost"><span class="map__light"></span><span class="map__name" data-map-lost>This page</span></span>
+    </li>
+  </ul>
+</nav>
