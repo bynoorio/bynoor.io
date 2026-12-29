@@ -380,6 +380,20 @@
     color: var(--ink-on-pine-soft);
   }
 
+  .essay-hero__byline {
+    margin: 1rem 0 0;
+    font-size: var(--step-small);
+    color: var(--ink-on-pine-soft);
+  }
+
+  .essay-hero__byline a {
+    color: var(--ink-on-pine);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgba(236, 212, 149, 0.55);
+    text-underline-offset: 0.2em;
+  }
+
   .essay-hero__origin {
     margin: 1.15rem 0 0;
     padding-top: 0.9rem;
@@ -791,6 +805,29 @@
   .scene--dark :not(pre) > code {
     background: rgba(255, 255, 255, 0.11);
     color: var(--bulb);
+  }
+
+  .essay-short {
+    margin-top: 0;
+  }
+
+  .essay-short + h2 {
+    margin-top: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  .essay-short__question {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .essay-short__answer {
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
   .scene__tag {

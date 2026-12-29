@@ -16,7 +16,7 @@ const authorRef = {
 export function writingIndexSchemas() {
   const items = [
     ...articles.map((article) => ({
-      '@type': 'TechArticle',
+      '@type': article.type,
       '@id': `${articleUrl(article.slug)}#article`,
       headline: article.title,
       url: articleUrl(article.slug),
@@ -42,7 +42,7 @@ export function writingIndexSchemas() {
       url: WRITING_BASE,
       name: 'Writing & Guides | Mohammad Noor Abu Khlaif',
       description:
-        'Long-form guides and essays by Mohammad Noor Abu Khlaif on building with AI, software engineering judgment, and growing a tech career.',
+        'Guides and essays by Mohammad Noor Abu Khlaif on building with AI, reviewing AI-written code, and starting a software career, told like his talks.',
       inLanguage: 'en',
       dateModified: `${WRITING_UPDATED}T00:00:00+00:00`,
       isPartOf: { '@type': 'WebSite', '@id': `${HOME}#website`, url: HOME, name: 'bynoor.io' },
@@ -79,9 +79,11 @@ export function articleSchemas(article, { photo, wordCount }) {
 
   return [
     {
-      '@type': 'TechArticle',
+      '@type': article.type,
       '@id': `${url}#article`,
       headline: article.title,
+      alternativeHeadline: article.question,
+      abstract: article.answer,
       description: article.description,
       url,
       inLanguage: 'en',
@@ -103,7 +105,7 @@ export function articleSchemas(article, { photo, wordCount }) {
       }),
       speakable: {
         '@type': 'SpeakableSpecification',
-        cssSelector: ['.essay-hero__title', '.essay-hero__lede'],
+        cssSelector: ['.essay-hero__title', '.essay-short'],
       },
     },
     {

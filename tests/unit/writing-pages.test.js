@@ -42,7 +42,7 @@ describe('/writing/ index page', () => {
 });
 
 describe('/writing/<slug>/ articles', () => {
-  it.each(articles)('$slug builds cleanly with SEO metadata, TechArticle schema, and depth', (article) => {
+  it.each(articles)('$slug builds cleanly with SEO metadata, article schema, a short answer, and depth', (article) => {
     const rel = `writing/${article.slug}/index.html`;
     const html = readDist(rel);
     const doc = parseDoc(rel);
@@ -61,7 +61,7 @@ describe('/writing/<slug>/ articles', () => {
 
     // Structured data
     const list = schemas(doc);
-    expect(list.map((s) => s['@type'])).toEqual(['TechArticle', 'BreadcrumbList']);
+    expect(list.map((s) => s['@type'])).toEqual([article.type, 'BreadcrumbList']);
     const tech = list[0];
     expect(tech.author['@id']).toBe('https://bynoor.io/#person');
     expect(tech.isBasedOn['@id']).toBe(`${article.talkUrl}#talk`);
@@ -74,6 +74,13 @@ describe('/writing/<slug>/ articles', () => {
     // Substantial editorial depth
     const words = doc.querySelector('.essay-prose').textContent.trim().split(/\s+/).length;
     expect(words, article.slug).toBeGreaterThan(1600);
+    expect(Math.abs(tech.wordCount - words) / words, 'wordCount matches the page').toBeLessThan(0.05);
+    expect(Math.abs(parseInt(article.readTime, 10) - words / 215), `${words} words`).toBeLessThan(1.5);
+
+    // The answer that search and AI tools quote is on the page, next to who wrote it
+    expect(doc.querySelector('.essay-short').textContent).toContain(article.answer);
+    expect(tech.abstract).toBe(article.answer);
+    expect(doc.querySelector('.essay-hero a[rel="author"]').textContent).toBe('Mohammad Noor Abu Khlaif');
 
     // Progressive enhancement: no-JS shows explanations and hides interactive pick buttons
     doc.querySelectorAll('[data-why]').forEach((el) => expect(el.hidden).toBe(false));

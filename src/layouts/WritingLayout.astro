@@ -8,7 +8,10 @@ import { CAL_BASE } from '../data/speaking.js';
 import { articles, articleUrl, WRITING_UPDATED, WRITING_UPDATED_LABEL } from '../data/writing.js';
 import '../styles/writing.css';
 
-const { article, lede, wordCount } = Astro.props;
+const { article, lede } = Astro.props;
+// Rendered once, here, so the word count in the structured data is always the real one
+const prose = await Astro.slots.render('default');
+const wordCount = prose.replace(/<\/?(a|b|code|em|i|s|span|strong)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const url = articleUrl(article.slug);
 const heroPhoto = await talkPhoto(article.heroPhoto, { large: true, widths: [800, 1200] });
 const others = articles.filter((item) => item.slug !== article.slug);
@@ -61,9 +64,10 @@ const schemas = articleSchemas(article, { photo: heroPhoto, wordCount });
           </p>
           <h1 class="essay-hero__title">{article.title}</h1>
           <p class="essay-hero__lede">{lede}</p>
+          <p class="essay-hero__byline">By <a href="/" rel="author">Mohammad Noor Abu Khlaif</a>, software engineer at Expedia Group</p>
           {article.talkUrl && (
             <p class="essay-hero__origin">
-              Originally given live at {article.talkEvent}.{' '}
+              First told live: {article.talkEvent}.{' '}
               <a href={article.talkUrl} target="_blank" rel="noopener">View the slides<span class="sr-only"> (opens in a new tab)</span></a>
               {' '}&middot;{' '}
               <a href="/speaking/">Invite me to speak</a>
@@ -104,20 +108,25 @@ const schemas = articleSchemas(article, { photo: heroPhoto, wordCount });
 
       <article class="essay-article">
         <div class="essay-prose">
-          <slot />
+          <aside class="scene scene--parchment essay-short" aria-label="The short answer">
+            <p class="scene__tag">The short answer, for humans in a hurry and robots in a loop</p>
+            <p class="essay-short__question">{article.question}</p>
+            <p class="essay-short__answer">{article.answer}</p>
+          </aside>
+          <Fragment set:html={prose} />
         </div>
 
         <aside class="essay-talk-cta" aria-label="About this talk and workshop">
           <p class="essay-talk-cta__kicker">From stage to page</p>
           {article.talkUrl && (
             <p class="essay-talk-cta__text">
-              This post grew out of my session at {article.talkEvent}. You can browse the interactive slide deck on{' '}
+              This started as a session at {article.talkEvent}. The jokes, the moving parts, and every slide are still on{' '}
               <a href={article.talkUrl} target="_blank" rel="noopener">present.bynoor.io/{article.talkSlug}<span class="sr-only"> (opens in a new tab)</span></a>{' '}
-              or see photos and notes on <a href={`/speaking/#${article.talkSlug}`}>my speaking page</a>.
+              and the photos are on <a href={`/speaking/#${article.talkSlug}`}>my speaking page</a>.
             </p>
           )}
           <p class="essay-talk-cta__text">
-            Want this talk or hands-on workshop for your university, tech community, or engineering team in Jordan, MENA, or online?
+            I’m Mohammad Noor Abu Khlaif, a software engineer and speaker in Amman, Jordan. I give talks and hands-on workshops in Arabic and English for universities, tech communities, and engineering teams, in person or online. Want one in your room?
           </p>
           <div class="essay-talk-cta__actions">
             <a href="/speaking/" class="writing-btn writing-btn--pine">See talks &amp; workshops</a>
