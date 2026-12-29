@@ -1,5 +1,8 @@
 ---
 import WritingLayout from '../../../layouts/WritingLayout.astro';
+import AppFleet from '../../../components/writing/AppFleet.astro';
+import Chapter from '../../../components/writing/Chapter.astro';
+import Who from '../../../components/writing/Who.astro';
 import RefundTwice from '../../../components/writing/RefundTwice.astro';
 import TalkPhoto from '../../../components/TalkPhoto.astro';
 import { talkPhoto } from '../../../components/talk-photos.js';
@@ -11,7 +14,9 @@ const lede =
   'AI wrote it. It compiled. The test was green. Then the phone rang at 3:07 AM, and it wasn’t ringing for the AI. On reviewing code you didn’t type, two stories from my work, and what they are really paying you for.';
 ---
 <WritingLayout article={article} lede={lede}>
-  <h2 id="three-am">3:07 AM. The pager isn’t calling the AI.</h2>
+  <Chapter id="three-am" tone="night" body="night">
+    <Fragment slot="title">3:07 AM. The pager isn’t <em>calling the AI.</em></Fragment>
+    <Fragment slot="art"><Who kind="you" say="Hello?" /><Who kind="bot" say="Not me." /></Fragment>
   <p>
     Your phone is ringing. <code>PROD DOWN &middot; PR #12</code>. You sit up in the dark and try to remember what PR #12 even was. Eight lines. Refunds. You approved it right after lunch.
   </p>
@@ -22,10 +27,7 @@ const lede =
     I made that night up, and I hope it stays made up. The rule behind it is real:
   </p>
 
-  <div class="scene scene--dark">
-    <p class="scene__headline">AI wrote it. <em>You own it.</em></p>
-    <p class="scene__sub">Production pages you, not the model.</p>
-  </div>
+  <p class="shout">AI wrote it. <em>You own it.</em> <span>Production pages you, not the model.</span></p>
 
   <p>
     I’ve been writing software for a living since 2017: Atypon, then Amazon, now Expedia Group. In 2017, clean syntax and a working Spring service made a junior stand out. Now AI writes ten times more code than we do, and it never asks for coffee. Typing stopped being the slow part. <strong>Reading is the job.</strong>
@@ -33,15 +35,18 @@ const lede =
   <p>
     So let’s rewind to lunch. PR #12 is still open. You get a second chance, which is more than production ever gives you.
   </p>
+  </Chapter>
 
-  <h2 id="would-you-merge-pr-12">Reviewing AI-generated code: would you merge PR #12?</h2>
+  <Chapter id="would-you-merge-pr-12" tone="navy" body="dark">
+    <Fragment slot="title">Reviewing AI-generated code: <em>would you merge PR #12?</em></Fragment>
+    <Fragment slot="art"><Who kind="bot" say="LGTM!" /><Who kind="you" say="Wait." /></Fragment>
   <p>
     It compiles. It reads clean. The happy-path test passes. And yes, modern AI really does write this. On stage I let the room shout. Here, take twenty honest seconds before you press a button.
   </p>
 
   <div class="code-review" data-diff-review>
     <div class="code-review__head">
-      <span><span class="code-review__badge">Open</span>PR #12 &middot; +8 &minus;0</span>
+      <span><span class="code-review__badge">Open</span>PR #12, +8 &minus;0</span>
       <span class="code-review__file">RefundController.java</span>
     </div>
     <div class="code-review__lines" role="region" aria-label="Java pull request diff for RefundController" tabindex="0">
@@ -80,31 +85,20 @@ const lede =
   <p>
     AI wrote clean code. You’re the one who thinks about thieves and double clicks.
   </p>
+  </Chapter>
 
-  <h2 id="beyond-code-generation">Beyond code generation: typing is only the middle</h2>
+  <Chapter id="beyond-code-generation" tone="blue" body="dusk">
+    <Fragment slot="title">Beyond code generation: typing is <em>only the middle</em></Fragment>
+    <Fragment slot="art"><Who kind="bot" say="I can start coding now!" /></Fragment>
   <p>
     PR #12 didn’t go wrong in the code. It went wrong before the code, when somebody skipped the thinking and went straight to the typing. Building with AI has three stages, and most people live in the small one:
   </p>
 
-  <div class="scene scene--paper">
-    <p class="scene__tag">The real shape of AI-assisted engineering</p>
-    <div class="stage-bar">
-      <div class="stage-bar__item is-big">
-        <p class="stage-bar__label">Before code</p>
-        <p class="stage-bar__title">Plan first.</p>
-        <p>Challenge the design, list the edge cases, and agree on a short spec. Bugs die here for free.</p>
-      </div>
-      <div class="stage-bar__item is-mid">
-        <p class="stage-bar__label">While coding</p>
-        <p class="stage-bar__title">Draft small.</p>
-        <p>Feed it your rules and keep the diff readable. Most people start here, and stop here.</p>
-      </div>
-      <div class="stage-bar__item is-big">
-        <p class="stage-bar__label">After code</p>
-        <p class="stage-bar__title">Prove &amp; own.</p>
-        <p>Hostile tests (AI). Bug hunt in a fresh chat (AI). Read every line, then merge (you).</p>
-      </div>
-    </div>
+  <div class="scene bleed stages">
+    <p class="sr-only">The real shape of AI-assisted engineering</p>
+    <div class="stages__big"><p class="stages__when">Before code</p><p class="big">Plan first.</p><p>Challenge the design, list the edge cases, and agree on a short spec. Bugs die here for free.</p></div>
+    <div class="stages__mid"><p class="stages__when">While coding</p><p class="stages__small">Draft small.</p><p>Feed it your rules and keep the diff readable. Most people start here, and stop here.</p></div>
+    <div class="stages__big"><p class="stages__when">After code</p><p class="big">Prove &amp; own.</p><p>Hostile tests (AI). Bug hunt in a fresh chat (AI). Read every line, then merge (you).</p></div>
   </div>
 
   <h3>Before code: think before you prompt</h3>
@@ -113,19 +107,9 @@ const lede =
   </p>
 
   <h3>While coding: draft in small steps</h3>
-  <div class="scene scene--parchment">
-    <div class="compare-grid" style="margin-top: 0;">
-      <div class="compare-card compare-card--bad">
-        <p class="compare-card__label">Lazy prompt</p>
-        <p class="compare-card__title">“Write a refund endpoint.”</p>
-        <p class="compare-card__text">Ships PR #12, with two silent bugs and a lot of confidence.</p>
-      </div>
-      <div class="compare-card compare-card--good">
-        <p class="compare-card__label">Guided prompt</p>
-        <p class="compare-card__title">“Use our patterns.”</p>
-        <p class="compare-card__text">“Implement <code>/refund</code> using our auth guard, atomic status update, and <code>OrderRepo</code> pattern.” A small diff that follows the plan.</p>
-      </div>
-    </div>
+  <div class="scene wide prompts">
+    <div class="prompts__bad"><p class="stages__when">Lazy prompt</p><p class="prompts__say">“Write a refund endpoint.”</p><p>Ships PR #12, with two silent bugs and a lot of confidence.</p></div>
+    <div class="prompts__good"><p class="stages__when">Guided prompt</p><p class="prompts__say">“Use our patterns.”</p><p>“Implement <code>/refund</code> using our auth guard, atomic status update, and <code>OrderRepo</code> pattern.” A small diff that follows the plan.</p></div>
   </div>
   <p>
     If you can’t review a diff in five minutes, it’s too big. Nobody reads 400 lines. They scroll 400 lines, and then they type “LGTM.”
@@ -146,8 +130,11 @@ const lede =
   <p>
     The new PR #12 is 18 lines, and you’ve read all 18. Go back to sleep.
   </p>
+  </Chapter>
 
-  <h2 id="the-production-ai-stack">LLMs, MCP, skills, and agents on one real ticket</h2>
+  <Chapter id="the-production-ai-stack" tone="blue" body="dusk">
+    <Fragment slot="title">LLMs, MCP, skills, and agents on <em>one real ticket</em></Fragment>
+    <Fragment slot="art"><div class="ticket"><b>login is crashing</b><span>Who takes it?</span></div><Who kind="bot" /></Fragment>
   <p>
     Five words you hear everywhere. On a team they’re not buzzwords, they’re coworkers with job descriptions. Here they are on one ticket, <em>“login is crashing”</em>:
   </p>
@@ -160,9 +147,9 @@ const lede =
     <li><span class="stack-steps__name">Autonomous</span><span><span class="stack-steps__metaphor">Takes the night shift.</span> Same loop, lights off, nobody watching.</span></li>
   </ul>
 
-  <div class="scene scene--paper">
-    <p class="scene__tag">An agent on the night shift</p>
-    <ul class="status-list" style="margin-top: 0;">
+  <div class="scene wide replies">
+    <p class="big">An agent on <em>the night shift.</em></p>
+    <ul class="status-list">
       <li><span class="status-code status-code--warn">23:00</span> <span><strong>You assign a scoped ticket:</strong> “Upgrade 12 services to Java 21.” You close the laptop.</span></li>
       <li><span class="status-code status-code--ok">02:14</span> <span><strong>It works:</strong> branches, edits, runs tests, opens 12 pull requests.</span></li>
       <li><span class="status-code status-code--ok">09:00</span> <span><strong>You decide:</strong> read the diffs, approve or reject.</span></li>
@@ -175,8 +162,11 @@ const lede =
   <p>
     Enough theory. Two stories from my work. First a fire. Then a wizard.
   </p>
+  </Chapter>
 
-  <h2 id="java4shell">Java4Shell: finding it was $200. Fixing it was the job.</h2>
+  <Chapter id="java4shell" tone="red">
+    <Fragment slot="title">Java4Shell: finding it was $200. <em>Fixing it was the job.</em></Fragment>
+    <Fragment slot="art"><Who kind="you" say="All patched?" /><Who kind="omar" say="Hundreds more." /></Fragment>
   <p>
     On November 17, 2026, Java had a very bad day. <strong>Java4Shell</strong> (CVE-2026-114938) is a critical bug in the JDK’s own Base64 decoder. <em>Base64.</em> The most boring code in the building. The code you’d never think to check, because it’s Java, and Java is the thing you stand on.
   </p>
@@ -184,14 +174,9 @@ const lede =
     <a href="https://calif.io/java4shell" target="_blank" rel="noopener">Calif, the security firm that published it<span class="sr-only"> (opens in a new tab)</span></a>, says one researcher and an AI agent found it in about an hour and had a working exploit two hours later. The bill for the AI was under $200. (Humans deserve some credit here: a public report of the same crash had been sitting there since June.)
   </p>
 
-  <div class="scene scene--dark">
-    <p class="scene__tag">Java4Shell, in the JDK’s Base64 decoder. Nov 17, 2026</p>
-    <p class="scene__headline">&lt;$200 of AI found a bug inside <em>Java itself.</em></p>
-    <div class="ratio-bar">
-      <div class="ratio-bar__small">1 AI run &middot; &lt;$200 &middot; a few hours</div>
-      <div class="ratio-bar__big">Emergency war room &middot; Hundreds of services &middot; Days of rollout</div>
-    </div>
-    <p class="scene__sub">Now look at the other side of the bill.</p>
+  <div class="scene bleed bill">
+    <div class="bill__find"><p class="bill__num">&lt;$200</p><p>1 AI run, a few hours. It found a bug inside <strong>Java itself.</strong></p></div>
+    <div class="bill__fix"><p>Now look at the other side of the bill.</p><p class="big">Emergency war room. Hundreds of services. Days of rollout.</p></div>
   </div>
 
   <p>
@@ -208,8 +193,11 @@ const lede =
   <p>
     That’s the part of the job AI didn’t take. And remember who else has $200.
   </p>
+  </Chapter>
 
-  <h2 id="the-wizard">The Wizard: when a clever prompt is not a plan</h2>
+  <Chapter id="the-wizard" tone="orange">
+    <Fragment slot="title">The Wizard: when a clever prompt is <em>not a plan</em></Fragment>
+    <Fragment slot="art"><Who kind="bot" say="Done! Probably." /><Who kind="you" /></Fragment>
   <p>
     Java4Shell was a fire. This one is slower. It’s more like aging.
   </p>
@@ -233,9 +221,9 @@ const lede =
   <p>
     Of course we all think it. Paste the repo into a chat: <em>“Upgrade this app to the new framework version.”</em> It answers right away, and it has never been more sure of anything:
   </p>
-  <div class="scene scene--paper">
-    <p class="scene__tag">Confidence: 100%. Correct: 1 of 3.</p>
-    <ul class="status-list" style="margin-top: 0;">
+  <div class="scene wide replies">
+    <p class="big">Confidence: 100%. <em>Correct: 1 of 3.</em></p>
+    <ul class="status-list">
       <li><span class="status-code status-code--ok">Step 0</span> <span>Bump the version in the build file. <strong>Fine.</strong></span></li>
       <li><span class="status-code status-code--bad">Step 1</span> <span>Run <code>fw migrate --auto</code>. <strong>Doesn’t exist.</strong></span></li>
       <li><span class="status-code status-code--bad">Step 2</span> <span>Delete the old config. Done! <strong>Breaks login.</strong></span></li>
@@ -256,10 +244,12 @@ const lede =
     <li><strong>Summarize (LLM).</strong> A plain-English report: what changed, and what needs a human.</li>
   </ol>
 
-  <div class="wizard-pr">
+  <AppFleet />
+
+  <div class="wizard-pr wide">
     <div class="wizard-pr__head">
       <span class="wizard-pr__status">Open</span>
-      <span>The Wizard &middot; Upgrade to framework vNext</span>
+      <span>The Wizard: Upgrade to framework vNext</span>
     </div>
     <ul class="wizard-pr__rows">
       <li><span class="is-ok" aria-hidden="true">&#10003;</span> Dependencies upgraded</li>
@@ -274,21 +264,26 @@ const lede =
   <p>
     Weeks to under an hour is the line that sounds like magic. My favorite is the amber one. <strong>It knows what it shouldn’t touch</strong>, and it says so. That’s the difference between a tool you trust and a very confident chat window. And in either mode, a human reviews before anything merges. Always.
   </p>
+  </Chapter>
 
-  <h2 id="paid-for-judgment">Not for typing. For judgment.</h2>
+  <Chapter id="paid-for-judgment" tone="orange">
+    <Fragment slot="title">Not for typing. <em>For judgment.</em></Fragment>
+    <Fragment slot="art"><Who kind="you" cheer /><Who kind="bot" /></Fragment>
   <p>
     Now the uncomfortable part.
   </p>
 
-  <div class="scene scene--dark">
-    <p class="scene__headline">The Wizard can open the pull request while you sleep. <em>So what are they paying you for?</em></p>
-    <ul class="dialogue">
-      <li><b>Who builds the tools?</b> You.</li>
-      <li><b>Who decided what’s safe to automate?</b> You.</li>
-      <li><b>Who reviews the pull request?</b> You.</li>
-      <li><b>Who gets paged when it breaks?</b> You.</li>
-    </ul>
-    <p class="scene__sub">Not for typing. <strong>For judgment.</strong></p>
+  <div class="scene bleed slide--navy paid">
+    <div class="paid__in">
+      <p class="big">The Wizard can open the pull request while you sleep. <em>So what are they paying you for?</em></p>
+      <dl>
+        <div><dt>Who builds the tools?</dt><dd>You.</dd></div>
+        <div><dt>Who decided what’s safe to automate?</dt><dd>You.</dd></div>
+        <div><dt>Who reviews the pull request?</dt><dd>You.</dd></div>
+        <div><dt>Who gets paged when it breaks?</dt><dd>You.</dd></div>
+      </dl>
+      <p class="paid__end">Not for typing. <strong>For judgment.</strong></p>
+    </div>
   </div>
 
   <p>
@@ -301,37 +296,16 @@ const lede =
     Then one day you don’t sweep. You build a machine that sweeps.
   </p>
 
-  <div class="scene scene--paper">
-    <p class="scene__tag">Your week, before and after the tool</p>
-    <div class="bridge-bars">
-      <div class="bridge-week">
-        <p class="bridge-week__title">Before: sweeping dust every day</p>
-        <div class="bridge-week__days" aria-hidden="true">
-          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 86%;"></i><span>S</span></div>
-          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 82%;"></i><span>M</span></div>
-          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 88%;"></i><span>T</span></div>
-          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 80%;"></i><span>W</span></div>
-          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 84%;"></i><span>T</span></div>
-          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 78%;"></i><span>F</span></div>
-          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 82%;"></i><span>S</span></div>
-        </div>
-        <p class="bridge-week__legend"><span><i class="is-clean"></i>Cleaning</span><span><i class="is-build"></i>Building</span></p>
+  <div class="scene bleed slide--orange week" data-week>
+    <div class="week__in">
+      <div class="week__copy">
+        <p class="big">Your week, <em>before and after the tool</em></p>
+        <button type="button" class="btn btn--ink" data-week-build aria-pressed="false" hidden>Build the machine</button>
       </div>
-      <div class="bridge-week">
-        <p class="bridge-week__title">After: the tool cleans, you build</p>
-        <div class="bridge-week__days" aria-hidden="true">
-          <div class="bridge-day"><i class="bridge-day__build" style="--build: 76%;"></i><i class="bridge-day__clean" style="--clean: 14%;"></i><span>S</span></div>
-          <div class="bridge-day"><i class="bridge-day__build" style="--build: 72%;"></i><i class="bridge-day__clean" style="--clean: 14%;"></i><span>M</span></div>
-          <div class="bridge-day"><i class="bridge-day__build" style="--build: 80%;"></i><i class="bridge-day__clean" style="--clean: 12%;"></i><span>T</span></div>
-          <div class="bridge-day"><i class="bridge-day__build" style="--build: 74%;"></i><i class="bridge-day__clean" style="--clean: 14%;"></i><span>W</span></div>
-          <div class="bridge-day"><i class="bridge-day__build" style="--build: 78%;"></i><i class="bridge-day__clean" style="--clean: 12%;"></i><span>T</span></div>
-          <div class="bridge-day"><i class="bridge-day__build" style="--build: 70%;"></i><i class="bridge-day__clean" style="--clean: 14%;"></i><span>F</span></div>
-          <div class="bridge-day"><i class="bridge-day__build" style="--build: 76%;"></i><i class="bridge-day__clean" style="--clean: 12%;"></i><span>S</span></div>
-        </div>
-        <p class="bridge-week__legend"><span><i class="is-clean"></i>Tool sweeps</span><span><i class="is-build"></i>You build</span></p>
-      </div>
+      <div class="week__side week__side--before"><p>Before: sweeping dust every day</p><ol aria-hidden="true"><li style="--clean:86%;--build:0%"><i></i><u></u><span>S</span></li><li style="--clean:82%;--build:0%"><i></i><u></u><span>M</span></li><li style="--clean:88%;--build:0%"><i></i><u></u><span>T</span></li><li style="--clean:80%;--build:0%"><i></i><u></u><span>W</span></li><li style="--clean:84%;--build:0%"><i></i><u></u><span>T</span></li><li style="--clean:78%;--build:0%"><i></i><u></u><span>F</span></li><li style="--clean:82%;--build:0%"><i></i><u></u><span>S</span></li></ol></div>
+      <div class="week__side week__side--after"><p>After: the tool cleans, you build</p><ol aria-hidden="true"><li style="--clean:14%;--build:76%"><i></i><u></u><span>S</span></li><li style="--clean:14%;--build:72%"><i></i><u></u><span>M</span></li><li style="--clean:12%;--build:80%"><i></i><u></u><span>T</span></li><li style="--clean:14%;--build:74%"><i></i><u></u><span>W</span></li><li style="--clean:12%;--build:78%"><i></i><u></u><span>T</span></li><li style="--clean:14%;--build:70%"><i></i><u></u><span>F</span></li><li style="--clean:12%;--build:76%"><i></i><u></u><span>S</span></li></ol></div>
+      <p class="week__end">The dust didn’t stop. It’s still a desert. <strong>But now the tool cleans, and you build.</strong></p>
     </div>
-    <p class="scene__sub">The dust didn’t stop. It’s still a desert. <strong>But now the tool cleans, and you build.</strong></p>
   </div>
 
   <p>
@@ -344,12 +318,16 @@ const lede =
     So here’s your homework, and it’s only one thing. Find the dusty thing you do every single week. Build the tool that cleans it. Then use the time to build something new.
   </p>
 
-  <div class="scene scene--dark">
-    <p class="scene__headline">What’s <em>your</em> bridge?</p>
-    <p class="scene__sub">Take your time. And keep your phone on loud. It’s still you they’ll call.</p>
+  <div class="scene bleed slide--navy bridge">
+    <div class="bridge__in">
+      <p class="bridge__q">What’s <em>your</em> bridge?</p>
+      <p>Take your time. And keep your phone on loud. It’s still you they’ll call.</p>
+    </div>
+    <svg class="bridge__draw" viewBox="0 0 1440 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-200 150H1640M220 20V190M720 20V190M1220 20V190M-200 60Q20 150 220 24Q470 170 720 24Q970 170 1220 24Q1420 150 1640 60" /><path d="M300 74V150M380 112V150M470 124V150M560 112V150M640 74V150M800 74V150M880 112V150M970 124V150M1060 112V150M1140 74V150M60 112V150M140 78V150M1300 78V150M1380 112V150" /></svg>
   </div>
 
   <p>
     Mentoring someone who’s just starting? Send them <a href="/writing/are-you-learning-the-wrong-things/">Are You Learning the Wrong Things?</a> Want to see “you decide, AI types, you check” on a real project, one commit at a time? <a href="/writing/build-your-first-website-with-ai/">We build a website from an empty folder</a>.
   </p>
+  </Chapter>
 </WritingLayout>

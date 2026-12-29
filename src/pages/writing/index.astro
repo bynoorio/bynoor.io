@@ -1,6 +1,10 @@
 ---
+import { Font } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ShareCard from '../../components/ShareCard.astro';
+import House from '../../components/writing/House.astro';
+import Robot from '../../components/writing/Robot.astro';
+import Who from '../../components/writing/Who.astro';
 import TalkPhoto from '../../components/TalkPhoto.astro';
 import { talkPhoto } from '../../components/talk-photos.js';
 import { writingIndexSchemas } from '../../components/writing-schema.js';
@@ -21,6 +25,7 @@ const description =
 ---
 <BaseLayout prefix="/" active="writing" logoHref="/">
   <Fragment slot="head">
+    <Font cssVariable="--font-archivo" preload />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Mohammad Noor Abu Khlaif" />
@@ -42,76 +47,75 @@ const description =
   </Fragment>
 
   <main id="main-content" class="writing">
+    <Robot />
     <header class="writing-hero">
       <div class="writing-hero__inner">
         <a href="/" class="writing-back">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
           Back to bynoor.io
         </a>
         <h1 class="writing-hero__title">Writing</h1>
         <p class="writing-hero__lede">
           On stage, the clicker decides when you move on. Here, you do. Stop, copy the prompt, find the bug, argue with me. Guides and essays on building with AI, reading the code it writes, and starting a software career. Most of them were a room in Amman first.
         </p>
+        <div class="writing-hero__cast"><Who kind="lina" cheer /><Who kind="you" /><Who kind="bot" say="Find the bug." /></div>
       </div>
     </header>
 
-    <section class="writing-index" aria-label="Articles and reference guides">
-      <div class="writing-index__inner">
-        <ul class="writing-grid">
-          {cards.map((item, i) => {
-            const [title, subtitle] = item.title.split(': ');
-            return (
-            <li class="writing-card">
-              <div>
-                <p class="writing-card__meta">
-                  <span class="writing-card__kicker">{item.kicker}</span>
-                  <time datetime={item.datePublished}>{item.dateLabel}</time>
-                  <span>{item.readTime}</span>
-                </p>
-                <h2 class="writing-card__title">
-                  <a href={`/writing/${item.slug}/`}>{title}{subtitle && <><span class="sr-only">:</span> <span class="writing-card__subtitle">{subtitle}</span></>}</a>
-                </h2>
-                <p class="writing-card__excerpt">{item.excerpt}</p>
-                {item.talkEvent && (
-                  <p class="writing-card__origin">First told live: {item.talkEvent}.</p>
-                )}
-                <p class="writing-card__actions">
-                  <a href={`/writing/${item.slug}/`} class="writing-btn writing-btn--pine">
-                    {item.cta}
-                    <span aria-hidden="true">&rarr;</span>
-                  </a>
-                </p>
-              </div>
-              <a href={`/writing/${item.slug}/`} class="writing-card__media" tabindex="-1" aria-hidden="true">
-                <TalkPhoto
-                  photo={item.photo}
-                  alt={item.heroPhotoAlt}
-                  sizes="(min-width: 820px) 40vw, 92vw"
-                  first={i === 0}
-                />
-              </a>
-            </li>
-            );
-          })}
-        </ul>
-
-        <aside class="writing-guide-strip" aria-labelledby="reference-guide-heading">
-          <div>
-            <h2 id="reference-guide-heading" class="writing-guide-strip__title">Technical Interview Preparation Kit</h2>
-            <p class="writing-guide-strip__text">
-              My coding interview cheat sheets on one page: 7 steps to solve a problem, sorting, searching, trees, graphs, bit manipulation, and SOLID design principles.
-            </p>
+    <ul class="posters">
+      {cards.map((item) => {
+        const [title, subtitle] = item.title.split(': ');
+        return (
+        <li class={`poster poster--${item.world}`}>
+          <div class="poster__in">
+            <div class="poster__copy">
+              <h2 class="poster__title">
+                <a href={`/writing/${item.slug}/`}>{title}{subtitle && <><span class="sr-only">:</span> <span class="poster__subtitle"><em>{subtitle}</em></span></>}</a>
+              </h2>
+              <p class="poster__excerpt">{item.excerpt}</p>
+              <p class="poster__go"><span class="btn" aria-hidden="true">{item.cta}</span> <span>{item.readTime}, <time datetime={item.datePublished}>{item.dateLabel}</time></span></p>
+            </div>
+            <div class="poster__art" aria-hidden="true">
+              {item.world === 'trip' && <><House opens /><Who kind="mom" say="So pretty!" /><Who kind="omar" say="Link?" /></>}
+              {item.world === 'bridge' && <div class="signs"><b class="signs__wrong">Wrong</b><b class="signs__right">Right</b><Who kind="bot" /></div>}
+              {item.world === 'night' && <><p class="poster__clock">3<i>:</i>07</p><Who kind="you" say="Hello?" /></>}
+            </div>
           </div>
-          <a href="/technical-interview-preparation-kit/" class="writing-btn writing-btn--quiet">Open the kit</a>
-        </aside>
+        </li>
+        );
+      })}
+    </ul>
 
-        <p class="writing-guide-strip__note">
-          Looking for the original interactive slide decks? They live on{' '}
-          <a href="https://present.bynoor.io" target="_blank" rel="noopener">present.bynoor.io<span class="sr-only"> (opens in a new tab)</span></a>.
-          To invite me to speak or run a hands-on workshop, visit my{' '}
-          <a href="/speaking/">speaking page</a>.
-        </p>
-      </div>
+    <section class="stages-real" aria-labelledby="rooms-heading">
+      <h2 id="rooms-heading" class="big">A room in Amman <em>first.</em></h2>
+      <ul>
+        {cards.map((item) => (
+          <li>
+            <figure>
+              <TalkPhoto photo={item.photo} alt={item.heroPhotoAlt} sizes="(min-width: 820px) 33vw, 100vw" />
+              <figcaption>First told live: {item.talkEvent}.</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
     </section>
+
+    <aside class="kit" aria-labelledby="reference-guide-heading">
+      <div class="kit__in">
+        <h2 id="reference-guide-heading" class="big">Technical Interview Preparation Kit</h2>
+        <div>
+          <p>
+            My coding interview cheat sheets on one page: 7 steps to solve a problem, sorting, searching, trees, graphs, bit manipulation, and SOLID design principles.
+          </p>
+          <p><a href="/technical-interview-preparation-kit/" class="btn btn--orange">Open the kit</a></p>
+          <p>
+            Looking for the original interactive slide decks? They live on{' '}
+            <a href="https://present.bynoor.io" target="_blank" rel="noopener">present.bynoor.io<span class="sr-only"> (opens in a new tab)</span></a>.
+            To invite me to speak or run a hands-on workshop, visit my{' '}
+            <a href="/speaking/">speaking page</a>.
+          </p>
+        </div>
+      </div>
+    </aside>
   </main>
 </BaseLayout>

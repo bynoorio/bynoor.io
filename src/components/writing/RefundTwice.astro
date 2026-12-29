@@ -2,23 +2,22 @@
 // PR #12, running. Two clicks before the first one is saved refund the order
 // twice. Only a demo with JavaScript, so it stays hidden without it
 ---
-<div class="scene scene--paper refund" data-refund hidden>
-  <p class="scene__tag">Don’t believe bug 2? Be the customer.</p>
-  <div class="refund__row">
+<div class="scene bleed slide--orange refund" data-refund hidden>
+  <div class="refund__in">
     <div class="refund__order">
-      <p class="refund__title">Order #42</p>
-      <p class="refund__paid">You paid <strong>100 JOD</strong></p>
+      <p class="big">Don’t believe bug 2? <em>Be the customer.</em></p>
+      <p class="refund__paid">Order #42. You paid <strong>100 JOD</strong>.</p>
       <button type="button" class="refund__btn" data-refund-click>Refund</button>
       <p class="refund__hint">Click it twice, fast.</p>
     </div>
     <div class="refund__server">
-      <p class="refund__total">Money back: <strong data-refund-total>0 JOD</strong></p>
+      <p class="refund__total"><span>Money back:</span> <strong data-refund-total>0 JOD</strong></p>
       <ol class="refund__log" data-refund-log></ol>
       <p class="refund__verdict" data-refund-verdict></p>
+      <div class="refund__controls">
+        <button type="button" class="btn btn--line" data-refund-fix aria-pressed="false">Run it with the fix</button>
+        <button type="button" class="btn btn--line" data-refund-reset>New order</button>
+      </div>
     </div>
-  </div>
-  <div class="refund__controls">
-    <button type="button" class="refund__toggle" data-refund-fix aria-pressed="false">Run it with the fix</button>
-    <button type="button" class="refund__toggle" data-refund-reset>New order</button>
   </div>
 </div>

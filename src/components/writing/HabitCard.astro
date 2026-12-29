@@ -1,21 +1,26 @@
 ---
-import Robot from './Robot.astro';
-// One "wrong thing, or right thing?" round. The robot holds up the answer, as
-// it does on stage. Without JavaScript the answers are simply there
+import Who from './Who.astro';
+// One "wrong thing, or right thing?" round. The two signs in the robot's hands
+// are the buttons, and the whole band turns red or green with the answer.
+// Without JavaScript the answers are simply there
 const { habit } = Astro.props;
 const verdict = habit.right ? 'Right' : 'Wrong';
 ---
 <li class="habit-card" data-right={String(habit.right)}>
-  <p class="habit-card__claim">“{habit.claim}”</p>
-  <div class="habit-card__pick" data-pick hidden>
-    <button type="button" data-says="false">Wrong thing</button>
-    <button type="button" data-says="true">Right thing</button>
-  </div>
-  <div class="habit-card__why" data-why>
-    <span class:list={['verdict', habit.right ? 'verdict--right' : 'verdict--wrong']}>
-      <span class="verdict__sign">{verdict}<span class="sr-only">.</span></span>
-      <Robot class="verdict__bot" />
-    </span>
-    <p class="habit-card__text">{habit.why}{habit.ps && <span class="habit-card__ps">{habit.ps}</span>}</p>
+  <div class="habit-card__in">
+    <div class="habit-card__words">
+      <p class="habit-card__claim">“{habit.claim}”</p>
+      <div class="habit-card__why" data-why>
+        <p class="habit-card__text"><span class="sr-only">{verdict}. </span>{habit.why}{habit.ps && <span class="habit-card__ps">{habit.ps}</span>}</p>
+        <span class="verdict" aria-hidden="true">{verdict}</span>
+      </div>
+    </div>
+    <div class="habit-card__host">
+      <div class="habit-card__pick" data-pick hidden>
+        <button type="button" data-says="false">Wrong<span class="sr-only"> thing</span></button>
+        <button type="button" data-says="true">Right<span class="sr-only"> thing</span></button>
+      </div>
+      <Who kind="bot" />
+    </div>
   </div>
 </li>

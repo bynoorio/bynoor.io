@@ -1,0 +1,29 @@
+---
+// "Shout a number": the reader's guess lights up Amman. The three ranges are
+// the text of the essay, and all there is without JavaScript
+import Who from './Who.astro';
+const tiers = [
+  { from: 350, range: '350 to 550 JOD', who: 'Agencies and small software houses', floors: 4 },
+  { from: 600, range: '600 to 1,000 JOD', who: 'Local and regional tech, strong full-stack juniors', floors: 7 },
+  { from: 1500, range: '1,500 to 2,000+ JOD', who: 'Multinationals in Amman: Amazon, Expedia, Careem, and peers', floors: 13 },
+];
+---
+<div class="scene bleed slide--navy city" data-city>
+  <div class="city__in">
+    <div class="city__ask" data-city-ask hidden>
+      <label class="big" for="salary">Your number?</label>
+      <p class="city__num"><output for="salary" data-city-num>400</output> <span>JOD a month</span></p>
+      <input id="salary" type="range" min="200" max="2400" step="50" value="400" data-city-input />
+    </div>
+    <ul class="city__row">
+      {tiers.map(({ from, range, who, floors }) => (
+        <li data-from={from}>
+          <div class="tower" style={`--floors:${floors}`} aria-hidden="true"><Who kind="you" /></div>
+          <p class="city__range">{range}</p>
+          <p class="city__who">{who}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="city__note">First salaries in Amman, on Day 1. Same city. Same Day 1. Very different message to Mom. (Rough ranges, not a survey. Ask around.)</p>
+  </div>
+</div>

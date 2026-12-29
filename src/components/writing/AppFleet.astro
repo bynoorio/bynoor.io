@@ -1,0 +1,17 @@
+---
+// "Frameworks get old", from the talk. The reader runs The Wizard over the
+// fleet. App names are made up. Only a demo, so it needs JavaScript
+const apps = ['orders-api', 'payments', 'auth', 'search', 'billing', 'gateway', 'inventory', 'checkout', 'reports', 'shipping', 'catalog', 'pricing', 'admin-ui', 'ledger', 'profile', 'alerts'];
+---
+<div class="scene bleed slide--navy fleet" data-fleet hidden>
+  <div class="fleet__in">
+    <div class="fleet__copy">
+      <p class="big" data-fleet-line>Frameworks <em>get old.</em></p>
+      <p class="fleet__sub" data-fleet-sub>Hundreds of apps on old versions. Weeks to upgrade one by hand.</p>
+      <button type="button" class="btn btn--orange" data-fleet-run>Run The Wizard</button>
+    </div>
+    <ul class="fleet__grid" aria-hidden="true">
+      {apps.map((name, n) => <li style={`--n:${n}`} data-human={name === 'auth' ? '' : undefined}><b>{name}</b><span></span></li>)}
+    </ul>
+  </div>
+</div>

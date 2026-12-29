@@ -183,3 +183,38 @@ test('a copied AI prompt keeps its line breaks', async ({ page, context }) => {
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toContain('Partner Finder.\n\nWhat:');
 });
+
+test('the reader’s own project goes on every card and into the last address', async ({ page }) => {
+  await page.goto('/writing/build-your-first-website-with-ai/');
+  await page.getByLabel('Your project').fill('Book Swap!');
+  await page.getByLabel('It needs').selectOption('design');
+  const cards = page.locator('.essay-prose .lina-card');
+  await expect(cards).toHaveCount(7);
+  for (const card of await cards.all()) await expect(card.locator('b')).toHaveText('Book Swap!');
+  await expect(page.locator('[data-my-url]')).toHaveText('you.github.io/book-swap');
+});
+
+test('a salary number stands on its own building', async ({ page }) => {
+  await page.goto('/writing/are-you-learning-the-wrong-things/');
+  for (const [number, tower] of [['200', '350'], ['600', '600'], ['1700', '1500']]) {
+    await page.locator('[data-city-input]').fill(number);
+    await expect(page.locator('[data-city] .is-here')).toHaveAttribute('data-from', tower);
+  }
+});
+
+test('the call, the fleet and the week answer the reader', async ({ page }) => {
+  await page.goto('/writing/ai-augmented-software-engineer/');
+  const call = page.locator('[data-call]');
+  await call.getByRole('button', { name: 'Let the AI get it' }).click();
+  await expect(call.locator('[data-call-bot]')).toHaveText('Not me. Bye!');
+  await call.getByRole('button', { name: 'Answer' }).click();
+  await expect(call.locator('[data-call-note]')).toContainText('You approved it right after lunch.');
+
+  await page.getByRole('button', { name: 'Run The Wizard' }).click();
+  await expect(page.locator('[data-fleet] .is-human')).toHaveText(/auth\s*Needs a human/);
+  await expect(page.locator('[data-fleet] .is-new')).toHaveCount(15);
+
+  await expect(page.locator('.week__side--after')).toBeHidden();
+  await page.getByRole('button', { name: 'Build the machine' }).click();
+  await expect(page.locator('.week__side--after')).toBeVisible();
+});

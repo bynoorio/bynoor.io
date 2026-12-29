@@ -1,8 +1,12 @@
 ---
+import { Font } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
 import FromTheRoom from '../components/writing/FromTheRoom.astro';
+import HeroArt from '../components/writing/HeroArt.astro';
 import Robot from '../components/writing/Robot.astro';
+import Strip from '../components/writing/Strip.astro';
 import ShareCard from '../components/ShareCard.astro';
+import Who from '../components/writing/Who.astro';
 import TalkPhoto from '../components/TalkPhoto.astro';
 import { talkPhoto } from '../components/talk-photos.js';
 import { articleSchemas } from '../components/writing-schema.js';
@@ -15,6 +19,9 @@ const { article, lede } = Astro.props;
 const prose = await Astro.slots.render('default');
 const wordCount = prose.replace(/<\/?(a|b|code|em|i|s|span|strong)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const [title, subtitle] = article.title.split(': ');
+// The word the cover of the talk puts in a block of colour
+const lit = { trip: 'Real', bridge: 'Wrong' }[article.world];
+const [before, after] = lit ? title.split(lit) : [title];
 const url = articleUrl(article.slug);
 const heroPhoto = await talkPhoto(article.heroPhoto, { large: true, widths: [800, 1200] });
 const others = articles.filter((item) => item.slug !== article.slug);
@@ -24,6 +31,7 @@ const schemas = articleSchemas(article, { photo: heroPhoto, wordCount });
 ---
 <BaseLayout prefix="/" active="writing" logoHref="/">
   <Fragment slot="head">
+    <Font cssVariable="--font-archivo" preload />
     <title>{article.seoTitle}</title>
     <meta name="description" content={article.description} />
     <meta name="author" content="Mohammad Noor Abu Khlaif" />
@@ -48,120 +56,99 @@ const schemas = articleSchemas(article, { photo: heroPhoto, wordCount });
     <a href="#main-content" class="skip-nav">Skip to main content</a>
   </Fragment>
 
-  <main id="main-content" class="writing">
-    <Robot defs />
-    <header class="essay-hero">
+  <main id="main-content" class={`writing world--${article.world}`}>
+    <Robot />
+    <header class="essay-hero" data-stage>
       <div class="essay-hero__inner">
         <div class="essay-hero__copy">
           <a href="/writing/" class="writing-back">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
             All writing
           </a>
-          <p class="essay-hero__meta">
-            <span class="essay-hero__kicker">{article.kicker}</span>
-            <time datetime={article.datePublished}>{article.dateLabel}</time>
-            <span>{article.readTime}</span>
-            <span>{article.audience}</span>
-          </p>
-          <h1 class="essay-hero__title">{title}{subtitle && <><span class="sr-only">:</span> <span class="essay-hero__subtitle">{subtitle}</span></>}</h1>
+          <h1 class="essay-hero__title">{before}{lit && <><em>{lit}</em>{after}</>}{subtitle && <><span class="sr-only">:</span> <span class="essay-hero__subtitle"><em>{subtitle}</em></span></>}</h1>
           <p class="essay-hero__lede">{lede}</p>
-          <p class="essay-hero__byline">By <a href="/" rel="author">Mohammad Noor Abu Khlaif</a>, software engineer at Expedia Group</p>
-          {article.talkUrl && (
-            <p class="essay-hero__origin">
-              <span class="essay-hero__event">First told live: {article.talkEvent}.</span>{' '}
-              <a href={article.talkUrl} target="_blank" rel="noopener">View the slides<span class="sr-only"> (opens in a new tab)</span></a>{' '}
-              {article.project && (
-                <>
-                  <a href={article.project.repo} target="_blank" rel="noopener">See the code<span class="sr-only"> (opens in a new tab)</span></a>{' '}
-                  <a href={article.project.demo} target="_blank" rel="noopener">Open the live demo<span class="sr-only"> (opens in a new tab)</span></a>{' '}
-                </>
-              )}
-              <a href="/speaking/">Invite me to speak</a>
-            </p>
-          )}
+          <p class="essay-hero__byline">By <a href="/" rel="author">Mohammad Noor Abu Khlaif</a>, software engineer at Expedia Group. {article.readTime}, <time datetime={article.datePublished}>{article.dateLabel}</time>.</p>
         </div>
-        <figure class="essay-hero__figure">
-          <TalkPhoto
-            photo={heroPhoto}
-            alt={article.heroPhotoAlt}
-            sizes="(min-width: 1000px) 44vw, 94vw"
-            first
-          />
-          <figcaption>{article.heroPhotoCaption}</figcaption>
-        </figure>
+        <HeroArt world={article.world} />
       </div>
     </header>
 
-    <div class="essay-shell">
-      <nav class="toc" aria-label="On this page">
-        <details class="toc__details" open>
-          <summary class="toc__summary">
-            <span class="toc__label">Contents</span>
-            <span class="toc__count">{article.toc.length} sections</span>
-            <span class="toc__now" data-toc-now aria-hidden="true"></span>
-            <svg class="toc__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-          </summary>
-          <ol class="toc__list" data-toc-list>
-            {article.toc.map(({ id, label }) => (
-              <li class="toc__item">
-                <a href={`#${id}`} class="toc__link">{label}</a>
-              </li>
-            ))}
-          </ol>
-        </details>
-        <script is:inline>if (matchMedia('(max-width: 999px)').matches) document.querySelector('.toc__details').open = false;</script>
-      </nav>
+    <div class="essay">
+      <Strip world={article.world} toc={article.toc} />
 
       <article class="essay-article">
         <div class="essay-prose">
-          <aside class="scene scene--parchment essay-short" aria-label="The short answer">
-            <p class="scene__tag">The short answer, for humans in a hurry and robots in a loop</p>
-            <p class="essay-short__question">{article.question}</p>
-            <p class="essay-short__answer">{article.answer}</p>
-          </aside>
+          <div class="opening">
+            <figure class="opening__photo">
+              <TalkPhoto photo={heroPhoto} alt={article.heroPhotoAlt} sizes="(min-width: 1000px) 50vw, 100vw" first />
+              <figcaption>{article.heroPhotoCaption}</figcaption>
+            </figure>
+            <aside class="essay-short" aria-label="The short answer">
+              <p class="essay-short__tag">The short answer, for humans in a hurry and robots in a loop</p>
+              <p class="essay-short__question">{article.question}</p>
+              <p class="essay-short__answer">{article.answer}</p>
+              {article.talkUrl && (
+                <p class="essay-short__links">
+                  <a href={article.talkUrl} target="_blank" rel="noopener">View the slides<span class="sr-only"> (opens in a new tab)</span></a>{' '}
+                  {article.project && (
+                    <>
+                      <a href={article.project.repo} target="_blank" rel="noopener">See the code<span class="sr-only"> (opens in a new tab)</span></a>{' '}
+                      <a href={article.project.demo} target="_blank" rel="noopener">Open the live demo<span class="sr-only"> (opens in a new tab)</span></a>{' '}
+                    </>
+                  )}
+                  <a href="/speaking/">Invite me to speak</a>
+                </p>
+              )}
+            </aside>
+          </div>
           <Fragment set:html={prose} />
         </div>
 
         {article.quote && <FromTheRoom quote={article.quote} />}
 
-        <aside class="essay-talk-cta" aria-label="About this talk and workshop">
-          <p class="essay-talk-cta__kicker">From stage to page</p>
-          {article.talkUrl && (
-            <p class="essay-talk-cta__text">
-              This started as a session at {article.talkEvent}. The jokes, the moving parts, and every slide are still on{' '}
-              <a href={article.talkUrl} target="_blank" rel="noopener">present.bynoor.io/{article.talkSlug}<span class="sr-only"> (opens in a new tab)</span></a>{' '}
-              and the photos are on <a href={`/speaking/#${article.talkSlug}`}>my speaking page</a>.
-            </p>
-          )}
-          <p class="essay-talk-cta__text">
-            I’m Mohammad Noor Abu Khlaif, a software engineer and speaker in Amman, Jordan. I give talks and hands-on workshops in Arabic and English for universities, tech communities, and engineering teams, in person or online. Want one in your room?
-          </p>
-          <div class="essay-talk-cta__actions">
-            <a href="/speaking/" class="writing-btn writing-btn--pine">See talks &amp; workshops</a>
-            <a href={CAL_BASE} target="_blank" rel="noopener" class="writing-btn writing-btn--quiet">Book a 30-min intro call<span class="sr-only"> (opens in a new tab)</span></a>
+        <aside class="essay-cta slide--orange" aria-label="About this talk and workshop" data-stage>
+          <div class="essay-cta__in">
+            <div>
+              <p class="big">Want one <em>in your room?</em></p>
+              <p>
+                I’m Mohammad Noor Abu Khlaif, a software engineer and speaker in Amman, Jordan. I give talks and hands-on workshops in Arabic and English for universities, tech communities, and engineering teams, in person or online.
+              </p>
+              {article.talkUrl && (
+                <p>
+                  This started as a session at {article.talkEvent}. The jokes, the moving parts, and every slide are still on{' '}
+                  <a href={article.talkUrl} target="_blank" rel="noopener">present.bynoor.io/{article.talkSlug}<span class="sr-only"> (opens in a new tab)</span></a>{' '}
+                  and the photos are on <a href={`/speaking/#${article.talkSlug}`}>my speaking page</a>.
+                </p>
+              )}
+              <p class="essay-cta__actions">
+                <a href="/speaking/" class="btn btn--ink">See talks &amp; workshops</a>
+                <a href={CAL_BASE} target="_blank" rel="noopener" class="btn btn--line">Book a 30-min intro call<span class="sr-only"> (opens in a new tab)</span></a>
+              </p>
+            </div>
+            <div class="crowd">{Array.from({ length: 10 }, (_, n) => <Who kind={n === 7 ? 'bot' : 'you'} cheer={n % 3 === 0} />)}</div>
           </div>
         </aside>
 
         <nav class="essay-next" aria-labelledby="read-next-heading">
-          <h2 id="read-next-heading" class="essay-next__heading">Read next</h2>
-          <div class="essay-next__grid">
-            {others.map((item) => (
-              <a href={`/writing/${item.slug}/`} class="essay-next__card">
-                <span class="essay-next__kicker">{item.kicker}, {item.readTime}</span>
-                <strong class="essay-next__title">{item.shortTitle}</strong>
-                <span class="essay-next__desc">{item.excerpt}</span>
-              </a>
-            ))}
-          </div>
-          <p class="essay-next__kit">
+          <h2 id="read-next-heading" class="sr-only">Read next</h2>
+          {others.map((item) => (
+            <a href={`/writing/${item.slug}/`} class={`next next--${item.world}`}>
+              <strong class="next__title">{item.shortTitle}</strong>
+              <span class="next__desc">{item.excerpt}</span>
+              <span class="next__time">{item.readTime}</span>
+            </a>
+          ))}
+        </nav>
+
+        <div class="essay-end">
+          <p>
             Preparing for coding interviews? See the{' '}
             <a href="/technical-interview-preparation-kit/">Technical Interview Preparation Kit</a>.
           </p>
-        </nav>
-
-        <p class="essay-updated">
-          Last updated <time datetime={WRITING_UPDATED}>{WRITING_UPDATED_LABEL}</time>
-        </p>
+          <p class="essay-updated">
+            Last updated <time datetime={WRITING_UPDATED}>{WRITING_UPDATED_LABEL}</time>
+          </p>
+        </div>
       </article>
     </div>
 
