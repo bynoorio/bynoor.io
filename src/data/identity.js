@@ -37,7 +37,7 @@ export const appearances = [
   {
     event: 'IEEE SIGHT at Applied Science University (ASU)',
     session: 'Are You Learning the Wrong Things?',
-    date: '2026-12',
+    date: '2026-12-23',
     when: { en: 'December 2026', ar: 'كانون الأول 2026' },
     place: 'Applied Science University, Amman',
     placeAr: 'جامعة العلوم التطبيقية، عمّان',
@@ -145,19 +145,24 @@ export const person = {
   ],
   // No `offers`: nobody has said what a ticket cost. Photos from a talk are
   // added by withEventPhotos() in talk-photos.js
-  performerIn: appearances.map(({ event, session, date, place, organizer, organizerUrl, image, proof, slides }) => ({
-    '@type': 'Event',
-    name: event,
-    description: `Talk: ${session}`,
-    startDate: date,
-    endDate: date,
-    eventStatus: 'https://schema.org/EventScheduled',
-    ...(image && { image }),
-    location: { '@type': 'Place', name: place, address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' } },
-    organizer: { '@type': 'Organization', name: organizer, ...(organizerUrl && { url: organizerUrl }) },
-    performer: { '@type': 'Person', '@id': PERSON_ID, name: 'Mohammad Noor Abu Khlaif', url: 'https://bynoor.io/' },
-    url: proof?.href ?? slides,
-  })),
+  performerIn: appearances.map(({ event, session, date, place, organizer, organizerUrl, image, proof, slides }) => {
+    const slug = slides && new URL(slides).pathname.replaceAll('/', '');
+    return {
+      '@type': 'Event',
+      ...(slug && { '@id': `https://bynoor.io/speaking/#event-${slug}` }),
+      name: event,
+      description: `Talk: ${session}`,
+      startDate: date,
+      endDate: date,
+      eventStatus: 'https://schema.org/EventScheduled',
+      ...(image && { image }),
+      location: { '@type': 'Place', name: place, address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' } },
+      organizer: { '@type': 'Organization', name: organizer, ...(organizerUrl && { url: organizerUrl }) },
+      performer: { '@type': 'Person', '@id': PERSON_ID, name: 'Mohammad Noor Abu Khlaif', url: 'https://bynoor.io/' },
+      ...(slides && { workFeatured: { '@id': `${slides}#talk` } }),
+      url: proof?.href ?? slides,
+    };
+  }),
 };
 
 /** Everything else the homepage says about him */
