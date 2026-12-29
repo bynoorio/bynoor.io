@@ -107,7 +107,7 @@ export const person = {
     height: 400,
     caption: 'Mohammad Noor Abu Khlaif',
   },
-  jobTitle: 'Software Development Engineer III',
+  jobTitle: 'Software Development Engineer III, Tech Speaker & Workshop Trainer',
   description:
     'Software engineer (SDE III) at Expedia Group, formerly at Amazon, and a bilingual Arabic and English speaker on AI, software engineering and tech careers, based in Amman, Jordan. Expedia Group’s first GitHub Copilot Champion (2024) and first AI Champion (2026). Teaches programming in Arabic on YouTube as Code with Noor.',
   worksFor: { '@type': 'Organization', name: 'Expedia Group', url: 'https://www.expediagroup.com' },
