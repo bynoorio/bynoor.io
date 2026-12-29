@@ -1,0 +1,69 @@
+---
+// 404 in Arabic digits is ٤٠٤, and an Arabic zero is a dot. Everywhere else on
+// this site a dot is the light, so here the zero is the lamp. It is the
+// homepage's hero with other letters: hero-stage.js moves the lamp.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { guides } from "../data/nav.js";
+import { EMAIL } from "../data/work-with-me.js";
+import "../styles/not-found.css";
+
+const places = [
+  ...guides,
+  { label: "Work with me", desc: "Book a free 30-minute call, or send me an email", href: "/connect/" },
+];
+---
+<BaseLayout prefix="/" logoHref="/" darkHero={true}>
+  <Fragment slot="head">
+    <title>Page not found | Mohammad Noor Abu Khlaif</title>
+    <meta name="description" content="There is no page at this address on bynoor.io. Start again from the homepage." />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="preload" as="font" href="/fonts/readex-pro-arabic.woff2" type="font/woff2" crossorigin />
+  </Fragment>
+
+  <Fragment slot="pre">
+    <a href="#main-content" class="skip-nav">Skip to main content</a>
+  </Fragment>
+
+  <main id="main-content">
+    <div id="hero" class="hero lost">
+      <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+      <span class="hero__socket" data-hero-socket aria-hidden="true"></span>
+      <span class="hero__lamp" data-hero-lamp data-held="56" aria-hidden="true"></span>
+
+      <div class="hero__container">
+        <div class="lost__number">
+          <p class="hero__meaning lost__meaning">This is 404 in Arabic. The zero is a dot, so I made it a light.{' '}<span class="hero__invite hero__invite--mouse">Move it around.</span><span class="hero__invite hero__invite--touch">Tap to move it.</span></p>
+          <div class="hero__title lost__digits" lang="ar" dir="ltr" aria-hidden="true"><span>٤</span><span class="hero__stop" data-hero-stop>٠</span><span>٤</span></div>
+        </div>
+
+        <div class="hero__thesis">
+          <h1 class="hero__tagline lost__title">This page isn’t here, but the light is on.</h1>
+
+          <div class="hero__pitch">
+            <div class="hero__bio">
+              <p>The address may have a typo, or the page may have moved. You can find everything from the homepage.</p>
+            </div>
+            <div class="hero__actions">
+              <a href="/" class="hero__btn hero__btn--primary">Go to the homepage</a>
+            </div>
+            <p class="hero__reassurance">
+              <span>Did a link bring you here? Tell me at</span>
+              <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Broken link on bynoor.io")}`} class="hero__email-link"><span class="hero__copy-inline-email">{EMAIL}</span></a>
+            </p>
+          </div>
+        </div>
+
+        <nav class="hero-proof" aria-label="Other pages to try">
+          <div class="hero-proof__grid">
+            {places.map(({ label, desc, href }) => (
+              <a href={href} class="hero-proof__item">
+                <span class="hero-proof__value">{label}</span>
+                <span class="hero-proof__detail">{desc}</span>
+              </a>
+            ))}
+          </div>
+        </nav>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

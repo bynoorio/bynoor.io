@@ -1,10 +1,11 @@
 import { onMotionPreferenceChange } from './utils/reduced-motion.js';
 
 /**
- * Hero light. "Noor" means light, so the full stop after the name is a lamp.
+ * Hero light. "Noor" means light, so the full stop after the name is a lamp. On
+ * the 404 page it is the zero of ٤٠٤, and there is no portrait.
  *
  * A WebGL2 fragment shader paints the wall behind the hero. The heading's
- * letters and the portrait are drawn into an occlusion mask at the exact spots
+ * letters and any portrait are drawn into an occlusion mask at the exact spots
  * the DOM renders them, and every pixel walks a short way towards the lamp to
  * find out whether one of them stands in its light.
  *
@@ -14,7 +15,8 @@ import { onMotionPreferenceChange } from './utils/reduced-motion.js';
  */
 
 const INTRO_MS = 1500;
-const HELD_LAMP_PX = 24;
+const HELD_LAMP_PX = 24; // unless the lamp's data-held says otherwise
+const INTRO_ARC_PX = 170;
 
 const VERTEX = `#version 300 es
 in vec2 aPos;
@@ -127,8 +129,9 @@ export function initHeroStage(root = document) {
   const lampEl = hero?.querySelector('[data-hero-lamp]');
   const socketEl = hero?.querySelector('[data-hero-socket]');
   const idle = { destroy() {} };
-  if (!canvas || !title || !stop || !portrait || !lampEl || !socketEl) return idle;
+  if (!canvas || !title || !stop || !lampEl || !socketEl) return idle;
 
+  const held = Number(lampEl.dataset.held) || HELD_LAMP_PX;
   const painter = createPainter(canvas);
   const mask = document.createElement('canvas');
   const pen = painter && mask.getContext('2d');
@@ -191,10 +194,12 @@ export function initHeroStage(root = document) {
       });
     }
 
-    const face = portrait.getBoundingClientRect();
-    pen.beginPath();
-    pen.arc(face.left - box.left + face.width / 2, face.top - box.top + face.height / 2, face.width / 2, 0, Math.PI * 2);
-    pen.fill();
+    if (portrait) {
+      const face = portrait.getBoundingClientRect();
+      pen.beginPath();
+      pen.arc(face.left - box.left + face.width / 2, face.top - box.top + face.height / 2, face.width / 2, 0, Math.PI * 2);
+      pen.fill();
+    }
 
     painter.resize(size.width, size.height, mask, quality);
     for (const el of [lampEl, socketEl]) {
@@ -209,7 +214,7 @@ export function initHeroStage(root = document) {
     const box = hero.getBoundingClientRect();
     const x = at.x + box.left;
     const y = at.y + box.top;
-    const r = HELD_LAMP_PX * 0.75;
+    const r = held * 0.75;
     return [[0, 0], [0, r], [0, -r], [r, 0], [-r, 0]].some(([dx, dy]) =>
       document.elementFromPoint(x + dx, y + dy)?.closest('#hero a, #hero button, #hero p'));
   }
@@ -227,7 +232,7 @@ export function initHeroStage(root = document) {
     painter.paint(lamp.x, lamp.y, lamp.power);
     // Full-stop sized at home, bulb sized in the hand
     const away = clamp(Math.hypot(lamp.x - home.x, lamp.y - home.y) / (home.d * 3), 0, 1);
-    const scale = mix(1, Math.min(1, HELD_LAMP_PX / home.d), away);
+    const scale = mix(1, Math.min(1, held / home.d), away);
     lampEl.style.transform =
       `translate(${lamp.x - home.d / 2}px, ${lamp.y - home.d / 2}px) scale(${scale})`;
     lampEl.style.opacity = overText ? '0.25' : '1';
@@ -254,7 +259,7 @@ export function initHeroStage(root = document) {
       const t = clamp((now - introStart) / INTRO_MS, 0, 1);
       const eased = 1 - Math.pow(1 - t, 3);
       lamp.x = mix(-0.08 * size.width, home.x, eased);
-      lamp.y = home.y - Math.sin(Math.PI * eased) * home.d * 3;
+      lamp.y = home.y - Math.sin(Math.PI * eased) * Math.min(home.d * 3, INTRO_ARC_PX);
       lamp.power = clamp(t * 2.5, 0, 1);
       draw();
       if (t < 1) return wake();
