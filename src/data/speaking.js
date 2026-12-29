@@ -209,6 +209,49 @@ export const talkId = (url) => new URL(url).pathname.replaceAll('/', '');
 // src/assets/talks, the large one first
 export const publishedTalks = [
   {
+    title: 'Build Your First Real Website with AI: From Idea to Live URL',
+    url: 'https://present.bynoor.io/first-website/',
+    datePublished: '2026-12-29',
+    dateLabel: 'Dec 2026',
+    audience: 'Students',
+    place: 'Al Hussein Technical University (HTU), Amman',
+    photoCaption: 'Mohammad Noor Abu Khlaif running a live website workshop at Al Hussein Technical University (HTU), Amman, December 2026',
+    photos: [
+      {
+        file: 'mohammad-noor-first-website-workshop-htu-amman-2026.jpg',
+        alt: 'Mohammad Noor Abu Khlaif smiling beside a screen that asks “https:// What will you put here?” with a QR code to present.bynoor.io/first-website.',
+      },
+      {
+        file: 'mohammad-noor-presenting-first-website-htu-amman-2026.jpg',
+        alt: 'Mohammad Noor Abu Khlaif at the lectern with his laptop, presenting to students seated with laptops at Al Hussein Technical University (HTU).',
+      },
+      {
+        file: 'mohammad-noor-students-group-htu-amman-2026.jpg',
+        alt: 'Mohammad Noor Abu Khlaif taking a group selfie with students and their lecturer after the live workshop at Al Hussein Technical University (HTU).',
+      },
+    ],
+    summary: 'Build a real website with AI, live: plan it, build it, design it, save the data, and put it online with GitHub Pages.',
+    about: [
+      'AI-Assisted Web Development',
+      'Git and GitHub',
+      'HTML, CSS, and JavaScript',
+      'Agent Skills',
+      'Connectors and MCP',
+      'Supabase',
+      'GitHub Pages',
+    ],
+    covers: [
+      'You decide, AI types, you check: how to build with AI without gambling',
+      'Git and GitHub from the first empty folder, with one commit for each step',
+      'A short written plan before any code, so AI builds what you asked for',
+      'Three files, three jobs: where to look when the page breaks',
+      'Switching AI tools in the middle, because SPEC.md and AGENTS.md carry the project',
+      'A skill for the design, and a connector for the database',
+      'Saving data in Supabase, so everyone sees the same page',
+      'Going live on GitHub Pages, on every phone in the room',
+    ],
+  },
+  {
     title: 'Are You Learning the Wrong Things?',
     url: 'https://present.bynoor.io/learn-right/',
     datePublished: '2026-12',
@@ -354,7 +397,7 @@ export const publishedTalks = [
   },
 ];
 
-// Four of the ten habits the room votes on in the newest talk, word for word
+// Four of the ten habits the room votes on in "Are You Learning the Wrong Things?", word for word
 export const habits = [
   {
     claim: 'Let AI write code for your graduation project.',
@@ -443,10 +486,10 @@ export const speakerFaqs = [
   {
     question: 'Do you speak at university and student events in Jordan?',
     answer:
-      'Yes. In 2026 Mohammad Noor Abu Khlaif gave two AI talks in Amman: "The AI-Augmented Software Engineer: Beyond Code Generation" at IEEE SoftVerse, University of Jordan, in November, and "Are You Learning the Wrong Things?" with IEEE SIGHT at Applied Science University (ASU) in December. He is a University of Jordan Computer Engineering alumnus, has been teaching students programming since 2013, and is available for university events, IEEE student branches, developer clubs, schools, hackathons, and bootcamps across Jordan.',
+      'Yes. In 2026 Mohammad Noor Abu Khlaif gave three AI sessions in Amman: "The AI-Augmented Software Engineer: Beyond Code Generation" at IEEE SoftVerse, University of Jordan, in November, "Are You Learning the Wrong Things?" with IEEE SIGHT at Applied Science University (ASU) in December, and "Build Your First Real Website with AI: From Idea to Live URL" at Al Hussein Technical University (HTU) in December. He is a University of Jordan Computer Engineering alumnus, has been teaching students programming since 2013, and is available for university events, IEEE student branches, developer clubs, schools, hackathons, and bootcamps across Jordan.',
   },
   {
-    question: 'What is your newest talk, "Are You Learning the Wrong Things?", about?',
+    question: 'What is "Are You Learning the Wrong Things?" about?',
     answer:
       'It is a talk for students on how to use AI like an engineer. It covers what a junior engineer needs in 2026, three basics university often skips (Git and pull requests, APIs, and one language with SQL), and the AI stack in plain words: LLMs, Model Context Protocol (MCP), skills, agents, and autonomous agents. The room votes on ten habits, wrong thing or right thing, and sees how to plan, build, and check a project with AI. The slides are at https://present.bynoor.io/learn-right/.',
   },
@@ -568,10 +611,10 @@ export const englishPage = {
     bioCopied: 'Bio copied',
     resume: 'View resume',
     talks: 'Talks I Have Given',
-    talksIntro: 'The two newest are about AI, both given in Amman in 2026. I can give any of these again, fitted to the people in your room. The slides are all on present.bynoor.io.',
+    talksIntro: 'The three newest are about AI, all given in Amman in 2026. I can give any of these again, fitted to the people in your room. The slides are all on present.bynoor.io.',
     early: 'And an early one:',
     at: 'at',
-    vote: 'Try a minute of my newest talk',
+    vote: 'Try a minute of a recent talk',
     voteIntro: ['In', 'the whole room votes on ten habits. Here are four of them. What would you shout?'],
     wrong: 'Wrong thing',
     right: 'Right thing',

@@ -41,7 +41,7 @@ const talks = (await talkCards(publishedTalks)).map((talk) => {
   const { alts = [], ...translated } = arabicTalks[talkId(talk.url)];
   return { ...talk, ...translated, photos: talk.photos.map(({ photo }, i) => ({ photo, alt: alts[i] })) };
 });
-const newest = publishedTalks[0];
+const voteTalk = publishedTalks.find(({ url }) => url.endsWith("/learn-right/"));
 const early = appearances.find(({ slides }) => !slides);
 
 const mainTopics = page.studentTopics.filter(({ covers }) => covers);
@@ -160,7 +160,7 @@ const schemas = await speakingSchemas(page, { talks, photo, other });
       <div class="speaking__container vote__inner">
         <div class="vote__intro">
           <h2 id="vote-heading" class="speaking__heading">{words.vote}</h2>
-          <p>{words.voteIntro[0]} <a href={newest.url} target="_blank" rel="noopener"><bdi {...ltr}>{newest.title}</bdi></a> {words.voteIntro[1]}</p>
+          <p>{words.voteIntro[0]} <a href={voteTalk.url} target="_blank" rel="noopener"><bdi {...ltr}>{voteTalk.title}</bdi></a> {words.voteIntro[1]}</p>
           <p class="vote__score" data-vote-score={words.score} hidden></p>
           <p class="sr-only" role="status" data-vote-live></p>
         </div>

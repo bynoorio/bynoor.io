@@ -56,13 +56,13 @@ describe('speaking page content', () => {
   });
 
   it('shows described talk photos on the homepage and the Arabic page', () => {
-    for (const [path, count] of [['', 1], ['ar/speaking/', 7]]) {
+    for (const [path, count] of [['', 1], ['ar/speaking/', 10]]) {
       const doc = new JSDOM(readFileSync(resolve(__dirname, '../../dist', path, 'index.html'), 'utf-8')).window.document;
       const photos = Array.from(doc.querySelectorAll('figure img[src*="/mohammad-noor-"]'));
       expect(photos.length, path).toBe(count);
       photos.forEach((photo) => {
         expect(photo.alt.length, path).toBeGreaterThan(20);
-        expect(photo.closest('figure').querySelector('figcaption').textContent, path).toMatch(/SoftVerse|SIGHT/);
+        expect(photo.closest('figure').querySelector('figcaption').textContent, path).toMatch(/SoftVerse|SIGHT|HTU/);
       });
       expect(listed(path).filter((url) => url.includes('/mohammad-noor-')), path).toEqual(photos.map((photo) => new URL(photo.getAttribute('src'), 'https://bynoor.io').href));
     }
