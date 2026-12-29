@@ -1,6 +1,6 @@
 export const CAL_BASE = 'https://cal.com/mohammad-noor';
 export const EMAIL = 'hi@bynoor.io';
-export const RESUME_HREF = '/mohammad-noor-abu-khlaif-software-engineer-resume.pdf';
+export const RESUME_REQUEST = `mailto:${EMAIL}?subject=${encodeURIComponent('Resume request')}`;
 
 /** What the page says before anything is picked: "Let's talk about your idea" */
 const NO_TOPIC = 'your idea';
@@ -59,7 +59,7 @@ export const needs = [
     title: 'A Senior or Staff role',
     text: 'Full-time, in Amman, the Gulf, Europe, Canada, Australia or remote.',
     see: [
-      { label: 'My resume', href: RESUME_HREF },
+      { label: 'Ask for my resume', href: RESUME_REQUEST },
       { label: 'My journey', href: '#journey' },
     ],
   },

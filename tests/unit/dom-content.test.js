@@ -667,7 +667,9 @@ describe('Work With Me Section', () => {
       expect(need.querySelectorAll('.need__see a').length).toBeGreaterThan(0);
     });
     expect(section().querySelector('a[href="/speaking/"]')).not.toBeNull();
-    expect(section().querySelector('a[href="/mohammad-noor-abu-khlaif-software-engineer-resume.pdf"]')).not.toBeNull();
+    const resume = section().querySelector('a[href="mailto:hi@bynoor.io?subject=Resume%20request"]');
+    expect(resume?.textContent).toBe('Ask for my resume');
+    expect(resume.hasAttribute('target')).toBe(false);
   });
 
   it('works without scripts: a finished sentence, a call and a started email', () => {
@@ -718,9 +720,7 @@ describe('Standalone Connect Page & Shortlinks', () => {
     expect(redirects).toContain('/cal');
     expect(redirects).toContain('https://cal.com/mohammad-noor');
     expect(redirects).toContain('/meet');
-    expect(redirects).toContain('/cv');
-    expect(redirects).toContain('/resume');
-    expect(redirects).toContain('/mohammad-noor-abu-khlaif-software-engineer-resume.pdf');
+    expect(redirects).not.toMatch(/resume|\/cv\b/);
   });
 });
 
