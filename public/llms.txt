@@ -43,6 +43,13 @@
 - IEEE SoftVerse, IEEE Computer Society, University of Jordan, November 2026: "The AI-Augmented Software Engineer: Beyond Code Generation" ([announcement by the organizer](https://www.linkedin.com/posts/ieee-computer-society-uj-3bb5a3258_softverse-ieeecs-universityofjordan-activity-7529962150593880066-QUN3), [his photos and recap](https://www.linkedin.com/posts/mohnoor94_ai-softwareengineering-jordantech-activity-7532113864289579010-Kx5u))
 - TEDxYouth@Amman, November 2011: a talk on new methods in math, given as a 17-year-old student ([video on the TEDxYouth channel](https://www.youtube.com/watch?v=r1UMTUTHRE4))
 
+## Writing & Guides (bynoor.io/writing/)
+
+- [Writing & Guides](https://bynoor.io/writing/): Long-form guides and essays on building with AI, software engineering judgment, and growing a tech career.
+- [Build Your First Real Website with AI: From Idea to Live URL](https://bynoor.io/writing/build-your-first-website-with-ai/): Step-by-step guide from an empty folder to a live URL in six commits using Git, GitHub, SPEC.md, AGENTS.md, design skills, Supabase with MCP, and GitHub Pages.
+- [Are You Learning the Wrong Things?](https://bynoor.io/writing/are-you-learning-the-wrong-things/): What junior software engineers need in 2026: Git, APIs, SQL, the AI stack in plain words, ten habits to test yourself on, and seven ways to use AI beyond code.
+- [The AI-Augmented Software Engineer: Beyond Code Generation](https://bynoor.io/writing/ai-augmented-software-engineer/): Engineering deep dive on reviewing AI-written code (PR #12), Java4Shell, building The Wizard at scale, and why teams pay engineers for judgment.
+
 ## Published Talks & Slide Decks (present.bynoor.io)
 
 [All talks as plain text](https://present.bynoor.io/llms.txt), with a short page for each talk.
@@ -103,6 +110,7 @@ Open to select Senior, Staff, Principal, SDE III/IV, Engineering Manager, Head o
 ## All Official Links
 
 - [Website](https://bynoor.io/)
+- [Writing & Guides](https://bynoor.io/writing/)
 - [Speaker Profile (Jordan & Global)](https://bynoor.io/speaking/)
 - [Speaker Profile in Arabic](https://bynoor.io/ar/speaking/)
 - [LinkedIn](https://www.linkedin.com/in/mohnoor94)

@@ -1,0 +1,390 @@
+---
+import WritingLayout from '../../../layouts/WritingLayout.astro';
+import TalkPhoto from '../../../components/TalkPhoto.astro';
+import { talkPhoto } from '../../../components/talk-photos.js';
+import { allTenHabits, articleBySlug } from '../../../data/writing.js';
+
+const article = articleBySlug('are-you-learning-the-wrong-things');
+const asuPhoto = await talkPhoto('mohammad-noor-talking-with-students-asu-amman-2026.jpg', { widths: [400, 800] });
+const cp0 = allTenHabits.filter((item) => item.checkpoint === 0);
+const cp1 = allTenHabits.filter((item) => item.checkpoint === 1);
+const cp2 = allTenHabits.filter((item) => item.checkpoint === 2);
+const lede =
+  'Writing syntax used to get you hired. AI writes it for free now. Here is what actually separates junior engineering offers in 2026, ten habits to test yourself on, and how to use AI like an engineer before your first job.';
+---
+<WritingLayout article={article} lede={lede} wordCount={2316}>
+  <h2 id="the-salary-gap">Writing syntax got you hired. AI writes it for free.</h2>
+  <p>
+    Whenever I speak to computer science students in Amman, I open with one question before saying my name: <em>What will your first salary be? Shout a number.</em>
+  </p>
+  <p>
+    Most rooms guess around 400 JOD a month because that is what older friends told them. The honest answer is wider than most students realize, in the exact same city, on day one.
+  </p>
+
+  <div class="scene scene--dark">
+    <p class="scene__tag">First salaries in Amman &middot; Day 1</p>
+    <ul class="salary-stairs">
+      <li>
+        <div class="salary-stairs__row">
+          <span class="salary-stairs__num">350 to 550 JOD</span>
+          <span class="salary-stairs__who">Agencies and small software houses</span>
+        </div>
+        <div class="salary-stairs__bar" aria-hidden="true"><span style="--w: 28%;"></span></div>
+      </li>
+      <li>
+        <div class="salary-stairs__row">
+          <span class="salary-stairs__num">600 to 1,000 JOD</span>
+          <span class="salary-stairs__who">Local and regional tech, strong full-stack juniors</span>
+        </div>
+        <div class="salary-stairs__bar" aria-hidden="true"><span style="--w: 52%;"></span></div>
+      </li>
+      <li class="is-top">
+        <div class="salary-stairs__row">
+          <span class="salary-stairs__num">1,500 to 2,000+ JOD</span>
+          <span class="salary-stairs__who">Multinationals in Amman: Amazon, Expedia, Careem, and peers</span>
+        </div>
+        <div class="salary-stairs__bar" aria-hidden="true"><span style="--w: 100%;"></span></div>
+      </li>
+    </ul>
+    <p class="scene__sub">Same city. Same degree. Roughly a 2x to 3.5x gap. And the bridge that used to cross it, <strong>memorizing syntax</strong>, just dropped to free.</p>
+  </div>
+
+  <p>
+    When I sat in university lecture halls at the University of Jordan (and volunteered from 2013 to 2017 teaching C++ to classes of about 150 students), writing clean syntax and getting a basic app running was proof that you understood engineering. That world is gone. AI writes syntax for free. So what separates 400 JOD from 2,000 JOD, and toy assignments from real solutions?
+  </p>
+
+  <h2 id="the-bar-moved">The junior bar moved</h2>
+  <p>
+    The single biggest mistake students make right now is thinking the old fundamentals stopped mattering. They did not. They stayed right where they were. What changed is that yesterday’s “extra mile” fell below the bar, and three new expectations moved in on top.
+  </p>
+
+  <div class="scene scene--paper">
+    <p class="scene__tag">You must be this tall to get hired</p>
+    <div class="compare-grid">
+      <div class="compare-card">
+        <p class="compare-card__label">2023</p>
+        <p class="compare-card__title">Five skills got you hired</p>
+        <ul class="bar-col__list">
+          <li class="is-new">Extra mile: Frameworks &amp; real projects</li>
+        </ul>
+        <p class="bar-col__line">2023 hired line</p>
+        <ul class="bar-col__list">
+          <li class="is-base">One language</li>
+          <li class="is-base">Problem solving (DSA)</li>
+          <li class="is-base">OOP</li>
+          <li class="is-base">Databases</li>
+          <li class="is-base">Soft skills</li>
+        </ul>
+      </div>
+      <div class="compare-card compare-card--good">
+        <p class="compare-card__label">2026</p>
+        <p class="compare-card__title">Bonus became baseline</p>
+        <p class="bar-col__line">2026 hired line</p>
+        <ul class="bar-col__list">
+          <li class="is-new">Prove it is right</li>
+          <li class="is-new">Explain it out loud</li>
+          <li class="is-new">Use AI on purpose</li>
+          <li class="is-base">Now expected: Frameworks &amp; real projects</li>
+          <li class="is-base">Foundation: Language, DSA, OOP, DB, Soft skills</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <p>
+    AI can scaffold a basic CRUD app in an afternoon, so having one on your GitHub is no longer a bonus. And those three amber items (using AI on purpose, explaining it out loud, proving it is right) used to be senior expectations. Today they sit right on the junior bar.
+  </p>
+
+  <div class="scene scene--dark">
+    <p class="scene__tag">The interview question changed</p>
+    <p class="scene__headline">AI wrote it. It works. Now they ask: <em>Why?</em></p>
+    <p class="scene__sub">Working code used to be proof you understood it. Because AI writes working code now, interviewers and reviewers always ask the next question.</p>
+  </div>
+
+  <div class="checkpoint" data-writing-vote>
+    <h3 class="checkpoint__title">Checkpoint 0: Wrong thing, or right thing?</h3>
+    <p class="checkpoint__sub">Two quick habits before we go further. Do not trust your first instinct. (All ten habits across this post count toward one score at the end.)</p>
+    <ol class="habit-list">
+      {cp0.map((habit) => (
+        <li class="habit-card" data-right={String(habit.right)}>
+          <p class="habit-card__claim">“{habit.claim}”</p>
+          <div class="habit-card__pick" data-pick hidden>
+            <button type="button" data-says="false">Wrong thing</button>
+            <button type="button" data-says="true">Right thing</button>
+          </div>
+          <p class="habit-card__why" data-why>
+            <strong>{habit.right ? 'It is the right thing.' : 'It is the wrong thing.'}</strong> {habit.why}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <h2 id="what-university-skips">Uni starts it. Here is what it skips.</h2>
+  <p>
+    Respect your transcript. Programming, Data Structures, OOP, and Databases are the real foundation. University just stops before three day-one basics that every real job and every AI workflow depends on.
+  </p>
+
+  <h3>1. Git, GitHub, and pull requests</h3>
+  <p>
+    Every student has a folder containing <code>final</code>, <code>final 2</code>, <code>final final</code>, <code>finaaall</code>, and <code>old (new)</code>. Git replaces all of them with one folder and a time machine: break something on version 3, jump back to version 2 in one second.
+  </p>
+  <p>
+    <strong>GitHub</strong> is where teams work together online, and the <strong>pull request</strong> is the gate. Imagine AI writes 200 lines in a minute and drops this function at the gate:
+  </p>
+  <pre class="code-snippet">+ function login(user) &#123;
++   // check the password later
++   return true;
++ &#125;</pre>
+  <p>
+    Would you merge it? Of course not. Anyone can log in. Git is on your laptop; GitHub is where a human says yes or no before code hits real users.
+  </p>
+
+  <h3>2. APIs</h3>
+  <p>
+    Think of a restaurant. Your app is the customer. The database is the kitchen. You never walk straight into the kitchen yourself. The <strong>API is the waiter</strong>. You send an order (<code>POST /login</code>), and the waiter brings back a status number:
+  </p>
+  <div class="scene scene--paper">
+    <ul class="status-list" style="margin-top: 0;">
+      <li><span class="status-code status-code--ok">200</span> <span><strong>OK.</strong> Let them in.</span></li>
+      <li><span class="status-code status-code--warn">401</span> <span><strong>Who are you?</strong> Wrong password or missing login. The waiter does not even go to the kitchen.</span></li>
+      <li><span class="status-code status-code--warn">404</span> <span><strong>Not here.</strong> That item is not on the menu.</span></li>
+      <li><span class="status-code status-code--bad">500</span> <span><strong>We broke it.</strong> The kitchen is on fire, and it is not your fault.</span></li>
+    </ul>
+  </div>
+  <p>
+    Why does this matter even more with AI? Every AI model, plugin, and MCP tool orders from real software the exact same way.
+  </p>
+
+  <h3>3. One language deep, plus SQL</h3>
+  <p>
+    Students love arguing about Python vs JavaScript vs Java vs C++. Most dig four shallow exam-deep holes and move on next semester. Pick <strong>one language</strong> and dig until you debug it, structure it, ship something real, and hit water: <strong>SQL</strong> inside a real app, not just ER diagrams on paper. The language is not the point. Going deep is.
+  </p>
+
+  <h2 id="the-ai-stack">The AI stack in plain words</h2>
+  <p>
+    Scroll through LinkedIn for ten seconds and you will see a post like this:
+  </p>
+  <div class="scene scene--parchment">
+    <p class="scene__tag">The LinkedIn post vs the translation</p>
+    <p style="margin: 0; color: var(--ink); font-style: italic;">“Thrilled to announce my <strong>autonomous</strong> multi-<strong>agent</strong> system: powered by <strong>LLMs</strong>, connected with <strong>MCP</strong>, loaded with <strong>Skills</strong>. Agree?”</p>
+    <p class="scene__sub" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--line);"><strong>Translation:</strong> “I made a to-do app.” Done: make a to-do app. Done: call it autonomous. Still pending: make it work. (Mom likes this.)</p>
+  </div>
+  <p>
+    Strip away the hype and there are only five words (plus one practical half-step). Follow one bug fix from start to pull request:
+  </p>
+
+  <ul class="stack-steps">
+    <li><span class="stack-steps__name">LLMs</span><span><span class="stack-steps__metaphor">A brain in a chat box.</span> Gemini, Claude, ChatGPT. Smart, but trapped behind glass. It cannot see your files or terminal, so you copy and paste until your hands hurt.</span></li>
+    <li><span class="stack-steps__name">MCP</span><span><span class="stack-steps__metaphor">USB-C for AI.</span> One standard plug that lets AI connect straight to GitHub, your database, or your docs. Now it can read PR #12 itself.</span></li>
+    <li><span class="stack-steps__name">Skills</span><span><span class="stack-steps__metaphor">A reusable playbook.</span> Stop repeating “write tests, check login, match our style” in every chat. Write it once in <code>SKILL.md</code> or <code>AGENTS.md</code>. “Yes, chef.”</span></li>
+    <li><span class="stack-steps__name">CLI / IDE</span><span><span class="stack-steps__metaphor">The practical half-step out of the browser.</span> Tools like Claude Code, Antigravity, or Cursor move into your folder. It sees your files, runs your terminal, and asks before every step. <strong>This is the sweet spot for most juniors today.</strong></span></li>
+    <li><span class="stack-steps__name">Agents</span><span><span class="stack-steps__metaphor">The retry loop.</span> Give it a goal (“Make the tests pass”), not one step. It edits, runs tests (9/12), reads the error, fixes, tries again (11/12), and stops at 12/12 while you watch.</span></li>
+    <li><span class="stack-steps__name">Autonomous</span><span><span class="stack-steps__metaphor">Same loop, night shift.</span> 23:00 you assign ticket #12. 02:14 tests fail and it fixes them. 04:40 it opens PR #12. You wake up and <strong>still read every line</strong> before merging.</span></li>
+  </ul>
+
+  <p>
+    You do not need all five tonight. Build upward in order: own the base first (uni core, Git, APIs, SQL, real projects), use LLMs and an AI CLI/IDE today, add MCP and Skills when ready, and wait to cross <strong>the gate</strong> into agents and autonomous runs until you can answer one question: <strong>Can you catch its mistakes?</strong>
+  </p>
+
+  <div class="code-review" data-diff-review>
+    <div class="code-review__head">
+      <span><span class="code-review__badge">Test yourself</span>AI wrote 4,812 lines. Zero errors. It stops here.</span>
+      <span class="code-review__file">checkPass.js</span>
+    </div>
+    <div class="code-review__lines" role="region" aria-label="JavaScript grade check code example" tabindex="0">
+      <div class="diff-line"><span class="diff-line__n">1</span><span class="diff-line__sign"> </span><span>function didPass(grade) &#123;</span></div>
+      <div class="diff-line" data-trap="bug"><span class="diff-line__n">2</span><span class="diff-line__sign">!</span><span>  if (grade = 50) &#123;</span></div>
+      <div class="diff-line"><span class="diff-line__n">3</span><span class="diff-line__sign"> </span><span>    return "Passed";</span></div>
+      <div class="diff-line"><span class="diff-line__n">4</span><span class="diff-line__sign"> </span><span>  &#125;</span></div>
+      <div class="diff-line"><span class="diff-line__n">5</span><span class="diff-line__sign"> </span><span>  return "Failed";</span></div>
+      <div class="diff-line"><span class="diff-line__n">6</span><span class="diff-line__sign"> </span><span>&#125;</span></div>
+    </div>
+    <div class="code-review__controls">
+      <button type="button" class="diff-btn" data-diff-toggle="bug" aria-pressed="false">Reveal the bug</button>
+    </div>
+    <div class="code-review__notes">
+      <p class="diff-note" data-diff-note="bug">
+        <strong>One missing character on line 2.</strong> A single <code>=</code> does not ask “is grade 50?” It <em>sets</em> grade to 50. A student with 12 suddenly gets 50 and passes. A student with 98 also gets 50! Fix it to <code>grade &gt;= 50</code>. When AI types 10x faster, <strong>read before you write</strong> is your daily muscle.
+      </p>
+    </div>
+  </div>
+
+  <div class="checkpoint" data-writing-vote>
+    <h3 class="checkpoint__title">Checkpoint 1: Four more habits</h3>
+    <p class="checkpoint__sub">These catch almost every room I ask.</p>
+    <ol class="habit-list">
+      {cp1.map((habit) => (
+        <li class="habit-card" data-right={String(habit.right)}>
+          <p class="habit-card__claim">“{habit.claim}”</p>
+          <div class="habit-card__pick" data-pick hidden>
+            <button type="button" data-says="false">Wrong thing</button>
+            <button type="button" data-says="true">Right thing</button>
+          </div>
+          <p class="habit-card__why" data-why>
+            <strong>{habit.right ? 'It is the right thing.' : 'It is the wrong thing.'}</strong> {habit.why}
+            {habit.ps && <span class="habit-card__ps">{habit.ps}</span>}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <h2 id="ten-times-multiplier">AI is a 10x multiplier</h2>
+  <p>
+    AI does not replace your habits. It multiplies them. Bring “I will start tomorrow” and you get ten times tomorrow. Bring a strong foundation and you get 10x leverage. Bring paste-and-pray and you update the classic computer science rule: <strong>garbage in, 10x garbage out.</strong>
+  </p>
+  <p>
+    Here is what 10x garbage looks like on a real student project. You tell AI: <em>“Build a sign-up site. 100 seats.”</em> Fifteen minutes later it looks awesome. Then you drop the link in the WhatsApp group on Day 1:
+  </p>
+
+  <div class="scene scene--paper">
+    <p class="scene__tag">Built in 15 minutes. Broken on Day 1.</p>
+    <div class="compare-grid">
+      <div class="compare-card compare-card--bad">
+        <p class="compare-card__label">One lazy prompt</p>
+        <ul class="bar-col__list">
+          <li>The sign-up list is open to everyone. Phone numbers leaked.</li>
+          <li>Two people click the last seat at once. 140 people get 100 seats.</li>
+          <li>280 WhatsApp clicks hit the site. Dead. (“Works on my laptop.”)</li>
+        </ul>
+      </div>
+      <div class="compare-card compare-card--good">
+        <p class="compare-card__label">Three stages, done right</p>
+        <ul class="bar-col__list">
+          <li><strong>Before code:</strong> “What can break on Day 1?” 3 rules, 0 lines of code (admins only, stop at 100, queue).</li>
+          <li><strong>While coding:</strong> Reject the 400-line dump. Build 18 readable lines one piece at a time.</li>
+          <li><strong>After code:</strong> Fresh chat tries to break it (403, one seat per click, queue holds). You read all 18 lines and merge.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <p>
+    Most people think AI is just typing code. Typing is the small middle step. The real leverage is in what you ask <strong>before</strong> the code and what you prove <strong>after</strong>.
+  </p>
+
+  <div class="scene scene--dark">
+    <p class="scene__tag">The rule</p>
+    <p class="scene__headline">AI wrote it. <em>You own it.</em></p>
+    <ul class="dialogue">
+      <li><b>Demo day:</b> “It crashed. Why?”</li>
+      <li><b>Interview:</b> “Explain line 12 of your GitHub project.”</li>
+      <li><b>3:07 AM at your first job:</b> “The site is down.”</li>
+    </ul>
+    <p class="scene__sub">Every call goes to you. The robot already logged off.</p>
+  </div>
+
+  <figure class="essay-figure">
+    <TalkPhoto
+      photo={asuPhoto}
+      alt="Mohammad Noor Abu Khlaif leaning on the lectern and talking with a student in the front row."
+      sizes="(min-width: 1000px) 62vw, 94vw"
+    />
+    <figcaption>Q&amp;A with students after “Are You Learning the Wrong Things?” at IEEE SIGHT, Applied Science University (ASU), Amman.</figcaption>
+  </figure>
+
+  <div class="checkpoint" data-writing-vote>
+    <h3 class="checkpoint__title">Checkpoint 2: Final four habits</h3>
+    <p class="checkpoint__sub">The last one catches more honest students than any other.</p>
+    <ol class="habit-list">
+      {cp2.map((habit) => (
+        <li class="habit-card" data-right={String(habit.right)}>
+          <p class="habit-card__claim">“{habit.claim}”</p>
+          <div class="habit-card__pick" data-pick hidden>
+            <button type="button" data-says="false">Wrong thing</button>
+            <button type="button" data-says="true">Right thing</button>
+          </div>
+          <p class="habit-card__why" data-why>
+            <strong>{habit.right ? 'It is the right thing.' : 'It is the wrong thing.'}</strong> {habit.why}
+          </p>
+        </li>
+      ))}
+    </ol>
+    <p class="vote-score" data-writing-score="You got {right} of {total}." hidden></p>
+  </div>
+
+  <h2 id="beyond-code">Seven ways beyond code</h2>
+  <p>
+    You do not need a job offer to practice thinking like an engineer with AI. Here are seven ways I use it outside writing application code:
+  </p>
+
+  <h3>0. Teach you anything (Socratic tutor)</h3>
+  <p>
+    Asking “explain B-trees” gives you a wall of text you skim and forget. Make AI refuse to move forward until you actually prove you understand the step.
+  </p>
+  <div class="live-stack">
+    <div class="live-box live-box--ai">
+      <div class="live-box__head">
+        <span class="live-box__label">Copy this prompt &middot; Tutor mode</span>
+        <button type="button" class="copy-btn" data-copy-block>Copy</button>
+      </div>
+      <p class="live-box__body">Teach me database indexing one step at a time. Quiz me after each step. Do not move on until I get it right.</p>
+    </div>
+  </div>
+
+  <h3>1. Brainstorm like a co-founder</h3>
+  <p>
+    “Build a community project for IEEE SIGHT” gets you eight random sticky notes (mobile app, donation site, volunteer map, chatbot) and zero plan. Use AI at a whiteboard with four moves: <strong>Narrow</strong> (pick one local pain that hurts right now: free tutoring for kids nearby), <strong>Flip</strong> (what if nobody had to install anything and it ran on WhatsApp?), <strong>Stress</strong> (why would they quit by week 2? Add a weekly reminder and the same tutor), and <strong>Scope</strong> (smallest real test: 2 weeks, 10 kids, 3 tutors).
+  </p>
+
+  <h3>2. Challenge your idea</h3>
+  <p>
+    AI defaults to agreeing with you (“Great idea!”). Force it to argue back: <em>“Attack my idea. Be brutally honest.”</em> When a student group pitches a mobile app for a local charity, devil’s advocate asks who maintains iOS and Android after graduation, whether users have phone storage for another app, and why not a simple web page or WhatsApp bot instead. It does not kill the idea. It kills the weak part.
+  </p>
+
+  <h3>3. Fix the tech around you</h3>
+  <p>
+    Drop your home router model and signal stats into AI instead of buying new hardware: move 5 GHz off a crowded channel, move the router past the concrete wall, jump from 18 Mbps to 284 Mbps. Or ask for safe steps to fix a laggy smart TV: disable bloatware over ADB, set animations to 0.5x, swap to a clean launcher. Same hardware, zero dollars.
+  </p>
+
+  <h3>4. Mock-interview yourself</h3>
+  <p>
+    Turn “Hard-working team player” into “Led 4 people. Shipped in 6 weeks.” Turn “Familiar with React and Node” into “3 live React + Node projects, with links.” Do it brutally in private so you walk into the real room calm.
+  </p>
+  <div class="live-stack">
+    <div class="live-box live-box--ai">
+      <div class="live-box__head">
+        <span class="live-box__label">Copy this prompt &middot; CV roast + interview</span>
+        <button type="button" class="copy-btn" data-copy-block>Copy</button>
+      </div>
+      <p class="live-box__body">Act as a senior engineer hiring a junior. First, roast my CV line by line. Then ask me 5 tough questions about my main project, one at a time, and grade my answers.</p>
+    </div>
+  </div>
+
+  <h3>5. Build slides for your presentations</h3>
+  <p>
+    Wait... you caught me :3 Yes, AI helped build the original slide deck for this exact talk (with Hugo and Reveal.js). And yes, I still argued with it, killed half its ideas, and owned every single slide myself. Same rule.
+  </p>
+
+  <h3>6. Hack yourself first</h3>
+  <p>
+    Attackers have the exact same AI. Get there first, and <strong>only attack what you own</strong>:
+  </p>
+  <ul>
+    <li><em>“Scan my repo for leaked keys and passwords.”</em> (Students commit <code>.env</code> files every semester.)</li>
+    <li><em>“Is this grant or scholarship email real?”</em> (Fake sender domains hit student inboxes daily.)</li>
+    <li><em>“Attack our project like a hacker.”</em> (Catch an exposed <code>GET /api/users</code> endpoint before real users’ phone numbers leak.)</li>
+  </ul>
+
+  <h2 id="take-this-home">Take this home</h2>
+  <p>
+    If you forget everything else on this page, print this receipt in your head. Five rules, indexed from zero, each with one small thing you can do tonight:
+  </p>
+
+  <div class="receipt">
+    <div class="receipt__head"><span>RULE</span><span>TONIGHT</span></div>
+    <ol>
+      <li><b>rules[0] Foundation first.</b><span>Pick one language and SQL. Go deep, not wide.</span></li>
+      <li><b>rules[1] Get AI out of the browser.</b><span>Install an AI CLI or editor. Write a ten-line AGENTS.md.</span></li>
+      <li><b>rules[2] Think before you prompt.</b><span>Before your next feature, ask AI: “What can go wrong?”</span></li>
+      <li><b>rules[3] AI wrote it. You own it.</b><span>Open one pull request to yourself. Read every line.</span></li>
+      <li><b>rules[4] Use it everywhere.</b><span>Ask AI to roast your design, and attack your own project.</span></li>
+    </ol>
+    <div class="receipt__total"><span>TOTAL</span><span>5 rules &middot; 0 excuses</span></div>
+  </div>
+
+  <p>
+    Ready to put all five rules to work and ship a live website tonight? Start with <a href="/writing/build-your-first-website-with-ai/">Build Your First Real Website with AI</a>. Want to see how these exact habits play out at company scale, with Java4Shell and The Wizard? Read <a href="/writing/ai-augmented-software-engineer/">The AI-Augmented Software Engineer</a>.
+  </p>
+</WritingLayout>

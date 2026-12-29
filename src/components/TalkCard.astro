@@ -5,25 +5,29 @@
 import Plus from "./Plus.astro";
 import TalkPhoto from "./TalkPhoto.astro";
 import { talkId } from "../data/speaking.js";
+import { articleByTalkSlug } from "../data/writing.js";
 
 const { talk, lang = "en" } = Astro.props;
+const slug = talkId(talk.url);
+const post = articleByTalkSlug(slug);
 const words = {
-  en: { slides: "View the slides", newTab: "(opens in a new tab)", covers: "What it covers" },
-  ar: { slides: "شاهد الشرائح", newTab: "(يفتح في نافذة جديدة)", covers: "ماذا تغطّي" },
+  en: { slides: "View the slides", fullPost: "Read the full post", newTab: "(opens in a new tab)", covers: "What it covers" },
+  ar: { slides: "شاهد الشرائح", fullPost: "اقرأ المقال (بالإنجليزية)", newTab: "(يفتح في نافذة جديدة)", covers: "ماذا تغطّي" },
 }[lang];
 // Titles stay in English, the language the talk was announced in
 const ltr = lang === "ar" ? { lang: "en", dir: "ltr" } : {};
 const large = "(min-width: 1200px) 620px, (min-width: 900px) 55vw, 92vw";
 const small = "(min-width: 1200px) 305px, (min-width: 900px) 27vw, 45vw";
 ---
-<li class="deck" id={talkId(talk.url)} data-shown={talk.photos.length > 0 ? "" : undefined}>
+<li class="deck" id={slug} data-shown={talk.photos.length > 0 ? "" : undefined}>
   <div class="deck__about">
     <h3 class="deck__title"><a href={talk.url} target="_blank" rel="noopener"><bdi {...ltr}>{talk.title}</bdi></a></h3>
     <p class="deck__facts"><time datetime={talk.datePublished}>{talk.dateLabel}</time>{talk.place && <span>{talk.place}</span>}{talk.audience && <span>{talk.audience}</span>}</p>
     <p class="deck__summary">{talk.summary}</p>
     <p class="deck__links">
       <a href={talk.url} target="_blank" rel="noopener" class="deck__link text-link">{words.slides}<span class="sr-only">: {talk.title} {words.newTab}</span></a>
-      {talk.posts.map((post) => <a href={post.href} target="_blank" rel="noopener" class="deck__link text-link">{post[lang]}<span class="sr-only"> {words.newTab}</span></a>)}
+      {post && <a href={`/writing/${post.slug}/`} hreflang="en" class="deck__link text-link">{words.fullPost}</a>}
+      {talk.posts.map((item) => <a href={item.href} target="_blank" rel="noopener" class="deck__link text-link">{item[lang]}<span class="sr-only"> {words.newTab}</span></a>)}
     </p>
   </div>
   {talk.photos.length > 0 && (

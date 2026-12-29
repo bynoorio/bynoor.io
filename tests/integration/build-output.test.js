@@ -78,6 +78,10 @@ describe('Build Output Validation', () => {
     ['', 'home'],
     ['speaking/', 'speaking'],
     ['ar/speaking/', 'speaking'],
+    ['writing/', 'writing'],
+    ['writing/build-your-first-website-with-ai/', 'first-website'],
+    ['writing/are-you-learning-the-wrong-things/', 'learn-right'],
+    ['writing/ai-augmented-software-engineer/', 'ai-swe'],
     ['press/', 'speaking'],
     ['connect/', 'connect'],
     ['technical-interview-preparation-kit/', 'interview-kit'],
@@ -122,7 +126,7 @@ describe('Build Output Validation', () => {
     expect(oversizedImages).toEqual([]);
   });
 
-  it('total dist size is under 4.2MB', () => {
+  it('total dist size is under 4.9MB', () => {
     let totalSize = 0;
 
     function walkDir(dir) {
@@ -139,7 +143,7 @@ describe('Build Output Validation', () => {
 
     walkDir(DIST_DIR);
     const totalMB = totalSize / (1024 * 1024);
-    expect(totalMB).toBeLessThan(4.2);
+    expect(totalMB).toBeLessThan(4.9);
   });
 
   it('ships AI-discovery files (llms.txt, llms-full.txt, robots.txt, sitemap.xml) with LinkedIn, @bynoor.io, and present.bynoor.io', () => {

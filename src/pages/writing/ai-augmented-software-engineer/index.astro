@@ -1,0 +1,326 @@
+---
+import WritingLayout from '../../../layouts/WritingLayout.astro';
+import TalkPhoto from '../../../components/TalkPhoto.astro';
+import { talkPhoto } from '../../../components/talk-photos.js';
+import { articleBySlug } from '../../../data/writing.js';
+
+const article = articleBySlug('ai-augmented-software-engineer');
+const ujPhoto = await talkPhoto('mohammad-noor-ai-writes-code-university-of-jordan-2026.jpg', { widths: [400, 800] });
+const lede =
+  'When AI writes ten times as much code, typing stops being the bottleneck. A practical look at reviewing AI-written diffs, running agents in production, Java4Shell, The Wizard, and why teams pay you for judgment.';
+---
+<WritingLayout article={article} lede={lede} wordCount={1830}>
+  <h2 id="read-before-you-write">When syntax is free, reading is the job</h2>
+  <p>
+    Since 2017, I have watched software engineering move from Atypon to Amazon to Expedia Group, where I now work on core platforms and AI developer tooling. In 2017, getting clean syntax on the screen and shipping a Spring Boot or Node service made you stand out.
+  </p>
+  <p>
+    AI writes syntax for free now, and it writes ten times more code than any team used to produce by hand. That does not lower the engineering bar. It moves the bottleneck from <strong>writing</strong> to <strong>reading, verifying, and deciding what is safe to ship</strong>.
+  </p>
+  <p>
+    The foundation stayed intact (one language, problem solving, OOP, databases, Git, APIs, SQL, communication). What got pushed to the front of every working engineer’s day is three senior habits: using AI on purpose, explaining how a change works out loud, and proving it survives reality before merging.
+  </p>
+  <p>
+    If your team wants one weekly habit that builds this muscle fast: open one file or pull request you did not write and explain what it does in five lines, out loud.
+  </p>
+
+  <h2 id="would-you-merge-pr-12">What would you refuse to merge?</h2>
+  <p>
+    Skip the abstractions and look at real code. Modern AI genuinely writes the eight lines below. It compiles, reads cleanly, and passes the happy-path unit test. Take twenty seconds and inspect it before clicking any button.
+  </p>
+
+  <div class="code-review" data-diff-review>
+    <div class="code-review__head">
+      <span><span class="code-review__badge">Open</span>PR #12 &middot; +8 &minus;0</span>
+      <span class="code-review__file">RefundController.java</span>
+    </div>
+    <div class="code-review__lines" role="region" aria-label="Java pull request diff for RefundController" tabindex="0">
+      <div class="diff-line"><span class="diff-line__n">1</span><span class="diff-line__sign">+</span><span>@PostMapping("/orders/&#123;id&#125;/refund")</span></div>
+      <div class="diff-line"><span class="diff-line__n">2</span><span class="diff-line__sign">+</span><span>public void refund(@PathVariable Long id) &#123;</span></div>
+      <div class="diff-line" data-trap="bug1"><span class="diff-line__n">3</span><span class="diff-line__sign">+</span><span>  Order order = orderRepo.findById(id);</span></div>
+      <div class="diff-line" data-trap="bug2"><span class="diff-line__n">4</span><span class="diff-line__sign">+</span><span>  if (order.status.equals("REFUNDED")) return;</span></div>
+      <div class="diff-line" data-trap="bug2"><span class="diff-line__n">5</span><span class="diff-line__sign">+</span><span>  payments.refund(order.paymentId);</span></div>
+      <div class="diff-line"><span class="diff-line__n">6</span><span class="diff-line__sign">+</span><span>  order.status = "REFUNDED";</span></div>
+      <div class="diff-line"><span class="diff-line__n">7</span><span class="diff-line__sign">+</span><span>  orderRepo.save(order);</span></div>
+      <div class="diff-line"><span class="diff-line__n">8</span><span class="diff-line__sign">+</span><span>&#125;</span></div>
+    </div>
+    <div class="code-review__controls">
+      <button type="button" class="diff-btn" data-diff-toggle="bug1" aria-pressed="false">Bug 1: Ownership</button>
+      <button type="button" class="diff-btn" data-diff-toggle="bug2" aria-pressed="false">Bug 2: Double refund</button>
+      <button type="button" class="diff-btn" data-diff-toggle="fix" aria-pressed="false">Show the fix</button>
+    </div>
+    <div class="code-review__notes">
+      <p class="diff-note" data-diff-note="bug1">
+        <strong>Bug 1 (Line 3) &middot; No ownership check (IDOR):</strong> It never checks <code>order.belongsTo(currentUser)</code>. Any logged-in user can call <code>POST /orders/42/refund</code> and refund someone else’s order.
+      </p>
+      <p class="diff-note" data-diff-note="bug2">
+        <strong>Bug 2 (Lines 4 to 5) &middot; Race condition / double refund:</strong> Click Refund twice in 100ms. Both requests read <code>status != "REFUNDED"</code> before line 7 saves. You just paid the customer twice.
+      </p>
+      <p class="diff-note diff-note--fix" data-diff-note="fix">
+        <strong>Fix:</strong> Return <code>404</code> if the order does not exist, verify ownership first (<code>403</code> if not theirs), and flip the status atomically in the database (conditional update or lock plus an idempotency key) <em>before</em> calling the payment provider.
+      </p>
+    </div>
+  </div>
+
+  <p>
+    That is the exact shape of AI bugs in production: clean syntax, silent failure modes. AI is great at typing the happy path. You are the one who thinks about attackers, retries, and double clicks.
+  </p>
+
+  <h2 id="beyond-code-generation">Typing code is only the middle</h2>
+  <p>
+    Why did PR #12 ship with two silent bugs? Because someone treated AI as a typing machine and skipped thinking. Going <strong>beyond code generation</strong> means treating typing as the smallest middle step inside a three-stage workflow:
+  </p>
+
+  <div class="scene scene--paper">
+    <p class="scene__tag">The real shape of AI-assisted engineering</p>
+    <div class="stage-bar">
+      <div class="stage-bar__item is-big">
+        <p class="stage-bar__label">01 &middot; Before code</p>
+        <p class="stage-bar__title">Plan first.</p>
+        <p>Challenge the design, list edge cases, and lock down rules before line 1 exists. Catches <code>403</code>, atomic updates, and <code>404</code> up front.</p>
+      </div>
+      <div class="stage-bar__item is-mid">
+        <p class="stage-bar__label">02 &middot; While coding</p>
+        <p class="stage-bar__title">Draft small.</p>
+        <p>Where most people stop. Feed repo rules and keep diffs reviewable in five minutes.</p>
+      </div>
+      <div class="stage-bar__item is-big">
+        <p class="stage-bar__label">03 &middot; After code</p>
+        <p class="stage-bar__title">Prove &amp; own.</p>
+        <p>Hostile tests (AI), bug-hunt the diff in a fresh chat (AI), read every line and merge (You).</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Stage 01: Before code</h3>
+  <p>
+    One question before generating line 1 prevents both bugs in PR #12: <em>“Before we code <code>POST /orders/&#123;id&#125;/refund</code>, what security holes and edge cases should we handle?”</em> Agree on the short spec first.
+  </p>
+
+  <h3>Stage 02: While coding</h3>
+  <div class="scene scene--parchment">
+    <div class="compare-grid" style="margin-top: 0;">
+      <div class="compare-card compare-card--bad">
+        <p class="compare-card__label">Lazy prompt</p>
+        <p class="compare-card__title">“Write a refund endpoint.”</p>
+        <p class="compare-card__text">Ships PR #12 with two silent production bugs, or a 400-line dump nobody actually reads.</p>
+      </div>
+      <div class="compare-card compare-card--good">
+        <p class="compare-card__label">Guided prompt</p>
+        <p class="compare-card__title">Ground it in your patterns.</p>
+        <p class="compare-card__text">“Implement <code>/refund</code> using our auth guard, atomic status update, and <code>OrderRepo</code> pattern.” Produces a small, 18-line diff you can actually verify.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Stage 03: After code</h3>
+  <p>
+    Happy-path tests prove the code compiles. Ask AI to write hostile tests that actively try to break your endpoint:
+  </p>
+  <ul>
+    <li><code>refund_otherUsersOrder_returns403()</code></li>
+    <li><code>refund_twoClicksAtOnce_refundsOnce()</code></li>
+    <li><code>refund_unknownOrder_returns404()</code></li>
+  </ul>
+  <p>
+    Then open a <strong>fresh</strong> prompt to roast the diff for security holes (the chat that wrote the code will defend its own assumptions). Finally, read every line yourself and run it locally.
+  </p>
+
+  <div class="scene scene--dark">
+    <p class="scene__tag">The accountability rule</p>
+    <p class="scene__headline">AI wrote it. <em>You own it.</em></p>
+    <p class="scene__sub">Git does not put the model’s name on the commit. When PR #12 breaks at <strong>3:07 AM</strong>, production pages you, not the model.</p>
+  </div>
+
+  <h2 id="the-production-ai-stack">The production AI stack</h2>
+  <p>
+    On a real team codebase, the five layers of the AI stack stop being buzzwords and map directly to everyday engineering infrastructure. Here is how they connect on a single ticket:
+  </p>
+
+  <ul class="stack-steps">
+    <li><span class="stack-steps__name">LLM</span><span><span class="stack-steps__metaphor">Thinks.</span> Reads the login crash report and reasons about the failure. Useful, yet blind to your repository unless you paste context in.</span></li>
+    <li><span class="stack-steps__name">MCP</span><span><span class="stack-steps__metaphor">Connects.</span> Model Context Protocol acts like USB-C for AI: plugs directly into GitHub (reads PRs and diffs), Postgres (inspects schemas), and internal team wikis.</span></li>
+    <li><span class="stack-steps__name">Skills</span><span><span class="stack-steps__metaphor">Follows rules.</span> Plain Markdown files in the repo (<code>AGENTS.md</code>, <code>SKILL.md</code>): always write JUnit tests, check auth on every endpoint, run <code>mvn test</code> before finishing, keep PRs small and readable.</span></li>
+    <li><span class="stack-steps__name">Agent</span><span><span class="stack-steps__metaphor">Runs the loop.</span> Model + tools + loop. Edits <code>LoginService.java</code>, runs <code>mvn test</code> (1 test failed), reads the stack trace, fixes the bug, re-runs until green.</span></li>
+    <li><span class="stack-steps__name">Autonomous</span><span><span class="stack-steps__metaphor">Works the night shift.</span> Same agent loop running without you babysitting each step.</span></li>
+  </ul>
+
+  <div class="scene scene--paper">
+    <p class="scene__tag">The night shift in practice</p>
+    <ul class="status-list" style="margin-top: 0;">
+      <li><span class="status-code status-code--warn">23:00</span> <span><strong>You assign a scoped ticket:</strong> “Upgrade 12 services to Java 21.”</span></li>
+      <li><span class="status-code status-code--ok">02:14</span> <span><strong>Agent works overnight:</strong> Branches, edits, runs tests, fixes failures, opens 12 pull requests.</span></li>
+      <li><span class="status-code status-code--ok">09:00</span> <span><strong>You review and decide:</strong> Read the diffs, check the risks, approve or reject.</span></li>
+    </ul>
+  </div>
+
+  <p>
+    That loop only works when you own the foundation underneath it (Git and GitHub, APIs, one language with SQL). If you cannot read the diff at 09:00, autonomy just produces unreviewed risk faster.
+  </p>
+
+  <h2 id="java4shell">War Story 1: Finding it was $200. Fixing it everywhere was the job.</h2>
+  <p>
+    On November 17, 2026, the Java world woke up to <strong>Java4Shell</strong>: a serious vulnerability inside Java’s own Base64 decoder. What rattled engineering teams was not only the blast radius (millions of servers running the JDK). It was the cost to discover it.
+  </p>
+
+  <div class="scene scene--dark">
+    <p class="scene__tag">Nov 17, 2026 &middot; Java4Shell &middot; JDK Base64 decoder</p>
+    <p class="scene__headline">&lt;$200 of AI found a bug inside <em>Java itself.</em></p>
+    <div class="ratio-bar">
+      <div class="ratio-bar__small">1 AI run &middot; &lt;$200 &middot; a few hours</div>
+      <div class="ratio-bar__big">Emergency war room &middot; Hundreds of services &middot; Days of rollout</div>
+    </div>
+    <p class="scene__sub">Finding it was cheap. Fixing it safely across an entire platform was the actual job.</p>
+  </div>
+
+  <p>
+    One week before I gave this talk in Amman, my team was rolling out this exact response across our Java systems. Not one microservice. The whole platform:
+  </p>
+  <ol>
+    <li><strong>01 Audit:</strong> Hunt every running service, container image, and JDK version to find what is exposed.</li>
+    <li><strong>02 Mitigate:</strong> Because the bug sits inside the JDK itself, you cannot just edit your own code. Put temporary guards in place while waiting for the official JDK patch.</li>
+    <li><strong>03 Patch and ship:</strong> Once the official JDK fix lands, rebuild base images, test, and roll out across hundreds of services without breaking live customers.</li>
+  </ol>
+  <p>
+    That is the part of software engineering AI does not remove. In fact, because attackers have the same cheap AI discovery tools, it makes fleet-wide engineering discipline matter even more.
+  </p>
+
+  <h2 id="the-wizard">War Story 2: Frameworks get old, so we built The Wizard</h2>
+  <p>
+    Java4Shell is an emergency. Framework drift is constant. Every app runs on a framework, new versions ship constantly, and old versions stop getting security fixes. Upgrading one app by hand takes weeks because every repository is slightly different, so one rigid script always breaks halfway through.
+  </p>
+
+  <figure class="essay-figure">
+    <TalkPhoto
+      photo={ujPhoto}
+      alt="Mohammad Noor Abu Khlaif holding out a hand to the audience, in front of a slide that says “Writing syntax got you hired. AI writes it for free.”"
+      sizes="(min-width: 1000px) 62vw, 94vw"
+    />
+    <figcaption>Discussing production AI and engineering judgment at IEEE SoftVerse, University of Jordan, November 2026.</figcaption>
+  </figure>
+
+  <h3>First try: “Just ask the AI?”</h3>
+  <p>
+    The naive instinct is obvious: drop a repo into a chat window and ask, <em>“Upgrade this app to the new framework version.”</em> Watch the gap between confidence and reality:
+  </p>
+  <div class="scene scene--paper">
+    <p class="scene__tag">First try &middot; 100% confidence, 33% correct</p>
+    <ul class="status-list" style="margin-top: 0;">
+      <li><span class="status-code status-code--ok">Step 0</span> <span>Bump the version in the build file. (Reasonable.)</span></li>
+      <li><span class="status-code status-code--bad">Step 1</span> <span>Run <code>fw migrate --auto</code>. <strong>Does not exist.</strong></span></li>
+      <li><span class="status-code status-code--bad">Step 2</span> <span>Delete the old config. Done! <strong>Breaks login.</strong></span></li>
+    </ul>
+  </div>
+  <p>
+    <strong>A clever prompt is not a plan.</strong> The model does not know your framework, your internal conventions, or what is uniquely fragile about that repository.
+  </p>
+
+  <h3>The real system: The Wizard</h3>
+  <p>
+    So we built <strong>The Wizard</strong>, an internal AI developer platform at Expedia Group that runs in either human-in-the-loop mode or autonomous mode. Notice how every layer of the AI stack shows up with a specific job:
+  </p>
+  <ol>
+    <li><strong>Check (MCP):</strong> Reads team docs and inspects the repo: versions, dependencies, and risky code.</li>
+    <li><strong>Upgrade (Skills):</strong> Uses deterministic recipes for known changes, and saves AI for the messy, repo-specific parts.</li>
+    <li><strong>Validate (Agent loop):</strong> Runs build, tests, and checks. When the first attempt fails, it reads the error, fixes it, and retries.</li>
+    <li><strong>Summarize (LLM):</strong> Writes a plain-English report explaining what changed and what needs a human decision.</li>
+  </ol>
+
+  <div class="wizard-pr">
+    <div class="wizard-pr__head">
+      <span class="wizard-pr__status">Open</span>
+      <span>The Wizard &middot; Upgrade to framework vNext</span>
+    </div>
+    <ul class="wizard-pr__rows">
+      <li><span class="is-ok" aria-hidden="true">&#10003;</span> Dependencies upgraded</li>
+      <li><span class="is-ok" aria-hidden="true">&#10003;</span> Code changes applied</li>
+      <li><span class="is-ok" aria-hidden="true">&#10003;</span> Build green</li>
+      <li><span class="is-ok" aria-hidden="true">&#10003;</span> Tests passing</li>
+      <li class="is-human"><span aria-hidden="true">!</span> Needs a human: custom security config</li>
+    </ul>
+    <p class="wizard-pr__foot">Result: <strong>weeks down to under 1 hour per app</strong>, across hundreds of apps. App team still reviews, merges, and picks the rollout date.</p>
+  </div>
+
+  <p>
+    That amber line is my favorite part of the entire system. Trust in an autonomous platform does not come from pretending it handles 100% of every repo. It comes from knowing what it should refuse to touch, and flagging that honestly for a human.
+  </p>
+
+  <h2 id="paid-for-judgment">Not for typing. For judgment.</h2>
+  <p>
+    Pause on the question that makes some engineers uneasy:
+  </p>
+
+  <div class="scene scene--dark">
+    <p class="scene__tag">The honest question</p>
+    <p class="scene__headline">The Wizard can open the pull request while you sleep. <em>So what are they paying you for?</em></p>
+    <ul class="dialogue">
+      <li><b>Who builds the tools?</b> You.</li>
+      <li><b>Who decided what is safe to automate?</b> You.</li>
+      <li><b>Who reviews the pull request?</b> You.</li>
+      <li><b>Who gets paged when it breaks?</b> You.</li>
+    </ul>
+    <p class="scene__sub">Not for typing. <strong>For judgment.</strong></p>
+  </div>
+
+  <p>
+    If that still feels abstract, forget code for a minute. Imagine you own a real bridge over a wadi in a very dusty place. Every morning the desert dust covers it. So every day of your week goes to sweeping the bridge. All the improvements you wanted to build (new lights, a second bridge) stay dashed lines on a whiteboard. Someday.
+  </p>
+  <p>
+    Now imagine you build a tool that sweeps the dust. The dust did not stop. It is still a desert. Yet suddenly <strong>the tool cleans, and you build.</strong>
+  </p>
+
+  <div class="scene scene--paper">
+    <p class="scene__tag">Your week, before and after the tool</p>
+    <div class="bridge-bars">
+      <div class="bridge-week">
+        <p class="bridge-week__title">Before: sweeping dust every day</p>
+        <div class="bridge-week__days" aria-hidden="true">
+          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 86%;"></i><span>S</span></div>
+          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 82%;"></i><span>M</span></div>
+          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 88%;"></i><span>T</span></div>
+          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 80%;"></i><span>W</span></div>
+          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 84%;"></i><span>T</span></div>
+          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 78%;"></i><span>F</span></div>
+          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 82%;"></i><span>S</span></div>
+        </div>
+        <p class="bridge-week__legend"><span><i class="is-clean"></i>Cleaning</span><span><i class="is-build"></i>Building</span></p>
+      </div>
+      <div class="bridge-week">
+        <p class="bridge-week__title">After: the tool cleans, you build</p>
+        <div class="bridge-week__days" aria-hidden="true">
+          <div class="bridge-day"><i class="bridge-day__build" style="--build: 76%;"></i><i class="bridge-day__clean" style="--clean: 14%;"></i><span>S</span></div>
+          <div class="bridge-day"><i class="bridge-day__build" style="--build: 72%;"></i><i class="bridge-day__clean" style="--clean: 14%;"></i><span>M</span></div>
+          <div class="bridge-day"><i class="bridge-day__build" style="--build: 80%;"></i><i class="bridge-day__clean" style="--clean: 12%;"></i><span>T</span></div>
+          <div class="bridge-day"><i class="bridge-day__build" style="--build: 74%;"></i><i class="bridge-day__clean" style="--clean: 14%;"></i><span>W</span></div>
+          <div class="bridge-day"><i class="bridge-day__build" style="--build: 78%;"></i><i class="bridge-day__clean" style="--clean: 12%;"></i><span>T</span></div>
+          <div class="bridge-day"><i class="bridge-day__build" style="--build: 70%;"></i><i class="bridge-day__clean" style="--clean: 14%;"></i><span>F</span></div>
+          <div class="bridge-day"><i class="bridge-day__build" style="--build: 76%;"></i><i class="bridge-day__clean" style="--clean: 12%;"></i><span>S</span></div>
+        </div>
+        <p class="bridge-week__legend"><span><i class="is-clean"></i>Tool sweeps</span><span><i class="is-build"></i>You build</span></p>
+      </div>
+    </div>
+    <p class="scene__sub">Framework upgrades were our dust, so we built The Wizard. <strong>What is your bridge?</strong></p>
+  </div>
+
+  <p>
+    One fast habit for sharpening that judgment on architecture decisions too: use AI as devil’s advocate before committing to a trend. Tell it, <em>“Microservices are always better than a monolith. Attack my argument. Be brutally honest.”</em> Watch it hit you with the questions a staff engineer will ask in the design review: Who debugs distributed failures at 3 AM? Your team has 3 devs, not 300. Show me the bottleneck before splitting the database.
+  </p>
+  <p>
+    Every month there is a new model of the month: GPT, Claude, Gemini, Llama, DeepSeek, Mistral, and whatever lands next Tuesday. That reel never stops spinning, and it is not yours to control. The bottom window stays the same: <strong>the model will change. You still decide.</strong>
+  </p>
+
+  <div class="scene scene--parchment">
+    <p class="scene__tag">Five steps to start tonight</p>
+    <ol style="margin: 0.4rem 0 0; padding-left: 1.35rem;">
+      <li><strong>Foundation first:</strong> Pick one language and SQL. Go deep, not wide.</li>
+      <li><strong>Get AI out of the browser:</strong> Install an AI CLI or editor and write a ten-line <code>AGENTS.md</code>.</li>
+      <li><strong>Think before you prompt:</strong> Before your next feature, ask AI: “What can go wrong?”</li>
+      <li><strong>AI wrote it. You own it:</strong> Open one pull request to yourself and read every line.</li>
+      <li><strong>Use it everywhere:</strong> Have AI attack your own project and stress-test your design arguments.</li>
+    </ol>
+  </div>
+
+  <p>
+    Want the student and early-career companion to this essay (with the full 10-habit quiz and seven ways to use AI outside code)? Read <a href="/writing/are-you-learning-the-wrong-things/">Are You Learning the Wrong Things?</a>. Want a hands-on walkthrough that builds and deploys a live site in six commits? Check out <a href="/writing/build-your-first-website-with-ai/">Build Your First Real Website with AI</a>.
+  </p>
+</WritingLayout>

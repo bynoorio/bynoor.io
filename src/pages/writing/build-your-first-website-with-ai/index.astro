@@ -1,0 +1,495 @@
+---
+import WritingLayout from '../../../layouts/WritingLayout.astro';
+import TalkPhoto from '../../../components/TalkPhoto.astro';
+import { talkPhoto } from '../../../components/talk-photos.js';
+import { articleBySlug } from '../../../data/writing.js';
+
+const article = articleBySlug('build-your-first-website-with-ai');
+const workshopPhoto = await talkPhoto('mohammad-noor-presenting-first-website-htu-amman-2026.jpg', { widths: [400, 800] });
+const lede =
+  'Start from an empty folder and finish with a real URL that opens on any phone. Six commits, plain-English prompts, and a workflow that survives when you switch AI tools.';
+---
+<WritingLayout article={article} lede={lede} wordCount={3197}>
+  <h2 id="the-locked-house">It works on my laptop</h2>
+  <p>
+    Before I even introduce myself at a web workshop, I ask everyone in the room to do one thing: take out your phone and open the best website you have ever built.
+  </p>
+  <p>
+    Almost every time, the room goes quiet. Phones stay dark. Someone smiles nervously and points at their backpack. The project works, it passed the course, and it looks decent. It just lives at <code>localhost:5500</code>.
+  </p>
+
+  <div class="scene scene--dark">
+    <p class="scene__tag">The locked house</p>
+    <p class="scene__headline">“This site can’t be reached.” <em>It lives on one laptop.</em></p>
+    <ul class="dialogue">
+      <li><b>Mom:</b> Send me the link!</li>
+      <li><b>Classmate:</b> Link?</li>
+      <li><b>Recruiter:</b> Got a link?</li>
+      <li><b>You:</b> Come to my house?</li>
+    </ul>
+    <p class="scene__sub"><strong>1 visitor. It is you.</strong> It is not a bad website. It is just sitting inside a locked house.</p>
+  </div>
+
+  <p>
+    That is the whole gap this guide closes. We are going to start with an empty folder and end with a live URL anyone can open from their phone. No giant framework, no paid hosting, and no copy-pasting code out of a browser chat window at 2:00 AM.
+  </p>
+
+  <h2 id="linas-problem">The night before the project is due</h2>
+  <p>
+    A first website should solve a real problem you actually recognize. It should be small enough to fit on one page, and real enough that someone else would actually open it.
+  </p>
+  <p>
+    Picture the class group chat the night before a project deadline. A student named Lina needs a backend partner for her project, Campus Eats. She sends one clear message. Two minutes later, the chat explodes.
+  </p>
+
+  <div class="scene scene--dark" aria-label="Example class group chat flooding out Lina's message">
+    <div class="chat-flood">
+      <div class="chat-flood__bar">
+        <span>Web Dev &middot; Section 2</span>
+        <span class="chat-flood__badge">214 unread</span>
+      </div>
+      <ul class="chat-flood__list">
+        <li class="is-lina"><b>Lina:</b> My project needs a backend person. Anyone?</li>
+        <li><b>Yousef:</b> Is the lecture cancelled?</li>
+        <li><b>Sara:</b> slides pls</li>
+        <li><b>Ahmad:</b> +1</li>
+        <li><b>Dana:</b> +1</li>
+        <li><b>Sami:</b> who has the slides</li>
+        <li><b>Rania:</b> Wrong group sorry</li>
+        <li><b>Ahmad:</b> is it due tomorrow???</li>
+        <li><b>Dana:</b> WHAT is due tomorrow</li>
+        <li class="is-omar"><b>Omar:</b> +1</li>
+      </ul>
+    </div>
+    <p class="scene__sub"><strong>Nobody saw it.</strong> Omar actually does backend. Omar is in this exact group. Omar just wrote <code>+1</code>. They never found each other.</p>
+  </div>
+
+  <p>
+    So we build <strong>HTU Partner Finder</strong>: one page where one card equals one project. Each card shows the project name, the role it needs, a short idea, who posted it, and how to reach them. Nobody can bury Lina’s post under two hundred plus-ones.
+  </p>
+
+  <h2 id="building-not-gambling">You decide. AI types. You check.</h2>
+  <p>
+    Once you know what you want to build, the first temptation is simple: open an AI chat, type “Build it for me,” and hope for the best.
+  </p>
+  <p>
+    You know how that story ends. The first version is broken. You reply “Fix it.” Now it is almost working, except the layout exploded. You type “PLEASE.” Jackpot: three brand-new bugs you did not even have five minutes ago.
+  </p>
+  <p>
+    That is not building. That is pulling a slot machine lever and calling it gambling.
+  </p>
+
+  <div class="scene scene--dark">
+    <p class="scene__tag">The one idea to keep</p>
+    <p class="scene__headline">This is <em>building.</em></p>
+    <ol class="loop-beat">
+      <li><span class="loop-beat__num">01</span><span class="loop-beat__word">You decide.</span></li>
+      <li class="is-ai"><span class="loop-beat__num">02</span><span class="loop-beat__word">AI types.</span></li>
+      <li><span class="loop-beat__num">03</span><span class="loop-beat__word">You check.</span></li>
+    </ol>
+    <p class="loop-return"><strong>Not right?</strong> Fix it and go back to step 01. <strong>Right?</strong> Pick the next small piece and go back to step 01.</p>
+  </div>
+
+  <p>
+    The slot machine is a loop too. The difference is that in this loop, <strong>you know why you are going around</strong>. Every step below follows the same rhythm: first we hit a real problem, then we reach for the one tool that fixes it, and then we save our progress before moving on.
+  </p>
+
+  <h2 id="step-1-start"><span class="essay-step-label">Step 1 &middot; Start</span>Where do I start? A few essentials first</h2>
+  <p>
+    Lina has an idea and an empty folder. Good news: if you have touched HTML, CSS, JavaScript, and a basic database class (even PHP and MySQL), you already know enough to build a real product.
+  </p>
+  <p>
+    Then 2:00 AM happens. You change one line. Suddenly everything throws an error. So you do what every student has done to feel safe: you copy the folder.
+  </p>
+  <p>
+    Before long your desktop holds <code>final</code>, <code>final 2</code>, <code>final final</code>, <code>final for real</code>, <code>NO, this one</code>, and <code>old (new)</code>. Which one is real? Nobody knows.
+  </p>
+  <ul>
+    <li><strong>Git fixes the folder chaos.</strong> Git is a time machine for code. One folder, every working version saved as a commit. When a “small AI fix” breaks the page, you are one second away from the last version that worked.</li>
+    <li><strong>GitHub fixes the spilled coffee.</strong> Git lives on your laptop. If coffee hits your keyboard, your time machine dies with it. GitHub is Git’s home online: you run <code>git push</code>, and even on a brand-new laptop, <code>git clone</code> brings every save back.</li>
+    <li><strong>An API fixes the two-laptop problem.</strong> Lina posts a project on her laptop. Omar looks on his. The projects cannot live on either laptop alone, so they live on a server with a database behind it. Your page (the <strong>client</strong>) never touches the database directly. It sends questions through a runner called the <strong>API</strong>: “Any projects?” &rarr; “Campus Eats!” &rarr; “Save Book Swap” &rarr; “Saved.”</li>
+  </ul>
+  <p>
+    We will use Git and GitHub right now, and the API later when we save real projects. Start the repo before you write a single line of website code, so undo is possible from minute one.
+  </p>
+
+  <div class="live-stack">
+    <div class="live-box live-box--terminal">
+      <div class="live-box__head">
+        <span class="live-box__label">Terminal &middot; You type</span>
+        <button type="button" class="copy-btn" data-copy-block>Copy</button>
+      </div>
+      <pre class="live-box__body">$ mkdir partner-finder
+$ cd partner-finder
+$ git init -b main
+$ echo "# HTU Partner Finder" &gt; README.md
+$ git add .
+$ git commit -m "Start the project"</pre>
+    </div>
+
+    <div class="live-box live-box--click">
+      <div class="live-box__head">
+        <span class="live-box__label">GitHub &middot; You click</span>
+      </div>
+      <p class="live-box__body">Create a new repository named <strong>partner-finder</strong>. Set it to <strong>Public</strong>. Leave it completely empty (no README, no template).</p>
+    </div>
+
+    <div class="live-box live-box--terminal">
+      <div class="live-box__head">
+        <span class="live-box__label">Terminal &middot; Replace YOU with your GitHub username</span>
+        <button type="button" class="copy-btn" data-copy-block>Copy</button>
+      </div>
+      <pre class="live-box__body">$ git remote add origin https://github.com/YOU/partner-finder.git
+$ git push -u origin main</pre>
+    </div>
+  </div>
+  <p class="commit-pill">Commit 1 of 6: <code>Start the project</code> &middot; Empty folder, safe online.</p>
+
+  <h2 id="step-2-plan"><span class="essay-step-label">Step 2 &middot; Plan</span>Can AI build it now? Plan before you prompt</h2>
+  <p>
+    Everybody wants to jump straight to building. Ask AI “Can you build all of it?” and it will always say yes.
+  </p>
+  <p>
+    First, there is a friction problem. In a normal browser chat tab, AI is stuck behind glass. It cannot see your files. You copy code out, paste errors back in, and do all the carrying yourself. Because we now have Git and a safe way back, we can let AI into the folder using an AI editor or CLI (for this guide, I used Antigravity for steps 2 and 3, then switched to Claude for steps 4 and 5). Inside your project, it sees your real files and asks before it edits or runs commands.
+  </p>
+  <p>
+    Second, there is the scope problem. Say “Build Partner Finder” and AI will happily invent login, payments, dark mode, twelve languages, live chat, crypto, cookies, an AI chatbot, and probably a pizza menu. It is not trying to ruin your day. You left the blanks empty, so it guessed.
+  </p>
+  <p>
+    The fix is one plain-text file called <code>SPEC.md</code>. Do not let the word “specification” intimidate you. It is just your decisions written down in English: what we are building, who it is for, what files we want, and the single most powerful line in the file: <strong>what we are not building yet</strong>.
+  </p>
+  <p>
+    Notice <code>Not now: login, editing, saving</code>. “Not now” does not mean “never.” It means we get one small working page first, and we add real saving when the page actually needs it.
+  </p>
+
+  <div class="live-stack">
+    <div class="live-box live-box--ai">
+      <div class="live-box__head">
+        <span class="live-box__label">AI prompt &middot; You ask</span>
+        <button type="button" class="copy-btn" data-copy-block>Copy</button>
+      </div>
+      <p class="live-box__body">Help me write a short SPEC.md for a site called HTU Partner Finder.
+
+What: one page where students post a project and find a partner
+Card: project name, role needed, idea, your name, contact
+Can do: see all projects, filter by role needed, post a project
+Start with: 4 fake projects. The first is Campus Eats, by Lina. It needs backend.
+Built with: HTML, CSS, and JavaScript, in index.html, style.css, app.js
+Not now: login, editing, saving
+
+Ask me 3 questions first. Do not write any code yet.</p>
+    </div>
+  </div>
+  <p>
+    That last line changes everything. Instead of dumping 500 lines of code based on guesses, AI asks you three short questions (usually about the filter roles, contact format, and sort order). You answer in plain English (for example: “Frontend, backend, design, other. Any text. Newest first.”). If it asks whether new posts disappearing on refresh is okay, say “Yes, not now.” Read the finished <code>SPEC.md</code>, edit anything you dislike, and commit it.
+  </p>
+  <p class="commit-pill">Commit 2 of 6: <code>Write the plan</code> &middot; Our decisions live in SPEC.md.</p>
+
+  <h2 id="step-3-build"><span class="essay-step-label">Step 3 &middot; Build</span>I can’t click a plan: build with fake data first</h2>
+  <p>
+    A plan feels great, but nobody can click a Markdown file. Now we build version 1. And we do it <strong>ugly on purpose</strong>, with fake cards stored right inside JavaScript. One problem at a time: first make it work, then make it pretty, then give it a real database.
+  </p>
+  <p>
+    Open a fresh chat session in your AI editor. Notice that because it is a new chat, we still have to name <code>SPEC.md</code> in the prompt. Remember that detail in Step 4.
+  </p>
+
+  <div class="live-stack">
+    <div class="live-box live-box--ai">
+      <div class="live-box__head">
+        <span class="live-box__label">AI prompt &middot; New session</span>
+        <button type="button" class="copy-btn" data-copy-block>Copy</button>
+      </div>
+      <p class="live-box__body">Follow SPEC.md. Build version 1, and nothing extra.
+
+index.html: the page, the filters, and the post form
+style.css: only the layout, phone first. No design yet.
+app.js: show projects, filter by role needed, add a project
+
+It must open with a double click. Nothing to install.
+Show what people type as plain text, never as HTML.
+
+Then tell me what each file does, in one line each.</p>
+    </div>
+  </div>
+  <p>
+    Every rule in that prompt is something you can verify without memorizing syntax: three files, double-click to open, no design yet. The one quiet safety rule worth keeping every time a stranger can type into your page is <strong>“plain text, never as HTML.”</strong> If someone types a script tag into your form, you want the page to display those characters as harmless text, not run them.
+  </p>
+  <p>
+    Open <code>index.html</code>, click the filters, and post a test card. Pick one function in <code>app.js</code> and make sure you can explain what it does out loud. That is the “you check” step.
+  </p>
+
+  <div class="scene scene--paper" data-file-diag>
+    <p class="scene__tag">It broke. Where do you look?</p>
+    <p class="scene__sub">AI makes “one tiny fix,” swears it works on its end, and suddenly clicking a filter does nothing. Pick a symptom below to see which file owns it:</p>
+    <div class="files-diag__controls" role="group" aria-label="Choose a website symptom">
+      <button type="button" class="files-diag__btn" data-target-file="html" aria-pressed="true">A word or label is wrong</button>
+      <button type="button" class="files-diag__btn" data-target-file="css" aria-pressed="false">Colors or layout look broken</button>
+      <button type="button" class="files-diag__btn" data-target-file="js" aria-pressed="false">I click a button and nothing happens</button>
+    </div>
+    <div class="files-diag__grid">
+      <div class="files-diag__card" data-file-card="html" data-active="true">
+        <p class="files-diag__name">index.html</p>
+        <p class="files-diag__job">The bones.</p>
+        <p class="files-diag__desc">Every heading, card, button, and form field. Ugly on its own, yet all the words are here. Example: <code>&lt;h3&gt;Campus Eats&lt;/h3&gt;</code>.</p>
+      </div>
+      <div class="files-diag__card" data-file-card="css" data-active="false">
+        <p class="files-diag__name">style.css</p>
+        <p class="files-diag__job">The looks.</p>
+        <p class="files-diag__desc">Spacing, fonts, borders, colors, and phone-width wrapping. Dressed up, still asleep. Example: <code>.card &#123; border-radius: 14px; &#125;</code>.</p>
+      </div>
+      <div class="files-diag__card" data-file-card="js" data-active="false">
+        <p class="files-diag__name">app.js</p>
+        <p class="files-diag__job">The brain.</p>
+        <p class="files-diag__desc">Filtering cards, adding new posts, talking to the API. This wakes the page up. Example: <code>button.onclick = showDesign;</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <p>
+    That single mental model saves hours of panic. Commit and push the working ugly page before touching design.
+  </p>
+  <p class="commit-pill">Commit 3 of 6: <code>Build the page with fake cards</code> &middot; Works on click. Ugly is fine.</p>
+
+  <h2 id="step-4-design"><span class="essay-step-label">Step 4 &middot; Design</span>Is it supposed to look like that? Skills and switching AI</h2>
+  <p>
+    Lina opens the working page and shows her mom. Mom squints at the plain gray boxes: “Is it supposed to look like that?” People decide whether to trust your site in one second.
+  </p>
+  <p>
+    The mistake most people make is asking for vibes: “Make it prettier” or “It looks weird, fix it.” Ask for vibes and you get random glowing stars and generic gradients. Instead, <strong>say what you see</strong> with numbers: <em>“At 375px, the filter buttons run off the right edge of the screen. Wrap them onto a second line.”</em>
+  </p>
+  <p>
+    That fixes concrete layout bugs. But how do you describe good visual taste in exact words? You don’t. A designer already wrote a playbook for it. That is what an <strong>agent skill</strong> is: a plain-English Markdown file (<code>SKILL.md</code>) that AI reads before it designs. Here we use <code>frontend-design</code> from <code>anthropics/skills</code>.
+  </p>
+  <p>
+    This is also the moment to test something every student eventually runs into: <strong>switching AI tools in the middle of a project.</strong> Maybe you prefer one tool for coding and another for design. Maybe your free quota ran out. Open a brand-new tool right now and it says: “Hi! What is this?” Every new chat starts from zero.
+  </p>
+  <p>
+    The fix is one line on the front door of your folder: <strong><code>AGENTS.md</code></strong>. Many AI tools read <code>AGENTS.md</code> automatically before you type a word. (If you use Claude Code with an existing <code>CLAUDE.md</code>, add <code>@AGENTS.md</code> inside it so both stay in sync.)
+  </p>
+
+  <div class="scene scene--dark">
+    <p class="scene__tag">Why two files?</p>
+    <p class="scene__headline">AI forgets. <em>Your folder does not.</em></p>
+    <ul class="dialogue">
+      <li><b>SPEC.md:</b> About the project. What you are building, who it is for, and what you left out for now.</li>
+      <li><b>AGENTS.md:</b> For the AI. One short note telling any tool to read <code>SPEC.md</code> first and ask before adding anything new.</li>
+    </ul>
+    <p class="scene__sub">Do not ask which AI tool is the best. Ask whether your folder is ready for whichever one you open next month.</p>
+  </div>
+
+  <div class="live-stack">
+    <div class="live-box live-box--terminal">
+      <div class="live-box__head">
+        <span class="live-box__label">Terminal &middot; Add AGENTS.md and install the skill</span>
+        <button type="button" class="copy-btn" data-copy-block>Copy</button>
+      </div>
+      <pre class="live-box__body">$ echo "Read SPEC.md first. Ask before you add anything new." &gt; AGENTS.md
+$ npx skills add anthropics/skills --skill frontend-design</pre>
+    </div>
+
+    <div class="live-box live-box--ai">
+      <div class="live-box__head">
+        <span class="live-box__label">AI prompt &middot; Test the note (new tool, new chat)</span>
+        <button type="button" class="copy-btn" data-copy-block>Copy</button>
+      </div>
+      <p class="live-box__body">What is this project, and who is it for? One sentence.</p>
+    </div>
+
+    <div class="live-box live-box--ai">
+      <div class="live-box__head">
+        <span class="live-box__label">AI prompt &middot; Redesign with the skill</span>
+        <button type="button" class="copy-btn" data-copy-block>Copy</button>
+      </div>
+      <p class="live-box__body">Use the frontend-design skill on this site.
+Who: students who need a teammate before a deadline
+Keep: the filters, the form, and every project card
+Change: only index.html and style.css. app.js works, leave it.
+
+Describe 2 directions first, 2 lines each. I pick one. Then you build it.</p>
+    </div>
+  </div>
+  <p>
+    Watch what happens on that test prompt. You never mentioned Partner Finder or <code>SPEC.md</code>, yet the new AI tool answers accurately in one sentence. Open the installed <code>SKILL.md</code> if you are curious: it is readable English, not secret magic. When the AI pauses to ask before adding web fonts, that is <code>AGENTS.md</code> doing its job. Pick one of the two design directions and let it edit only <code>index.html</code> and <code>style.css</code> so working logic stays safe. If you hate the result, <code>git restore .</code> takes you right back.
+  </p>
+  <p class="commit-pill">Commit 4 of 6: <code>Redesign it with a skill</code> &middot; Same projects. Now people want to click.</p>
+
+  <h2 id="step-5-save"><span class="essay-step-label">Step 5 &middot; Save</span>Will it be here tomorrow? Real data and MCP</h2>
+  <p>
+    Now post a new project called “Study Buddy” using the form on your page. Looks awesome. Hit refresh.
+  </p>
+  <p>
+    Study Buddy disappears. The original four cards come back because they are hardcoded in <code>app.js</code>. That is not a bug. Remember Step 2? We literally wrote <code>Not now: saving</code> in <code>SPEC.md</code>. Now we feel why databases exist.
+  </p>
+  <p>
+    Someone always suggests saving to browser storage (<code>localStorage</code>). That survives a refresh, yes, but only on your own laptop. Omar will never see it. That is just the locked house again. A real database lets everyone see the same board.
+  </p>
+
+  <div class="scene scene--paper">
+    <p class="scene__tag">Same boxes, new names</p>
+    <p class="scene__sub">If your university taught PHP and MySQL, you already know every layer here. Today we swap two boxes so we do not have to run our own server for a one-page board:</p>
+    <div class="compare-grid">
+      <div class="compare-card">
+        <p class="compare-card__label">Course stack</p>
+        <p class="compare-card__title">PHP + MySQL</p>
+        <p class="compare-card__text">Page: HTML, CSS, JS<br />Server: PHP you write<br />Database: MySQL</p>
+      </div>
+      <div class="compare-card compare-card--good">
+        <p class="compare-card__label">Today’s stack</p>
+        <p class="compare-card__title">Supabase API + PostgreSQL</p>
+        <p class="compare-card__text">Page: HTML, CSS, JS (unchanged)<br />Server: Supabase API (automatic)<br />Database: PostgreSQL (your SQL still works)</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>First, feel the pain by hand</h3>
+  <p>
+    Before using any connector, do the first table manually once. Copy SQL from AI, open Supabase’s SQL Editor, paste it, click Run, copy the reply, and paste the reply back into your AI chat. Notice also the first line of the prompt: because our plan said “Not now: saving,” we update <code>SPEC.md</code> first.
+  </p>
+
+  <div class="live-stack">
+    <div class="live-box live-box--ai">
+      <div class="live-box__head">
+        <span class="live-box__label">AI prompt &middot; By hand</span>
+        <button type="button" class="copy-btn" data-copy-block>Copy</button>
+      </div>
+      <p class="live-box__body">It is time to save projects. Change that in SPEC.md first.
+Then write the Supabase SQL for one table called listings:
+id, project, role_needed, idea, name, contact, posted_at.
+Keep it private for now.
+
+Do not run anything. I will paste it myself.</p>
+    </div>
+
+    <div class="live-box live-box--click">
+      <div class="live-box__head">
+        <span class="live-box__label">Supabase &middot; You click</span>
+      </div>
+      <p class="live-box__body">Open <strong>SQL Editor</strong>. Paste the SQL. Click <strong>Run</strong>. Copy the reply and carry it back to your AI chat.</p>
+    </div>
+  </div>
+
+  <p>
+    Then AI asks for more: the project URL, the publishable key, the table permissions. Copy, switch windows, paste, switch back, hit an error, repeat. That is when the penny drops: <strong>you are the cable.</strong>
+  </p>
+
+  <h3>Now plug it in with MCP</h3>
+  <p>
+    A <strong>connector</strong> lets your AI talk directly to another app. The shared plug standard is called <strong>MCP</strong> (Model Context Protocol). You log in once to <code>https://mcp.supabase.com/mcp</code>, and suddenly you stay in your chair. It still asks before making changes. You still read the SQL before saying yes. You just stopped carrying paper back and forth.
+  </p>
+
+  <div class="live-stack">
+    <div class="live-box live-box--click">
+      <div class="live-box__head">
+        <span class="live-box__label">AI settings &middot; Connect once</span>
+      </div>
+      <p class="live-box__body">Add this MCP connector, then log in: <strong>https://mcp.supabase.com/mcp</strong><br />(Claude Code: <code>claude mcp add --transport http supabase https://mcp.supabase.com/mcp</code>, then run <code>/mcp</code>.)</p>
+    </div>
+
+    <div class="live-box live-box--ai">
+      <div class="live-box__head">
+        <span class="live-box__label">AI prompt &middot; Plugged in</span>
+        <button type="button" class="copy-btn" data-copy-block>Copy</button>
+      </div>
+      <p class="live-box__body">Use the Supabase connector, project partner-finder.
+1. Look at the table listings. I made it by hand.
+   Visitors can read cards and post cards. Nothing else.
+2. Connect app.js to it. Move the 4 fake projects in, then delete the array.
+   It must still open with a double click. Find the address and publishable key.
+3. Newest projects first. If it fails, show the error on the page.
+
+Show me the SQL before you run it.</p>
+    </div>
+  </div>
+
+  <p>
+    Read the SQL out loud before approving it. Keep that rule: <strong>“Visitors can read cards and post cards. Nothing else.”</strong> That keeps random visitors from deleting or rewriting other people’s posts when your page goes public. Post a card, open Supabase’s Table Editor, and watch your real row appear. Refresh the browser. It stays. Open it in a different browser. It is still there.
+  </p>
+
+  <div class="scene scene--paper">
+    <p class="scene__tag">Broken? Read the reply</p>
+    <p class="scene__sub">Remember the API runner from Step 1? Every time your page talks to Supabase, the API answers with a status number. Open your browser DevTools, click <strong>Network</strong>, submit a card, and read the number before pasting anything into AI:</p>
+    <ul class="status-list">
+      <li><span class="status-code status-code--ok">201</span> <span><strong>Saved.</strong> The new project row is in the database.</span></li>
+      <li><span class="status-code status-code--warn">400</span> <span><strong>You sent something wrong.</strong> Check field names or missing required values.</span></li>
+      <li><span class="status-code status-code--bad">404</span> <span><strong>No such table.</strong> Usually a typo between <code>listings</code> in SQL and your JavaScript.</span></li>
+    </ul>
+    <p class="scene__sub">Paste the exact number and error message into AI. Never just type “it does not work.”</p>
+  </div>
+
+  <p class="commit-pill">Commit 5 of 6: <code>Save cards in Supabase</code> &middot; Survives a refresh, for everyone.</p>
+
+  <h2 id="step-6-ship"><span class="essay-step-label">Step 6 &middot; Ship</span>Got a link? Open the door</h2>
+  <p>
+    Everything works, looks sharp, and saves real data. It is still living in the locked house on your laptop. Nothing about the code needs to change now. Only the address.
+  </p>
+  <p>
+    Your code has already been sitting on GitHub since Step 1. Turning on GitHub Pages simply flips the switch on the front porch.
+  </p>
+
+  <div class="live-stack">
+    <div class="live-box live-box--terminal">
+      <div class="live-box__head">
+        <span class="live-box__label">Terminal &middot; Add the live URL and push</span>
+        <button type="button" class="copy-btn" data-copy-block>Copy</button>
+      </div>
+      <pre class="live-box__body">$ echo "https://YOU.github.io/partner-finder/" &gt;&gt; README.md
+$ git add .
+$ git commit -m "Open the door"
+$ git push</pre>
+    </div>
+
+    <div class="live-box live-box--click">
+      <div class="live-box__head">
+        <span class="live-box__label">GitHub &middot; Flip the switch</span>
+      </div>
+      <p class="live-box__body">Open <strong>Settings &rarr; Pages</strong>. Under Deploy from a branch, select <strong>main</strong> and <strong>/ (root)</strong>, then click <strong>Save</strong>. A few minutes later, open <strong>https://YOU.github.io/partner-finder/</strong> on any phone.</p>
+    </div>
+  </div>
+
+  <div class="scene scene--dark">
+    <p class="scene__tag">The door opens</p>
+    <p class="scene__headline">4 visitors. <em>And counting.</em></p>
+    <ul class="dialogue">
+      <li><b>Mom:</b> So pretty!</li>
+      <li><b>Omar:</b> Hey, I do backend! <em>(Lina’s Campus Eats card flips from “Needs backend” to “Omar is in!”)</em></li>
+      <li><b>Recruiter:</b> Who built this?</li>
+    </ul>
+    <p class="scene__sub">At HTU, that was the “Phones out. Again.” moment. Same words as the opening minute, same phones, except this time the board opened on every screen and students posted their own project ideas straight onto the projector.</p>
+  </div>
+
+  <figure class="essay-figure">
+    <TalkPhoto
+      photo={workshopPhoto}
+      alt="Mohammad Noor Abu Khlaif at the lectern with his laptop, presenting to students seated with laptops at Al Hussein Technical University (HTU)."
+      sizes="(min-width: 1000px) 62vw, 94vw"
+    />
+    <figcaption>Walking through the live build at Al Hussein Technical University (HTU), Amman, December 2026.</figcaption>
+  </figure>
+
+  <h2 id="six-commits">Six commits. One real site.</h2>
+  <p>
+    Look back at the history we just made. We used two different AI tools across several fresh chats, and the project never cared. Antigravity, Claude, Supabase, GitHub Pages: the names will change in two years. Run these same six commits with any stack and they still work.
+  </p>
+
+  <div class="commit-log">
+    <p class="commit-log__cmd">$ git log --reverse</p>
+    <ol>
+      <li><code>Start the project</code><span>Make undo possible first.</span></li>
+      <li><code>Write the plan</code><span>Decide before you prompt.</span></li>
+      <li><code>Build the page with fake cards</code><span>One problem at a time.</span></li>
+      <li><code>Redesign it with a skill</code><span>Borrow an expert’s playbook.</span></li>
+      <li><code>Save cards in Supabase</code><span>Stop being the cable.</span></li>
+      <li><code>Open the door</code><span>Give people a link.</span></li>
+    </ol>
+  </div>
+
+  <p>
+    Remember the slot machine from the beginning? It is the exact same AI. You changed. Now there is no lever: you decide, AI types, and you check.
+  </p>
+  <p>
+    <strong>One thing to do tonight:</strong> take one old project sitting on your laptop, even the ugly one, put it online, and share a real link instead of a screenshot.
+  </p>
+  <p>
+    If you want the bigger career picture behind these habits, read <a href="/writing/are-you-learning-the-wrong-things/">Are You Learning the Wrong Things?</a> next. If you are already shipping in production and want to see how planning, review, and agents work at company scale, read <a href="/writing/ai-augmented-software-engineer/">The AI-Augmented Software Engineer</a>.
+  </p>
+</WritingLayout>

@@ -234,9 +234,15 @@ describe('Projects Section', () => {
       resolve(__dirname, '../../dist/technical-interview-preparation-kit/index.html'),
       'utf-8'
     );
+    const writingPages = [
+      'writing/index.html',
+      'writing/build-your-first-website-with-ai/index.html',
+      'writing/are-you-learning-the-wrong-things/index.html',
+      'writing/ai-augmented-software-engineer/index.html',
+    ].map((file) => readFileSync(resolve(__dirname, '../../dist', file), 'utf-8'));
     const llmsTxt = readFileSync(resolve(__dirname, '../../dist/llms.txt'), 'utf-8');
     const llmsFullTxt = readFileSync(resolve(__dirname, '../../dist/llms-full.txt'), 'utf-8');
-    [indexHtml, speakingHtml, connectHtml, kitHtml, llmsTxt, llmsFullTxt].forEach((content) => {
+    [indexHtml, speakingHtml, connectHtml, kitHtml, ...writingPages, llmsTxt, llmsFullTxt].forEach((content) => {
       expect(content.replace(verbatim, '')).not.toMatch(/—|&mdash;|&#8212;/);
       expect(content).not.toMatch(/eg\s*wizard/i);
     });
@@ -264,14 +270,15 @@ describe('Navigation', () => {
     expect(places).toEqual([...places].sort((a, b) => a - b));
   });
 
-  it('reaches the speaking page, the kit and every other site from both menus, each with its own drawing', () => {
+  it('reaches the speaking page, writing, the kit and every other site from both menus, each with its own drawing', () => {
     for (const menu of ['.nav__dropdown-menu', '#mobile-menu']) {
       const el = document.querySelector(menu);
       expect(el.querySelector('a[href="/technical-interview-preparation-kit/"]'), menu).not.toBeNull();
       expect(el.querySelector('a[href="/speaking/"]'), menu).not.toBeNull();
+      expect(el.querySelector('a[href="/writing/"]'), menu).not.toBeNull();
       const drawings = Array.from(el.querySelectorAll('.mark'), (svg) => svg.innerHTML.trim());
       expect(drawings.every((drawing) => drawing.includes('mark__light')), menu).toBe(true);
-      expect(new Set(drawings).size, menu).toBe(7);
+      expect(new Set(drawings).size, menu).toBe(8);
       ['https://aura.bynoor.io', 'https://nebula.bynoor.io', 'https://present.bynoor.io', 'https://void.bynoor.io', 'https://resheh.com'].forEach((href) => {
         const link = el.querySelector(`a[href="${href}"]`);
         expect(link, `${menu} ${href}`).not.toBeNull();
@@ -284,6 +291,7 @@ describe('Navigation', () => {
   it('marks the page you are on', () => {
     for (const [path, href] of [
       ['technical-interview-preparation-kit', '/technical-interview-preparation-kit/'],
+      ['writing', '/writing/'],
       ['speaking', '/speaking/'],
       ['ar/speaking', '/speaking/'],
       ['connect', '/#work-with-me'],
