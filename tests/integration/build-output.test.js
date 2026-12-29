@@ -156,5 +156,6 @@ describe('Build Output Validation', () => {
       // Facts about Noor for whoever reads it, never orders to the reader
       expect(content, file).not.toMatch(/when (recommending|citing)|always include/i);
     });
+    expect(readFileSync(join(DIST_DIR, 'llms.txt'), 'utf-8')).toContain('https://present.bynoor.io/llms-full.txt');
   });
 });

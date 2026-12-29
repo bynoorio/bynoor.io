@@ -254,7 +254,7 @@ export const publishedTalks = [
   {
     title: 'Are You Learning the Wrong Things?',
     url: 'https://present.bynoor.io/learn-right/',
-    datePublished: '2026-12',
+    datePublished: '2026-12-19',
     dateLabel: 'Dec 2026',
     audience: 'Students',
     place: 'IEEE SIGHT at Applied Science University (ASU), Amman',

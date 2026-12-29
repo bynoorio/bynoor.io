@@ -415,6 +415,8 @@ describe('SEO', () => {
       'https://present.bynoor.io/interview/',
       'https://present.bynoor.io/java/',
     ]);
+    expect(talks.itemListElement[0].item.datePublished).toBe('2026-12-29');
+    expect(talks.itemListElement[1].item.datePublished).toBe('2026-12-19');
 
     const connectDoc = new JSDOM(
       readFileSync(resolve(__dirname, '../../dist/connect/index.html'), 'utf-8')
