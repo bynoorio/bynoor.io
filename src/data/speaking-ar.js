@@ -309,10 +309,13 @@ export const arabicPage = {
     score: 'أصبت في {right} من {total}.',
     heard: 'ممن كانوا في القاعة',
     heardTalk: 'شاهد المحاضرة:',
+    heardWorkshop: 'شاهد الورشة:',
     heardComment: 'اقرأ تعليقها على LinkedIn',
     // Her role and where she was, in Arabic. Her words stay as she wrote them
     heardRole: 'طالبة علم حاسوب',
     heardContext: 'بين الحضور في جامعة العلوم التطبيقية، كانون الأول 2026',
+    workshopRole: 'طالب علم حاسوب',
+    workshopContext: 'في الورشة في جامعة الحسين التقنية (HTU)، كانون الأول 2026',
     organizerRole: 'رئيسة IEEE Computer Society في الجامعة الأردنية',
     organizerContext: 'منظّمة فعالية IEEE SoftVerse، الجامعة الأردنية، تشرين الثاني 2026',
     memoryRole: 'مديرة مشاريع في Sulzer',

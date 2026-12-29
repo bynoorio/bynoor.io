@@ -114,8 +114,8 @@ describe('the English and Arabic speaking pages', () => {
       const { length } = doc.querySelector('meta[name="description"]').content;
       expect(length, path).toBeGreaterThanOrEqual(50);
       expect(length, path).toBeLessThanOrEqual(160);
-      // But the one Samira wrote
-      expect(html(path).replace(/2:00 lecture—/g, ''), path).not.toMatch(/—|&mdash;|&#8212;/);
+      // But the ones Samira and Yanal wrote
+      expect(html(path).replace(/2:00 lecture—|at this stage—/g, ''), path).not.toMatch(/—|&mdash;|&#8212;/);
     }
   });
 

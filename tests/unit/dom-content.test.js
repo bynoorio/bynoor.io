@@ -225,8 +225,8 @@ describe('Projects Section', () => {
     expect(room('wizard').textContent).not.toMatch(/Expedia|Dropwizard|roadmap|\bv\d/i);
   });
 
-  it('has zero em dashes anywhere in built site HTML or llms files, but the one Samira wrote', () => {
-    const samiras = /2:00 lecture—/g;
+  it('has zero em dashes anywhere in built site HTML or llms files, but the ones Samira and Yanal wrote', () => {
+    const verbatim = /2:00 lecture—|at this stage—/g;
     const indexHtml = readFileSync(resolve(__dirname, '../../dist/index.html'), 'utf-8');
     const speakingHtml = readFileSync(resolve(__dirname, '../../dist/speaking/index.html'), 'utf-8');
     const connectHtml = readFileSync(resolve(__dirname, '../../dist/connect/index.html'), 'utf-8');
@@ -237,7 +237,7 @@ describe('Projects Section', () => {
     const llmsTxt = readFileSync(resolve(__dirname, '../../dist/llms.txt'), 'utf-8');
     const llmsFullTxt = readFileSync(resolve(__dirname, '../../dist/llms-full.txt'), 'utf-8');
     [indexHtml, speakingHtml, connectHtml, kitHtml, llmsTxt, llmsFullTxt].forEach((content) => {
-      expect(content.replace(samiras, '')).not.toMatch(/—|&mdash;|&#8212;/);
+      expect(content.replace(verbatim, '')).not.toMatch(/—|&mdash;|&#8212;/);
       expect(content).not.toMatch(/eg\s*wizard/i);
     });
   });
@@ -587,6 +587,7 @@ describe('What People Say Section', () => {
     nagarajan: 'Noor is a rising star. He was less than a month old in the company when he took ownership of a time sensitive, business critical emerging market solution implementation for Amazon MENA customers. The solution was not only well defined but also involved making changes in multiple platform teams code base across Amazon. With little supervision and guidance he was able to work with different code bases and single handedly code completed, drove code reviews with remote teams and successfully executed the deployment on time. His passion for continuous learning and sharing knowledge are commendable. He is an asset to any team and will have him in the team anytime, anywhere.',
     aamer: "Noor was part of my team for about a year. I was impressed with his ability to learn quickly and deliver under tight deadlines. He always came across as an organized professional and I could always rely on him to give a clear picture of his progress on a weekly basis. I'd happily recommend him as a motivated software engineer.",
     samira: 'I was at your session at ASU today and honestly, it was so good that I stayed till the end even though it made me 15 minutes late to my 2:00 lecture—totally worth it. … It felt like we barely scratched the surface in just an hour, so if you’re ever down to come back for a deeper dive into any topic you’re into, we’d love to have you. Speaking as one of the attendees, I know a lot of my peers there would say the same',
+    yanal: 'One of the most helpful things for me is seeing how the job market engages with the subjects I study at university. Today’s workshop was incredibly important and valuable for any student at this stage—especially given the rapid evolution of AI. The workshop highlighted these advancements and demonstrated how we can leverage them to build fully functional, ready-to-use websites. This is exactly the kind of skill we need to learn and develop before the "AI train" leaves us behind, as the technology is progressing so quickly.',
     hala: 'What made it particularly special was how you connected the rapid advancements in AI with the evolving role of software engineers, going beyond code generation to explore how AI can become a valuable partner in the development process. Your ability to bring real-world industry perspectives into the discussion made the session especially valuable for our attendees.',
     farah: 'I still remember the exceptional C++ classes!',
   };
@@ -599,14 +600,24 @@ describe('What People Say Section', () => {
     expect(document.querySelector('#recommendations').querySelector('button, details')).toBeNull();
   });
 
+  it('groups the quotes by topic in the open', () => {
+    const groups = Array.from(document.querySelectorAll('#recommendations h3'), (h) => h.textContent.trim());
+    expect(groups).toEqual(['Engineering', 'Talks & Workshops', 'Teaching']);
+  });
+
   it('puts no other sentence in quotation marks', () => {
-    expect(document.querySelectorAll('#recommendations blockquote')).toHaveLength(5);
-    expect(document.querySelector('#recommendations').textContent).not.toMatch(/["“”]/);
+    expect(document.querySelectorAll('#recommendations blockquote')).toHaveLength(6);
+    expect(document.querySelector('#recommendations').textContent.replace('"AI train"', '')).not.toMatch(/["“”]/);
   });
 
   it('links Samira and the talk she was at', () => {
     const links = Array.from(document.querySelectorAll('#recommendations .quote--samira a, #recommendations .quote--samira ~ p a'), (a) => a.getAttribute('href'));
     expect(links).toEqual(['https://www.linkedin.com/in/samira-sweidan-003223391/', 'https://present.bynoor.io/learn-right/']);
+  });
+
+  it('links Yanal and the workshop he attended', () => {
+    const links = Array.from(document.querySelectorAll('#recommendations .quote--yanal a'), (a) => a.getAttribute('href'));
+    expect(links).toEqual(['https://www.linkedin.com/in/yanal-alqawasmi-45bb2b389/', 'https://present.bynoor.io/first-website/']);
   });
 
   it('links Hala and the talk she organized', () => {
