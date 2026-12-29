@@ -11,7 +11,60 @@ import Shipped from "../components/Shipped.astro";
 import HeroSystemStage from "../components/HeroSystemStage.astro";
 import ValueShowcase from "../components/ValueShowcase.astro";
 import { withEventPhotos } from "../components/talk-photos.js";
-import { fullPerson } from "../data/identity.js";
+import { PERSON_ID, fullPerson } from "../data/identity.js";
+
+// The projects a visitor can open, as search engines read them. Say only what
+// the cards in Shipped.astro say. Each @id is the one that site gives itself.
+const creator = { "@id": PERSON_ID };
+const projects = [
+  {
+    "@type": "WebSite",
+    "@id": "https://areej.io/#website",
+    name: "areej.io",
+    url: "https://areej.io/",
+    description: "Client site for Areej Amer, a platform and observability leader. Mohammad Noor Abu Khlaif did the brand strategy, design, copywriting, motion and deployment.",
+    creator,
+    about: { "@type": "Person", "@id": "https://areej.io/#person", name: "Areej Amer", url: "https://areej.io/" },
+    subjectOf: {
+      "@type": "Article",
+      "@id": "https://areej.io/noise-to-signal#article",
+      headline: "From noise to signal: how areej.io was made",
+      url: "https://areej.io/noise-to-signal",
+      author: creator,
+    },
+  },
+  {
+    "@type": "WebApplication",
+    "@id": "https://aura.bynoor.io/#app",
+    name: "Aura",
+    url: "https://aura.bynoor.io/",
+    description: "Listens to YouTube finance channels, picks out every stock call they make and scores how strong it is.",
+    creator,
+  },
+  {
+    "@type": "WebSite",
+    "@id": "https://nebula.bynoor.io/#website",
+    name: "Nebula",
+    url: "https://nebula.bynoor.io/",
+    description: "Stories of 340+ startups: the problem, how the company made money and what went wrong, with cited sources and a summary in Arabic.",
+    creator,
+  },
+  {
+    "@type": "WebSite",
+    name: "HireFound",
+    url: "https://mohnoor94.github.io/hire-found/",
+    description: "Client site, still in the making, for Yasmin Blasi, a career matchmaker in MENA, with a path each for employers and job seekers.",
+    creator,
+  },
+];
+const projectList = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": "https://bynoor.io/#projects",
+  name: "Projects by Mohammad Noor Abu Khlaif",
+  numberOfItems: projects.length,
+  itemListElement: projects.map((item, i) => ({ "@type": "ListItem", position: i + 1, item })),
+};
 ---
 <BaseLayout prefix="" active={null} logoHref="#hero" darkHero={true}>
   <Fragment slot="head">
@@ -61,7 +114,7 @@ import { fullPerson } from "../data/identity.js";
     "name": "Mohammad Noor Abu Khlaif | Engineer, Tech Speaker & Trainer",
     "description": "Mohammad Noor Abu Khlaif: Software Engineer (Expedia Group, ex-Amazon), tech speaker, workshop trainer, and educator. Talks at present.bynoor.io. Connect on LinkedIn (linkedin.com/in/mohnoor94) and professional Instagram @bynoor.io.",
     "url": "https://bynoor.io",
-    "dateModified": "2026-12-28T00:00:00+00:00",
+    "dateModified": "2026-12-29T00:00:00+00:00",
     "significantLink": [
       "https://bynoor.io/speaking/",
       "https://www.linkedin.com/in/mohnoor94",
@@ -69,7 +122,8 @@ import { fullPerson } from "../data/identity.js";
       "https://present.bynoor.io",
       "https://bynoor.io/connect/",
       "https://cal.com/mohammad-noor",
-      "https://www.youtube.com/@CodeWithNoor"
+      "https://www.youtube.com/@CodeWithNoor",
+      "https://areej.io/noise-to-signal"
     ]
   }
   </script>
@@ -228,6 +282,8 @@ import { fullPerson } from "../data/identity.js";
   }
   </script>
 
+  <!-- ItemList Schema: projects -->
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(projectList)} />
 
   <!-- ProfessionalService Schema: speaking, workshops, hiring & consulting visibility -->
   <script type="application/ld+json" is:inline>

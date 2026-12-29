@@ -16,6 +16,7 @@ export const needs = [
     text: 'The words, the design, the build and the launch, all in your own voice.',
     see: [
       { label: 'areej.io', href: 'https://areej.io/' },
+      { label: 'How I made areej.io', href: 'https://areej.io/noise-to-signal' },
       { label: 'HireFound', href: 'https://mohnoor94.github.io/hire-found/' },
     ],
   },
