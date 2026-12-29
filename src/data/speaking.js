@@ -496,7 +496,7 @@ export const speakerFaqs = [
   {
     question: 'What is his experience with AI in real companies?',
     answer:
-      'He is a Software Development Engineer III at Expedia Group, where he created The Wizard, an internal AI developer platform that turned major Java upgrades from weeks of work into hours. He was named Expedia Group’s first GitHub Copilot Champion (2024) and first AI Champion (2026), and has trained hundreds of engineers on AI-assisted development.',
+      'He is a Software Development Engineer III at Expedia Group, where he created The Wizard, an internal AI developer platform that turned major Java upgrades from weeks of work into under 1 hour per app. He was named Expedia Group’s first GitHub Copilot Champion (2024) and first AI Champion (2026), and has trained hundreds of engineers on AI-assisted development.',
   },
   {
     question: 'What topics can you present or run workshops on?',
@@ -561,7 +561,7 @@ export const englishPage = {
   },
   about: [
     shortBio,
-    'At Expedia Group he created The Wizard, an internal AI platform that turned major Java upgrades from weeks of work into hours, and he has trained hundreds of engineers on AI-assisted development. He studied Computer Engineering at the University of Jordan, and from 2013 to 2017 he taught C++ there as a volunteer, to classes of about 150 students.',
+    'At Expedia Group he created The Wizard, an internal AI platform that turned major Java upgrades from weeks of work into under 1 hour per app, and he has trained hundreds of engineers on AI-assisted development. He studied Computer Engineering at the University of Jordan, and from 2013 to 2017 he taught C++ there as a volunteer, to classes of about 150 students.',
   ],
   facts: quickFacts,
   studentTopics,

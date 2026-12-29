@@ -71,7 +71,7 @@ describe('Hero Section', () => {
   it('renders the hairline editorial proof rail', () => {
     const rail = document.querySelector('#hero .hero__rail');
     expect(rail).not.toBeNull();
-    expect(rail.textContent).toContain('Weeks → Hours');
+    expect(rail.textContent).toContain('Weeks → Under 1 Hour');
     expect(rail.textContent).toContain('100s upskilled');
     expect(rail.textContent).toContain('18.7K learners');
     expect(document.querySelector('#hero').textContent).not.toContain('EG Wizard');
@@ -109,7 +109,7 @@ describe('Highlights Section', () => {
     const proofs = Array.from(document.querySelectorAll('#highlights .value__proof'));
     expect(document.querySelector('#highlights details, #highlights [hidden]')).toBeNull();
     expect(proofs.map((proof) => text(proof.querySelector('.value__figure')))).toEqual([
-      '50+ weeks', 'Weeks → hours', 'Under 1 month',
+      '50+ weeks', 'Weeks → under 1 hour', 'Under 1 month',
       '15 min', '0 incidents', '3+ years',
       '18.7K learners', '100s trained', '1st AI Champion', 'Tens hired', 'MIT',
     ]);
