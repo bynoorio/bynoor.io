@@ -13,6 +13,7 @@ import { initNour } from './nour.js';
 import { initRoomPeek } from './room-peek.js';
 import { initFooterLight } from './footer-light.js';
 import { initWorkWithMe } from './work-with-me.js';
+import { initChannelLight } from './channel-light.js';
 import { initCalModal } from './cal-modal.js';
 import { initHeroStage } from './hero-stage.js';
 
@@ -28,6 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initClipboard();
   initWizardStory();
   initWorkWithMe();
+  initChannelLight();
   initFooterLight();
   initCalModal();
 

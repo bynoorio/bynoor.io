@@ -171,3 +171,74 @@ test('on a phone, scrolling the needs finishes the sentence until one is picked'
   await expect(phrase).toHaveText('a talk or workshop');
   await context.close();
 });
+
+const channelNames = ['LinkedIn', 'Instagram', 'YouTube', 'GitHub', 'X', 'Stack Overflow'];
+const litChannel = (page) => page.locator('.channels a.is-lit');
+/** How far the middle of the light is from the middle of a symbol */
+const lightOff = (page, n) => page.evaluate((i) => {
+  const middle = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const [x, y] = middle(document.querySelector('.channels__lamp'));
+  const [sx, sy] = middle(document.querySelectorAll('.channels svg')[i]);
+  return Math.hypot(x - sx, y - sy);
+}, n);
+
+test('the light goes to the channel pointed at or tabbed to, and back to the end of the sentence', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.goto('/connect/');
+  const links = page.locator('.channels a');
+  await expect(litChannel(page)).toHaveCount(0);
+
+  for (const n of [0, 3, 5]) {
+    await links.nth(n).hover();
+    await expect(litChannel(page)).toHaveAccessibleName(`${channelNames[n]} (opens in a new tab)`);
+    await expect.poll(() => lightOff(page, n)).toBeLessThan(1);
+  }
+  await page.locator('.channels__lead').hover();
+  await expect(litChannel(page)).toHaveCount(0);
+
+  await page.locator('[data-email]').focus();
+  await page.keyboard.press('Tab');
+  await expect(links.first()).toBeFocused();
+  await expect(litChannel(page)).toHaveAccessibleName('LinkedIn (opens in a new tab)');
+  await expect.poll(() => lightOff(page, 0)).toBeLessThan(1);
+});
+
+test('on a phone, scrolling walks the light through every channel', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  for (const path of ['/', '/connect/']) {
+    await page.goto(path);
+    for (let n = 0; n < 6; n++) {
+      // On the homepage, late images above can still move the row: scroll again until it holds
+      await expect(async () => {
+        await page.evaluate((i) => {
+          const { bottom } = document.querySelector('[data-channels]').getBoundingClientRect();
+          window.scrollTo({ top: scrollY + bottom - innerHeight * (0.86 - (0.5 * (i + 0.5)) / 6), behavior: 'instant' });
+        }, n);
+        await expect(litChannel(page)).toHaveAccessibleName(`${channelNames[n]} (opens in a new tab)`, { timeout: 500 });
+      }, path).toPass({ timeout: 8000 });
+    }
+  }
+  await context.close();
+});
+
+test('channels fit, are easy to tap and are readable, lit and not', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [320, 360, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/connect/');
+    for (const link of await page.locator('.channels a').all()) {
+      const box = await link.boundingBox();
+      expect(box.width, `${width}px`).toBeGreaterThanOrEqual(44);
+      expect(box.height, `${width}px`).toBeGreaterThanOrEqual(44);
+    }
+    const dot = await page.locator('.channels__lamp').boundingBox();
+    expect(dot.x + dot.width, `${width}px`).toBeLessThanOrEqual(width);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px overflow`).toBe(true);
+
+    await page.locator('.channels a').nth(3).hover();
+    await expect(litChannel(page)).toHaveCount(1);
+    const { violations } = await new AxeBuilder({ page }).include('.channels').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+    expect(violations.map((v) => v.id), `${width}px`).toEqual([]);
+  }
+});

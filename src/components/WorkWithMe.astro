@@ -2,6 +2,7 @@
 // One ending instead of three: visitors say what they need, and the page
 // writes the first message for them. Used on the homepage and on /connect/.
 import { CAL_BASE, EMAIL, needs, channels, messageLink } from "../data/work-with-me.js";
+import { channelIcons } from "../data/channel-icons.js";
 
 const { standalone = false, prefix = "" } = Astro.props;
 const Heading = standalone ? "h1" : "h2";
@@ -48,12 +49,20 @@ const resolveHref = (href) => (href.startsWith("#") ? `${prefix}${href}` : href)
     </div>
 
     <div class="channels" id="links">
-      <p class="channels__lead">Or find me here</p>
-      <ul class="channels__list">
-        {channels.map(({ label, href }) => (
-          <li><a href={href} target="_blank" rel="noopener">{label}<span class="sr-only"> (opens in a new tab)</span></a></li>
-        ))}
-      </ul>
+      <p class="channels__lead" id="channels-lead">Or find me on</p>
+      <div class="channels__row" data-channels>
+        <span class="channels__light" aria-hidden="true"><span class="channels__lamp"></span></span>
+        <ul class="channels__list" aria-labelledby="channels-lead">
+          {channels.map(({ label, href }) => (
+            <li>
+              <a href={href} target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={channelIcons[label]} /></svg>
+                <span class="sr-only">{label} (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </div>
 </section>
