@@ -128,15 +128,6 @@
     padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2.75rem, 5.5vw, 4.25rem);
   }
 
-  .writing-hero__kicker {
-    margin: 0;
-    color: var(--lit);
-    font-size: var(--step-small);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
   .writing-hero__title {
     margin: 0.55rem 0 0;
     font-family: var(--font-display);
@@ -155,7 +146,22 @@
     color: var(--ink-on-pine-soft);
   }
 
-  .writing-index {
+  @media (min-width: 900px) {
+    .writing-hero__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      align-items: end;
+      column-gap: 3rem;
+    }
+
+    .writing-hero__inner > .writing-back {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+
+  main > .writing-index {
+    padding-inline: 0;
     padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(4rem, 8vw, 6.5rem);
   }
 
@@ -174,7 +180,6 @@
     border-radius: 12px;
     background: var(--surface-card);
     border: 1px solid var(--line);
-    box-shadow: 0 12px 30px -26px rgba(27, 23, 18, 0.45);
   }
 
   @media (min-width: 820px) {
@@ -189,7 +194,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.45rem 0.65rem;
+    gap: 0.45rem 1.1rem;
     margin: 0;
     font-size: var(--step-small);
     color: var(--muted);
@@ -207,6 +212,13 @@
     font-size: clamp(1.45rem, 2.6vw, 2rem);
     line-height: 1.15;
     letter-spacing: -0.025em;
+  }
+
+  .writing-card__subtitle {
+    display: block;
+    margin-top: 0.2em;
+    font-size: 0.72em;
+    color: var(--ink-soft);
   }
 
   .writing-card__title a {
@@ -277,15 +289,6 @@
     }
   }
 
-  .writing-guide-strip__kicker {
-    margin: 0;
-    font-size: var(--step-small);
-    font-weight: 700;
-    color: var(--pine);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
   .writing-guide-strip__title {
     margin: 0.35rem 0 0;
     font-family: var(--font-display);
@@ -350,7 +353,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.35rem 0.55rem;
+    gap: 0.35rem 1.1rem;
     margin: 0;
     font-size: var(--step-small);
     color: var(--ink-on-pine-soft);
@@ -370,6 +373,15 @@
     letter-spacing: -0.035em;
     text-wrap: balance;
     color: var(--ink-on-pine);
+  }
+
+  .essay-hero__subtitle {
+    display: block;
+    margin-top: 0.3em;
+    font-size: 0.56em;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink-on-pine-soft);
   }
 
   .essay-hero__lede {
@@ -394,7 +406,14 @@
     text-underline-offset: 0.2em;
   }
 
+  .essay-hero__event {
+    flex-basis: 100%;
+  }
+
   .essay-hero__origin {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.1rem;
     margin: 1.15rem 0 0;
     padding-top: 0.9rem;
     border-top: 1px solid rgba(255, 243, 210, 0.2);
@@ -404,6 +423,9 @@
   }
 
   .essay-hero__origin a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--lit);
     font-weight: 600;
     text-decoration: underline;
@@ -704,6 +726,10 @@
     overflow-x: auto;
   }
 
+  .essay-prose :is(h2, h3) {
+    text-wrap: balance;
+  }
+
   .essay-prose h2 {
     margin: clamp(2.8rem, 6vw, 4rem) 0 1rem;
     padding-top: 0.25rem;
@@ -737,8 +763,6 @@
     font-family: var(--font-body);
     font-size: 0.875rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--brass-ink);
   }
 
@@ -776,7 +800,6 @@
   .scene--paper {
     background: var(--surface-card);
     border: 1px solid var(--line);
-    box-shadow: 0 10px 26px -22px rgba(27, 23, 18, 0.4);
   }
 
   .scene--parchment {
@@ -825,6 +848,7 @@
   }
 
   .essay-short__answer {
+    max-width: 65ch;
     margin: 0.5rem 0 0;
     font-size: 1rem;
     line-height: 1.6;
@@ -834,8 +858,6 @@
     margin: 0 0 0.65rem;
     font-size: 0.875rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--brass-ink);
   }
 
@@ -844,6 +866,7 @@
   }
 
   .scene__headline {
+    text-wrap: balance;
     margin: 0;
     font-family: var(--font-display);
     font-weight: 600;
@@ -990,21 +1013,13 @@
     padding: 1rem;
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 243, 210, 0.14);
     text-align: center;
   }
 
   .loop-beat li.is-ai {
     background: rgba(236, 212, 149, 0.14);
-    border-color: rgba(236, 212, 149, 0.42);
   }
 
-  .loop-beat__num {
-    display: block;
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--lit);
-  }
 
   .loop-beat__word {
     display: block;
@@ -1251,26 +1266,21 @@
   .compare-card {
     padding: 1rem;
     border-radius: 8px;
-    border: 1px solid var(--line);
     background: var(--surface-stone);
   }
 
   .compare-card--bad {
     background: var(--bad-bg);
-    border-color: var(--bad-border);
   }
 
   .compare-card--good {
     background: var(--ok-bg);
-    border-color: var(--ok-border);
   }
 
   .compare-card__label {
     margin: 0;
     font-size: 0.875rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
     color: var(--ink);
   }
 
@@ -1315,7 +1325,6 @@
     padding: 0.65rem 0.85rem;
     border-radius: 8px;
     background: var(--surface-stone);
-    border: 1px solid var(--line);
     font-size: 0.95rem;
   }
 
@@ -1410,12 +1419,10 @@
     padding: 0.9rem 1rem;
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 243, 210, 0.14);
   }
 
   .salary-stairs li.is-top {
     background: rgba(236, 212, 149, 0.15);
-    border-color: rgba(236, 212, 149, 0.45);
   }
 
   .salary-stairs__row {
@@ -1475,13 +1482,11 @@
 
   .bar-col__list li.is-new {
     background: var(--warn-bg);
-    border: 1px solid var(--warn-border);
     color: var(--warn-ink);
   }
 
   .bar-col__list li.is-base {
     background: var(--surface-stone);
-    border: 1px solid var(--line);
     color: var(--ink-soft);
     font-weight: 500;
   }
@@ -1552,6 +1557,29 @@
     color: var(--code-ink);
   }
 
+  /* On a phone every line is readable without a sideways scroll */
+  @media (max-width: 639px) {
+    .code-review__lines {
+      font-size: 0.8125rem;
+    }
+
+    .diff-line {
+      grid-template-columns: 1.5rem 1rem minmax(0, 1fr);
+      min-width: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .diff-line > :last-child {
+      padding-left: 2ch;
+      text-indent: -2ch;
+    }
+
+    .essay-prose li > code:only-child {
+      font-size: 0.75rem;
+    }
+  }
+
   .diff-line__n {
     color: var(--code-muted);
     user-select: none;
@@ -1610,6 +1638,10 @@
     line-height: 1.55;
   }
 
+  .code-review__notes[hidden] {
+    display: none;
+  }
+
   .diff-note {
     margin: 0;
     padding: 0.7rem 0.85rem;
@@ -1647,7 +1679,7 @@
     max-width: 74ch;
   }
 
-  .checkpoint__title {
+  .essay-prose .checkpoint__title {
     margin: 0;
     font-family: var(--font-display);
     font-size: 1.25rem;
@@ -1674,7 +1706,6 @@
     padding: 1rem;
     border-radius: 8px;
     background: var(--surface-card);
-    border: 1px solid var(--line);
   }
 
   .habit-card__claim {
@@ -1749,7 +1780,7 @@
   }
 
   /* AI stack ladder / progression */
-  .stack-steps {
+  .essay-prose > .stack-steps {
     display: grid;
     gap: 0.65rem;
     margin: 1.25rem 0 1.5rem;
@@ -1765,7 +1796,6 @@
     padding: 0.85rem 1rem;
     border-radius: 8px;
     background: var(--surface-card);
-    border: 1px solid var(--line);
   }
 
   @media (min-width: 600px) {
@@ -1790,7 +1820,6 @@
 
   .stack-steps li.is-gate {
     background: var(--warn-bg);
-    border-color: var(--warn-border);
   }
 
   .stack-steps li.is-gate .stack-steps__name {
@@ -1814,14 +1843,12 @@
   .stage-bar__item {
     padding: 1rem;
     border-radius: 8px;
-    border: 1px solid var(--line);
     background: var(--surface-stone);
   }
 
   .stage-bar__item.is-big {
     background: var(--surface-pine-abyss);
     color: var(--ink-on-pine);
-    border-color: var(--surface-pine-abyss);
   }
 
   .stage-bar__item.is-big strong {
@@ -1836,8 +1863,6 @@
     margin: 0;
     font-size: 0.875rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
     color: var(--brass-ink);
   }
 
@@ -2118,8 +2143,6 @@
     margin: 0;
     font-size: 0.875rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--pine);
   }
 
@@ -2317,7 +2340,7 @@
     font-weight: 800;
     line-height: 1.2;
     text-align: center;
-    text-transform: uppercase;
+    text-transform: uppercase; /* like the sign on the slide */
   }
 
   .verdict--right .verdict__sign { background: var(--ok-ink); }
@@ -2329,6 +2352,24 @@
   }
 
   /* Slot machine */
+  @media (min-width: 640px) {
+    .slot {
+      display: grid;
+      grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+      align-items: center;
+      column-gap: 1.75rem;
+    }
+
+    .slot > :not(.slot__machine, .slot__lever) {
+      grid-column: 1 / -1;
+    }
+
+    .slot > .slot__lever {
+      justify-self: start;
+      margin-top: 0;
+    }
+  }
+
   .slot__machine {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -2357,7 +2398,6 @@
   .slot__pulls {
     display: grid;
     gap: 0.35rem;
-    min-height: 5.6rem;
     margin: 1rem 0 0;
     padding: 0;
     align-content: start;
@@ -2408,6 +2448,10 @@
 
   .scene:has(> .house) {
     display: flow-root;
+  }
+
+  .house ~ .scene__headline {
+    font-size: clamp(1.5rem, 2.6vw, 1.8rem);
   }
 
   @media (min-width: 760px) {
@@ -2590,7 +2634,6 @@
     align-content: start;
     gap: 0.4rem;
     padding: 1rem;
-    border: 1px solid var(--line);
     border-radius: 10px;
     background: var(--surface-stone);
   }
@@ -2627,6 +2670,10 @@
     list-style: none;
   }
 
+  .refund__log:empty::before {
+    content: 'Nothing refunded yet.';
+    color: var(--code-muted);
+  }
   .refund__log li { margin: 0; }
   .refund__log .is-bad { color: var(--bad-on-dark); }
   .refund__verdict { min-height: 3.2em; color: var(--ink); font-weight: 700; line-height: 1.5; }

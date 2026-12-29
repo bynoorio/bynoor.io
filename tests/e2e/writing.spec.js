@@ -173,3 +173,13 @@ test('TOC tracks active section on desktop and folds on phone', async ({ page })
   await page.keyboard.press('Escape');
   await expect(list).toBeHidden();
 });
+
+test('a copied AI prompt keeps its line breaks', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/writing/build-your-first-website-with-ai/');
+  const box = page.locator('.live-box--ai').first();
+  await box.getByRole('button', { name: 'Copy' }).click();
+  await expect(box.getByRole('button', { name: 'Copied' })).toBeVisible();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain('Partner Finder.\n\nWhat:');
+});

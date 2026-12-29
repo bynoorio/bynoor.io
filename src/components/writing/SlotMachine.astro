@@ -12,9 +12,9 @@ const pulls = [
   <div class="slot__machine" aria-hidden="true">
     {[0, 1, 2].map((r) => <span class="slot__reel" data-reel style={`--r:${r}`}><i>?</i></span>)}
   </div>
+  <button type="button" class="slot__lever" data-lever hidden>Pull the lever</button>
   <ol class="slot__pulls">
     {pulls.map(({ prompt, result, reels }) => <li data-pull data-reels={reels.join('|')}><b>“{prompt}”</b> {result}</li>)}
   </ol>
-  <button type="button" class="slot__lever" data-lever hidden>Pull the lever</button>
   <p class="slot__end" data-slot-end>That’s not building. <strong>That’s gambling.</strong></p>
 </div>

@@ -23,7 +23,6 @@ const lede =
   </p>
 
   <div class="scene scene--dark">
-    <p class="scene__tag">The locked house</p>
     <House />
     <p class="scene__headline">“This site can’t be reached.” <em>It lives on one laptop.</em></p>
     <ul class="dialogue">
@@ -86,14 +85,13 @@ const lede =
   </p>
 
   <div class="scene scene--dark">
-    <p class="scene__tag">The one idea to keep</p>
     <p class="scene__headline">This is <em>building.</em></p>
     <ol class="loop-beat">
-      <li><span class="loop-beat__num">01</span><span class="loop-beat__word">You decide.</span></li>
-      <li class="is-ai"><span class="loop-beat__num">02</span><span class="loop-beat__word">AI types.</span></li>
-      <li><span class="loop-beat__num">03</span><span class="loop-beat__word">You check.</span></li>
+      <li><span class="loop-beat__word">You decide.</span></li>
+      <li class="is-ai"><span class="loop-beat__word">AI types.</span></li>
+      <li><span class="loop-beat__word">You check.</span></li>
     </ol>
-    <p class="loop-return"><strong>Not right?</strong> Fix it. <strong>Right?</strong> Next piece. Both ways, you’re back at 01.</p>
+    <p class="loop-return"><strong>Not right?</strong> Fix it. <strong>Right?</strong> Next piece. Both ways, you decide again.</p>
   </div>
 
   <p>
@@ -103,7 +101,7 @@ const lede =
     There are six steps, and I won’t list them now, because that would show you the tools before the pain. Each one starts when something hurts, and ends with one save.
   </p>
 
-  <h2 id="step-1-start"><span class="essay-step-label">Step 1 &middot; Start</span> Where do I start? A few essentials first</h2>
+  <h2 id="step-1-start"><span class="essay-step-label">Step 1</span> Where do I start? A few essentials first</h2>
   <p>
     Lina has an idea and an empty folder. First, the good news: if you’ve touched HTML, CSS, and JavaScript, and survived one database course, you know enough to build a real product. I mean it.
   </p>
@@ -154,7 +152,7 @@ $ git push -u origin main</pre>
   </div>
   <CommitStep n={1} message="Start the project" look="empty" note="We have no website yet, and we can already undo and share. That’s the right order." />
 
-  <h2 id="step-2-plan"><span class="essay-step-label">Step 2 &middot; Plan</span> Can AI build it now? Plan before you prompt</h2>
+  <h2 id="step-2-plan"><span class="essay-step-label">Step 2</span> Can AI build it now? Plan before you prompt</h2>
   <p>
     Everybody wants to skip to this moment. “Can AI build it now?” And AI always says: “Yes! All of it!”
   </p>
@@ -177,7 +175,7 @@ $ git push -u origin main</pre>
         <span class="live-box__label">AI prompt &middot; You ask</span>
         <button type="button" class="copy-btn" data-copy-block>Copy</button>
       </div>
-      <p class="live-box__body">Help me write a short SPEC.md for a site called HTU Partner Finder.
+      <pre class="live-box__body">Help me write a short SPEC.md for a site called HTU Partner Finder.
 
 What: one page where students post a project and find a partner
 Card: project name, role needed, idea, your name, contact
@@ -186,7 +184,7 @@ Start with: 4 fake projects. The first is Campus Eats, by Lina. It needs backend
 Built with: HTML, CSS, and JavaScript, in index.html, style.css, app.js
 Not now: login, editing, saving
 
-Ask me 3 questions first. Do not write any code yet.</p>
+Ask me 3 questions first. Do not write any code yet.</pre>
     </div>
   </div>
   <p>
@@ -203,7 +201,7 @@ Ask me 3 questions first. Do not write any code yet.</p>
   </div>
   <CommitStep n={2} message="Write the plan" look="sketch" note="Our decisions live in SPEC.md." />
 
-  <h2 id="step-3-build"><span class="essay-step-label">Step 3 &middot; Build</span> I can’t click a plan: build with fake data first</h2>
+  <h2 id="step-3-build"><span class="essay-step-label">Step 3</span> I can’t click a plan: build with fake data first</h2>
   <p>
     Nice plan. But nobody can click a plan.
   </p>
@@ -220,7 +218,7 @@ Ask me 3 questions first. Do not write any code yet.</p>
         <span class="live-box__label">AI prompt &middot; New session</span>
         <button type="button" class="copy-btn" data-copy-block>Copy</button>
       </div>
-      <p class="live-box__body">Follow SPEC.md. Build version 1, and nothing extra.
+      <pre class="live-box__body">Follow SPEC.md. Build version 1, and nothing extra.
 
 index.html: the page, the filters, and the post form
 style.css: only the layout, phone first. No design yet.
@@ -229,7 +227,7 @@ app.js: show projects, filter by role needed, add a project
 It must open with a double click. Nothing to install.
 Show what people type as plain text, never as HTML.
 
-Then tell me what each file does, in one line each.</p>
+Then tell me what each file does, in one line each.</pre>
     </div>
   </div>
   <p>
@@ -283,7 +281,7 @@ Then tell me what each file does, in one line each.</p>
   </div>
   <CommitStep n={3} message="Build the page with fake cards" look="raw" note="Works on click. Ugly is fine." />
 
-  <h2 id="step-4-design"><span class="essay-step-label">Step 4 &middot; Design</span> Is it supposed to look like that? Skills and switching AI</h2>
+  <h2 id="step-4-design"><span class="essay-step-label">Step 4</span> Is it supposed to look like that? Skills and switching AI</h2>
   <p>
     Lina is proud. “It works!” She shows it to Mom. Mom looks at the gray boxes, and then at Lina.
   </p>
@@ -307,7 +305,6 @@ Then tell me what each file does, in one line each.</p>
   </p>
 
   <div class="scene scene--dark">
-    <p class="scene__tag">Why two files?</p>
     <p class="scene__headline">AI forgets. <em>Your folder does not.</em></p>
     <ul class="dialogue">
       <li><b>SPEC.md:</b> About the project. What you are building, who it is for, and what you left out for now.</li>
@@ -331,7 +328,7 @@ $ npx skills add anthropics/skills --skill frontend-design</pre>
         <span class="live-box__label">AI prompt &middot; Test the note (new tool, new chat)</span>
         <button type="button" class="copy-btn" data-copy-block>Copy</button>
       </div>
-      <p class="live-box__body">What is this project, and who is it for? One sentence.</p>
+      <pre class="live-box__body">What is this project, and who is it for? One sentence.</pre>
     </div>
 
     <div class="live-box live-box--ai">
@@ -339,12 +336,12 @@ $ npx skills add anthropics/skills --skill frontend-design</pre>
         <span class="live-box__label">AI prompt &middot; Redesign with the skill</span>
         <button type="button" class="copy-btn" data-copy-block>Copy</button>
       </div>
-      <p class="live-box__body">Use the frontend-design skill on this site.
+      <pre class="live-box__body">Use the frontend-design skill on this site.
 Who: students who need a teammate before a deadline
 Keep: the filters, the form, and every project card
 Change: only index.html and style.css. app.js works, leave it.
 
-Describe 2 directions first, 2 lines each. I pick one. Then you build it.</p>
+Describe 2 directions first, 2 lines each. I pick one. Then you build it.</pre>
     </div>
   </div>
   <p>
@@ -364,7 +361,7 @@ Describe 2 directions first, 2 lines each. I pick one. Then you build it.</p>
   </div>
   <CommitStep n={4} message="Redesign it with a skill" look="pin" note="Same projects. Now people want to click." />
 
-  <h2 id="step-5-save"><span class="essay-step-label">Step 5 &middot; Save</span> Will it be here tomorrow? Real data and MCP</h2>
+  <h2 id="step-5-save"><span class="essay-step-label">Step 5</span> Will it be here tomorrow? Real data and MCP</h2>
   <p>
     “I posted my project! Will it be here tomorrow?”
   </p>
@@ -416,12 +413,12 @@ Describe 2 directions first, 2 lines each. I pick one. Then you build it.</p>
         <span class="live-box__label">AI prompt &middot; By hand</span>
         <button type="button" class="copy-btn" data-copy-block>Copy</button>
       </div>
-      <p class="live-box__body">It is time to save projects. Change that in SPEC.md first.
+      <pre class="live-box__body">It is time to save projects. Change that in SPEC.md first.
 Then write the Supabase SQL for one table called listings:
 id, project, role_needed, idea, name, contact, posted_at.
 Keep it private for now.
 
-Do not run anything. I will paste it myself.</p>
+Do not run anything. I will paste it myself.</pre>
     </div>
 
     <div class="live-box live-box--click">
@@ -454,14 +451,14 @@ Do not run anything. I will paste it myself.</p>
         <span class="live-box__label">AI prompt &middot; Plugged in</span>
         <button type="button" class="copy-btn" data-copy-block>Copy</button>
       </div>
-      <p class="live-box__body">Use the Supabase connector, project partner-finder.
+      <pre class="live-box__body">Use the Supabase connector, project partner-finder.
 1. Look at the table listings. I made it by hand.
    Visitors can read cards and post cards. Nothing else.
 2. Connect app.js to it. Move the 4 fake projects in, then delete the array.
    It must still open with a double click. Find the address and publishable key.
 3. Newest projects first. If it fails, show the error on the page.
 
-Show me the SQL before you run it.</p>
+Show me the SQL before you run it.</pre>
     </div>
   </div>
 
@@ -494,7 +491,7 @@ Show me the SQL before you run it.</p>
   </div>
   <CommitStep n={5} message="Save cards in Supabase" look="saved" note="Survives a refresh, for everyone." />
 
-  <h2 id="step-6-ship"><span class="essay-step-label">Step 6 &middot; Ship</span> Got a link? Open the door</h2>
+  <h2 id="step-6-ship"><span class="essay-step-label">Step 6</span> Got a link? Open the door</h2>
   <p>
     It works, it looks good, and it remembers. On my laptop.
   </p>
