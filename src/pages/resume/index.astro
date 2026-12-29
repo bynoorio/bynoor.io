@@ -1,0 +1,88 @@
+---
+// Where /cv and /resume lead. The resume is not online, so the page says so and
+// starts the email that asks for it. It is the homepage's hero with other letters:
+// the full stop after "CV" is the lamp (hero-stage.js), and the notes on the wall
+// are where the PDF would have been.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ShareCard from "../../components/ShareCard.astro";
+import { CAL_BASE, EMAIL, RESUME_REQUEST } from "../../data/work-with-me.js";
+import "../../styles/resume.css";
+
+const request = `${RESUME_REQUEST}&body=${encodeURIComponent("Hi Noor,\n\nCould you send me your resume?\n\nWho I am: \nThe role: \n\nThank you!")}`;
+const short = [
+  { value: "Expedia Group", detail: "SDE III, since 2021." },
+  { value: "Amazon", detail: "Software Development Engineer, 2019 to 2021." },
+  { value: "Wiley (Atypon)", detail: "Software Engineer, 2017 to 2019." },
+];
+---
+<BaseLayout prefix="/" logoHref="/" darkHero={true}>
+  <Fragment slot="head">
+    <title>Ask for my resume | Mohammad Noor Abu Khlaif</title>
+    <meta name="description" content="Mohammad Noor Abu Khlaif shares his resume by email. Ask for it at hi@bynoor.io." />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://bynoor.io/resume/" />
+    <ShareCard
+      card="home"
+      alt="Hi, I'm Noor."
+      title="Ask for my resume"
+      description="It’s one email away."
+    />
+  </Fragment>
+
+  <Fragment slot="pre">
+    <a href="#main-content" class="skip-nav">Skip to main content</a>
+  </Fragment>
+
+  <main id="main-content">
+    <div id="hero" class="hero cv">
+      <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+      <span class="hero__socket" data-hero-socket aria-hidden="true"></span>
+      <span class="hero__lamp" data-hero-lamp aria-hidden="true"></span>
+
+      <div class="hero__container">
+        <div class="hero__name">
+          <div class="cv__notes" data-hero-notes aria-hidden="true">
+            <span>No PDF over here.</span>
+            <span>Not here either. Try the button.</span>
+          </div>
+          <div class="hero__mark" aria-hidden="true">
+            <div class="hero__title"><span class="hero__word">CV<span class="hero__stop" data-hero-stop>.</span></span></div>
+          </div>
+          <p class="hero__meaning"><span lang="la">Curriculum vitae</span> is Latin for the course of a life.{' '}<span class="hero__invite hero__invite--mouse">Move the light to look for mine.</span><span class="hero__invite hero__invite--touch">Tap around to look for mine.</span></p>
+        </div>
+
+        <div class="hero__thesis">
+          <h1 class="hero__tagline">My resume isn’t online. It’s one email away.</h1>
+
+          <div class="hero__pitch">
+            <div class="hero__bio">
+              <p>Tell me who you are and what the role is, and I’ll send you the latest one myself.</p>
+            </div>
+            <div class="hero__actions">
+              <a href={request} class="hero__btn hero__btn--primary">Ask for my resume</a>
+              <a href={CAL_BASE} target="_blank" rel="noopener" class="hero__btn hero__btn--secondary">Book a conversation</a>
+            </div>
+            <p class="hero__reassurance">
+              <span>Or write to</span>
+              <span class="hero__email-group">
+                <a href={RESUME_REQUEST} class="hero__email-link"><span class="hero__copy-inline-email">{EMAIL}</span></a>
+                <button type="button" class="hero__copy-inline" data-copy-email={EMAIL} aria-label={`Copy ${EMAIL} to clipboard`}>
+                  <span class="hero__copy-inline-hint">Copy</span>
+                </button>
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <nav class="hero-proof__grid" aria-label="The short version of my resume">
+          {short.map(({ value, detail }) => (
+            <a href="/#journey" class="hero-proof__item">
+              <span class="hero-proof__value">{value}</span>
+              <span class="hero-proof__detail">{detail}</span>
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,80 @@
+/* Whichever stylesheet loads first sets the order, so every one states it */
+@layer reset, tokens, chapters, components, motion;
+
+@layer components {
+  /* === /resume/: "CV." lit by its own full stop === */
+
+  /* The Latin is longer than the homepage's line, so its invitation may wrap */
+  .cv .hero__meaning {
+    max-width: 34ch;
+    text-wrap: balance;
+  }
+
+  .cv .hero__invite {
+    white-space: normal;
+  }
+
+  .cv .hero__tagline {
+    max-width: 18ch;
+  }
+
+  /* As wide as the page, and the notes are behind it */
+  .cv .hero__mark {
+    pointer-events: none;
+  }
+
+  /* Written on the wall, and read only close to the lamp (hero-stage.js moves it) */
+  .cv__notes {
+    --near: min(13rem, 45vw);
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(0.875rem, 1.5vw, 1.3rem);
+    line-height: 1.35;
+    color: var(--hero-brass-text);
+    mask-image: radial-gradient(circle var(--near) at var(--lamp-x, 50%) var(--lamp-y, 50%), #000 35%, transparent);
+  }
+
+  .hero--lit .cv__notes {
+    display: block;
+  }
+
+  .cv__notes span {
+    position: absolute;
+    width: 10em;
+    text-wrap: balance;
+    user-select: none;
+    pointer-events: auto; /* hero-stage.js dims the bulb over them, to be read */
+  }
+
+  .cv__notes span:first-child {
+    top: 30%;
+    right: 0;
+    rotate: -4deg;
+  }
+
+  .cv__notes span:last-child {
+    bottom: 2%;
+    right: 12%;
+    rotate: 3deg;
+  }
+
+  /* A phone only has room beside the V, out of the resting lamp's reach */
+  @media (max-width: 767px) {
+    .cv__notes {
+      --near: 24vw;
+    }
+
+    .cv__notes span:first-child {
+      top: 0.25rem;
+      width: auto;
+    }
+
+    .cv__notes span:last-child {
+      display: none;
+    }
+  }
+}
