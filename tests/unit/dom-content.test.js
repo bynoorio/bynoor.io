@@ -555,6 +555,7 @@ describe('What People Say Section', () => {
     nagarajan: 'Noor is a rising star. He was less than a month old in the company when he took ownership of a time sensitive, business critical emerging market solution implementation for Amazon MENA customers. The solution was not only well defined but also involved making changes in multiple platform teams code base across Amazon. With little supervision and guidance he was able to work with different code bases and single handedly code completed, drove code reviews with remote teams and successfully executed the deployment on time. His passion for continuous learning and sharing knowledge are commendable. He is an asset to any team and will have him in the team anytime, anywhere.',
     aamer: "Noor was part of my team for about a year. I was impressed with his ability to learn quickly and deliver under tight deadlines. He always came across as an organized professional and I could always rely on him to give a clear picture of his progress on a weekly basis. I'd happily recommend him as a motivated software engineer.",
     samira: 'I was at your session at ASU today and honestly, it was so good that I stayed till the end even though it made me 15 minutes late to my 2:00 lecture—totally worth it. … It felt like we barely scratched the surface in just an hour, so if you’re ever down to come back for a deeper dive into any topic you’re into, we’d love to have you. Speaking as one of the attendees, I know a lot of my peers there would say the same',
+    farah: 'I still remember the exceptional C++ classes!',
   };
 
   it.each(Object.entries(originals))('quotes %s word for word, with nothing hidden', (id, original) => {
@@ -566,13 +567,21 @@ describe('What People Say Section', () => {
   });
 
   it('puts no other sentence in quotation marks', () => {
-    expect(document.querySelectorAll('#recommendations blockquote')).toHaveLength(3);
+    expect(document.querySelectorAll('#recommendations blockquote')).toHaveLength(4);
     expect(document.querySelector('#recommendations').textContent).not.toMatch(/["“”]/);
   });
 
   it('links Samira and the talk she was at', () => {
     const links = Array.from(document.querySelectorAll('#recommendations .quote--samira a, #recommendations .quote--samira ~ p a'), (a) => a.getAttribute('href'));
     expect(links).toEqual(['https://www.linkedin.com/in/samira-sweidan-003223391/', 'https://present.bynoor.io/learn-right/']);
+  });
+
+  it('links Farah, her comment, and shows the years between the classes and the comment', () => {
+    const links = Array.from(document.querySelectorAll('#recommendations .quote--farah a, #recommendations .quote--farah ~ p a'), (a) => a.getAttribute('href'));
+    expect(links).toEqual(['https://www.linkedin.com/in/farah-abuakr-pmp-%C2%AE-7a8aa614b/', 'https://lnkd.in/p/dsgievZW']);
+    const age = document.querySelector('#recommendations .quote--farah .quote-age').textContent;
+    expect(age).toContain('2013–2017');
+    expect(age).toContain('2026');
   });
 
   it('links to the originals', () => {

@@ -127,18 +127,29 @@ describe('speaking page content', () => {
     });
   });
 
-  // Exactly as Samira wrote it. If this fails, fix the page, not the quote.
+  // Exactly as Samira and Farah wrote them. If this fails, fix the page, not the quote.
   it('quotes the audience word for word', () => {
     const words = Array.from(page.querySelectorAll('.heard blockquote p'), (p) => p.textContent.trim());
     expect(words).toEqual([
       'I was at your session at ASU today and honestly, it was so good that I stayed till the end even though it made me 15 minutes late to my 2:00 lecture—totally worth it.',
       '… It felt like we barely scratched the surface in just an hour, so if you’re ever down to come back for a deeper dive into any topic you’re into, we’d love to have you. Speaking as one of the attendees, I know a lot of my peers there would say the same',
+      'I still remember the exceptional C++ classes!',
     ]);
-    expect(page.querySelector('.heard figcaption').textContent).toContain('Samira Sweidan');
+    const captions = Array.from(page.querySelectorAll('.heard figcaption'), (el) => el.textContent).join(' ');
+    expect(captions).toContain('Samira Sweidan');
+    expect(captions).toContain('Farah AbuAkr');
     expect(Array.from(page.querySelectorAll('.heard a'), (a) => a.getAttribute('href'))).toEqual([
       'https://www.linkedin.com/in/samira-sweidan-003223391/',
       'https://present.bynoor.io/learn-right/',
+      'https://www.linkedin.com/in/farah-abuakr-pmp-%C2%AE-7a8aa614b/',
+      'https://lnkd.in/p/dsgievZW',
     ]);
+    for (const path of ['speaking/', 'ar/speaking/']) {
+      const doc = new JSDOM(readFileSync(resolve(__dirname, '../../dist', path, 'index.html'), 'utf-8')).window.document;
+      const age = doc.querySelector('.heard .quote-age').textContent;
+      expect(age, path).toContain('2013–2017');
+      expect(age, path).toContain('2026');
+    }
   });
 
   it('shows the answers to the vote when there is no script', () => {

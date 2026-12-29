@@ -1,5 +1,6 @@
 ---
-import { audienceQuote } from '../data/speaking.js';
+import { audienceQuote, memoryQuote } from '../data/speaking.js';
+import QuoteAge from './QuoteAge.astro';
 
 // Two recommendations from LinkedIn, in full, and parts of a message from a
 // student, as on /speaking/. Every word is theirs, in their order: change the
@@ -44,6 +45,24 @@ const quotes = [
       { text: comeBack },
     ],
   },
+  {
+    id: 'farah',
+    name: memoryQuote.name,
+    profile: memoryQuote.profile,
+    title: memoryQuote.role,
+    context: memoryQuote.context,
+    time: 'day',
+    echo: true,
+    age: {
+      from: memoryQuote.taught,
+      fromLabel: memoryQuote.taughtLabel,
+      to: memoryQuote.remembered,
+      toLabel: memoryQuote.rememberedLabel,
+    },
+    parts: [
+      { large: true, text: memoryQuote.text },
+    ],
+  },
 ];
 
 // Odd pieces are the lit phrases
@@ -51,16 +70,17 @@ const pieces = (text) => text.split(/\[\[|\]\]/);
 const withoutStop = (text) => text.replace(/\.$/, '');
 ---
 <section id="recommendations" class="recommendations" aria-labelledby="recommendations-heading" data-section-accent="tertiary">
-  {quotes.map(({ id, name, profile, title, context, time, parts }) => (
-    <div class={time}>
+  {quotes.map(({ id, name, profile, title, context, time, echo, age, parts }) => (
+    <div class:list={[time, { 'day--echo': echo }]}>
       <div class="recommendations__container">
         {time === 'night' && (
           <>
             <h2 id="recommendations-heading" class="recommendations__heading">What People Say</h2>
-            <p class="recommendations__sub">Two of my managers at Amazon, and a student from my newest talk, in their own words.</p>
+            <p class="recommendations__sub">Two of my managers at Amazon, a student from my newest talk, and a former C++ student, in their own words.</p>
           </>
         )}
-        <figure class:list={['quote', `quote--${id}`]} data-animate="light">
+        <figure class:list={['quote', `quote--${id}`, { 'quote--echo': echo }]} data-animate="light">
+          {age && <QuoteAge {...age} />}
           <blockquote class="quote__words">
             {parts.map(({ large, text }, i) => (
               <p class:list={[large ? 'quote__large' : 'quote__text', { 'is-first': i === 0, 'is-last': i === parts.length - 1 }]}>{large && time === 'night'
@@ -82,6 +102,11 @@ const withoutStop = (text) => text.replace(/\.$/, '');
         {id === 'samira' && (
           <p class="recommendations__source">
             <a class="text-link" href={audienceQuote.talk.url} target="_blank" rel="noopener">See the talk: {audienceQuote.talk.title}<span class="sr-only"> (opens in a new tab)</span></a>
+          </p>
+        )}
+        {id === 'farah' && (
+          <p class="recommendations__source">
+            <a class="text-link" href={memoryQuote.commentUrl} target="_blank" rel="noopener">Read her comment on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
           </p>
         )}
       </div>

@@ -392,6 +392,22 @@ export const audienceQuote = {
   ],
 };
 
+// A comment from a former University of Jordan C++ student, left nearly a
+// decade later on LinkedIn. Every word is hers: [[light up]] a phrase,
+// never change the text
+export const memoryQuote = {
+  name: 'Farah AbuAkr',
+  profile: 'https://www.linkedin.com/in/farah-abuakr-pmp-%C2%AE-7a8aa614b/',
+  commentUrl: 'https://lnkd.in/p/dsgievZW',
+  role: 'Project Manager at Sulzer',
+  context: 'Former C++ student, University of Jordan',
+  taught: '2013–2017',
+  taughtLabel: 'C++ classes, University of Jordan',
+  remembered: '2026',
+  rememberedLabel: 'A decade later, Dec 2026',
+  text: 'I [[still remember]] the exceptional C++ classes!',
+};
+
 export const speakerFaqs = [
   {
     question: 'Do you speak at university and student events in Jordan?',
@@ -444,7 +460,7 @@ export const shortBio =
   "Mohammad Noor Abu Khlaif is an SDE III and Expedia Group's first AI Champion, formerly at Amazon. Based in Amman, he builds AI-powered engineering platforms, teaches 18.7K+ learners on Code with Noor, and speaks on programming, software careers, engineering, and practical AI.";
 
 /** Changes whenever the words on either speaking page do. Shown on the page, and in its markup */
-export const UPDATED = '2026-12-27';
+export const UPDATED = '2026-12-29';
 
 /** The photo at the top of both pages: he is on stage, and the slide says who he is */
 export const STAGE_PHOTO = 'mohammad-noor-hi-im-noor-ieee-softverse-2026.jpg';
@@ -531,8 +547,9 @@ export const englishPage = {
     isWrong: 'It’s the wrong thing.',
     isRight: 'It’s the right thing.',
     score: 'You got {right} of {total}.',
-    heard: 'From someone who was in the room',
+    heard: 'From people who were in the room',
     heardTalk: 'See the talk:',
+    heardComment: 'Read her comment on LinkedIn',
     students: 'For University & Student Events in Jordan',
     studentsIntro: 'For talks, workshops, career days, hackathons, and IEEE student branch or developer club meetups in Amman and anywhere in Jordan. These are topics I can prepare for your event, each from something I have built, taught or led.',
     seeTalks: 'See the talks I have given',
@@ -552,6 +569,6 @@ export const englishPage = {
     channelNames: Object.fromEntries(organizerChannels.map(({ id, label }) => [id, label])),
     connect: 'All ways to connect',
     updated: 'Last updated',
-    updatedOn: '27 December 2026',
+    updatedOn: '29 December 2026',
   },
 };
