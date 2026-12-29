@@ -760,6 +760,7 @@ describe('Speaking Page (/speaking/)', () => {
     expect(speakingDoc.querySelector('main a[href="/connect/"]')).not.toBeNull();
 
     [
+      'https://present.bynoor.io/first-website/',
       'https://present.bynoor.io/learn-right/',
       'https://present.bynoor.io/ai-swe-2026/',
       'https://present.bynoor.io/market/',

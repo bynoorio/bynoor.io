@@ -24,6 +24,17 @@ const contact = (contactType, url, more = {}) => ({
  */
 export const appearances = [
   {
+    event: 'Al Hussein Technical University (HTU)',
+    session: 'Build Your First Real Website with AI: From Idea to Live URL',
+    date: '2026-12-29',
+    when: { en: 'December 2026', ar: 'كانون الأول 2026' },
+    place: 'Al Hussein Technical University (HTU), Amman',
+    placeAr: 'جامعة الحسين التقنية (HTU)، عمّان',
+    organizer: 'Al Hussein Technical University (HTU)',
+    organizerUrl: 'https://www.htu.edu.jo',
+    slides: 'https://present.bynoor.io/first-website/',
+  },
+  {
     event: 'IEEE SIGHT at Applied Science University (ASU)',
     session: 'Are You Learning the Wrong Things?',
     date: '2026-12',
@@ -37,6 +48,11 @@ export const appearances = [
       href: 'https://www.instagram.com/reel/Dhac3mKMQDF/',
       en: 'Video by IEEE SIGHT ASU',
       ar: 'فيديو من IEEE SIGHT في جامعة العلوم التطبيقية',
+    },
+    recap: {
+      href: 'https://www.linkedin.com/posts/mohnoor94_ai-softwareengineering-jordantech-activity-7542936262660296704-QqhM',
+      en: 'My photos and recap on LinkedIn',
+      ar: 'صور وملخّص على LinkedIn',
     },
   },
   {

@@ -61,6 +61,7 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
 ### 2. Are You Learning the Wrong Things?
 - **URL:** https://present.bynoor.io/learn-right/
 - **Plain text:** https://present.bynoor.io/learn-right/index.md
+- **Recap:** https://www.linkedin.com/posts/mohnoor94_ai-softwareengineering-jordantech-activity-7542936262660296704-QqhM
 - **Date:** December 2026
 - **Venue / Audience:** IEEE SIGHT at Applied Science University (ASU), Amman
 - **Language:** English
