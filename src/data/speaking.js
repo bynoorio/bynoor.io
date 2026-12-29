@@ -1,7 +1,6 @@
 export const SPEAKER_URL = 'https://bynoor.io/speaking/';
 export const CAL_BASE = 'https://cal.com/mohammad-noor';
 export const EMAIL = 'hi@bynoor.io';
-export const RESUME_HREF = '/mohammad-noor-abu-khlaif-software-engineer-resume.pdf';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/mohnoor94';
 export const INSTAGRAM_URL = 'https://www.instagram.com/bynoor.io';
 export const PRESENT_URL = 'https://present.bynoor.io';
@@ -609,7 +608,6 @@ export const englishPage = {
     facts: 'Speaker quick facts',
     copyBio: 'Copy the bio',
     bioCopied: 'Bio copied',
-    resume: 'View resume',
     talks: 'Talks I Have Given',
     talksIntro: 'The three newest are about AI, all given in Amman in 2026. I can give any of these again, fitted to the people in your room. The slides are all on present.bynoor.io.',
     early: 'And an early one:',

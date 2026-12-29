@@ -11,13 +11,12 @@ import {
   INSTAGRAM_URL,
   LINKEDIN_URL,
   PRESENT_URL,
-  RESUME_HREF,
   UPDATED,
 } from './speaking.js';
 import { YOUTUBE_URL } from './identity.js';
 
 export const PRESS_URL = 'https://bynoor.io/press/';
-export { CAL_BASE, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, PRESENT_URL, RESUME_HREF, UPDATED, YOUTUBE_URL };
+export { CAL_BASE, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, PRESENT_URL, UPDATED, YOUTUBE_URL };
 
 export const pressPhotos = [
   {

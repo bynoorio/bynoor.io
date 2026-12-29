@@ -112,7 +112,6 @@ Open to select Senior, Staff, Principal, SDE III/IV, Engineering Manager, Head o
 - [Talks & Presentations full text](https://present.bynoor.io/llms-full.txt)
 - [Connect / Book Speaking](https://bynoor.io/connect/)
 - [Book a 30-min Call](https://cal.com/mohammad-noor)
-- [Resume (PDF)](https://bynoor.io/cv)
 - [Technical Interview Preparation Kit](https://bynoor.io/technical-interview-preparation-kit/)
 - [YouTube: Code with Noor](https://www.youtube.com/@CodeWithNoor)
 - [GitHub](https://github.com/mohnoor94)

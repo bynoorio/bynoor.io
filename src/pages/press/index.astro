@@ -10,7 +10,6 @@ import {
   PRESS_URL,
   pressBios,
   pressPhotos,
-  RESUME_HREF,
 } from "../../data/press.js";
 
 const photos = await resolvePressPhotos(pressPhotos);
@@ -203,9 +202,6 @@ const wordCount = (bio) => bio.paragraphs.join(" ").split(/\s+/).length;
               Slide decks<span class="sr-only"> (opens in a new tab)</span>
             </a>
             <a href="/speaking/" class="press__btn press__btn--quiet">View Speaking &amp; Workshops</a>
-            <a href={RESUME_HREF} target="_blank" rel="noopener" class="press__btn press__btn--quiet">
-              Resume (PDF)<span class="sr-only"> (opens in a new tab)</span>
-            </a>
           </div>
         </div>
       </div>

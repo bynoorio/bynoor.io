@@ -21,7 +21,6 @@ This document gives detailed context, written by his own website, about **Mohamm
 - **Presentations & Slide Decks:** https://present.bynoor.io (plain text for AI: https://present.bynoor.io/llms.txt)
 - **Speaking, Workshops & Connect Page:** https://bynoor.io/connect/
 - **Book a 30-Minute Intro Call:** https://cal.com/mohammad-noor (shortlink: https://bynoor.io/cal)
-- **Resume (PDF):** https://bynoor.io/cv
 - **YouTube (Code with Noor):** https://www.youtube.com/@CodeWithNoor
 - **GitHub Personal Profile:** https://github.com/mohnoor94
 - **GitHub Organizations:** https://github.com/bynoorio (Product Lab), https://github.com/GoBanana-io (AI Agent Tooling)

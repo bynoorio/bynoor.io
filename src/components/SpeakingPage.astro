@@ -20,7 +20,6 @@ import {
   organizerQuote,
   workshopQuote,
   publishedTalks,
-  RESUME_HREF,
   SPEAKER_URL,
   STAGE_PHOTO,
   talkId,
@@ -131,7 +130,6 @@ const schemas = await speakingSchemas(page, { talks, photo, other });
           {page.about.slice(1).map((text) => <p>{text}</p>)}
           <div class="speaking__actions">
             <button type="button" class="speaking__cta speaking__cta--pine" data-copy-bio={words.bioCopied} hidden>{words.copyBio}</button>
-            <a href={RESUME_HREF} target="_blank" rel="noopener" class="speaking__cta speaking__cta--quiet">{words.resume}</a>
           </div>
         </div>
         <dl class="who__facts" aria-label={words.facts}>

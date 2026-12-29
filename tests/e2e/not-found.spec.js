@@ -16,7 +16,7 @@ test('a missing address answers 404 with a way back', async ({ page }) => {
   const response = await page.goto(MISSING);
   expect(response.status()).toBe(404);
   await expect(page.locator('h1')).toHaveText('This page isn’t here, but the light is on.');
-  await expect(page.locator('.map a')).toHaveCount(6);
+  await expect(page.locator('.map a')).toHaveCount(5);
 
   for (const link of await page.locator('.map a').all()) {
     expect((await page.request.get(await link.getAttribute('href'))).status()).toBe(200);
@@ -92,7 +92,7 @@ test('a page that is not on the map takes the last star, and an unknown one ligh
   await page.goto('/pres');
   await expect(page.locator('.map a.is-meant')).toHaveText('Press kit');
   await expect(page.locator('.map a.is-meant')).toHaveAttribute('href', '/press/');
-  await expect(page.locator('.map a')).toHaveCount(6);
+  await expect(page.locator('.map a')).toHaveCount(5);
 
   await page.goto('/awfwae');
   await expect(page.locator('[data-map-lost]')).toHaveText('/awfwae');
