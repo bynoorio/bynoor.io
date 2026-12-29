@@ -720,7 +720,8 @@ describe('Standalone Connect Page & Shortlinks', () => {
     expect(redirects).toContain('/cal');
     expect(redirects).toContain('https://cal.com/mohammad-noor');
     expect(redirects).toContain('/meet');
-    expect(redirects).not.toMatch(/resume|\/cv\b/);
+    expect(redirects).toMatch(/^\/cv\s+\/resume\/\s+302$/m);
+    expect(redirects).not.toContain('.pdf');
   });
 });
 

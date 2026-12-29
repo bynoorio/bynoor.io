@@ -9,6 +9,7 @@ export const lostPages = [
   { name: 'Work with me', star: true, go: 'Work with me', href: '/connect/', words: ['connect', 'contact', 'booking', 'book', 'hire', 'email', 'meeting', 'consulting'] },
   { name: 'Projects', star: true, go: 'See my projects', href: '/#projects', words: ['projects', 'project', 'portfolio'] },
   { name: 'Press kit', go: 'Open the press kit', href: '/press/', words: ['press', 'media', 'bio', 'headshot', 'photos'] },
+  { name: 'Resume', go: 'Ask for my resume', href: '/resume/', words: ['resume', 'cv'] },
   { name: 'Journey', go: 'See my journey', href: '/#journey', words: ['journey', 'about', 'career', 'experience'] },
   { name: 'Learn with me', go: 'Learn with me', href: '/#teach', words: ['learn', 'teach', 'courses', 'course', 'youtube'] },
 ];
