@@ -197,7 +197,7 @@ describe('Projects Section', () => {
     const hrefs = (id) => links(id).map((a) => a.getAttribute('href'));
     expect(hrefs('aura')).toEqual(['https://aura.bynoor.io']);
     expect(hrefs('nebula')).toEqual(['https://nebula.bynoor.io', 'https://github.com/bynoorio/nebula']);
-    expect(hrefs('areej')).toEqual(['https://areej.io/']);
+    expect(hrefs('areej')).toEqual(['https://areej.io/', 'https://areej.io/noise-to-signal']);
     expect(hrefs('hirefound')).toEqual(['https://mohnoor94.github.io/hire-found/']);
 
     document.querySelectorAll('#projects .rooms a').forEach((a) => {
@@ -439,6 +439,38 @@ describe('SEO', () => {
     const techArticle = kitSchemas.find((s) => s['@type'] === 'TechArticle');
     expect(techArticle).toBeDefined();
     expect(techArticle.isRelatedTo).toContain('https://present.bynoor.io/interview/');
+  });
+
+  it('says who made areej.io, for whom, and where the story is', () => {
+    const schemas = Array.from(document.querySelectorAll('script[type="application/ld+json"]'), (s) => JSON.parse(s.textContent));
+    const projects = schemas.find((s) => s['@id'] === 'https://bynoor.io/#projects');
+    expect(projects['@type']).toBe('ItemList');
+    expect(projects.numberOfItems).toBe(projects.itemListElement.length);
+
+    const items = projects.itemListElement.map(({ item }) => item);
+    expect(items.map(({ name }) => name)).toEqual(['areej.io', 'Aura', 'Nebula', 'HireFound']);
+    items.forEach(({ name, creator }) => expect(creator, name).toEqual({ '@id': schemas[0]['@id'] }));
+
+    // The ids areej.io gives itself, its owner and the story
+    expect(items[0]).toMatchObject({
+      '@type': 'WebSite',
+      '@id': 'https://areej.io/#website',
+      url: 'https://areej.io/',
+      creator: { '@id': 'https://bynoor.io/#person' },
+      about: { '@type': 'Person', '@id': 'https://areej.io/#person', name: 'Areej Amer', url: 'https://areej.io/' },
+      subjectOf: {
+        '@type': 'Article',
+        '@id': 'https://areej.io/noise-to-signal#article',
+        headline: 'From noise to signal: how areej.io was made',
+        url: 'https://areej.io/noise-to-signal',
+        author: { '@id': 'https://bynoor.io/#person' },
+      },
+    });
+
+    // The story is about a site he made, not about him
+    const story = 'https://areej.io/noise-to-signal';
+    expect(schemas.find((s) => s['@type'] === 'ProfilePage').significantLink).toContain(story);
+    expect(schemas[0].sameAs).not.toContain(story);
   });
 
   it('includes rel="me" identity links and markdown llms alternates', () => {
