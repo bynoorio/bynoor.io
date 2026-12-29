@@ -6,6 +6,7 @@ import Plus from "./Plus.astro";
 import ShareCard from "./ShareCard.astro";
 import TalkCard from "./TalkCard.astro";
 import TalkPhoto from "./TalkPhoto.astro";
+import QuoteAge from "./QuoteAge.astro";
 import { talkCards, talkPhoto } from "./talk-photos.js";
 import { speakingSchemas } from "./speaking-schema.js";
 import "../styles/speaking.css";
@@ -14,6 +15,7 @@ import {
   CAL_BASE,
   EMAIL,
   inviteLink,
+  memoryQuote,
   organizerChannels,
   publishedTalks,
   RESUME_HREF,
@@ -190,6 +192,23 @@ const schemas = await speakingSchemas(page, { talks, photo, other });
             <span>{words.heardRole ?? audienceQuote.role}</span>
             <span>{words.heardContext ?? audienceQuote.context}</span>
             <a class="heard__talk" href={audienceQuote.talk.url} target="_blank" rel="noopener">{words.heardTalk} <bdi {...ltr}>{audienceQuote.talk.title}</bdi><span class="sr-only"> {words.newTab}</span></a>
+          </figcaption>
+        </figure>
+        <figure class="heard__quote heard__quote--echo">
+          <QuoteAge
+            from={memoryQuote.taught}
+            fromLabel={words.memoryTaught ?? memoryQuote.taughtLabel}
+            to={memoryQuote.remembered}
+            toLabel={words.memoryRemembered ?? memoryQuote.rememberedLabel}
+          />
+          <blockquote class="heard__words" {...ltr}>
+            <p>{pieces(memoryQuote.text).map((piece, n) => n % 2 ? <mark>{piece}</mark> : piece)}</p>
+          </blockquote>
+          <figcaption class="heard__by">
+            <strong><a href={memoryQuote.profile} target="_blank" rel="noopener"><bdi {...ltr}>{memoryQuote.name}</bdi><span class="sr-only"> LinkedIn {words.newTab}</span></a></strong>
+            <span>{words.memoryRole ?? memoryQuote.role}</span>
+            <span>{words.memoryContext ?? memoryQuote.context}</span>
+            <a class="heard__talk" href={memoryQuote.commentUrl} target="_blank" rel="noopener">{words.heardComment}<span class="sr-only"> {words.newTab}</span></a>
           </figcaption>
         </figure>
       </div>

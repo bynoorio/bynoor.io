@@ -1,0 +1,19 @@
+---
+import '../styles/components/quote-age.css';
+
+const { from, fromLabel, to, toLabel } = Astro.props;
+---
+<div class="quote-age">
+  <div class="quote-age__span">
+    <span class="quote-age__year"><bdi dir="ltr">{from}</bdi></span>
+    <span class="quote-age__track" aria-hidden="true">
+      <span class="quote-age__rail"><span class="quote-age__line"></span></span>
+      <span class="quote-age__dot"></span>
+    </span>
+    <span class="quote-age__year quote-age__year--now">{to}</span>
+  </div>
+  <div class="quote-age__meta">
+    <span>{fromLabel}</span>
+    <span>{toLabel}</span>
+  </div>
+</div>

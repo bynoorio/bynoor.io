@@ -219,6 +219,23 @@
       text-shadow: none;
     }
 
+    .quote-age__line {
+      transition: transform 0.9s var(--ease) 0.15s;
+    }
+
+    .quote-age__dot {
+      transition: opacity 0.4s ease 0.85s, transform 0.4s var(--ease) 0.85s;
+    }
+
+    html.js-loaded .quote:not(.animate-visible) .quote-age__line {
+      transform: scaleX(0);
+    }
+
+    html.js-loaded .quote:not(.animate-visible) .quote-age__dot {
+      opacity: 0.25;
+      transform: scale(0.6);
+    }
+
     /* and the light rises over the horizon to be the full stop of "Noor is a
        rising star." Up slows down while across doesn't, so it climbs in an
        arc. Longhands, as below */

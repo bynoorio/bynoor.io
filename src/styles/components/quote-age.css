@@ -1,0 +1,97 @@
+@layer reset, tokens, chapters, components, motion;
+
+@layer components {
+  .quote-age {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .quote-age__span {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.6rem, 2vw, 1rem);
+  }
+
+  .quote-age__year {
+    flex: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--age-year, var(--muted));
+  }
+
+  .quote-age__year--now {
+    color: var(--age-year-now, var(--brass-deep));
+  }
+
+  .quote-age__track {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 2.5rem;
+    height: 18px;
+  }
+
+  .quote-age__track::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--age-start);
+    border-radius: 50%;
+  }
+
+  .quote-age__rail {
+    position: relative;
+    flex: 1;
+    height: 10px;
+    display: flex;
+    align-items: center;
+  }
+
+  .quote-age__rail::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 8px;
+    transform: translateY(-50%);
+    background: repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(10% - 1px),
+      var(--age-tick) calc(10% - 1px),
+      var(--age-tick) 10%
+    );
+  }
+
+  .quote-age__line {
+    position: relative;
+    width: 100%;
+    height: 1.5px;
+    background: var(--age-line);
+    transform-origin: left;
+  }
+
+  .quote-age__dot {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--age-dot);
+    box-shadow: 0 0 0 3px var(--age-dot-ring), 0 0 14px var(--age-dot-glow);
+  }
+
+  .quote-age__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.15rem 1rem;
+    font-size: var(--step-small);
+    line-height: 1.45;
+    color: var(--age-meta, var(--muted));
+  }
+}

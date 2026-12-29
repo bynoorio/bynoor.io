@@ -752,6 +752,25 @@
     margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
   }
 
+  .heard__quote--echo {
+    --age-year: var(--ink-on-pine-soft);
+    --age-year-now: var(--lit);
+    --age-meta: var(--ink-on-pine-soft);
+    --age-start: color-mix(in oklch, var(--lit) 55%, var(--surface-pine-abyss));
+    --age-tick: rgba(236, 212, 149, 0.28);
+    --age-line: linear-gradient(to right, rgba(236, 212, 149, 0.28), var(--lit));
+    --age-dot: var(--bulb);
+    --age-dot-ring: rgba(236, 212, 149, 0.22);
+    --age-dot-glow: rgba(236, 212, 149, 0.55);
+    margin-top: clamp(2.75rem, 5.5vw, 4.25rem);
+  }
+
+  .heard__quote--echo .heard__words p:first-child {
+    max-width: 28ch;
+    font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+    line-height: 1.28;
+  }
+
   .heard__words {
     margin: 0;
   }
@@ -1247,6 +1266,34 @@
       grid-area: 1 / 1;
     }
 
+    .heard__quote--echo {
+      row-gap: clamp(1.5rem, 3vw, 2.25rem);
+    }
+
+    .heard__quote--echo .quote-age {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+
+    .heard__quote--echo .heard__words {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .heard__quote--echo .heard__by {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .speaking--ar .heard__quote--echo .heard__words {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .speaking--ar .heard__quote--echo .heard__by {
+      grid-area: 2 / 1;
+    }
+
     .topics {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 1.25rem;
@@ -1323,10 +1370,19 @@
   }
 
   .speaking--ar .heard__words p:first-child,
-  .speaking--ar .deck__title bdi {
+  .speaking--ar .deck__title bdi,
+  .speaking--ar .quote-age__year {
     font-family: 'Fraunces', Georgia, serif;
     line-height: 1.3;
     letter-spacing: -0.018em;
+  }
+
+  .speaking--ar .heard__quote--echo {
+    --age-line: linear-gradient(to left, rgba(236, 212, 149, 0.28), var(--lit));
+  }
+
+  .speaking--ar .quote-age__line {
+    transform-origin: right;
   }
 
   .speaking--ar .speaking__back svg {
@@ -1402,6 +1458,14 @@
         animation-timeline: view();
         animation-range: entry 0% cover 55%;
       }
+
+      .heard__quote--echo .quote-age__line {
+        animation-name: span-draw;
+        animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 10% entry 80%;
+      }
     }
 
     .fold__plus {
@@ -1466,6 +1530,12 @@
   @keyframes stage-drift {
     to {
       transform: translateY(5%);
+    }
+  }
+
+  @keyframes span-draw {
+    from {
+      transform: scaleX(0);
     }
   }
 }

@@ -70,6 +70,25 @@
     padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
   }
 
+  .day--echo {
+    --age-year: var(--muted);
+    --age-year-now: var(--brass-deep);
+    --age-meta: var(--muted);
+    --age-start: color-mix(in oklch, var(--ink) 45%, var(--surface-stone));
+    --age-tick: color-mix(in oklch, var(--brass) 38%, var(--surface-stone));
+    --age-line: linear-gradient(to right, color-mix(in oklch, var(--ink) 22%, var(--surface-stone)), var(--brass));
+    --age-dot: var(--brass);
+    --age-dot-ring: color-mix(in oklch, var(--brass) 22%, var(--surface-stone));
+    --age-dot-glow: rgba(185, 138, 31, 0.35);
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .quote--echo .quote__large {
+    font-size: clamp(1.45rem, 2.6vw, 2.15rem);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+  }
+
   .quote {
     display: grid;
     gap: 1.75rem;
@@ -246,6 +265,23 @@
 
     .day .quote__by {
       grid-area: 1 / 1;
+    }
+
+    .day .quote--echo {
+      row-gap: clamp(1.5rem, 3vw, 2.25rem);
+    }
+
+    .day .quote--echo .quote-age {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+
+    .day .quote--echo .quote__by {
+      grid-area: 2 / 1;
+    }
+
+    .day .quote--echo .quote__words {
+      grid-area: 2 / 2;
     }
 
     .recommendations__source {
