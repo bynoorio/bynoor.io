@@ -17,6 +17,7 @@ import {
   inviteLink,
   memoryQuote,
   organizerChannels,
+  organizerQuote,
   publishedTalks,
   RESUME_HREF,
   SPEAKER_URL,
@@ -192,6 +193,19 @@ const schemas = await speakingSchemas(page, { talks, photo, other });
             <span>{words.heardRole ?? audienceQuote.role}</span>
             <span>{words.heardContext ?? audienceQuote.context}</span>
             <a class="heard__talk" href={audienceQuote.talk.url} target="_blank" rel="noopener">{words.heardTalk} <bdi {...ltr}>{audienceQuote.talk.title}</bdi><span class="sr-only"> {words.newTab}</span></a>
+          </figcaption>
+        </figure>
+        <figure class="heard__quote heard__quote--organizer">
+          <blockquote class="heard__words" {...ltr}>
+            {organizerQuote.paragraphs.map((text) => (
+              <p>{pieces(text).map((piece, n) => n % 2 ? <mark>{piece}</mark> : piece)}</p>
+            ))}
+          </blockquote>
+          <figcaption class="heard__by">
+            <strong><a href={organizerQuote.profile} target="_blank" rel="noopener"><bdi {...ltr}>{organizerQuote.name}</bdi><span class="sr-only"> LinkedIn {words.newTab}</span></a></strong>
+            <span>{words.organizerRole ?? organizerQuote.role}</span>
+            <span>{words.organizerContext ?? organizerQuote.context}</span>
+            <a class="heard__talk" href={organizerQuote.talk.url} target="_blank" rel="noopener">{words.heardTalk} <bdi {...ltr}>{organizerQuote.talk.title}</bdi><span class="sr-only"> {words.newTab}</span></a>
           </figcaption>
         </figure>
         <figure class="heard__quote heard__quote--echo">

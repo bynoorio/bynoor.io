@@ -392,6 +392,20 @@ export const audienceQuote = {
   ],
 };
 
+// Two paragraphs from a message Hala sent after IEEE SoftVerse. Every word is
+// hers: [[light up]] a phrase, never change the text
+export const organizerQuote = {
+  name: 'Hala Shanak',
+  profile: 'https://www.linkedin.com/in/hala-shanak-5a86023ab/',
+  role: 'Chairwoman, IEEE Computer Society, University of Jordan',
+  context: 'Organizer of IEEE SoftVerse, University of Jordan, November\u00a02026',
+  talk: publishedTalks.find(({ url }) => url.endsWith('/ai-swe-2026/')),
+  paragraphs: [
+    'What made it particularly special was how you connected the rapid advancements in AI with the evolving role of software engineers, [[going beyond code generation]] to explore how AI can become a valuable partner in the development process.',
+    'Your ability to [[bring real-world industry perspectives]] into the discussion made the session especially valuable for our attendees.',
+  ],
+};
+
 // A comment from a former University of Jordan C++ student, left nearly a
 // decade later on LinkedIn. Every word is hers: [[light up]] a phrase,
 // never change the text
