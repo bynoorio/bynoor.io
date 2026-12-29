@@ -2,10 +2,12 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { JSDOM } from 'jsdom';
-import { articles, articleUrl, WRITING_BASE } from '../../src/data/writing.js';
+import { articles, articleUrl, PROJECT, WRITING_BASE } from '../../src/data/writing.js';
 
 const readDist = (relPath) => readFileSync(resolve(__dirname, '../../dist', relPath), 'utf-8');
 const parseDoc = (relPath) => new JSDOM(readDist(relPath)).window.document;
+// The two dashes Samira and Yanal wrote. Quoted words are never changed
+const verbatim = /2:00 lecture—|at this stage—/g;
 const schemas = (doc) =>
   Array.from(doc.querySelectorAll('script[type="application/ld+json"]'), (s) => JSON.parse(s.textContent));
 
@@ -55,7 +57,7 @@ describe('/writing/<slug>/ articles', () => {
     expect(descLen).toBeLessThanOrEqual(160);
 
     // Non-negotiable site hygiene rules
-    expect(html).not.toMatch(/—|&mdash;|&#8212;/);
+    expect(html.replace(verbatim, '')).not.toMatch(/—|&mdash;|&#8212;/);
     expect(html).not.toMatch(/eg\s*wizard/i);
     expect(html).not.toMatch(/server-routed|fail-open|default-deny/i);
 
@@ -74,7 +76,10 @@ describe('/writing/<slug>/ articles', () => {
     // Substantial editorial depth
     const words = doc.querySelector('.essay-prose').textContent.trim().split(/\s+/).length;
     expect(words, article.slug).toBeGreaterThan(1600);
-    expect(Math.abs(tech.wordCount - words) / words, 'wordCount matches the page').toBeLessThan(0.05);
+    // Without the short answer above the article. textContent joins the last word of a
+    // block with the first of the next, so it always counts a little low
+    const body = words - doc.querySelector('.essay-short').textContent.trim().split(/\s+/).length;
+    expect(Math.abs(tech.wordCount - body) / body, 'wordCount matches the page').toBeLessThan(0.1);
     expect(Math.abs(parseInt(article.readTime, 10) - words / 215), `${words} words`).toBeLessThan(1.5);
 
     // The answer that search and AI tools quote is on the page, next to who wrote it
@@ -87,6 +92,10 @@ describe('/writing/<slug>/ articles', () => {
     doc.querySelectorAll('[data-pick]').forEach((el) => expect(el.hidden).toBe(true));
     doc.querySelectorAll('[data-diff-note]').forEach((el) => expect(el.hidden).toBe(false));
 
+    // What somebody in the room said about this talk, word for word
+    const said = doc.querySelector('.room__words').textContent;
+    for (const text of article.quote.paragraphs) expect(said).toContain(text.replace(/\[\[|\]\]/g, ''));
+
     // All internal links under /writing/ resolve to built files
     doc.querySelectorAll('main a[href^="/writing/"]').forEach((a) => {
       const target = a.getAttribute('href').replace(/^\//, '').split('#')[0];
@@ -97,6 +106,17 @@ describe('/writing/<slug>/ articles', () => {
   it('has 10 habits total in the learn-right article', () => {
     const doc = parseDoc('writing/are-you-learning-the-wrong-things/index.html');
     expect(doc.querySelectorAll('[data-writing-vote] .habit-card')).toHaveLength(10);
+  });
+
+  it('links the guide to the workshop repo, its live demo and the real commit of each step', () => {
+    const doc = parseDoc('writing/build-your-first-website-with-ai/index.html');
+    const links = Array.from(doc.querySelectorAll('.commit-step__link a'), (a) => a.href);
+    expect(links).toEqual([...Object.values(PROJECT.commits).map((sha) => `${PROJECT.repo}/commit/${sha}`), PROJECT.demo]);
+    expect(doc.querySelector(`.essay-hero a[href="${PROJECT.repo}"]`)).not.toBeNull();
+    expect(schemas(doc)[0].mentions.codeRepository).toBe(PROJECT.repo);
+    // The story reads to the end without JavaScript
+    expect(doc.querySelector('[data-door-after]').hidden).toBe(false);
+    expect(doc.querySelectorAll('[data-pull]:not([hidden])')).toHaveLength(3);
   });
 
   it('is linked from every matching talk card on /speaking/ and /ar/speaking/', () => {

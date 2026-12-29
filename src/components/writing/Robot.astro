@@ -1,0 +1,21 @@
+---
+// The robot from present.bynoor.io, in this site's light. `defs` puts the
+// drawing on the page once, and every other robot only points at it
+const { defs = false, class: className } = Astro.props;
+---
+{defs ? (
+  <svg class="bot-defs" width="0" height="0" aria-hidden="true">
+    <symbol id="bot" viewBox="-80 -190 160 196">
+      <path class="bot-limb" d="M-44-48L-66-28M44-48L70-76M-20-14V0M20-14V0M0-150V-166" />
+      <circle class="bot-core" cx="0" cy="-174" r="9" />
+      <rect class="bot-shell" x="-56" y="-150" width="112" height="84" rx="22" />
+      <rect class="bot-face" x="-42" y="-136" width="84" height="56" rx="14" />
+      <circle class="bot-core" cx="-18" cy="-110" r="8" /><circle class="bot-core" cx="18" cy="-110" r="8" />
+      <path class="bot-smile" d="M-12-94Q0-86 12-94" />
+      <rect class="bot-shell" x="-44" y="-60" width="88" height="46" rx="14" />
+      <circle class="bot-core" cx="0" cy="-37" r="8" />
+    </symbol>
+  </svg>
+) : (
+  <svg class:list={['bot', className]} viewBox="0 0 160 196" aria-hidden="true"><use href="#bot" /></svg>
+)}

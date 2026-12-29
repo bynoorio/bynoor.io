@@ -1,0 +1,21 @@
+---
+import { PROJECT } from '../../data/writing.js';
+// The end of a step: the real commit from the workshop, and Lina's card in the
+// look of that step, as in the slides
+const { n, message, look, note } = Astro.props;
+const sha = PROJECT.commits[n];
+const href = sha ? `${PROJECT.repo}/commit/${sha}` : PROJECT.demo;
+---
+<div class="commit-step">
+  <div class="commit-step__about">
+    <p class="commit-step__count">Commit {n} of 6</p>
+    <p class="commit-step__message"><code>{message}</code></p>
+    <p class="commit-step__note">{note}</p>
+    <p class="commit-step__link"><a href={href} target="_blank" rel="noopener">{sha ? 'See this commit from the workshop' : 'Open the site from the workshop'}<span class="sr-only"> (opens in a new tab)</span></a></p>
+  </div>
+  <div class={`lina-card lina-card--${look}`} aria-hidden="true">
+    <b>Campus Eats</b>
+    <em>{look === 'live' ? 'Omar is in!' : 'Needs backend'}</em>
+    <span>Lina · Frontend</span>
+  </div>
+</div>

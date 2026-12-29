@@ -1,5 +1,6 @@
 ---
 import WritingLayout from '../../../layouts/WritingLayout.astro';
+import RefundTwice from '../../../components/writing/RefundTwice.astro';
 import TalkPhoto from '../../../components/TalkPhoto.astro';
 import { talkPhoto } from '../../../components/talk-photos.js';
 import { articleBySlug } from '../../../data/writing.js';
@@ -71,6 +72,8 @@ const lede =
       </p>
     </div>
   </div>
+
+  <RefundTwice />
 
   <p>
     Look at what kind of bugs these are. Nothing is misspelled. Nothing is underlined in red. They’re two questions nobody asked: <em>whose order is it?</em> and <em>what if they click twice?</em> AI answered the prompt perfectly. The prompt was “write a refund endpoint.”
