@@ -392,6 +392,23 @@ export const audienceQuote = {
   ],
 };
 
+// The first four sentences of a message Yanal sent after the HTU workshop.
+// Every word is his: [[light up]] a phrase, never change the text
+export const workshopQuote = {
+  name: 'Yanal Alqawasmi',
+  profile: 'https://www.linkedin.com/in/yanal-alqawasmi-45bb2b389/',
+  role: 'Computer science student',
+  context: 'In the workshop at Al Hussein Technical University (HTU), December\u00a02026',
+  talk: {
+    title: 'Build Your First Real Website with AI',
+    url: 'https://present.bynoor.io/first-website/',
+  },
+  paragraphs: [
+    'One of the most helpful things for me is [[seeing how the job market engages with the subjects I study at university]].',
+    'Today’s workshop was incredibly important and valuable for any student at this stage—especially given the rapid evolution of AI. The workshop highlighted these advancements and demonstrated how we can leverage them to [[build fully functional, ready-to-use websites]]. This is exactly the kind of skill we need to learn and develop before the "AI train" leaves us behind, as the technology is progressing so quickly.',
+  ],
+};
+
 // Two paragraphs from a message Hala sent after IEEE SoftVerse. Every word is
 // hers: [[light up]] a phrase, never change the text
 export const organizerQuote = {
@@ -563,6 +580,7 @@ export const englishPage = {
     score: 'You got {right} of {total}.',
     heard: 'From people who were in the room',
     heardTalk: 'See the talk:',
+    heardWorkshop: 'See the workshop:',
     heardComment: 'Read her comment on LinkedIn',
     students: 'For University & Student Events in Jordan',
     studentsIntro: 'For talks, workshops, career days, hackathons, and IEEE student branch or developer club meetups in Amman and anywhere in Jordan. These are topics I can prepare for your event, each from something I have built, taught or led.',

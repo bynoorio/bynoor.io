@@ -127,23 +127,28 @@ describe('speaking page content', () => {
     });
   });
 
-  // Exactly as Samira, Hala and Farah wrote them. If this fails, fix the page, not the quote.
+  // Exactly as Samira, Yanal, Hala and Farah wrote them. If this fails, fix the page, not the quote.
   it('quotes the audience word for word', () => {
     const words = Array.from(page.querySelectorAll('.heard blockquote p'), (p) => p.textContent.trim());
     expect(words).toEqual([
       'I was at your session at ASU today and honestly, it was so good that I stayed till the end even though it made me 15 minutes late to my 2:00 lecture—totally worth it.',
       '… It felt like we barely scratched the surface in just an hour, so if you’re ever down to come back for a deeper dive into any topic you’re into, we’d love to have you. Speaking as one of the attendees, I know a lot of my peers there would say the same',
+      'One of the most helpful things for me is seeing how the job market engages with the subjects I study at university.',
+      'Today’s workshop was incredibly important and valuable for any student at this stage—especially given the rapid evolution of AI. The workshop highlighted these advancements and demonstrated how we can leverage them to build fully functional, ready-to-use websites. This is exactly the kind of skill we need to learn and develop before the "AI train" leaves us behind, as the technology is progressing so quickly.',
       'What made it particularly special was how you connected the rapid advancements in AI with the evolving role of software engineers, going beyond code generation to explore how AI can become a valuable partner in the development process.',
       'Your ability to bring real-world industry perspectives into the discussion made the session especially valuable for our attendees.',
       'I still remember the exceptional C++ classes!',
     ]);
     const captions = Array.from(page.querySelectorAll('.heard figcaption'), (el) => el.textContent).join(' ');
     expect(captions).toContain('Samira Sweidan');
+    expect(captions).toContain('Yanal Alqawasmi');
     expect(captions).toContain('Hala Shanak');
     expect(captions).toContain('Farah AbuAkr');
     expect(Array.from(page.querySelectorAll('.heard a'), (a) => a.getAttribute('href'))).toEqual([
       'https://www.linkedin.com/in/samira-sweidan-003223391/',
       'https://present.bynoor.io/learn-right/',
+      'https://www.linkedin.com/in/yanal-alqawasmi-45bb2b389/',
+      'https://present.bynoor.io/first-website/',
       'https://www.linkedin.com/in/hala-shanak-5a86023ab/',
       'https://present.bynoor.io/ai-swe-2026/',
       'https://www.linkedin.com/in/farah-abuakr-pmp-%C2%AE-7a8aa614b/',

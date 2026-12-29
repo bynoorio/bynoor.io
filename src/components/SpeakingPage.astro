@@ -18,6 +18,7 @@ import {
   memoryQuote,
   organizerChannels,
   organizerQuote,
+  workshopQuote,
   publishedTalks,
   RESUME_HREF,
   SPEAKER_URL,
@@ -195,7 +196,20 @@ const schemas = await speakingSchemas(page, { talks, photo, other });
             <a class="heard__talk" href={audienceQuote.talk.url} target="_blank" rel="noopener">{words.heardTalk} <bdi {...ltr}>{audienceQuote.talk.title}</bdi><span class="sr-only"> {words.newTab}</span></a>
           </figcaption>
         </figure>
-        <figure class="heard__quote heard__quote--organizer">
+        <figure class="heard__quote heard__quote--next">
+          <blockquote class="heard__words" {...ltr}>
+            {workshopQuote.paragraphs.map((text) => (
+              <p>{pieces(text).map((piece, n) => n % 2 ? <mark>{piece}</mark> : piece)}</p>
+            ))}
+          </blockquote>
+          <figcaption class="heard__by">
+            <strong><a href={workshopQuote.profile} target="_blank" rel="noopener"><bdi {...ltr}>{workshopQuote.name}</bdi><span class="sr-only"> LinkedIn {words.newTab}</span></a></strong>
+            <span>{words.workshopRole ?? workshopQuote.role}</span>
+            <span>{words.workshopContext ?? workshopQuote.context}</span>
+            <a class="heard__talk" href={workshopQuote.talk.url} target="_blank" rel="noopener">{words.heardWorkshop} <bdi {...ltr}>{workshopQuote.talk.title}</bdi><span class="sr-only"> {words.newTab}</span></a>
+          </figcaption>
+        </figure>
+        <figure class="heard__quote heard__quote--next">
           <blockquote class="heard__words" {...ltr}>
             {organizerQuote.paragraphs.map((text) => (
               <p>{pieces(text).map((piece, n) => n % 2 ? <mark>{piece}</mark> : piece)}</p>

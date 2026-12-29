@@ -752,13 +752,13 @@
     margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
   }
 
-  .heard__quote--organizer {
-    margin-top: clamp(2.5rem, 5vw, 3.75rem);
-    padding-top: clamp(2.25rem, 4.5vw, 3.25rem);
+  .heard__quote--next {
+    margin-top: clamp(2.25rem, 4.5vw, 3.25rem);
+    padding-top: clamp(2rem, 4vw, 2.75rem);
     border-top: 1px solid rgba(236, 212, 149, 0.16);
   }
 
-  .heard__quote--organizer .heard__words p:first-child {
+  .heard__quote--next .heard__words p:first-child {
     max-width: 38ch;
     font-size: clamp(1.3rem, 2.3vw, 1.95rem);
     line-height: 1.35;
