@@ -51,10 +51,19 @@ const projects = [
   },
   {
     "@type": "WebSite",
+    "@id": "https://hirefound.com/#website",
     name: "HireFound",
-    url: "https://mohnoor94.github.io/hire-found/",
-    description: "Client site, still in the making, for Yasmin Blasi, a career matchmaker in MENA, with a path each for employers and job seekers.",
+    url: "https://hirefound.com/",
+    description: "Client site for Yasmin Blasi, a TEDx speaker and founder of HireFound in Jordan. Mohammad Noor Abu Khlaif did the design, the words and the code.",
     creator,
+    about: { "@type": "Person", "@id": "https://hirefound.com/#person", name: "Yasmin Blasi", url: "https://hirefound.com/" },
+    subjectOf: {
+      "@type": "Article",
+      "@id": "https://hirefound.com/finding-the-seat/#article",
+      headline: "Finding the seat: how hirefound.com was made",
+      url: "https://hirefound.com/finding-the-seat/",
+      author: creator,
+    },
   },
 ];
 const projectList = {
@@ -114,7 +123,7 @@ const projectList = {
     "name": "Mohammad Noor Abu Khlaif | Engineer, Tech Speaker & Trainer",
     "description": "Mohammad Noor Abu Khlaif: Software Engineer (Expedia Group, ex-Amazon), tech speaker, workshop trainer, and educator. Talks at present.bynoor.io. Connect on LinkedIn (linkedin.com/in/mohnoor94) and professional Instagram @bynoor.io.",
     "url": "https://bynoor.io",
-    "dateModified": "2026-12-29T00:00:00+00:00",
+    "dateModified": "2026-12-30T00:00:00+00:00",
     "significantLink": [
       "https://bynoor.io/speaking/",
       "https://www.linkedin.com/in/mohnoor94",
@@ -123,7 +132,8 @@ const projectList = {
       "https://bynoor.io/connect/",
       "https://cal.com/mohammad-noor",
       "https://www.youtube.com/@CodeWithNoor",
-      "https://areej.io/noise-to-signal"
+      "https://areej.io/noise-to-signal",
+      "https://hirefound.com/finding-the-seat/"
     ]
   }
   </script>

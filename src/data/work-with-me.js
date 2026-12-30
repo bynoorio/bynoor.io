@@ -17,7 +17,8 @@ export const needs = [
     see: [
       { label: 'areej.io', href: 'https://areej.io/' },
       { label: 'How I made areej.io', href: 'https://areej.io/noise-to-signal' },
-      { label: 'HireFound', href: 'https://mohnoor94.github.io/hire-found/' },
+      { label: 'HireFound', href: 'https://hirefound.com/' },
+      { label: 'How I made HireFound', href: 'https://hirefound.com/finding-the-seat/' },
     ],
   },
   {

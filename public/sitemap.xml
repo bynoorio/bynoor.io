@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bynoor.io/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bynoor.io/profile-pic.webp</image:loc>
     </image:image>
@@ -88,7 +88,7 @@
   </url>
   <url>
     <loc>https://bynoor.io/connect/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://bynoor.io/technical-interview-preparation-kit/</loc>
