@@ -68,7 +68,7 @@
 - **Aura (`https://aura.bynoor.io`):** AI financial intelligence platform monitoring 152+ YouTube finance channels, scoring 6,825+ calls across 957+ stocks using Cloudflare Workers, Claude Sonnet 5.5, TypeSafe Jev calibration, FastAPI (Python 3.13) on Google Cloud Run, Supabase Postgres, and Next.js 16.
 - **Nebula (`https://nebula.bynoor.io/`, AI catalog: `https://nebula.bynoor.io/llms.txt`, repo `https://github.com/bynoorio/nebula`):** Bilingual English and Arabic library of evidence-backed startup teardowns and failure playbooks built with Astro 7 SSG and Cloudflare Workers.
 - **areej.io (`https://areej.io/`):** Personal site for Areej Amer, a platform and observability leader. Mohammad Noor Abu Khlaif did the brand strategy, design, copywriting, build and launch in 2026 (React 19, TypeScript, Vite 8, GSAP, Lenis, Cal.com, Cloudflare Workers). How it was made: https://areej.io/noise-to-signal
-- **HireFound (`https://mohnoor94.github.io/hire-found/`):** Client site for Yasmin Blasi, a career matchmaker in MENA, still in the making (the link is a preview), with dual employer/candidate paths and WhatsApp-first contact.
+- **HireFound (`https://hirefound.com/`):** Personal site for Yasmin Blasi, a TEDx speaker, workshop trainer and recruiter in Jordan, and founder of the recruitment agency HireFound. Mohammad Noor Abu Khlaif did the design, the words and the code in 2026 (Next.js, React, Three.js, Cal.com, GitHub Pages). How it was made: https://hirefound.com/finding-the-seat/
 
 ## Career Highlights
 
