@@ -67,7 +67,7 @@ const cards = {
           <div class="hall__row"><div class="hall__spot"><span></span></div></div>
         </div>
         <h1 class="speaking__title">Tech Speaker<br>&amp; Workshop<br>Trainer in Jordan</h1>
-        <p class="where">For student events, conferences and teams</p>
+        <p class="where">For conferences, teams and student events</p>
         ${portrait('speaker')}
         ${foot()}
       </header></main>`,
