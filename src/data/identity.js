@@ -96,8 +96,8 @@ export const appearances = [
     slides: 'https://present.bynoor.io/market/',
     recap: {
       href: 'https://www.linkedin.com/posts/mohnoor94_what-a-blast-sharing-career-advice-with-the-activity-7202703442878836736-M2D5',
-      en: 'My photos and recap on LinkedIn',
-      ar: 'صور وملخّص على LinkedIn',
+      en: 'My May 2024 photos and recap on LinkedIn',
+      ar: 'صور وملخّص أيار 2024 على LinkedIn',
     },
   },
   {
@@ -114,8 +114,8 @@ export const appearances = [
     image: 'https://present.bynoor.io/og/interview.png',
     recap: {
       href: 'https://www.linkedin.com/posts/mohnoor94_what-a-blast-sharing-career-advice-with-the-activity-7202703442878836736-M2D5',
-      en: 'My photos and recap on LinkedIn',
-      ar: 'صور وملخّص على LinkedIn',
+      en: 'My May 2024 photos and recap on LinkedIn',
+      ar: 'صور وملخّص أيار 2024 على LinkedIn',
     },
   },
   {
@@ -130,8 +130,8 @@ export const appearances = [
     slides: 'https://present.bynoor.io/market/',
     recap: {
       href: 'https://www.linkedin.com/posts/mohnoor94_tech-job-students-activity-6996846556133883906-FmuY',
-      en: 'My photos and recap on LinkedIn',
-      ar: 'صور وملخّص على LinkedIn',
+      en: 'My 2022 photos and recap on LinkedIn',
+      ar: 'صور وملخّص 2022 على LinkedIn',
     },
   },
   {
@@ -146,8 +146,8 @@ export const appearances = [
     slides: 'https://present.bynoor.io/interview/',
     recap: {
       href: 'https://www.linkedin.com/posts/mohnoor94_tech-job-students-activity-6996846556133883906-FmuY',
-      en: 'My photos and recap on LinkedIn',
-      ar: 'صور وملخّص على LinkedIn',
+      en: 'My 2022 photos and recap on LinkedIn',
+      ar: 'صور وملخّص 2022 على LinkedIn',
     },
   },
   {
