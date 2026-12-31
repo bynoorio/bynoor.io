@@ -19,7 +19,7 @@ const lede =
     Take out your phone. Open the best website you’ve ever built. I’ll wait.
   </p>
   <p>
-    That’s how the workshop starts, before I even say my name. If a page just opened, wonderful, close this one and go show somebody. If you’re looking at your backpack instead, because the best website you’ve ever built lives in there, at <code>localhost:5500</code>, then sit down. This one is for you.
+    If a page just opened, wonderful, close this one and go show somebody. If you’re looking at your backpack instead, because the best website you’ve ever built lives in there, at <code>localhost:5500</code>, then sit down. This one is for you.
   </p>
 
   <div class="scene scene--dark">
@@ -98,8 +98,16 @@ const lede =
     The slot machine was a loop too. The difference is that here, <strong>you know why you go around</strong>. If you remember one thing from this page, make it these six words.
   </p>
   <p>
-    There are six steps, and I won’t list them now, because that would show you the tools before the pain. Each one starts when something hurts, and ends with one save.
+    There are six steps. Each one starts when something hurts, and ends with one save:
   </p>
+  <ol>
+    <li>Start with Git, so a bad AI fix is one second away from the version that worked.</li>
+    <li>Write <code>SPEC.md</code> before you ask AI to build anything.</li>
+    <li>Build an ugly version with fake data, and make it work on click.</li>
+    <li>Redesign it with a skill, and leave <code>AGENTS.md</code> so another AI can take over.</li>
+    <li>Save real data in Supabase, first by hand, then with MCP.</li>
+    <li>Publish it on GitHub Pages, and send a link.</li>
+  </ol>
 
   <h2 id="step-1-start"><span class="essay-step-label">Step 1</span> Where do I start? A few essentials first</h2>
   <p>
@@ -560,7 +568,7 @@ $ git push</pre>
       <a class="writing-btn writing-btn--pine" href={PROJECT.repo} target="_blank" rel="noopener">See the code on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
       <a class="writing-btn writing-btn--quiet" href={PROJECT.demo} target="_blank" rel="noopener">Open the live demo<span class="sr-only"> (opens in a new tab)</span></a>
     </p>
-    <p class="scene__sub">The demo’s database stays on for a few days after the workshop (29 December 2026). If the cards don’t load, I turned it off. The code is still all there.</p>
+    <p class="scene__sub">The workshop was on 29 December 2026. The demo’s database may already be off. If the cards don’t load, the code is still all there, and the six commits still tell the story.</p>
   </div>
 
   <p>
@@ -576,6 +584,6 @@ $ git push</pre>
   </div>
 
   <p>
-    Next: <a href="/writing/are-you-learning-the-wrong-things/">are you learning the wrong things?</a> Ten habits, vote on each, and I keep the score. Or skip ahead to <a href="/writing/ai-augmented-software-engineer/">3:07 AM at the job</a>, when the thing AI typed is live and your phone is ringing.
+    Next: <a href="/writing/are-you-learning-the-wrong-things/">are you learning the wrong things?</a> Ten habits, vote on each, and I keep the score. Or skip ahead to <a href="/writing/how-to-review-ai-generated-code/">how to review AI-generated code</a>, when the thing AI typed is live and your phone is ringing.
   </p>
 </WritingLayout>

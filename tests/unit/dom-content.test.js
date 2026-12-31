@@ -238,7 +238,7 @@ describe('Projects Section', () => {
       'writing/index.html',
       'writing/build-your-first-website-with-ai/index.html',
       'writing/are-you-learning-the-wrong-things/index.html',
-      'writing/ai-augmented-software-engineer/index.html',
+      'writing/how-to-review-ai-generated-code/index.html',
     ].map((file) => readFileSync(resolve(__dirname, '../../dist', file), 'utf-8'));
     const llmsTxt = readFileSync(resolve(__dirname, '../../dist/llms.txt'), 'utf-8');
     const llmsFullTxt = readFileSync(resolve(__dirname, '../../dist/llms-full.txt'), 'utf-8');

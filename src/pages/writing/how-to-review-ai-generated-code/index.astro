@@ -5,10 +5,10 @@ import TalkPhoto from '../../../components/TalkPhoto.astro';
 import { talkPhoto } from '../../../components/talk-photos.js';
 import { articleBySlug } from '../../../data/writing.js';
 
-const article = articleBySlug('ai-augmented-software-engineer');
+const article = articleBySlug('how-to-review-ai-generated-code');
 const ujPhoto = await talkPhoto('mohammad-noor-ai-writes-code-university-of-jordan-2026.jpg', { widths: [400, 800] });
 const lede =
-  'AI wrote it. It compiled. The test was green. Then the phone rang at 3:07 AM, and it wasn’t ringing for the AI. On reviewing code you didn’t type, two stories from my work, and what they are really paying you for.';
+  'AI wrote it. It compiled. The test was green. Then the phone rang at 3:07 AM, and it wasn’t ringing for the AI. Find the two bugs, take the checklist, and hear two stories from my work.';
 ---
 <WritingLayout article={article} lede={lede}>
   <h2 id="three-am">3:07 AM. The pager isn’t calling the AI.</h2>
@@ -36,7 +36,7 @@ const lede =
 
   <h2 id="would-you-merge-pr-12">Reviewing AI-generated code: would you merge PR #12?</h2>
   <p>
-    It compiles. It reads clean. The happy-path test passes. And yes, modern AI really does write this. On stage I let the room shout. Here, take twenty honest seconds before you press a button.
+    It compiles. It reads clean. The happy-path test passes. And yes, modern AI really does write this. Take twenty honest seconds before you press a button.
   </p>
 
   <div class="code-review" data-diff-review>
@@ -81,7 +81,7 @@ const lede =
     AI wrote clean code. You’re the one who thinks about thieves and double clicks.
   </p>
 
-  <h2 id="beyond-code-generation">Beyond code generation: typing is only the middle</h2>
+  <h2 id="before-while-after">Start before the code: typing is only the middle</h2>
   <p>
     PR #12 didn’t go wrong in the code. It went wrong before the code, when somebody skipped the thinking and went straight to the typing. Building with AI has three stages, and most people live in the small one:
   </p>
@@ -147,31 +147,41 @@ const lede =
     The new PR #12 is 18 lines, and you’ve read all 18. Go back to sleep.
   </p>
 
-  <h2 id="the-production-ai-stack">LLMs, MCP, skills, and agents on one real ticket</h2>
+  <h2 id="checklist">The seven-question checklist before you merge</h2>
   <p>
-    Five words you hear everywhere. On a team they’re not buzzwords, they’re coworkers with job descriptions. Here they are on one ticket, <em>“login is crashing”</em>:
+    This is what I’d want next to the merge button. If one answer is “I don’t know,” you’re not done. New to LLMs, MCP, skills, and agents? I explain them with one robot and one bug in <a href="/writing/are-you-learning-the-wrong-things/#the-ai-stack">Are You Learning the Wrong Things?</a>
   </p>
+  <ol class="review-check">
+    <li><b>Can I explain every line?</b><span>Out loud, to a person. If you can’t, it isn’t yours yet.</span></li>
+    <li><b>Who is allowed to do this?</b><span>Logged in isn’t the same as “this is their order.” That was bug 1.</span></li>
+    <li><b>What if it happens twice?</b><span>Two clicks, two tabs, one retry. That was bug 2.</span></li>
+    <li><b>What if it isn’t there?</b><span>No order, no network, no answer from the payment provider. Then what?</span></li>
+    <li><b>Is everything it calls real?</b><span>AI invents commands, flags and packages with total confidence. Look them up.</span></li>
+    <li><b>Do the tests try to break it?</b><span>A test that agrees with the code proves that they agree.</span></li>
+    <li><b>Did I read it, or scroll it?</b><span>More than five minutes? Send it back in smaller pieces.</span></li>
+  </ol>
+  <p>
+    Put it where you can’t skip it. Save this as <code>.github/pull_request_template.md</code>, and every new pull request opens with the questions already in it:
+  </p>
+  <div class="live-stack">
+    <div class="live-box live-box--ai">
+      <div class="live-box__head">
+        <span class="live-box__label">Copy this template · pull_request_template.md</span>
+        <button type="button" class="copy-btn" data-copy-block>Copy</button>
+      </div>
+      <pre class="live-box__body">## AI wrote it. I own it.
 
-  <ul class="stack-steps">
-    <li><span class="stack-steps__name">LLM</span><span><span class="stack-steps__metaphor">Thinks.</span> Reads the crash report and says line 14 can be null. Smart, and blind to your repo unless you paste it in.</span></li>
-    <li><span class="stack-steps__name">MCP</span><span><span class="stack-steps__metaphor">Connects.</span> Model Context Protocol, USB-C for AI. It reads the GitHub issue and the database schema by itself, so you can stop pasting screenshots.</span></li>
-    <li><span class="stack-steps__name">Skills</span><span><span class="stack-steps__metaphor">Follow the rules.</span> A plain Markdown file in the repo, like <code>AGENTS.md</code>: write JUnit tests, check auth on every endpoint, run <code>mvn test</code>, keep PRs small. You say it once.</span></li>
-    <li><span class="stack-steps__name">Agent</span><span><span class="stack-steps__metaphor">Runs the loop.</span> The chat box gets hands. It edits <code>LoginService.java</code>, runs the tests, reads the failure, and goes again until it’s green.</span></li>
-    <li><span class="stack-steps__name">Autonomous</span><span><span class="stack-steps__metaphor">Takes the night shift.</span> Same loop, lights off, nobody watching.</span></li>
-  </ul>
+- [ ] I can explain every line
+- [ ] Only the right person can do this
+- [ ] It is safe if it runs twice, or at the same time
+- [ ] It handles missing data and failed calls
+- [ ] Every command, flag and package in it exists
+- [ ] At least one test tries to break it
+- [ ] I read the whole diff
 
-  <div class="scene scene--paper">
-    <p class="scene__tag">An agent on the night shift</p>
-    <ul class="status-list" style="margin-top: 0;">
-      <li><span class="status-code status-code--warn">23:00</span> <span><strong>You assign a scoped ticket:</strong> “Upgrade 12 services to Java 21.” You close the laptop.</span></li>
-      <li><span class="status-code status-code--ok">02:14</span> <span><strong>It works:</strong> branches, edits, runs tests, opens 12 pull requests.</span></li>
-      <li><span class="status-code status-code--ok">09:00</span> <span><strong>You decide:</strong> read the diffs, approve or reject.</span></li>
-    </ul>
+What could still go wrong:</pre>
+    </div>
   </div>
-
-  <p>
-    Everybody loves the 02:14 line. The whole thing depends on the 09:00 line. If you can’t read those diffs, you didn’t automate the work. You automated the risk. (New to these words? I explain them with one robot and one bug in <a href="/writing/are-you-learning-the-wrong-things/#the-ai-stack">Are You Learning the Wrong Things?</a>)
-  </p>
   <p>
     Enough theory. Two stories from my work. First a fire. Then a wizard.
   </p>
@@ -247,7 +257,7 @@ const lede =
 
   <h3>So we built The Wizard</h3>
   <p>
-    <strong>The Wizard</strong> is an internal AI developer platform at Expedia Group. It upgrades apps to new framework versions, safely and the same way every time, with a human in the loop or on its own. Remember the five coworkers? Here they are, employed:
+    <strong>The Wizard</strong> is an internal AI developer platform at Expedia Group. It upgrades apps to new framework versions, safely and the same way every time, with a human in the loop or on its own. MCP, skills, an agent, and an LLM, now on one job:
   </p>
   <ol>
     <li><strong>Check (MCP).</strong> Reads our docs and asks what this app needs: versions, dependencies, risky code.</li>

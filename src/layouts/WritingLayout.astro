@@ -13,13 +13,18 @@ import '../styles/writing.css';
 const { article, lede } = Astro.props;
 // Rendered once, here, so the word count in the structured data is always the real one
 const prose = await Astro.slots.render('default');
-const wordCount = prose.replace(/<\/?(a|b|code|em|i|s|span|strong)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+const wordsIn = (html) =>
+  html.replace(/<\/?(a|b|code|em|i|s|span|strong)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean);
+const faqHtml = (article.faq ?? [])
+  .map((item) => `<h3>${item.q}</h3><p>${item.a}</p>`)
+  .join('');
+const wordCount = wordsIn(prose).length + wordsIn(faqHtml).length;
 const [title, subtitle] = article.title.split(': ');
 const url = articleUrl(article.slug);
 const heroPhoto = await talkPhoto(article.heroPhoto, { large: true, widths: [800, 1200] });
 const others = articles.filter((item) => item.slug !== article.slug);
-const also = ['https://www.linkedin.com/in/mohnoor94', 'https://www.instagram.com/bynoor.io'];
-if (article.talkUrl) also.push(article.talkUrl);
+const talks = article.relatedTalks ?? (article.talkUrl ? [{ slug: article.talkSlug, url: article.talkUrl, event: article.talkEvent }] : []);
+const also = ['https://www.linkedin.com/in/mohnoor94', 'https://www.instagram.com/bynoor.io', ...talks.map((talk) => talk.url)];
 const schemas = articleSchemas(article, { photo: heroPhoto, wordCount });
 ---
 <BaseLayout prefix="/" active="writing" logoHref="/">
@@ -66,10 +71,19 @@ const schemas = articleSchemas(article, { photo: heroPhoto, wordCount });
           <h1 class="essay-hero__title">{title}{subtitle && <><span class="sr-only">:</span> <span class="essay-hero__subtitle">{subtitle}</span></>}</h1>
           <p class="essay-hero__lede">{lede}</p>
           <p class="essay-hero__byline">By <a href="/" rel="author">Mohammad Noor Abu Khlaif</a>, software engineer at Expedia Group</p>
-          {article.talkUrl && (
+          {talks.length > 0 && (
             <p class="essay-hero__origin">
-              <span class="essay-hero__event">First told live: {article.talkEvent}.</span>{' '}
-              <a href={article.talkUrl} target="_blank" rel="noopener">View the slides<span class="sr-only"> (opens in a new tab)</span></a>{' '}
+              <span class="essay-hero__event">
+                {talks.length === 1
+                  ? `First told live: ${talks[0].event}.`
+                  : `Told live at ${talks.map((talk) => talk.event).join(', and at ')}.`}
+              </span>{' '}
+              {talks.map((talk) => (
+                <a href={talk.url} target="_blank" rel="noopener">
+                  {talks.length === 1 ? 'View the slides' : `Slides from ${talk.slug === 'learn-right' ? 'ASU' : 'UJ'}`}
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              ))}{' '}
               {article.project && (
                 <>
                   <a href={article.project.repo} target="_blank" rel="noopener">See the code<span class="sr-only"> (opens in a new tab)</span></a>{' '}
@@ -115,22 +129,41 @@ const schemas = articleSchemas(article, { photo: heroPhoto, wordCount });
       <article class="essay-article">
         <div class="essay-prose">
           <aside class="scene scene--parchment essay-short" aria-label="The short answer">
-            <p class="scene__tag">The short answer, for humans in a hurry and robots in a loop</p>
+            <p class="scene__tag">The short answer</p>
             <p class="essay-short__question">{article.question}</p>
             <p class="essay-short__answer">{article.answer}</p>
           </aside>
           <Fragment set:html={prose} />
+          {article.faq?.length > 0 && (
+            <section class="essay-faq" aria-labelledby="questions">
+              <h2 id="questions">Quick questions</h2>
+              {article.faq.map((item) => (
+                <>
+                  <h3>{item.q}</h3>
+                  <p>{item.a}</p>
+                </>
+              ))}
+            </section>
+          )}
         </div>
 
         {article.quote && <FromTheRoom quote={article.quote} />}
 
         <aside class="essay-talk-cta" aria-label="About this talk and workshop">
           <p class="essay-talk-cta__kicker">From stage to page</p>
-          {article.talkUrl && (
+          {talks.length > 0 && (
             <p class="essay-talk-cta__text">
-              This started as a session at {article.talkEvent}. The jokes, the moving parts, and every slide are still on{' '}
-              <a href={article.talkUrl} target="_blank" rel="noopener">present.bynoor.io/{article.talkSlug}<span class="sr-only"> (opens in a new tab)</span></a>{' '}
-              and the photos are on <a href={`/speaking/#${article.talkSlug}`}>my speaking page</a>.
+              {talks.length === 1
+                ? `This started as a session at ${talks[0].event}.`
+                : `This started as a session at ${talks[0].event}, then I told the updated version at ${talks[1].event}.`}{' '}
+              The jokes, the moving parts, and every slide are still on{' '}
+              {talks.map((talk, i) => (
+                <>
+                  {i > 0 && (i === talks.length - 1 ? ' and ' : ', ')}
+                  <a href={talk.url} target="_blank" rel="noopener">present.bynoor.io/{talk.slug}<span class="sr-only"> (opens in a new tab)</span></a>
+                </>
+              ))}
+              {' '}and the photos are on <a href={`/speaking/#${article.talkSlug}`}>my speaking page</a>.
             </p>
           )}
           <p class="essay-talk-cta__text">
