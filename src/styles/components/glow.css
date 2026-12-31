@@ -10,6 +10,7 @@
   .timeline__lamp,
   .moves__lamp,
   .message__lamp,
+  .channels__lamp,
   .lamp__bulb {
     --ring: 0px;
   }
@@ -18,6 +19,7 @@
   .timeline__lamp::before,
   .moves__lamp::before,
   .message__lamp::before,
+  .channels__lamp::before,
   .lamp__bulb::before {
     content: '';
     position: absolute;
@@ -35,6 +37,7 @@
   .timeline__lamp::after,
   .moves__lamp::after,
   .message__lamp::after,
+  .channels__lamp::after,
   .lamp__bulb::after {
     content: '';
     position: absolute;
