@@ -205,7 +205,8 @@ export const teamTopics = [
 export const talkId = (url) => new URL(url).pathname.replaceAll('/', '');
 
 // `covers` comes from the slides themselves. `photos` are in
-// src/assets/talks, the large one first
+// src/assets/talks, the large one first. They are from the newest time the talk
+// was given, unless `from` has the date of an earlier one in `appearances`
 export const publishedTalks = [
   {
     title: 'Build Your First Real Website with AI: From Idea to Live URL',
@@ -332,11 +333,21 @@ export const publishedTalks = [
     dateLabel: 'May 2024',
     audience: 'CS Students & Early-Career Developers',
     place: 'University of Jordan, Amman',
-    photoCaption: 'Mohammad Noor Abu Khlaif speaking to engineering students at the University of Jordan, Amman, May 2024',
+    photoCaption: 'Mohammad Noor Abu Khlaif speaking to engineering students at the University of Jordan, Amman, May 2024, and at Technology Career Path by Next Step, Amman, November 2022',
     photos: [
       {
         file: 'mohammad-noor-tech-job-market-talk-university-of-jordan-2024.jpg',
         alt: 'Mohammad Noor Abu Khlaif talking to a full classroom, beside a slide that says “Required Basics (Takeaways)”',
+      },
+      {
+        file: 'mohammad-noor-frontend-stack-next-step-amman-2022.jpg',
+        alt: 'Mohammad Noor Abu Khlaif at the Next Step session in 2022, pointing at a slide titled “The Minimal Frontend Engineering Stack”',
+        from: '2022-11-06',
+      },
+      {
+        file: 'mohammad-noor-tech-job-market-next-step-amman-2022.jpg',
+        alt: 'Mohammad Noor Abu Khlaif at the Next Step session in 2022, standing beside a slide titled “What will You Learn?”',
+        from: '2022-11-06',
       },
     ],
     summary:
@@ -363,6 +374,24 @@ export const publishedTalks = [
     dateLabel: 'May 2024',
     audience: 'University Students & Candidates',
     place: 'University of Jordan, Amman',
+    photoCaption: 'Mohammad Noor Abu Khlaif speaking at Tech Day 4, University of Jordan, Amman, October 2022',
+    photos: [
+      {
+        file: 'mohammad-noor-tech-day-4-talk-university-of-jordan-2022.jpg',
+        alt: 'Mohammad Noor Abu Khlaif on stage with a microphone, behind large “TECH DAY 4” letters and beside the title slide “Cracking the Tech Job Interview”',
+        from: '2022-10',
+      },
+      {
+        file: 'mohammad-noor-tech-day-4-full-hall-university-of-jordan-2022.jpg',
+        alt: 'The University of Jordan hall during Tech Day 4, seen from the back rows, full of students facing the stage',
+        from: '2022-10',
+      },
+      {
+        file: 'mohammad-noor-tech-day-4-group-university-of-jordan-2022.jpg',
+        alt: 'Mohammad Noor Abu Khlaif in a group photo with students and organizers in front of the “TECH DAY 4” screen',
+        from: '2022-10',
+      },
+    ],
     summary:
       'A practical preparation roadmap from early university through graduation and offer day covering LinkedIn, CVs, internships, data structures, algorithms, and communication.',
     about: [

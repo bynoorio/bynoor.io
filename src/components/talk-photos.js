@@ -12,9 +12,12 @@ const files = import.meta.glob('../assets/talks/*.jpg', { eager: true, import: '
 export async function talkPhoto(file, { large = false, widths = large ? [800, 1200] : [400, 800] } = {}) {
   const src = files[`../assets/talks/${file}`];
   if (!src) throw new Error(`No talk photo named ${file}`);
-  const width = large ? 1200 : 800;
+  // Never larger than the file, so a small one keeps its real size. Reading
+  // src.width directly would make Astro publish the original file as well
+  const full = src.clone.width;
+  const width = Math.min(large ? 1200 : 800, full);
   const jpeg = await getImage({ src, format: 'jpg', width });
-  const avif = await getImage({ src, format: 'avif', width, widths });
+  const avif = await getImage({ src, format: 'avif', width, widths: [...new Set(widths.map((w) => Math.min(w, full)))] });
   return {
     src: jpeg.src,
     srcset: avif.srcSet.attribute,
@@ -42,17 +45,17 @@ export const talkCards = (talks) => Promise.all(talks.map(async (talk) => ({
   ...talk,
   posts: given(talk.url).slice(0, 1).flatMap(({ proof, recap }) => [proof, recap]).filter(Boolean),
   earlier: given(talk.url).slice(1),
-  photos: await Promise.all((talk.photos ?? []).map(async ({ file, alt }, i) => ({ alt, photo: await talkPhoto(file, { large: i === 0 }) }))),
+  photos: await Promise.all((talk.photos ?? []).map(async ({ file, alt, from = given(talk.url)[0]?.date }, i) => ({ alt, from, photo: await talkPhoto(file, { large: i === 0 }) }))),
 })));
 
-/** `person` or `fullPerson`, with the photos of each talk on the event they were taken at, the newest one */
+/** `person` or `fullPerson`, with the photos of each talk on the event they were taken at */
 export const withEventPhotos = async (someone) => {
   const talks = await talkCards(publishedTalks);
   return {
     ...someone,
     performerIn: someone.performerIn.map((event, i) => {
-      const { slides } = appearances[i];
-      const photos = given(slides)[0] === appearances[i] ? talks.find(({ url }) => url === slides)?.photos ?? [] : [];
+      const { slides, date } = appearances[i];
+      const photos = (talks.find(({ url }) => url === slides)?.photos ?? []).filter(({ from }) => from === date);
       return photos.length > 0 ? { ...event, image: photos.map(({ photo }) => photo.url) } : event;
     }),
   };
