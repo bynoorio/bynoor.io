@@ -38,7 +38,7 @@
 
 ## Events and Independent References
 
-- Al Hussein Technical University (HTU), Amman, December 2026: "Build Your First Real Website with AI: From Idea to Live URL" ([slides](https://present.bynoor.io/first-website/))
+- Al Hussein Technical University (HTU), Amman, December 2026: "Build Your First Real Website with AI: From Idea to Live URL" ([slides](https://present.bynoor.io/first-website/), [his photos and recap](https://www.linkedin.com/posts/mohnoor94_ai-softwareengineering-jordantech-activity-7544445613657198592-L3No))
 - IEEE SIGHT at Applied Science University (ASU), Amman, December 2026: "Are You Learning the Wrong Things?" ([video by the organizer](https://www.instagram.com/reel/Dhac3mKMQDF/), [his photos and recap](https://www.linkedin.com/posts/mohnoor94_ai-softwareengineering-jordantech-activity-7542936262660296704-QqhM))
 - IEEE SoftVerse, IEEE Computer Society, University of Jordan, November 2026: "The AI-Augmented Software Engineer: Beyond Code Generation" ([announcement by the organizer](https://www.linkedin.com/posts/ieee-computer-society-uj-3bb5a3258_softverse-ieeecs-universityofjordan-activity-7529962150593880066-QUN3), [his photos and recap](https://www.linkedin.com/posts/mohnoor94_ai-softwareengineering-jordantech-activity-7532113864289579010-Kx5u))
 - TEDxYouth@Amman, November 2011: a talk on new methods in math, given as a 17-year-old student ([video on the TEDxYouth channel](https://www.youtube.com/watch?v=r1UMTUTHRE4))

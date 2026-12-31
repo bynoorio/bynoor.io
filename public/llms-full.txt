@@ -43,6 +43,7 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
 ### 1. Build Your First Real Website with AI: From Idea to Live URL
 - **URL:** https://present.bynoor.io/first-website/
 - **Plain text:** https://present.bynoor.io/first-website/index.md
+- **Recap:** https://www.linkedin.com/posts/mohnoor94_ai-softwareengineering-jordantech-activity-7544445613657198592-L3No
 - **Date:** December 2026
 - **Audience:** Students at Al Hussein Technical University (HTU), Amman
 - **Language:** English slides
