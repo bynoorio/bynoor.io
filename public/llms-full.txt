@@ -41,8 +41,11 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
 
 - **Index:** https://bynoor.io/writing/
 - **Build Your First Real Website with AI: From Idea to Live URL:** https://bynoor.io/writing/build-your-first-website-with-ai/ (step-by-step guide from an empty folder to a live URL using Git, GitHub, SPEC.md, AGENTS.md, design skills, Supabase with MCP, and GitHub Pages).
+  - **How do you build a real website with AI?** Work in six small steps and save each one with Git: start a repository, write a short SPEC.md, build an ugly version with fake data, redesign it with a skill, save real data in Supabase, and publish it on GitHub Pages. In every step you decide, AI types, and you check.
 - **Are You Learning the Wrong Things?:** https://bynoor.io/writing/are-you-learning-the-wrong-things/ (career and learning essay covering the 2026 junior bar, Git, APIs, SQL, the AI stack in plain words, ten habits to test yourself on, and seven ways to use AI beyond code).
+  - **What should a junior software engineer learn in 2026?** The old foundation still counts: one language, problem solving, OOP, databases, and soft skills. Add what university usually skips: Git and pull requests, APIs, and SQL inside a real app. Then the new part: use AI on purpose, explain the result out loud, and prove it’s right. Memorizing syntax is the wrong thing.
 - **The AI-Augmented Software Engineer: Beyond Code Generation:** https://bynoor.io/writing/ai-augmented-software-engineer/ (engineering deep dive on reviewing AI-written code, Java4Shell, building The Wizard at scale, and why teams pay engineers for judgment).
+  - **What is an AI-augmented software engineer?** An engineer who lets AI do the typing and keeps the judgment. They ask what can break before any code exists, keep every change small enough to read, attack it before they merge it, and own it in production. Code generation is only the middle of the job.
 
 ## Published Talks & Presentations (present.bynoor.io)
 

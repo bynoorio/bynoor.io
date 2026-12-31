@@ -7,15 +7,15 @@ import { articleBySlug } from '../../../data/writing.js';
 const article = articleBySlug('build-your-first-website-with-ai');
 const workshopPhoto = await talkPhoto('mohammad-noor-presenting-first-website-htu-amman-2026.jpg', { widths: [400, 800] });
 const lede =
-  'Start from an empty folder and finish with a real URL that opens on any phone. Six commits, plain-English prompts, and a workflow that survives when you switch AI tools.';
+  'We start from an empty folder and end with a link that opens on the phone in your hand. Six steps, six commits, every prompt ready to copy. You decide, AI types, you check.';
 ---
-<WritingLayout article={article} lede={lede} wordCount={3197}>
+<WritingLayout article={article} lede={lede}>
   <h2 id="the-locked-house">It works on my laptop</h2>
   <p>
-    Before I even introduce myself at a web workshop, I ask everyone in the room to do one thing: take out your phone and open the best website you have ever built.
+    Take out your phone. Open the best website you’ve ever built. I’ll wait.
   </p>
   <p>
-    Almost every time, the room goes quiet. Phones stay dark. Someone smiles nervously and points at their backpack. The project works, it passed the course, and it looks decent. It just lives at <code>localhost:5500</code>.
+    That’s how the workshop starts, before I even say my name. If a page just opened, wonderful, close this one and go show somebody. If you’re looking at your backpack instead, because the best website you’ve ever built lives in there, at <code>localhost:5500</code>, then sit down. This one is for you.
   </p>
 
   <div class="scene scene--dark">
@@ -27,19 +27,19 @@ const lede =
       <li><b>Recruiter:</b> Got a link?</li>
       <li><b>You:</b> Come to my house?</li>
     </ul>
-    <p class="scene__sub"><strong>1 visitor. It is you.</strong> It is not a bad website. It is just sitting inside a locked house.</p>
+    <p class="scene__sub"><strong>1 visitor. It is you.</strong></p>
   </div>
 
   <p>
-    That is the whole gap this guide closes. We are going to start with an empty folder and end with a live URL anyone can open from their phone. No giant framework, no paid hosting, and no copy-pasting code out of a browser chat window at 2:00 AM.
+    It’s not a bad website. It’s a nice house with the door locked, and you’re the only one with a key. By the end of this page, the door is open.
   </p>
 
   <h2 id="linas-problem">The night before the project is due</h2>
   <p>
-    A first website should solve a real problem you actually recognize. It should be small enough to fit on one page, and real enough that someone else would actually open it.
+    A website needs an idea. Don’t look for a startup. Look in your group chat.
   </p>
   <p>
-    Picture the class group chat the night before a project deadline. A student named Lina needs a backend partner for her project, Campus Eats. She sends one clear message. Two minutes later, the chat explodes.
+    It’s the night before the project is due. Lina is building Campus Eats, and she needs somebody who does backend. So she asks. One clear message. Then this happens:
   </p>
 
   <div class="scene scene--dark" aria-label="Example class group chat flooding out Lina's message">
@@ -61,22 +61,25 @@ const lede =
         <li class="is-omar"><b>Omar:</b> +1</li>
       </ul>
     </div>
-    <p class="scene__sub"><strong>Nobody saw it.</strong> Omar actually does backend. Omar is in this exact group. Omar just wrote <code>+1</code>. They never found each other.</p>
+    <p class="scene__sub"><strong>Nobody saw it.</strong> Omar does backend. Omar is in this group. Omar wrote <code>+1</code>.</p>
   </div>
 
   <p>
-    So we build <strong>HTU Partner Finder</strong>: one page where one card equals one project. Each card shows the project name, the role it needs, a short idea, who posted it, and how to reach them. Nobody can bury Lina’s post under two hundred plus-ones.
+    They never found each other. Keep that open. We’ll come back for Omar.
+  </p>
+  <p>
+    It’s a real problem, it’s small, and it’s yours. That’s what a first project should look like. So we build <strong>HTU Partner Finder</strong>: one page, where one card is one project. The project name, the role it needs, a short idea, who posted it, and how to reach them. Post yours, and nobody can bury it under two hundred plus-ones.
   </p>
 
   <h2 id="building-not-gambling">You decide. AI types. You check.</h2>
   <p>
-    Once you know what you want to build, the first temptation is simple: open an AI chat, type “Build it for me,” and hope for the best.
+    We know what to build. So how? Easy. Just ask AI. Right?
   </p>
   <p>
-    You know how that story ends. The first version is broken. You reply “Fix it.” Now it is almost working, except the layout exploded. You type “PLEASE.” Jackpot: three brand-new bugs you did not even have five minutes ago.
+    “Build it for me.” Broken.<br />“Fix it.” So close!<br />“PLEASE.” Jackpot. Three new bugs.
   </p>
   <p>
-    That is not building. That is pulling a slot machine lever and calling it gambling.
+    That’s not building. That’s gambling. You’re pulling a lever, and Lina still has no partner.
   </p>
 
   <div class="scene scene--dark">
@@ -87,30 +90,33 @@ const lede =
       <li class="is-ai"><span class="loop-beat__num">02</span><span class="loop-beat__word">AI types.</span></li>
       <li><span class="loop-beat__num">03</span><span class="loop-beat__word">You check.</span></li>
     </ol>
-    <p class="loop-return"><strong>Not right?</strong> Fix it and go back to step 01. <strong>Right?</strong> Pick the next small piece and go back to step 01.</p>
+    <p class="loop-return"><strong>Not right?</strong> Fix it. <strong>Right?</strong> Next piece. Both ways, you’re back at 01.</p>
   </div>
 
   <p>
-    The slot machine is a loop too. The difference is that in this loop, <strong>you know why you are going around</strong>. Every step below follows the same rhythm: first we hit a real problem, then we reach for the one tool that fixes it, and then we save our progress before moving on.
+    The slot machine was a loop too. The difference is that here, <strong>you know why you go around</strong>. If you remember one thing from this page, make it these six words.
+  </p>
+  <p>
+    There are six steps, and I won’t list them now, because that would show you the tools before the pain. Each one starts when something hurts, and ends with one save.
   </p>
 
-  <h2 id="step-1-start"><span class="essay-step-label">Step 1 &middot; Start</span>Where do I start? A few essentials first</h2>
+  <h2 id="step-1-start"><span class="essay-step-label">Step 1 &middot; Start</span> Where do I start? A few essentials first</h2>
   <p>
-    Lina has an idea and an empty folder. Good news: if you have touched HTML, CSS, JavaScript, and a basic database class (even PHP and MySQL), you already know enough to build a real product.
+    Lina has an idea and an empty folder. First, the good news: if you’ve touched HTML, CSS, and JavaScript, and survived one database course, you know enough to build a real product. I mean it.
   </p>
   <p>
-    Then 2:00 AM happens. You change one line. Suddenly everything throws an error. So you do what every student has done to feel safe: you copy the folder.
+    Now the bad news. It’s 2:00 AM, you change one line, and everything is broken. So what do we all do to feel safe? We copy the folder. And then: <code>final</code>, <code>final 2</code>, <code>final final</code>, <code>final for real</code>, <code>NO, this one</code>, <code>old (new)</code>. Which one is the real one? Nobody knows. Not even you.
   </p>
   <p>
-    Before long your desktop holds <code>final</code>, <code>final 2</code>, <code>final final</code>, <code>final for real</code>, <code>NO, this one</code>, and <code>old (new)</code>. Which one is real? Nobody knows.
+    Three essentials fix this, and then we start:
   </p>
   <ul>
-    <li><strong>Git fixes the folder chaos.</strong> Git is a time machine for code. One folder, every working version saved as a commit. When a “small AI fix” breaks the page, you are one second away from the last version that worked.</li>
-    <li><strong>GitHub fixes the spilled coffee.</strong> Git lives on your laptop. If coffee hits your keyboard, your time machine dies with it. GitHub is Git’s home online: you run <code>git push</code>, and even on a brand-new laptop, <code>git clone</code> brings every save back.</li>
-    <li><strong>An API fixes the two-laptop problem.</strong> Lina posts a project on her laptop. Omar looks on his. The projects cannot live on either laptop alone, so they live on a server with a database behind it. Your page (the <strong>client</strong>) never touches the database directly. It sends questions through a runner called the <strong>API</strong>: “Any projects?” &rarr; “Campus Eats!” &rarr; “Save Book Swap” &rarr; “Saved.”</li>
+    <li><strong>Git fixes the folder chaos.</strong> It’s a time machine for code: one folder, every version saved. A “small AI fix” breaks the page? You’re one second away from the version that worked.</li>
+    <li><strong>GitHub fixes the spilled coffee.</strong> Your time machine lives on one laptop, next to one cup. GitHub is its home online. You <code>git push</code>, and when the coffee wins, a new laptop and one <code>git clone</code> bring everything back.</li>
+    <li><strong>An API fixes the two-laptop problem.</strong> Lina posts on her laptop. Omar looks on his. So the projects can’t live on either one. They live on a <strong>server</strong>, with a database behind it, and somebody has to run and get them. Your page (the <strong>client</strong>) asks, and the runner is called the <strong>API</strong>: “Any projects?” &rarr; “Campus Eats!” &rarr; “Save Book Swap” &rarr; “Saved.”</li>
   </ul>
   <p>
-    We will use Git and GitHub right now, and the API later when we save real projects. Start the repo before you write a single line of website code, so undo is possible from minute one.
+    Git and GitHub we use right now. The API waits for step 5. In the boxes below, black means you type it in the terminal, white means you ask AI, and outlined means you click.
   </p>
 
   <div class="live-stack">
@@ -143,23 +149,23 @@ $ git commit -m "Start the project"</pre>
 $ git push -u origin main</pre>
     </div>
   </div>
-  <p class="commit-pill">Commit 1 of 6: <code>Start the project</code> &middot; Empty folder, safe online.</p>
+  <p class="commit-pill">Commit 1 of 6: <code>Start the project</code> &middot; We have no website yet, and we can already undo and share. That’s the right order.</p>
 
-  <h2 id="step-2-plan"><span class="essay-step-label">Step 2 &middot; Plan</span>Can AI build it now? Plan before you prompt</h2>
+  <h2 id="step-2-plan"><span class="essay-step-label">Step 2 &middot; Plan</span> Can AI build it now? Plan before you prompt</h2>
   <p>
-    Everybody wants to jump straight to building. Ask AI “Can you build all of it?” and it will always say yes.
+    Everybody wants to skip to this moment. “Can AI build it now?” And AI always says: “Yes! All of it!”
   </p>
   <p>
-    First, there is a friction problem. In a normal browser chat tab, AI is stuck behind glass. It cannot see your files. You copy code out, paste errors back in, and do all the carrying yourself. Because we now have Git and a safe way back, we can let AI into the folder using an AI editor or CLI (for this guide, I used Antigravity for steps 2 and 3, then switched to Claude for steps 4 and 5). Inside your project, it sees your real files and asks before it edits or runs commands.
+    Two problems. First, your folder is on the laptop and AI is in a chat tab, behind glass. You copy code out, you paste errors in. So let it in. We have a way back now, so it’s safe. Open the folder in an AI editor or CLI. (I used Antigravity for steps 2 and 3, then Claude for 4 and 5. Yes, I switched in the middle. On purpose. Wait for step 4.) Now it sees your real files, and it asks before it acts: Can I edit README.md? Yes. Can I run git diff? Yes. Can I blink? ...Yes.
   </p>
   <p>
-    Second, there is the scope problem. Say “Build Partner Finder” and AI will happily invent login, payments, dark mode, twelve languages, live chat, crypto, cookies, an AI chatbot, and probably a pizza menu. It is not trying to ruin your day. You left the blanks empty, so it guessed.
+    Second, say “Build Partner Finder” and it will. Login, payments, dark mode, twelve languages, live chat, crypto, and a pizza menu. I wanted one page! But AI isn’t wrong here. You didn’t say what you wanted, so it guessed.
   </p>
   <p>
-    The fix is one plain-text file called <code>SPEC.md</code>. Do not let the word “specification” intimidate you. It is just your decisions written down in English: what we are building, who it is for, what files we want, and the single most powerful line in the file: <strong>what we are not building yet</strong>.
+    So we decide first, in one text file called <code>SPEC.md</code>. Spec is short for specification, but don’t let the word scare you. It’s our decisions, in plain English: what we build, for whom, and with what. The most powerful line in it is the last one, the one that says what we <strong>don’t</strong> build.
   </p>
   <p>
-    Notice <code>Not now: login, editing, saving</code>. “Not now” does not mean “never.” It means we get one small working page first, and we add real saving when the page actually needs it.
+    <code>Not now: login, editing, saving</code>. “Not now” isn’t “never.” It’s one small thing that works, first. (Remember that you agreed to “saving.” You’ll be angry about it in step 5.)
   </p>
 
   <div class="live-stack">
@@ -181,16 +187,28 @@ Ask me 3 questions first. Do not write any code yet.</p>
     </div>
   </div>
   <p>
-    That last line changes everything. Instead of dumping 500 lines of code based on guesses, AI asks you three short questions (usually about the filter roles, contact format, and sort order). You answer in plain English (for example: “Frontend, backend, design, other. Any text. Newest first.”). If it asks whether new posts disappearing on refresh is okay, say “Yes, not now.” Read the finished <code>SPEC.md</code>, edit anything you dislike, and commit it.
+    That last line changes everything. No 500 lines of guessing. AI asks three short questions, usually about the roles, the contact field, and the order, and you answer like a boss: “Frontend, backend, design, other. Any text. Newest first.” If it asks whether new posts can disappear on refresh, say “Yes, not now.” Read the plan. Change any line you don’t like. It’s your file.
   </p>
+  <div class="live-stack">
+    <div class="live-box live-box--terminal">
+      <div class="live-box__head">
+        <span class="live-box__label">Terminal &middot; Save it</span>
+        <button type="button" class="copy-btn" data-copy-block>Copy</button>
+      </div>
+      <pre class="live-box__body">$ git add . &amp;&amp; git commit -m "Write the plan" &amp;&amp; git push</pre>
+    </div>
+  </div>
   <p class="commit-pill">Commit 2 of 6: <code>Write the plan</code> &middot; Our decisions live in SPEC.md.</p>
 
-  <h2 id="step-3-build"><span class="essay-step-label">Step 3 &middot; Build</span>I can’t click a plan: build with fake data first</h2>
+  <h2 id="step-3-build"><span class="essay-step-label">Step 3 &middot; Build</span> I can’t click a plan: build with fake data first</h2>
   <p>
-    A plan feels great, but nobody can click a Markdown file. Now we build version 1. And we do it <strong>ugly on purpose</strong>, with fake cards stored right inside JavaScript. One problem at a time: first make it work, then make it pretty, then give it a real database.
+    Nice plan. But nobody can click a plan.
   </p>
   <p>
-    Open a fresh chat session in your AI editor. Notice that because it is a new chat, we still have to name <code>SPEC.md</code> in the prompt. Remember that detail in Step 4.
+    So now we build version 1, <strong>ugly on purpose</strong>, with fake cards written right inside the JavaScript. One problem at a time: first it works, then it’s pretty, then it remembers.
+  </p>
+  <p>
+    Open a new chat. It’s new, so it knows nothing, so the prompt has to say it: follow <code>SPEC.md</code>. Keep that small annoyance in mind for step 4.
   </p>
 
   <div class="live-stack">
@@ -212,15 +230,18 @@ Then tell me what each file does, in one line each.</p>
     </div>
   </div>
   <p>
-    Every rule in that prompt is something you can verify without memorizing syntax: three files, double-click to open, no design yet. The one quiet safety rule worth keeping every time a stranger can type into your page is <strong>“plain text, never as HTML.”</strong> If someone types a script tag into your form, you want the page to display those characters as harmless text, not run them.
+    You can check every line of that prompt without reading code: three files, a double click, no design yet. If AI makes it pretty anyway, laugh and go on.
   </p>
   <p>
-    Open <code>index.html</code>, click the filters, and post a test card. Pick one function in <code>app.js</code> and make sure you can explain what it does out loud. That is the “you check” step.
+    One line is there for safety: <strong>“plain text, never as HTML.”</strong> Strangers will type into this form. If somebody types a script tag, you want to <em>see</em> the tag. You don’t want it to run.
+  </p>
+  <p>
+    Now open <code>index.html</code>. Click the filters. Post a project. Then pick one function in <code>app.js</code> and explain it out loud. That’s the “you check” part, and it counts double when somebody is listening.
   </p>
 
   <div class="scene scene--paper" data-file-diag>
     <p class="scene__tag">It broke. Where do you look?</p>
-    <p class="scene__sub">AI makes “one tiny fix,” swears it works on its end, and suddenly clicking a filter does nothing. Pick a symptom below to see which file owns it:</p>
+    <p class="scene__sub">AI makes one tiny fix. You press the same filter you pressed a minute ago, and the page dies. AI: “Works for me!” Think of your page as a person, then pick what hurts:</p>
     <div class="files-diag__controls" role="group" aria-label="Choose a website symptom">
       <button type="button" class="files-diag__btn" data-target-file="html" aria-pressed="true">A word or label is wrong</button>
       <button type="button" class="files-diag__btn" data-target-file="css" aria-pressed="false">Colors or layout look broken</button>
@@ -230,41 +251,56 @@ Then tell me what each file does, in one line each.</p>
       <div class="files-diag__card" data-file-card="html" data-active="true">
         <p class="files-diag__name">index.html</p>
         <p class="files-diag__job">The bones.</p>
-        <p class="files-diag__desc">Every heading, card, button, and form field. Ugly on its own, yet all the words are here. Example: <code>&lt;h3&gt;Campus Eats&lt;/h3&gt;</code>.</p>
+        <p class="files-diag__desc">Every word, card, button, and form field. It can stand up. It’s not pretty, and its eyes are closed. Example: <code>&lt;h3&gt;Campus Eats&lt;/h3&gt;</code>.</p>
       </div>
       <div class="files-diag__card" data-file-card="css" data-active="false">
         <p class="files-diag__name">style.css</p>
         <p class="files-diag__job">The looks.</p>
-        <p class="files-diag__desc">Spacing, fonts, borders, colors, and phone-width wrapping. Dressed up, still asleep. Example: <code>.card &#123; border-radius: 14px; &#125;</code>.</p>
+        <p class="files-diag__desc">Colors, fonts, spacing, and how it fits a phone. Now it’s dressed. Still asleep. Example: <code>.card &#123; border-radius: 14px; &#125;</code>.</p>
       </div>
       <div class="files-diag__card" data-file-card="js" data-active="false">
         <p class="files-diag__name">app.js</p>
         <p class="files-diag__job">The brain.</p>
-        <p class="files-diag__desc">Filtering cards, adding new posts, talking to the API. This wakes the page up. Example: <code>button.onclick = showDesign;</code>.</p>
+        <p class="files-diag__desc">Filters, new posts, talking to the API. It wakes up, and when you press, it answers. Example: <code>button.onclick = showDesign;</code>.</p>
       </div>
     </div>
   </div>
 
   <p>
-    That single mental model saves hours of panic. Commit and push the working ugly page before touching design.
+    A word is wrong? The bones. It looks wrong? The looks. You press and nothing happens? The brain. That one question saves you an hour, and Git is one second behind you if it doesn’t.
   </p>
+  <div class="live-stack">
+    <div class="live-box live-box--terminal">
+      <div class="live-box__head">
+        <span class="live-box__label">Terminal &middot; Save it</span>
+        <button type="button" class="copy-btn" data-copy-block>Copy</button>
+      </div>
+      <pre class="live-box__body">$ git add . &amp;&amp; git commit -m "Build the page with fake cards" &amp;&amp; git push</pre>
+    </div>
+  </div>
   <p class="commit-pill">Commit 3 of 6: <code>Build the page with fake cards</code> &middot; Works on click. Ugly is fine.</p>
 
-  <h2 id="step-4-design"><span class="essay-step-label">Step 4 &middot; Design</span>Is it supposed to look like that? Skills and switching AI</h2>
+  <h2 id="step-4-design"><span class="essay-step-label">Step 4 &middot; Design</span> Is it supposed to look like that? Skills and switching AI</h2>
   <p>
-    Lina opens the working page and shows her mom. Mom squints at the plain gray boxes: “Is it supposed to look like that?” People decide whether to trust your site in one second.
+    Lina is proud. “It works!” She shows it to Mom. Mom looks at the gray boxes, and then at Lina.
   </p>
   <p>
-    The mistake most people make is asking for vibes: “Make it prettier” or “It looks weird, fix it.” Ask for vibes and you get random glowing stars and generic gradients. Instead, <strong>say what you see</strong> with numbers: <em>“At 375px, the filter buttons run off the right edge of the screen. Wrap them onto a second line.”</em>
+    “Is it supposed to look like that?”
   </p>
   <p>
-    That fixes concrete layout bugs. But how do you describe good visual taste in exact words? You don’t. A designer already wrote a playbook for it. That is what an <strong>agent skill</strong> is: a plain-English Markdown file (<code>SKILL.md</code>) that AI reads before it designs. Here we use <code>frontend-design</code> from <code>anthropics/skills</code>.
+    Mom is right. People decide in one look. So what do you tell AI? “Make it prettier” gets you stars. Glowing ones. You asked for vibes, you got vibes. <strong>Say what you see</strong> instead: where, what, and what you want. <em>“At 375px, the filters run off the screen. Wrap them.”</em> Easy.
   </p>
   <p>
-    This is also the moment to test something every student eventually runs into: <strong>switching AI tools in the middle of a project.</strong> Maybe you prefer one tool for coding and another for design. Maybe your free quota ran out. Open a brand-new tool right now and it says: “Hi! What is this?” Every new chat starts from zero.
+    That fixes a bug. But how do you explain <em>taste</em> in exact words? You don’t. A designer already did. A <strong>skill</strong> is a playbook an expert wrote once, in a file called <code>SKILL.md</code>, and AI reads it before it works. Ours is <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener"><code>frontend-design</code><span class="sr-only"> (opens in a new tab)</span></a>.
   </p>
   <p>
-    The fix is one line on the front door of your folder: <strong><code>AGENTS.md</code></strong>. Many AI tools read <code>AGENTS.md</code> automatically before you type a word. (If you use Claude Code with an existing <code>CLAUDE.md</code>, add <code>@AGENTS.md</code> inside it so both stay in sync.)
+    So who do we give it to? I like one AI for building and another for design. Maybe you have a third. Maybe your free messages just finished, right in the middle. Can another AI take over?
+  </p>
+  <p>
+    You open it, and it says: “Hi! What is this?”
+  </p>
+  <p>
+    Every new chat starts from zero. The plan is right there in the folder, but nobody told it to look. So leave a note on the door, one time. The note is called <strong><a href="https://agents.md" target="_blank" rel="noopener"><code>AGENTS.md</code><span class="sr-only"> (opens in a new tab)</span></a></strong>, and many AI tools open it by themselves before you say a word. (Claude Code reads it when the project has no <code>CLAUDE.md</code>. If you have one, add the line <code>@AGENTS.md</code> to it.)
   </p>
 
   <div class="scene scene--dark">
@@ -274,7 +310,7 @@ Then tell me what each file does, in one line each.</p>
       <li><b>SPEC.md:</b> About the project. What you are building, who it is for, and what you left out for now.</li>
       <li><b>AGENTS.md:</b> For the AI. One short note telling any tool to read <code>SPEC.md</code> first and ask before adding anything new.</li>
     </ul>
-    <p class="scene__sub">Do not ask which AI tool is the best. Ask whether your folder is ready for whichever one you open next month.</p>
+    <p class="scene__sub">Don’t ask me which AI is the best. Ask if your folder is ready for any of them, even the one that comes out next month.</p>
   </div>
 
   <div class="live-stack">
@@ -309,24 +345,45 @@ Describe 2 directions first, 2 lines each. I pick one. Then you build it.</p>
     </div>
   </div>
   <p>
-    Watch what happens on that test prompt. You never mentioned Partner Finder or <code>SPEC.md</code>, yet the new AI tool answers accurately in one sentence. Open the installed <code>SKILL.md</code> if you are curious: it is readable English, not secret magic. When the AI pauses to ask before adding web fonts, that is <code>AGENTS.md</code> doing its job. Pick one of the two design directions and let it edit only <code>index.html</code> and <code>style.css</code> so working logic stays safe. If you hate the result, <code>git restore .</code> takes you right back.
+    Look at the answer to that small test question. You didn’t name a single file, and it knows about Partner Finder and the students. “Oh, a note for me.” That’s the note, working.
   </p>
+  <p>
+    Then open <code>SKILL.md</code> and read three lines. It’s plain English. It’s somebody’s experience, in a file, and you could write one too. Pick a direction, let it touch only <code>index.html</code> and <code>style.css</code>, and compare. Worse than before? <code>git restore .</code> and keep the old one. That’s a good lesson too.
+  </p>
+  <div class="live-stack">
+    <div class="live-box live-box--terminal">
+      <div class="live-box__head">
+        <span class="live-box__label">Terminal &middot; Save it</span>
+        <button type="button" class="copy-btn" data-copy-block>Copy</button>
+      </div>
+      <pre class="live-box__body">$ git add . &amp;&amp; git commit -m "Redesign it with a skill" &amp;&amp; git push</pre>
+    </div>
+  </div>
   <p class="commit-pill">Commit 4 of 6: <code>Redesign it with a skill</code> &middot; Same projects. Now people want to click.</p>
 
-  <h2 id="step-5-save"><span class="essay-step-label">Step 5 &middot; Save</span>Will it be here tomorrow? Real data and MCP</h2>
+  <h2 id="step-5-save"><span class="essay-step-label">Step 5 &middot; Save</span> Will it be here tomorrow? Real data and MCP</h2>
   <p>
-    Now post a new project called “Study Buddy” using the form on your page. Looks awesome. Hit refresh.
+    “I posted my project! Will it be here tomorrow?”
   </p>
   <p>
-    Study Buddy disappears. The original four cards come back because they are hardcoded in <code>app.js</code>. That is not a bug. Remember Step 2? We literally wrote <code>Not now: saving</code> in <code>SPEC.md</code>. Now we feel why databases exist.
+    AI: “Define tomorrow.”
   </p>
   <p>
-    Someone always suggests saving to browser storage (<code>localStorage</code>). That survives a refresh, yes, but only on your own laptop. Omar will never see it. That is just the locked house again. A real database lets everyone see the same board.
+    That’s a bad sign. Try it. Post a project called Study Buddy. Looks great. Now press refresh.
+  </p>
+  <p>
+    Where did it go?! The four fake cards are still there, because they’re written in <code>app.js</code>. Study Buddy lived in the memory of one tab, and you just wiped it. Is it a bug? No. Go read your plan: <code>Not now: saving</code>. You signed it.
+  </p>
+  <p>
+    Somebody will say: save it in the browser. Good answer, and it does survive a refresh. On that one laptop. Omar would never see it. That’s the locked house again, with nicer furniture.
+  </p>
+  <p>
+    A database is how everyone sees the same page. That’s the whole reason databases exist. Not for the exam.
   </p>
 
   <div class="scene scene--paper">
     <p class="scene__tag">Same boxes, new names</p>
-    <p class="scene__sub">If your university taught PHP and MySQL, you already know every layer here. Today we swap two boxes so we do not have to run our own server for a one-page board:</p>
+    <p class="scene__sub">If your course taught PHP and MySQL, you already know every box here. We change the name on two of them:</p>
     <div class="compare-grid">
       <div class="compare-card">
         <p class="compare-card__label">Course stack</p>
@@ -341,9 +398,9 @@ Describe 2 directions first, 2 lines each. I pick one. Then you build it.</p>
     </div>
   </div>
 
-  <h3>First, feel the pain by hand</h3>
+  <h3>First, by hand</h3>
   <p>
-    Before using any connector, do the first table manually once. Copy SQL from AI, open Supabase’s SQL Editor, paste it, click Run, copy the reply, and paste the reply back into your AI chat. Notice also the first line of the prompt: because our plan said “Not now: saving,” we update <code>SPEC.md</code> first.
+    One table, the slow way, the way everybody does it the first time. Copy the SQL from AI. Change window. Paste. Run. Copy the reply. Change window. Paste. Look at the first line of the prompt too: the plan said “not now,” so the plan changes first, and then the code.
   </p>
 
   <div class="live-stack">
@@ -369,12 +426,12 @@ Do not run anything. I will paste it myself.</p>
   </div>
 
   <p>
-    Then AI asks for more: the project URL, the publishable key, the table permissions. Copy, switch windows, paste, switch back, hit an error, repeat. That is when the penny drops: <strong>you are the cable.</strong>
+    One table, done. And now AI wants more: the address, a key, the permissions. Again? Who carried the SQL over there? You. Who carried the reply back? You. Look at your hands. <strong>You are the cable.</strong>
   </p>
 
   <h3>Now plug it in with MCP</h3>
   <p>
-    A <strong>connector</strong> lets your AI talk directly to another app. The shared plug standard is called <strong>MCP</strong> (Model Context Protocol). You log in once to <code>https://mcp.supabase.com/mcp</code>, and suddenly you stay in your chair. It still asks before making changes. You still read the SQL before saying yes. You just stopped carrying paper back and forth.
+    So plug it in. A <strong>connector</strong> lets your AI use another app directly, and the plug has a name: <strong>MCP</strong>, the Model Context Protocol. You add one address, you log in once, and you stay in your chair. It still asks. You still check. You just stopped carrying paper.
   </p>
 
   <div class="live-stack">
@@ -402,28 +459,40 @@ Show me the SQL before you run it.</p>
   </div>
 
   <p>
-    Read the SQL out loud before approving it. Keep that rule: <strong>“Visitors can read cards and post cards. Nothing else.”</strong> That keeps random visitors from deleting or rewriting other people’s posts when your page goes public. Post a card, open Supabase’s Table Editor, and watch your real row appear. Refresh the browser. It stays. Open it in a different browser. It is still there.
+    Read the SQL before you say yes. Keep one line no matter what: <strong>“Visitors can read cards and post cards. Nothing else.”</strong> The page is about to be public, and that line is what stops a stranger from deleting Lina. For the same reason, a first name and a university email are enough on a card. No phone numbers.
+  </p>
+  <p>
+    Now post a card, and open the Table Editor in Supabase. There it is. A real row, in a real database, from your page. Take a second with that one. Refresh. Still there. Open it in another browser. There too.
   </p>
 
   <div class="scene scene--paper">
     <p class="scene__tag">Broken? Read the reply</p>
-    <p class="scene__sub">Remember the API runner from Step 1? Every time your page talks to Supabase, the API answers with a status number. Open your browser DevTools, click <strong>Network</strong>, submit a card, and read the number before pasting anything into AI:</p>
+    <p class="scene__sub">Remember the runner from step 1? It always comes back with a number, and most people never look. Open DevTools, click <strong>Network</strong>, post a card, and look:</p>
     <ul class="status-list">
       <li><span class="status-code status-code--ok">201</span> <span><strong>Saved.</strong> The new project row is in the database.</span></li>
       <li><span class="status-code status-code--warn">400</span> <span><strong>You sent something wrong.</strong> Check field names or missing required values.</span></li>
       <li><span class="status-code status-code--bad">404</span> <span><strong>No such table.</strong> Usually a typo between <code>listings</code> in SQL and your JavaScript.</span></li>
     </ul>
-    <p class="scene__sub">Paste the exact number and error message into AI. Never just type “it does not work.”</p>
+    <p class="scene__sub">Give AI the number and the message. Not “it doesn’t work.”</p>
   </div>
 
+  <div class="live-stack">
+    <div class="live-box live-box--terminal">
+      <div class="live-box__head">
+        <span class="live-box__label">Terminal &middot; Save it</span>
+        <button type="button" class="copy-btn" data-copy-block>Copy</button>
+      </div>
+      <pre class="live-box__body">$ git add . &amp;&amp; git commit -m "Save cards in Supabase" &amp;&amp; git push</pre>
+    </div>
+  </div>
   <p class="commit-pill">Commit 5 of 6: <code>Save cards in Supabase</code> &middot; Survives a refresh, for everyone.</p>
 
-  <h2 id="step-6-ship"><span class="essay-step-label">Step 6 &middot; Ship</span>Got a link? Open the door</h2>
+  <h2 id="step-6-ship"><span class="essay-step-label">Step 6 &middot; Ship</span> Got a link? Open the door</h2>
   <p>
-    Everything works, looks sharp, and saves real data. It is still living in the locked house on your laptop. Nothing about the code needs to change now. Only the address.
+    It works, it looks good, and it remembers. On my laptop.
   </p>
   <p>
-    Your code has already been sitting on GitHub since Step 1. Turning on GitHub Pages simply flips the switch on the front porch.
+    Same house. Same people outside. Nothing about the code has to change, only the address. And your code has been sitting on GitHub since step 1, so all that’s left is to turn on the light.
   </p>
 
   <div class="live-stack">
@@ -446,16 +515,22 @@ $ git push</pre>
     </div>
   </div>
 
+  <p class="commit-pill">Commit 6 of 6: <code>Open the door</code> &middot; One link. It opens on any phone.</p>
+
   <div class="scene scene--dark">
     <p class="scene__tag">The door opens</p>
     <p class="scene__headline">4 visitors. <em>And counting.</em></p>
     <ul class="dialogue">
       <li><b>Mom:</b> So pretty!</li>
-      <li><b>Omar:</b> Hey, I do backend! <em>(Lina’s Campus Eats card flips from “Needs backend” to “Omar is in!”)</em></li>
+      <li><b>Omar:</b> Hey, I do backend!</li>
       <li><b>Recruiter:</b> Who built this?</li>
     </ul>
-    <p class="scene__sub">At HTU, that was the “Phones out. Again.” moment. Same words as the opening minute, same phones, except this time the board opened on every screen and students posted their own project ideas straight onto the projector.</p>
+    <p class="scene__sub">Campus Eats: <s>Needs backend</s> <strong>Omar is in!</strong></p>
   </div>
+
+  <p>
+    He was in the group the whole time. He just needed a door.
+  </p>
 
   <figure class="essay-figure">
     <TalkPhoto
@@ -463,12 +538,12 @@ $ git push</pre>
       alt="Mohammad Noor Abu Khlaif at the lectern with his laptop, presenting to students seated with laptops at Al Hussein Technical University (HTU)."
       sizes="(min-width: 1000px) 62vw, 94vw"
     />
-    <figcaption>Walking through the live build at Al Hussein Technical University (HTU), Amman, December 2026.</figcaption>
+    <figcaption>Building it live at Al Hussein Technical University (HTU), Amman, December 2026.</figcaption>
   </figure>
 
   <h2 id="six-commits">Six commits. One real site.</h2>
   <p>
-    Look back at the history we just made. We used two different AI tools across several fresh chats, and the project never cared. Antigravity, Claude, Supabase, GitHub Pages: the names will change in two years. Run these same six commits with any stack and they still work.
+    Here’s what you really learned. It isn’t the tools. We used two AIs and a pile of new chats, and the project didn’t care. Antigravity, Claude, Supabase: the names will change. Do the same six in PHP and MySQL and they still work.
   </p>
 
   <div class="commit-log">
@@ -484,12 +559,18 @@ $ git push</pre>
   </div>
 
   <p>
-    Remember the slot machine from the beginning? It is the exact same AI. You changed. Now there is no lever: you decide, AI types, and you check.
+    Remember the slot machine? It was the same AI all along. You’re the one who changed. There’s no lever now. You decide, AI types, you check.
   </p>
   <p>
-    <strong>One thing to do tonight:</strong> take one old project sitting on your laptop, even the ugly one, put it online, and share a real link instead of a screenshot.
+    <strong>Tonight, one homework.</strong> Take an old project, even the ugly one, and put it online. Then <a href="https://www.linkedin.com/in/mohnoor94" target="_blank" rel="noopener">send me the link on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>. A link, not a screenshot.
   </p>
+  <div class="scene scene--dark">
+    <p class="scene__tag">Questions? Me first.</p>
+    <p class="scene__headline">https://<em>_</em></p>
+    <p class="scene__sub">What will <strong>you</strong> put here?</p>
+  </div>
+
   <p>
-    If you want the bigger career picture behind these habits, read <a href="/writing/are-you-learning-the-wrong-things/">Are You Learning the Wrong Things?</a> next. If you are already shipping in production and want to see how planning, review, and agents work at company scale, read <a href="/writing/ai-augmented-software-engineer/">The AI-Augmented Software Engineer</a>.
+    Next: <a href="/writing/are-you-learning-the-wrong-things/">are you learning the wrong things?</a> Ten habits, vote on each, and I keep the score. Or skip ahead to <a href="/writing/ai-augmented-software-engineer/">3:07 AM at the job</a>, when the thing AI typed is live and your phone is ringing.
   </p>
 </WritingLayout>
