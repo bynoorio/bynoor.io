@@ -76,6 +76,43 @@ export const appearances = [
       ar: 'صور وملخّص على LinkedIn',
     },
   },
+  // One session for computer and mechatronics engineering students, with both decks
+  {
+    event: 'University of Jordan',
+    session: 'Cracking the Tech Job Market',
+    date: '2024-05-30',
+    when: { en: 'May 2024', ar: 'أيار 2024' },
+    place: 'University of Jordan, Amman',
+    placeAr: 'الجامعة الأردنية، عمّان',
+    organizer: 'University of Jordan',
+    organizerUrl: 'https://www.ju.edu.jo',
+    slides: 'https://present.bynoor.io/market/',
+    // The talk's share card, until there is a photo
+    image: 'https://present.bynoor.io/og/market.png',
+    recap: {
+      href: 'https://www.linkedin.com/posts/mohnoor94_what-a-blast-sharing-career-advice-with-the-activity-7202703442878836736-M2D5',
+      en: 'My photos and recap on LinkedIn',
+      ar: 'صور وملخّص على LinkedIn',
+    },
+  },
+  {
+    event: 'University of Jordan',
+    session: 'Cracking the Tech Job Interview',
+    date: '2024-05-30',
+    when: { en: 'May 2024', ar: 'أيار 2024' },
+    place: 'University of Jordan, Amman',
+    placeAr: 'الجامعة الأردنية، عمّان',
+    organizer: 'University of Jordan',
+    organizerUrl: 'https://www.ju.edu.jo',
+    slides: 'https://present.bynoor.io/interview/',
+    // The talk's share card, until there is a photo
+    image: 'https://present.bynoor.io/og/interview.png',
+    recap: {
+      href: 'https://www.linkedin.com/posts/mohnoor94_what-a-blast-sharing-career-advice-with-the-activity-7202703442878836736-M2D5',
+      en: 'My photos and recap on LinkedIn',
+      ar: 'صور وملخّص على LinkedIn',
+    },
+  },
   {
     event: 'TEDxYouth@Amman',
     session: '14 new discoveries in math',

@@ -92,6 +92,7 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
 - **URL:** https://present.bynoor.io/market/
 - **Plain text:** https://present.bynoor.io/market/index.md
 - **Date:** May 2024
+- **Venue:** University of Jordan, Amman
 - **Audience:** Computer science and engineering students, bootcamp graduates, junior developers
 - **Key Sections & Takeaways:**
   - Software engineering interview basics, soft skills, and core CS foundations.
@@ -103,6 +104,7 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
 - **URL:** https://present.bynoor.io/interview/
 - **Plain text:** https://present.bynoor.io/interview/index.md
 - **Date:** May 2024
+- **Venue:** University of Jordan, Amman
 - **Audience:** University students (freshman through senior year) and software engineering candidates
 - **Companion Guide:** https://bynoor.io/technical-interview-preparation-kit/
 - **Key Sections & Takeaways:**

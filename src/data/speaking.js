@@ -331,6 +331,7 @@ export const publishedTalks = [
     datePublished: '2024-05-30',
     dateLabel: 'May 2024',
     audience: 'CS Students & Early-Career Developers',
+    place: 'University of Jordan, Amman',
     summary:
       'Frontend, backend, and the core fundamentals that get engineers hired across local software houses, regional startups, and multinational companies.',
     about: [
@@ -354,6 +355,7 @@ export const publishedTalks = [
     datePublished: '2024-05-30',
     dateLabel: 'May 2024',
     audience: 'University Students & Candidates',
+    place: 'University of Jordan, Amman',
     summary:
       'A practical preparation roadmap from early university through graduation and offer day covering LinkedIn, CVs, internships, data structures, algorithms, and communication.',
     about: [
@@ -533,7 +535,7 @@ export const shortBio =
   "Mohammad Noor Abu Khlaif is an SDE III and Expedia Group's first AI Champion, formerly at Amazon. Based in Amman, he builds AI-powered engineering platforms, teaches 18.7K+ learners on Code with Noor, and speaks on programming, software careers, engineering, and practical AI.";
 
 /** Changes whenever the words on either speaking page do. Shown on the page, and in its markup */
-export const UPDATED = '2026-12-29';
+export const UPDATED = '2026-12-31';
 
 /** The photo at the top of both pages: he is on stage, and the slide says who he is */
 export const STAGE_PHOTO = 'mohammad-noor-hi-im-noor-ieee-softverse-2026.jpg';
@@ -642,6 +644,6 @@ export const englishPage = {
     channelNames: Object.fromEntries(organizerChannels.map(({ id, label }) => [id, label])),
     connect: 'All ways to connect',
     updated: 'Last updated',
-    updatedOn: '29 December 2026',
+    updatedOn: '31 December 2026',
   },
 };

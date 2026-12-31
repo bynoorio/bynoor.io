@@ -70,6 +70,7 @@ export const arabicTalks = {
   },
   market: {
     dateLabel: 'أيار 2024',
+    place: 'الجامعة الأردنية، عمّان',
     audience: 'لطلاب الحاسوب والمطورين في بداية الطريق',
     summary: 'Frontend وBackend والأساسيات التي توظَّف من أجلها، في الشركات المحلية والشركات الناشئة في المنطقة والشركات العالمية.',
     covers: [
@@ -82,6 +83,7 @@ export const arabicTalks = {
   },
   interview: {
     dateLabel: 'أيار 2024',
+    place: 'الجامعة الأردنية، عمّان',
     audience: 'لطلاب الجامعات والباحثين عن عمل',
     summary: 'خطة عملية للاستعداد، من سنوات الجامعة الأولى حتى التخرّج ويوم العرض الوظيفي: LinkedIn والسيرة الذاتية والتدريب وهياكل البيانات والخوارزميات والتواصل.',
     covers: [
@@ -362,6 +364,6 @@ export const arabicPage = {
     channelNames: { email: 'البريد الإلكتروني', linkedin: 'LinkedIn', instagram: 'Instagram المهني', talks: 'الشرائح' },
     connect: 'كل طرق التواصل',
     updated: 'آخر تحديث',
-    updatedOn: '29 كانون الأول 2026',
+    updatedOn: '31 كانون الأول 2026',
   },
 };
