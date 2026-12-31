@@ -130,6 +130,9 @@ describe('/writing/<slug>/ articles', () => {
         expect(card, `${rel}#${article.talkSlug}`).not.toBeNull();
         expect(card.querySelector(`a[href="/writing/${article.slug}/"]`), `${rel} -> ${article.slug}`).not.toBeNull();
       }
+      const uj = doc.getElementById('ai-swe-2026');
+      expect(uj.querySelector('a[href="/writing/are-you-learning-the-wrong-things/"]'), `${rel} UJ career essay`).not.toBeNull();
+      expect(uj.querySelector('a[href="/writing/how-to-review-ai-generated-code/"]'), `${rel} UJ review essay`).not.toBeNull();
     }
   });
 });

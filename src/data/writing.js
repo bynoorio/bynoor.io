@@ -10,8 +10,8 @@ export const WRITING_UPDATED = '2026-12-31';
 export const WRITING_UPDATED_LABEL = '31 December 2026';
 
 /**
- * What we built in the HTU workshop. The site is on GitHub Pages; its database
- * may already be off, so the text around `demo` has to say so.
+ * What we built in the HTU workshop. The site is on GitHub Pages. The text
+ * around `demo` should still work if the workshop database is later turned off.
  * `commits` are the real ones, by step. Step 6 has no commit of its own there.
  */
 export const PROJECT = {
@@ -271,6 +271,23 @@ export const articleBySlug = (slug) => {
 
 export const articleByTalkSlug = (talkSlug) =>
   articles.find((item) => item.talkSlug === talkSlug) ?? null;
+
+/** Talk cards can point at more than one essay when a later talk reused the spine. */
+export const articlesForTalk = (talkSlug) => {
+  const related = articles.filter((article) =>
+    article.relatedTalks?.some((talk) => talk.slug === talkSlug)
+  );
+  const primary = articleByTalkSlug(talkSlug);
+  const seen = new Set();
+  const list = [];
+  for (const article of [...related, ...(primary ? [primary] : [])]) {
+    if (!seen.has(article.slug)) {
+      seen.add(article.slug);
+      list.push(article);
+    }
+  }
+  return list;
+};
 
 /**
  * All ten habits from "Are You Learning the Wrong Things?" in exact order,

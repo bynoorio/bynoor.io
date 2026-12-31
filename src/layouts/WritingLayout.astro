@@ -76,7 +76,7 @@ const schemas = articleSchemas(article, { photo: heroPhoto, wordCount });
               <span class="essay-hero__event">
                 {talks.length === 1
                   ? `First told live: ${talks[0].event}.`
-                  : `Told live at ${talks.map((talk) => talk.event).join(', and at ')}.`}
+                  : `Told live at ${talks.map((talk) => talk.event).join(', then updated at ')}.`}
               </span>{' '}
               {talks.map((talk) => (
                 <a href={talk.url} target="_blank" rel="noopener">

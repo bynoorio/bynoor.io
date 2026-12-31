@@ -5,14 +5,14 @@
 import Plus from "./Plus.astro";
 import TalkPhoto from "./TalkPhoto.astro";
 import { talkId } from "../data/speaking.js";
-import { articleByTalkSlug } from "../data/writing.js";
+import { articlesForTalk } from "../data/writing.js";
 
 const { talk, lang = "en" } = Astro.props;
 const slug = talkId(talk.url);
-const post = articleByTalkSlug(slug);
+const posts = articlesForTalk(slug);
 const words = {
-  en: { slides: "View the slides", fullPost: "Read the full post", newTab: "(opens in a new tab)", covers: "What it covers" },
-  ar: { slides: "شاهد الشرائح", fullPost: "اقرأ المقال (بالإنجليزية)", newTab: "(يفتح في نافذة جديدة)", covers: "ماذا تغطّي" },
+  en: { slides: "View the slides", fullPost: "Read the full post", read: "Read", newTab: "(opens in a new tab)", covers: "What it covers" },
+  ar: { slides: "شاهد الشرائح", fullPost: "اقرأ المقال (بالإنجليزية)", read: "اقرأ", newTab: "(يفتح في نافذة جديدة)", covers: "ماذا تغطّي" },
 }[lang];
 // Titles stay in English, the language the talk was announced in
 const ltr = lang === "ar" ? { lang: "en", dir: "ltr" } : {};
@@ -26,7 +26,11 @@ const small = "(min-width: 1200px) 305px, (min-width: 900px) 27vw, 45vw";
     <p class="deck__summary">{talk.summary}</p>
     <p class="deck__links">
       <a href={talk.url} target="_blank" rel="noopener" class="deck__link text-link">{words.slides}<span class="sr-only">: {talk.title} {words.newTab}</span></a>
-      {post && <a href={`/writing/${post.slug}/`} hreflang="en" class="deck__link text-link">{words.fullPost}</a>}
+      {posts.map((item) => (
+        <a href={`/writing/${item.slug}/`} hreflang="en" class="deck__link text-link">
+          {posts.length === 1 ? words.fullPost : <>{words.read}: <bdi {...ltr}>{item.shortTitle}</bdi></>}
+        </a>
+      ))}
       {talk.posts.map((item) => <a href={item.href} target="_blank" rel="noopener" class="deck__link text-link">{item[lang]}<span class="sr-only"> {words.newTab}</span></a>)}
     </p>
   </div>
