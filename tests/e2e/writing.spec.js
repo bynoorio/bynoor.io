@@ -120,6 +120,42 @@ test('Post 3 PR #12 diff inspector toggles bugs and fix', async ({ page }) => {
   await expect(page.locator('[data-diff-note="fix"]')).toBeVisible();
 });
 
+test('the slot machine takes three prompts, and then the reader opens the door', async ({ page }) => {
+  await page.goto('/writing/build-your-first-website-with-ai/');
+  const slot = page.locator('[data-slot]');
+  for (const prompt of ['Build it for me.', 'Fix it.', 'PLEASE.']) {
+    await slot.getByRole('button', { name: `Pull: “${prompt}”` }).click();
+  }
+  await expect(slot.locator('[data-slot-end]')).toBeVisible();
+  await expect(slot.getByRole('button')).toHaveCount(0);
+
+  const door = page.locator('[data-door]');
+  await expect(door.getByText('Omar is in!')).toBeHidden();
+  await door.getByRole('button', { name: 'Open the door' }).click();
+  await expect(door.getByText('Omar is in!')).toBeVisible();
+});
+
+test('grades.js gives everybody 50 until it is fixed', async ({ page }) => {
+  await page.goto('/writing/are-you-learning-the-wrong-things/');
+  const out = page.locator('[data-grade-out]');
+  await page.locator('[data-grade]').fill('98');
+  await expect(out).toHaveText('Passed: 50');
+  await page.getByRole('button', { name: 'Fix it' }).click();
+  await expect(out).toHaveText('Passed: 98');
+  await page.locator('[data-grade]').fill('12');
+  await expect(out).toHaveText('See you next year.');
+});
+
+test('two fast clicks refund PR #12 twice, and once with the fix', async ({ page }) => {
+  await page.goto('/writing/ai-augmented-software-engineer/');
+  const refund = page.getByRole('button', { name: 'Refund', exact: true });
+  await refund.dblclick();
+  await expect(page.locator('[data-refund-total]')).toHaveText('200 JOD');
+  await page.getByRole('button', { name: 'Run it with the fix' }).click();
+  await refund.dblclick();
+  await expect(page.locator('[data-refund-total]')).toHaveText('100 JOD');
+});
+
 test('TOC tracks active section on desktop and folds on phone', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/writing/build-your-first-website-with-ai/');
@@ -136,4 +172,14 @@ test('TOC tracks active section on desktop and folds on phone', async ({ page })
   await expect(list).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(list).toBeHidden();
+});
+
+test('a copied AI prompt keeps its line breaks', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/writing/build-your-first-website-with-ai/');
+  const box = page.locator('.live-box--ai').first();
+  await box.getByRole('button', { name: 'Copy' }).click();
+  await expect(box.getByRole('button', { name: 'Copied' })).toBeVisible();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain('Partner Finder.\n\nWhat:');
 });

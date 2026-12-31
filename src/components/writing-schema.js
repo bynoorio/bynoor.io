@@ -103,6 +103,16 @@ export function articleSchemas(article, { photo, wordCount }) {
           url: article.talkUrl,
         },
       }),
+      ...(article.project && {
+        mentions: {
+          '@type': 'SoftwareSourceCode',
+          name: 'HTU Partner Finder',
+          codeRepository: article.project.repo,
+          url: article.project.demo,
+          programmingLanguage: ['HTML', 'CSS', 'JavaScript'],
+          author: authorRef,
+        },
+      }),
       speakable: {
         '@type': 'SpeakableSpecification',
         cssSelector: ['.essay-hero__title', '.essay-short'],

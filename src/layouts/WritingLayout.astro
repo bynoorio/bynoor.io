@@ -1,5 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import FromTheRoom from '../components/writing/FromTheRoom.astro';
+import Robot from '../components/writing/Robot.astro';
 import ShareCard from '../components/ShareCard.astro';
 import TalkPhoto from '../components/TalkPhoto.astro';
 import { talkPhoto } from '../components/talk-photos.js';
@@ -12,6 +14,7 @@ const { article, lede } = Astro.props;
 // Rendered once, here, so the word count in the structured data is always the real one
 const prose = await Astro.slots.render('default');
 const wordCount = prose.replace(/<\/?(a|b|code|em|i|s|span|strong)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+const [title, subtitle] = article.title.split(': ');
 const url = articleUrl(article.slug);
 const heroPhoto = await talkPhoto(article.heroPhoto, { large: true, widths: [800, 1200] });
 const others = articles.filter((item) => item.slug !== article.slug);
@@ -46,6 +49,7 @@ const schemas = articleSchemas(article, { photo: heroPhoto, wordCount });
   </Fragment>
 
   <main id="main-content" class="writing">
+    <Robot defs />
     <header class="essay-hero">
       <div class="essay-hero__inner">
         <div class="essay-hero__copy">
@@ -55,21 +59,23 @@ const schemas = articleSchemas(article, { photo: heroPhoto, wordCount });
           </a>
           <p class="essay-hero__meta">
             <span class="essay-hero__kicker">{article.kicker}</span>
-            <span aria-hidden="true">&middot;</span>
             <time datetime={article.datePublished}>{article.dateLabel}</time>
-            <span aria-hidden="true">&middot;</span>
             <span>{article.readTime}</span>
-            <span aria-hidden="true">&middot;</span>
             <span>{article.audience}</span>
           </p>
-          <h1 class="essay-hero__title">{article.title}</h1>
+          <h1 class="essay-hero__title">{title}{subtitle && <><span class="sr-only">:</span> <span class="essay-hero__subtitle">{subtitle}</span></>}</h1>
           <p class="essay-hero__lede">{lede}</p>
           <p class="essay-hero__byline">By <a href="/" rel="author">Mohammad Noor Abu Khlaif</a>, software engineer at Expedia Group</p>
           {article.talkUrl && (
             <p class="essay-hero__origin">
-              First told live: {article.talkEvent}.{' '}
-              <a href={article.talkUrl} target="_blank" rel="noopener">View the slides<span class="sr-only"> (opens in a new tab)</span></a>
-              {' '}&middot;{' '}
+              <span class="essay-hero__event">First told live: {article.talkEvent}.</span>{' '}
+              <a href={article.talkUrl} target="_blank" rel="noopener">View the slides<span class="sr-only"> (opens in a new tab)</span></a>{' '}
+              {article.project && (
+                <>
+                  <a href={article.project.repo} target="_blank" rel="noopener">See the code<span class="sr-only"> (opens in a new tab)</span></a>{' '}
+                  <a href={article.project.demo} target="_blank" rel="noopener">Open the live demo<span class="sr-only"> (opens in a new tab)</span></a>{' '}
+                </>
+              )}
               <a href="/speaking/">Invite me to speak</a>
             </p>
           )}
@@ -116,6 +122,8 @@ const schemas = articleSchemas(article, { photo: heroPhoto, wordCount });
           <Fragment set:html={prose} />
         </div>
 
+        {article.quote && <FromTheRoom quote={article.quote} />}
+
         <aside class="essay-talk-cta" aria-label="About this talk and workshop">
           <p class="essay-talk-cta__kicker">From stage to page</p>
           {article.talkUrl && (
@@ -139,7 +147,7 @@ const schemas = articleSchemas(article, { photo: heroPhoto, wordCount });
           <div class="essay-next__grid">
             {others.map((item) => (
               <a href={`/writing/${item.slug}/`} class="essay-next__card">
-                <span class="essay-next__kicker">{item.kicker} &middot; {item.readTime}</span>
+                <span class="essay-next__kicker">{item.kicker}, {item.readTime}</span>
                 <strong class="essay-next__title">{item.shortTitle}</strong>
                 <span class="essay-next__desc">{item.excerpt}</span>
               </a>

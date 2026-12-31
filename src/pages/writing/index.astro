@@ -48,7 +48,6 @@ const description =
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
           Back to bynoor.io
         </a>
-        <p class="writing-hero__kicker">Essays &amp; guides</p>
         <h1 class="writing-hero__title">Writing</h1>
         <p class="writing-hero__lede">
           On stage, the clicker decides when you move on. Here, you do. Stop, copy the prompt, find the bug, argue with me. Guides and essays on building with AI, reading the code it writes, and starting a software career. Most of them were a room in Amman first.
@@ -59,18 +58,18 @@ const description =
     <section class="writing-index" aria-label="Articles and reference guides">
       <div class="writing-index__inner">
         <ul class="writing-grid">
-          {cards.map((item, i) => (
+          {cards.map((item, i) => {
+            const [title, subtitle] = item.title.split(': ');
+            return (
             <li class="writing-card">
               <div>
                 <p class="writing-card__meta">
                   <span class="writing-card__kicker">{item.kicker}</span>
-                  <span aria-hidden="true">&middot;</span>
                   <time datetime={item.datePublished}>{item.dateLabel}</time>
-                  <span aria-hidden="true">&middot;</span>
                   <span>{item.readTime}</span>
                 </p>
                 <h2 class="writing-card__title">
-                  <a href={`/writing/${item.slug}/`}>{item.title}</a>
+                  <a href={`/writing/${item.slug}/`}>{title}{subtitle && <><span class="sr-only">:</span> <span class="writing-card__subtitle">{subtitle}</span></>}</a>
                 </h2>
                 <p class="writing-card__excerpt">{item.excerpt}</p>
                 {item.talkEvent && (
@@ -92,12 +91,12 @@ const description =
                 />
               </a>
             </li>
-          ))}
+            );
+          })}
         </ul>
 
         <aside class="writing-guide-strip" aria-labelledby="reference-guide-heading">
           <div>
-            <p class="writing-guide-strip__kicker">Reference guide</p>
             <h2 id="reference-guide-heading" class="writing-guide-strip__title">Technical Interview Preparation Kit</h2>
             <p class="writing-guide-strip__text">
               My coding interview cheat sheets on one page: 7 steps to solve a problem, sorting, searching, trees, graphs, bit manipulation, and SOLID design principles.

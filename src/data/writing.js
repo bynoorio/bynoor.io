@@ -1,3 +1,5 @@
+import { audienceQuote, organizerQuote, workshopQuote } from './speaking.js';
+
 /**
  * Canonical registry for /writing/ and its articles.
  * Each article stands on its own; linking it to a talk is optional via talkSlug/talkUrl.
@@ -5,6 +7,23 @@
 export const WRITING_BASE = 'https://bynoor.io/writing/';
 export const WRITING_UPDATED = '2026-12-29';
 export const WRITING_UPDATED_LABEL = '29 December 2026';
+
+/**
+ * What we built in the HTU workshop. The site is on GitHub Pages; its database
+ * stays connected only for a while, so the text around `demo` has to say so.
+ * `commits` are the real ones, by step. Step 6 has no commit of its own there.
+ */
+export const PROJECT = {
+  repo: 'https://github.com/mohnoor94/partner-finder',
+  demo: 'https://mohnoor94.github.io/partner-finder/',
+  commits: {
+    1: '85c90b2b75854e17fd565a1086820d8b87b2501d',
+    2: '44511fdb2ddee1744eeb366c06d1c58c21da5114',
+    3: 'b8c884b6420bd15a7e2919578867bc552dd117fc',
+    4: '21793f49f5f4a7536315f33cb8bf4fbfc4f0ecbd',
+    5: 'af66a21e897e4f6becefdb09a393cba45fcef65a',
+  },
+};
 
 export const articles = [
   {
@@ -29,6 +48,8 @@ export const articles = [
     cta: 'Read the guide',
     datePublished: '2026-12-29',
     dateLabel: 'Dec 2026',
+    project: PROJECT,
+    quote: workshopQuote,
     talkSlug: 'first-website',
     talkUrl: 'https://present.bynoor.io/first-website/',
     talkEvent: 'Al Hussein Technical University (HTU), Amman',
@@ -81,6 +102,7 @@ export const articles = [
     cta: 'Read the essay',
     datePublished: '2026-12-29',
     dateLabel: 'Dec 2026',
+    quote: audienceQuote,
     talkSlug: 'learn-right',
     talkUrl: 'https://present.bynoor.io/learn-right/',
     talkEvent: 'IEEE SIGHT at Applied Science University (ASU), Amman',
@@ -129,6 +151,7 @@ export const articles = [
     cta: 'Read the essay',
     datePublished: '2026-12-29',
     dateLabel: 'Dec 2026',
+    quote: organizerQuote,
     talkSlug: 'ai-swe-2026',
     talkUrl: 'https://present.bynoor.io/ai-swe-2026/',
     talkEvent: 'IEEE SoftVerse, University of Jordan, Amman',

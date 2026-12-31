@@ -1,8 +1,12 @@
 ---
 import WritingLayout from '../../../layouts/WritingLayout.astro';
+import CommitStep from '../../../components/writing/CommitStep.astro';
+import House from '../../../components/writing/House.astro';
+import OpenDoor from '../../../components/writing/OpenDoor.astro';
+import SlotMachine from '../../../components/writing/SlotMachine.astro';
 import TalkPhoto from '../../../components/TalkPhoto.astro';
 import { talkPhoto } from '../../../components/talk-photos.js';
-import { articleBySlug } from '../../../data/writing.js';
+import { articleBySlug, PROJECT } from '../../../data/writing.js';
 
 const article = articleBySlug('build-your-first-website-with-ai');
 const workshopPhoto = await talkPhoto('mohammad-noor-presenting-first-website-htu-amman-2026.jpg', { widths: [400, 800] });
@@ -19,7 +23,7 @@ const lede =
   </p>
 
   <div class="scene scene--dark">
-    <p class="scene__tag">The locked house</p>
+    <House />
     <p class="scene__headline">“This site can’t be reached.” <em>It lives on one laptop.</em></p>
     <ul class="dialogue">
       <li><b>Mom:</b> Send me the link!</li>
@@ -75,22 +79,19 @@ const lede =
   <p>
     We know what to build. So how? Easy. Just ask AI. Right?
   </p>
+  <SlotMachine />
   <p>
-    “Build it for me.” Broken.<br />“Fix it.” So close!<br />“PLEASE.” Jackpot. Three new bugs.
-  </p>
-  <p>
-    That’s not building. That’s gambling. You’re pulling a lever, and Lina still has no partner.
+    Who did this last night? Me too. And Lina still has no partner.
   </p>
 
   <div class="scene scene--dark">
-    <p class="scene__tag">The one idea to keep</p>
     <p class="scene__headline">This is <em>building.</em></p>
     <ol class="loop-beat">
-      <li><span class="loop-beat__num">01</span><span class="loop-beat__word">You decide.</span></li>
-      <li class="is-ai"><span class="loop-beat__num">02</span><span class="loop-beat__word">AI types.</span></li>
-      <li><span class="loop-beat__num">03</span><span class="loop-beat__word">You check.</span></li>
+      <li><span class="loop-beat__word">You decide.</span></li>
+      <li class="is-ai"><span class="loop-beat__word">AI types.</span></li>
+      <li><span class="loop-beat__word">You check.</span></li>
     </ol>
-    <p class="loop-return"><strong>Not right?</strong> Fix it. <strong>Right?</strong> Next piece. Both ways, you’re back at 01.</p>
+    <p class="loop-return"><strong>Not right?</strong> Fix it. <strong>Right?</strong> Next piece. Both ways, you decide again.</p>
   </div>
 
   <p>
@@ -100,7 +101,7 @@ const lede =
     There are six steps, and I won’t list them now, because that would show you the tools before the pain. Each one starts when something hurts, and ends with one save.
   </p>
 
-  <h2 id="step-1-start"><span class="essay-step-label">Step 1 &middot; Start</span> Where do I start? A few essentials first</h2>
+  <h2 id="step-1-start"><span class="essay-step-label">Step 1</span> Where do I start? A few essentials first</h2>
   <p>
     Lina has an idea and an empty folder. First, the good news: if you’ve touched HTML, CSS, and JavaScript, and survived one database course, you know enough to build a real product. I mean it.
   </p>
@@ -149,9 +150,9 @@ $ git commit -m "Start the project"</pre>
 $ git push -u origin main</pre>
     </div>
   </div>
-  <p class="commit-pill">Commit 1 of 6: <code>Start the project</code> &middot; We have no website yet, and we can already undo and share. That’s the right order.</p>
+  <CommitStep n={1} message="Start the project" look="empty" note="We have no website yet, and we can already undo and share. That’s the right order." />
 
-  <h2 id="step-2-plan"><span class="essay-step-label">Step 2 &middot; Plan</span> Can AI build it now? Plan before you prompt</h2>
+  <h2 id="step-2-plan"><span class="essay-step-label">Step 2</span> Can AI build it now? Plan before you prompt</h2>
   <p>
     Everybody wants to skip to this moment. “Can AI build it now?” And AI always says: “Yes! All of it!”
   </p>
@@ -174,7 +175,7 @@ $ git push -u origin main</pre>
         <span class="live-box__label">AI prompt &middot; You ask</span>
         <button type="button" class="copy-btn" data-copy-block>Copy</button>
       </div>
-      <p class="live-box__body">Help me write a short SPEC.md for a site called HTU Partner Finder.
+      <pre class="live-box__body">Help me write a short SPEC.md for a site called HTU Partner Finder.
 
 What: one page where students post a project and find a partner
 Card: project name, role needed, idea, your name, contact
@@ -183,11 +184,11 @@ Start with: 4 fake projects. The first is Campus Eats, by Lina. It needs backend
 Built with: HTML, CSS, and JavaScript, in index.html, style.css, app.js
 Not now: login, editing, saving
 
-Ask me 3 questions first. Do not write any code yet.</p>
+Ask me 3 questions first. Do not write any code yet.</pre>
     </div>
   </div>
   <p>
-    That last line changes everything. No 500 lines of guessing. AI asks three short questions, usually about the roles, the contact field, and the order, and you answer like a boss: “Frontend, backend, design, other. Any text. Newest first.” If it asks whether new posts can disappear on refresh, say “Yes, not now.” Read the plan. Change any line you don’t like. It’s your file.
+    That last line changes everything. No 500 lines of guessing. AI asks three short questions, usually about the roles, the contact field, and the order, and you answer like a boss: “Frontend, backend, design, mobile. Any text. Newest first.” If it asks whether new posts can disappear on refresh, say “Yes, not now.” Read the plan. Change any line you don’t like. It’s your file.
   </p>
   <div class="live-stack">
     <div class="live-box live-box--terminal">
@@ -198,9 +199,9 @@ Ask me 3 questions first. Do not write any code yet.</p>
       <pre class="live-box__body">$ git add . &amp;&amp; git commit -m "Write the plan" &amp;&amp; git push</pre>
     </div>
   </div>
-  <p class="commit-pill">Commit 2 of 6: <code>Write the plan</code> &middot; Our decisions live in SPEC.md.</p>
+  <CommitStep n={2} message="Write the plan" look="sketch" note="Our decisions live in SPEC.md." />
 
-  <h2 id="step-3-build"><span class="essay-step-label">Step 3 &middot; Build</span> I can’t click a plan: build with fake data first</h2>
+  <h2 id="step-3-build"><span class="essay-step-label">Step 3</span> I can’t click a plan: build with fake data first</h2>
   <p>
     Nice plan. But nobody can click a plan.
   </p>
@@ -217,7 +218,7 @@ Ask me 3 questions first. Do not write any code yet.</p>
         <span class="live-box__label">AI prompt &middot; New session</span>
         <button type="button" class="copy-btn" data-copy-block>Copy</button>
       </div>
-      <p class="live-box__body">Follow SPEC.md. Build version 1, and nothing extra.
+      <pre class="live-box__body">Follow SPEC.md. Build version 1, and nothing extra.
 
 index.html: the page, the filters, and the post form
 style.css: only the layout, phone first. No design yet.
@@ -226,7 +227,7 @@ app.js: show projects, filter by role needed, add a project
 It must open with a double click. Nothing to install.
 Show what people type as plain text, never as HTML.
 
-Then tell me what each file does, in one line each.</p>
+Then tell me what each file does, in one line each.</pre>
     </div>
   </div>
   <p>
@@ -278,9 +279,9 @@ Then tell me what each file does, in one line each.</p>
       <pre class="live-box__body">$ git add . &amp;&amp; git commit -m "Build the page with fake cards" &amp;&amp; git push</pre>
     </div>
   </div>
-  <p class="commit-pill">Commit 3 of 6: <code>Build the page with fake cards</code> &middot; Works on click. Ugly is fine.</p>
+  <CommitStep n={3} message="Build the page with fake cards" look="raw" note="Works on click. Ugly is fine." />
 
-  <h2 id="step-4-design"><span class="essay-step-label">Step 4 &middot; Design</span> Is it supposed to look like that? Skills and switching AI</h2>
+  <h2 id="step-4-design"><span class="essay-step-label">Step 4</span> Is it supposed to look like that? Skills and switching AI</h2>
   <p>
     Lina is proud. “It works!” She shows it to Mom. Mom looks at the gray boxes, and then at Lina.
   </p>
@@ -304,7 +305,6 @@ Then tell me what each file does, in one line each.</p>
   </p>
 
   <div class="scene scene--dark">
-    <p class="scene__tag">Why two files?</p>
     <p class="scene__headline">AI forgets. <em>Your folder does not.</em></p>
     <ul class="dialogue">
       <li><b>SPEC.md:</b> About the project. What you are building, who it is for, and what you left out for now.</li>
@@ -328,7 +328,7 @@ $ npx skills add anthropics/skills --skill frontend-design</pre>
         <span class="live-box__label">AI prompt &middot; Test the note (new tool, new chat)</span>
         <button type="button" class="copy-btn" data-copy-block>Copy</button>
       </div>
-      <p class="live-box__body">What is this project, and who is it for? One sentence.</p>
+      <pre class="live-box__body">What is this project, and who is it for? One sentence.</pre>
     </div>
 
     <div class="live-box live-box--ai">
@@ -336,12 +336,12 @@ $ npx skills add anthropics/skills --skill frontend-design</pre>
         <span class="live-box__label">AI prompt &middot; Redesign with the skill</span>
         <button type="button" class="copy-btn" data-copy-block>Copy</button>
       </div>
-      <p class="live-box__body">Use the frontend-design skill on this site.
+      <pre class="live-box__body">Use the frontend-design skill on this site.
 Who: students who need a teammate before a deadline
 Keep: the filters, the form, and every project card
 Change: only index.html and style.css. app.js works, leave it.
 
-Describe 2 directions first, 2 lines each. I pick one. Then you build it.</p>
+Describe 2 directions first, 2 lines each. I pick one. Then you build it.</pre>
     </div>
   </div>
   <p>
@@ -359,9 +359,9 @@ Describe 2 directions first, 2 lines each. I pick one. Then you build it.</p>
       <pre class="live-box__body">$ git add . &amp;&amp; git commit -m "Redesign it with a skill" &amp;&amp; git push</pre>
     </div>
   </div>
-  <p class="commit-pill">Commit 4 of 6: <code>Redesign it with a skill</code> &middot; Same projects. Now people want to click.</p>
+  <CommitStep n={4} message="Redesign it with a skill" look="pin" note="Same projects. Now people want to click." />
 
-  <h2 id="step-5-save"><span class="essay-step-label">Step 5 &middot; Save</span> Will it be here tomorrow? Real data and MCP</h2>
+  <h2 id="step-5-save"><span class="essay-step-label">Step 5</span> Will it be here tomorrow? Real data and MCP</h2>
   <p>
     “I posted my project! Will it be here tomorrow?”
   </p>
@@ -398,6 +398,10 @@ Describe 2 directions first, 2 lines each. I pick one. Then you build it.</p>
     </div>
   </div>
 
+  <p>
+    We’ll use <a href="https://supabase.com/" target="_blank" rel="noopener">Supabase<span class="sr-only"> (opens in a new tab)</span></a>. It’s free to start, there’s nothing to install, and you can see every row with your own eyes. Make an account and a new project called partner-finder.
+  </p>
+
   <h3>First, by hand</h3>
   <p>
     One table, the slow way, the way everybody does it the first time. Copy the SQL from AI. Change window. Paste. Run. Copy the reply. Change window. Paste. Look at the first line of the prompt too: the plan said “not now,” so the plan changes first, and then the code.
@@ -409,12 +413,12 @@ Describe 2 directions first, 2 lines each. I pick one. Then you build it.</p>
         <span class="live-box__label">AI prompt &middot; By hand</span>
         <button type="button" class="copy-btn" data-copy-block>Copy</button>
       </div>
-      <p class="live-box__body">It is time to save projects. Change that in SPEC.md first.
+      <pre class="live-box__body">It is time to save projects. Change that in SPEC.md first.
 Then write the Supabase SQL for one table called listings:
 id, project, role_needed, idea, name, contact, posted_at.
 Keep it private for now.
 
-Do not run anything. I will paste it myself.</p>
+Do not run anything. I will paste it myself.</pre>
     </div>
 
     <div class="live-box live-box--click">
@@ -447,14 +451,14 @@ Do not run anything. I will paste it myself.</p>
         <span class="live-box__label">AI prompt &middot; Plugged in</span>
         <button type="button" class="copy-btn" data-copy-block>Copy</button>
       </div>
-      <p class="live-box__body">Use the Supabase connector, project partner-finder.
+      <pre class="live-box__body">Use the Supabase connector, project partner-finder.
 1. Look at the table listings. I made it by hand.
    Visitors can read cards and post cards. Nothing else.
 2. Connect app.js to it. Move the 4 fake projects in, then delete the array.
    It must still open with a double click. Find the address and publishable key.
 3. Newest projects first. If it fails, show the error on the page.
 
-Show me the SQL before you run it.</p>
+Show me the SQL before you run it.</pre>
     </div>
   </div>
 
@@ -485,14 +489,14 @@ Show me the SQL before you run it.</p>
       <pre class="live-box__body">$ git add . &amp;&amp; git commit -m "Save cards in Supabase" &amp;&amp; git push</pre>
     </div>
   </div>
-  <p class="commit-pill">Commit 5 of 6: <code>Save cards in Supabase</code> &middot; Survives a refresh, for everyone.</p>
+  <CommitStep n={5} message="Save cards in Supabase" look="saved" note="Survives a refresh, for everyone." />
 
-  <h2 id="step-6-ship"><span class="essay-step-label">Step 6 &middot; Ship</span> Got a link? Open the door</h2>
+  <h2 id="step-6-ship"><span class="essay-step-label">Step 6</span> Got a link? Open the door</h2>
   <p>
     It works, it looks good, and it remembers. On my laptop.
   </p>
   <p>
-    Same house. Same people outside. Nothing about the code has to change, only the address. And your code has been sitting on GitHub since step 1, so all that’s left is to turn on the light.
+    Same house. Same people outside. Nothing about the code has to change, only the address. And your code has been sitting on GitHub since step 1, so all that’s left is to turn on the light. (Stuck? Here’s the <a href="https://docs.github.com/en/pages/quickstart" target="_blank" rel="noopener">GitHub Pages quickstart<span class="sr-only"> (opens in a new tab)</span></a>.)
   </p>
 
   <div class="live-stack">
@@ -515,18 +519,9 @@ $ git push</pre>
     </div>
   </div>
 
-  <p class="commit-pill">Commit 6 of 6: <code>Open the door</code> &middot; One link. It opens on any phone.</p>
+  <CommitStep n={6} message="Open the door" look="live" note="One link. It opens on any phone." />
 
-  <div class="scene scene--dark">
-    <p class="scene__tag">The door opens</p>
-    <p class="scene__headline">4 visitors. <em>And counting.</em></p>
-    <ul class="dialogue">
-      <li><b>Mom:</b> So pretty!</li>
-      <li><b>Omar:</b> Hey, I do backend!</li>
-      <li><b>Recruiter:</b> Who built this?</li>
-    </ul>
-    <p class="scene__sub">Campus Eats: <s>Needs backend</s> <strong>Omar is in!</strong></p>
-  </div>
+  <OpenDoor />
 
   <p>
     He was in the group the whole time. He just needed a door.
@@ -556,6 +551,16 @@ $ git push</pre>
       <li><code>Save cards in Supabase</code><span>Stop being the cable.</span></li>
       <li><code>Open the door</code><span>Give people a link.</span></li>
     </ol>
+  </div>
+
+  <div class="scene scene--paper">
+    <p class="scene__tag">The real one, from the workshop</p>
+    <p class="scene__sub">We built this exact project live at HTU, and it’s all public. Read <a href={`${PROJECT.repo}/blob/main/SPEC.md`} target="_blank" rel="noopener">our SPEC.md<span class="sr-only"> (opens in a new tab)</span></a>, our one-line <a href={`${PROJECT.repo}/blob/main/AGENTS.md`} target="_blank" rel="noopener">AGENTS.md<span class="sr-only"> (opens in a new tab)</span></a>, and <a href={`${PROJECT.repo}/commits/main/`} target="_blank" rel="noopener">every commit in order<span class="sr-only"> (opens in a new tab)</span></a>. Yours won’t look the same, and it shouldn’t.</p>
+    <p class="project-links">
+      <a class="writing-btn writing-btn--pine" href={PROJECT.repo} target="_blank" rel="noopener">See the code on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="writing-btn writing-btn--quiet" href={PROJECT.demo} target="_blank" rel="noopener">Open the live demo<span class="sr-only"> (opens in a new tab)</span></a>
+    </p>
+    <p class="scene__sub">The demo’s database stays on for a few days after the workshop (29 December 2026). If the cards don’t load, I turned it off. The code is still all there.</p>
   </div>
 
   <p>

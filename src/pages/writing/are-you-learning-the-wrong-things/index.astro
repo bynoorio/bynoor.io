@@ -1,7 +1,10 @@
 ---
 import WritingLayout from '../../../layouts/WritingLayout.astro';
+import GradeRun from '../../../components/writing/GradeRun.astro';
+import HabitCard from '../../../components/writing/HabitCard.astro';
 import TalkPhoto from '../../../components/TalkPhoto.astro';
 import { talkPhoto } from '../../../components/talk-photos.js';
+import { memoryQuote } from '../../../data/speaking.js';
 import { allTenHabits, articleBySlug } from '../../../data/writing.js';
 
 const article = articleBySlug('are-you-learning-the-wrong-things');
@@ -28,7 +31,7 @@ const lede =
   </p>
 
   <div class="scene scene--dark">
-    <p class="scene__tag">First salaries in Amman &middot; JOD a month &middot; Day 1</p>
+    <p class="scene__tag">First salaries in Amman, in JOD a month, on Day 1</p>
     <ul class="salary-stairs">
       <li>
         <div class="salary-stairs__row">
@@ -68,7 +71,7 @@ const lede =
     So what separates 400 from 2,000 now? Before I answer, you should know who’s talking. Hi, I’m Noor. Software engineer at Expedia Group, before that Amazon, before that Atypon. And I sat in these chairs.
   </p>
   <p>
-    Well, not <em>your</em> exact chairs. Computer Engineering, University of Jordan. I stood at the front of the room there too: from 2013 to 2017 I taught programming as a volunteer, C++ to classes of about 150 students. Back then, if your code was clean and it ran, you understood it. Case closed.
+    Well, not <em>your</em> exact chairs. Computer Engineering, University of Jordan. I stood at the front of the room there too: from 2013 to 2017 I taught programming as a volunteer, C++ to classes of about 150 students. Back then, if your code was clean and it ran, you understood it. Case closed. (Nearly ten years later, one of those students <a href={memoryQuote.commentUrl} target="_blank" rel="noopener">left me a comment<span class="sr-only"> (opens in a new tab)</span></a>: “{memoryQuote.text.replace(/\[\[|\]\]/g, '')}” I’m keeping that one.)
   </p>
   <p>
     Since I sat there, the bar moved.
@@ -123,7 +126,6 @@ const lede =
   </p>
 
   <div class="scene scene--dark">
-    <p class="scene__tag">The interview question changed</p>
     <p class="scene__headline">AI wrote it. It works. Now they ask: <em>Why?</em></p>
     <p class="scene__sub">Working code used to be the proof. Now it’s only the start of the conversation.</p>
   </div>
@@ -132,18 +134,7 @@ const lede =
     <h3 class="checkpoint__title">Checkpoint 0: Wrong thing, or right thing?</h3>
     <p class="checkpoint__sub">We stop three times for this game. On stage, people shout. Here, you click. Ten habits, one score at the end, and nobody can see you guessing.</p>
     <ol class="habit-list">
-      {cp0.map((habit) => (
-        <li class="habit-card" data-right={String(habit.right)}>
-          <p class="habit-card__claim">“{habit.claim}”</p>
-          <div class="habit-card__pick" data-pick hidden>
-            <button type="button" data-says="false">Wrong thing</button>
-            <button type="button" data-says="true">Right thing</button>
-          </div>
-          <p class="habit-card__why" data-why>
-            <strong>{habit.right ? 'Right.' : 'Wrong.'}</strong> {habit.why}
-          </p>
-        </li>
-      ))}
+      {cp0.map((habit) => <HabitCard habit={habit} />)}
     </ol>
   </div>
 
@@ -211,7 +202,7 @@ const lede =
     Read this one out loud, in one breath, in your best thought-leader voice:
   </p>
   <div class="scene scene--parchment">
-    <p class="scene__tag">AI Guru &middot; Founder. Visionary. Awake at 4 AM.</p>
+    <p class="scene__tag">AI Guru. Founder. Visionary. Awake at 4 AM.</p>
     <p style="margin: 0; color: var(--ink); font-style: italic;">“Thrilled to announce my <strong>autonomous</strong> multi-<strong>agent</strong> system: powered by <strong>LLMs</strong>, connected with <strong>MCP</strong>, loaded with <strong>Skills</strong>. Agree?”</p>
     <p class="scene__sub" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--line);"><strong>See translation:</strong> “I made a to-do app.” It doesn’t work yet. Mom likes this.</p>
   </div>
@@ -242,14 +233,16 @@ const lede =
     </div>
     <div class="code-review__lines" role="region" aria-label="JavaScript grade check code example" tabindex="0">
       <div class="diff-line"><span class="diff-line__n">1</span><span class="diff-line__sign"> </span><span>function result(grade) &#123;</span></div>
-      <div class="diff-line" data-trap="bug"><span class="diff-line__n">2</span><span class="diff-line__sign"> </span><span>  if (grade = 50) &#123;</span></div>
+      <div class="diff-line" data-trap="bug"><span class="diff-line__n">2</span><span class="diff-line__sign"> </span><span>  if (grade <span data-grade-op>=</span> 50) &#123;</span></div>
       <div class="diff-line"><span class="diff-line__n">3</span><span class="diff-line__sign"> </span><span>    return "Passed: " + grade;</span></div>
       <div class="diff-line"><span class="diff-line__n">4</span><span class="diff-line__sign"> </span><span>  &#125;</span></div>
       <div class="diff-line"><span class="diff-line__n">5</span><span class="diff-line__sign"> </span><span>  return "See you next year.";</span></div>
       <div class="diff-line"><span class="diff-line__n">6</span><span class="diff-line__sign"> </span><span>&#125;</span></div>
     </div>
+    <GradeRun />
     <div class="code-review__controls">
       <button type="button" class="diff-btn" data-diff-toggle="bug" aria-pressed="false">Reveal the bug</button>
+      <button type="button" class="diff-btn" data-grade-fix aria-pressed="false" hidden>Fix it</button>
     </div>
     <div class="code-review__notes">
       <p class="diff-note" data-diff-note="bug">
@@ -266,19 +259,7 @@ const lede =
     <h3 class="checkpoint__title">Checkpoint 1: Four more habits</h3>
     <p class="checkpoint__sub">Careful. At least one of these is half true, and that’s the trap.</p>
     <ol class="habit-list">
-      {cp1.map((habit) => (
-        <li class="habit-card" data-right={String(habit.right)}>
-          <p class="habit-card__claim">“{habit.claim}”</p>
-          <div class="habit-card__pick" data-pick hidden>
-            <button type="button" data-says="false">Wrong thing</button>
-            <button type="button" data-says="true">Right thing</button>
-          </div>
-          <p class="habit-card__why" data-why>
-            <strong>{habit.right ? 'Right.' : 'Wrong.'}</strong> {habit.why}
-            {habit.ps && <span class="habit-card__ps">{habit.ps}</span>}
-          </p>
-        </li>
-      ))}
+      {cp1.map((habit) => <HabitCard habit={habit} />)}
     </ol>
   </div>
 
@@ -347,18 +328,7 @@ const lede =
     <h3 class="checkpoint__title">Checkpoint 2: The last four</h3>
     <p class="checkpoint__sub">The last one sounds the most honest. That’s all I’ll say.</p>
     <ol class="habit-list">
-      {cp2.map((habit) => (
-        <li class="habit-card" data-right={String(habit.right)}>
-          <p class="habit-card__claim">“{habit.claim}”</p>
-          <div class="habit-card__pick" data-pick hidden>
-            <button type="button" data-says="false">Wrong thing</button>
-            <button type="button" data-says="true">Right thing</button>
-          </div>
-          <p class="habit-card__why" data-why>
-            <strong>{habit.right ? 'Right.' : 'Wrong.'}</strong> {habit.why}
-          </p>
-        </li>
-      ))}
+      {cp2.map((habit) => <HabitCard habit={habit} />)}
     </ol>
     <p class="vote-score" data-writing-score="You got {right} of {total}." hidden></p>
   </div>
@@ -378,7 +348,7 @@ const lede =
         <span class="live-box__label">Copy this prompt &middot; Tutor mode</span>
         <button type="button" class="copy-btn" data-copy-block>Copy</button>
       </div>
-      <p class="live-box__body">Teach me database indexing one step at a time. Quiz me after each step. Do not move on until I get it right.</p>
+      <pre class="live-box__body">Teach me database indexing one step at a time. Quiz me after each step. Do not move on until I get it right.</pre>
     </div>
   </div>
   <p>
@@ -422,7 +392,7 @@ const lede =
         <span class="live-box__label">Copy this prompt &middot; CV roast + interview</span>
         <button type="button" class="copy-btn" data-copy-block>Copy</button>
       </div>
-      <p class="live-box__body">Act as a senior engineer hiring a junior. First, roast my CV line by line. Then ask me 5 tough questions about my main project, one at a time, and grade my answers.</p>
+      <pre class="live-box__body">Act as a senior engineer hiring a junior. First, roast my CV line by line. Then ask me 5 tough questions about my main project, one at a time, and grade my answers.</pre>
     </div>
   </div>
 
