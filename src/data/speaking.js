@@ -331,6 +331,7 @@ export const publishedTalks = [
     datePublished: '2024-05-30',
     dateLabel: 'May 2024',
     audience: 'CS Students & Early-Career Developers',
+    place: 'University of Jordan, Amman',
     summary:
       'Frontend, backend, and the core fundamentals that get engineers hired across local software houses, regional startups, and multinational companies.',
     about: [
@@ -354,6 +355,7 @@ export const publishedTalks = [
     datePublished: '2024-05-30',
     dateLabel: 'May 2024',
     audience: 'University Students & Candidates',
+    place: 'University of Jordan, Amman',
     summary:
       'A practical preparation roadmap from early university through graduation and offer day covering LinkedIn, CVs, internships, data structures, algorithms, and communication.',
     about: [
