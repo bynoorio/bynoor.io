@@ -1,0 +1,18 @@
+---
+import House from './House.astro';
+// The end of Lina's story. The reader opens the door
+---
+<div class="scene scene--dark door is-open" data-door>
+  <p class="scene__tag">Same house. Same people outside.</p>
+  <House opens />
+  <button type="button" class="slot__lever" data-door-open hidden>Open the door</button>
+  <div class="door__after" data-door-after>
+    <p class="scene__headline">4 visitors. <em>And counting.</em></p>
+    <ul class="dialogue">
+      <li><b>Mom:</b> So pretty!</li>
+      <li><b>Recruiter:</b> Who built this?</li>
+      <li><b>Omar:</b> Hey, I do backend!</li>
+    </ul>
+    <p class="scene__sub">Campus Eats: <s>Needs backend</s> <strong>Omar is in!</strong></p>
+  </div>
+</div>

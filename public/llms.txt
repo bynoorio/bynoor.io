@@ -44,6 +44,13 @@
 - University of Jordan, Amman, May 2024: "Cracking the Tech Job Market" and "Cracking the Tech Job Interview", for computer and mechatronics engineering students ([his photos and recap](https://www.linkedin.com/posts/mohnoor94_what-a-blast-sharing-career-advice-with-the-activity-7202703442878836736-M2D5))
 - TEDxYouth@Amman, November 2011: a talk on new methods in math, given as a 17-year-old student ([video on the TEDxYouth channel](https://www.youtube.com/watch?v=r1UMTUTHRE4))
 
+## Writing & Guides (bynoor.io/writing/)
+
+- [Writing & Guides](https://bynoor.io/writing/): Guides and essays on building with AI, reviewing AI-written code, and starting a software career.
+- [Build Your First Real Website with AI: From Idea to Live URL](https://bynoor.io/writing/build-your-first-website-with-ai/): Step-by-step guide from an empty folder to a live URL in six commits using Git, GitHub, SPEC.md, AGENTS.md, design skills, Supabase with MCP, and GitHub Pages.
+- [Are You Learning the Wrong Things?](https://bynoor.io/writing/are-you-learning-the-wrong-things/): What junior software engineers need in 2026: Git, APIs, SQL, the AI stack in plain words, ten habits to test yourself on, and seven ways to use AI beyond code.
+- [The AI-Augmented Software Engineer: Beyond Code Generation](https://bynoor.io/writing/ai-augmented-software-engineer/): Engineering deep dive on reviewing AI-written code (PR #12), Java4Shell, building The Wizard at scale, and why teams pay engineers for judgment.
+
 ## Published Talks & Slide Decks (present.bynoor.io)
 
 [All talks as plain text](https://present.bynoor.io/llms.txt) ([full text](https://present.bynoor.io/llms-full.txt)), with a short page for each talk.
@@ -65,7 +72,7 @@
 
 ## Shipped Platforms & Projects
 
-- **The Wizard (Expedia Group internal AI platform):** Helps engineers finish major Java service upgrades in hours instead of weeks: it checks the project, makes the changes, validates the build and reports honestly on the result.
+- **The Wizard (Expedia Group internal AI platform):** Helps engineers finish major Java service upgrades in under 1 hour per app instead of weeks: it checks the project, makes the changes, validates the build and reports honestly on the result.
 - **Aura (`https://aura.bynoor.io`):** AI financial intelligence platform monitoring 152+ YouTube finance channels, scoring 6,825+ calls across 957+ stocks using Cloudflare Workers, Claude Sonnet 5.5, TypeSafe Jev calibration, FastAPI (Python 3.13) on Google Cloud Run, Supabase Postgres, and Next.js 16.
 - **Nebula (`https://nebula.bynoor.io/`, AI catalog: `https://nebula.bynoor.io/llms.txt`, repo `https://github.com/bynoorio/nebula`):** Bilingual English and Arabic library of evidence-backed startup teardowns and failure playbooks built with Astro 7 SSG and Cloudflare Workers.
 - **areej.io (`https://areej.io/`):** Personal site for Areej Amer, a platform and observability leader. Mohammad Noor Abu Khlaif did the brand strategy, design, copywriting, build and launch in 2026 (React 19, TypeScript, Vite 8, GSAP, Lenis, Cal.com, Cloudflare Workers). How it was made: https://areej.io/noise-to-signal
@@ -104,6 +111,7 @@ Open to select Senior, Staff, Principal, SDE III/IV, Engineering Manager, Head o
 ## All Official Links
 
 - [Website](https://bynoor.io/)
+- [Writing & Guides](https://bynoor.io/writing/)
 - [Speaker Profile (Jordan & Global)](https://bynoor.io/speaking/)
 - [Speaker Profile in Arabic](https://bynoor.io/ar/speaking/)
 - [LinkedIn](https://www.linkedin.com/in/mohnoor94)

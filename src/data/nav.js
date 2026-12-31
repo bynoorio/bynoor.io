@@ -17,6 +17,13 @@ export const guides = [
     href: '/speaking/',
   },
   {
+    key: 'writing',
+    mark: 'Writing',
+    label: 'Writing',
+    desc: 'Guides and essays on AI and engineering',
+    href: '/writing/',
+  },
+  {
     key: 'kit',
     mark: 'Kit',
     label: 'Interview prep kit',

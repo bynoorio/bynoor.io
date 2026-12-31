@@ -1,0 +1,355 @@
+---
+import WritingLayout from '../../../layouts/WritingLayout.astro';
+import RefundTwice from '../../../components/writing/RefundTwice.astro';
+import TalkPhoto from '../../../components/TalkPhoto.astro';
+import { talkPhoto } from '../../../components/talk-photos.js';
+import { articleBySlug } from '../../../data/writing.js';
+
+const article = articleBySlug('ai-augmented-software-engineer');
+const ujPhoto = await talkPhoto('mohammad-noor-ai-writes-code-university-of-jordan-2026.jpg', { widths: [400, 800] });
+const lede =
+  'AI wrote it. It compiled. The test was green. Then the phone rang at 3:07 AM, and it wasn’t ringing for the AI. On reviewing code you didn’t type, two stories from my work, and what they are really paying you for.';
+---
+<WritingLayout article={article} lede={lede}>
+  <h2 id="three-am">3:07 AM. The pager isn’t calling the AI.</h2>
+  <p>
+    Your phone is ringing. <code>PROD DOWN &middot; PR #12</code>. You sit up in the dark and try to remember what PR #12 even was. Eight lines. Refunds. You approved it right after lunch.
+  </p>
+  <p>
+    You look up the author. The author is a language model. It’s awake, technically. It’s also not coming.
+  </p>
+  <p>
+    I made that night up, and I hope it stays made up. The rule behind it is real:
+  </p>
+
+  <div class="scene scene--dark">
+    <p class="scene__headline">AI wrote it. <em>You own it.</em></p>
+    <p class="scene__sub">Production pages you, not the model.</p>
+  </div>
+
+  <p>
+    I’ve been writing software for a living since 2017: Atypon, then Amazon, now Expedia Group. In 2017, clean syntax and a working Spring service made a junior stand out. Now AI writes ten times more code than we do, and it never asks for coffee. Typing stopped being the slow part. <strong>Reading is the job.</strong>
+  </p>
+  <p>
+    So let’s rewind to lunch. PR #12 is still open. You get a second chance, which is more than production ever gives you.
+  </p>
+
+  <h2 id="would-you-merge-pr-12">Reviewing AI-generated code: would you merge PR #12?</h2>
+  <p>
+    It compiles. It reads clean. The happy-path test passes. And yes, modern AI really does write this. On stage I let the room shout. Here, take twenty honest seconds before you press a button.
+  </p>
+
+  <div class="code-review" data-diff-review>
+    <div class="code-review__head">
+      <span><span class="code-review__badge">Open</span>PR #12 &middot; +8 &minus;0</span>
+      <span class="code-review__file">RefundController.java</span>
+    </div>
+    <div class="code-review__lines" role="region" aria-label="Java pull request diff for RefundController" tabindex="0">
+      <div class="diff-line"><span class="diff-line__n">1</span><span class="diff-line__sign">+</span><span>@PostMapping("/orders/&#123;id&#125;/refund")</span></div>
+      <div class="diff-line"><span class="diff-line__n">2</span><span class="diff-line__sign">+</span><span>public void refund(@PathVariable Long id) &#123;</span></div>
+      <div class="diff-line" data-trap="bug1"><span class="diff-line__n">3</span><span class="diff-line__sign">+</span><span>  Order order = orderRepo.findById(id);</span></div>
+      <div class="diff-line" data-trap="bug2"><span class="diff-line__n">4</span><span class="diff-line__sign">+</span><span>  if (order.status.equals("REFUNDED")) return;</span></div>
+      <div class="diff-line" data-trap="bug2"><span class="diff-line__n">5</span><span class="diff-line__sign">+</span><span>  payments.refund(order.paymentId);</span></div>
+      <div class="diff-line"><span class="diff-line__n">6</span><span class="diff-line__sign">+</span><span>  order.status = "REFUNDED";</span></div>
+      <div class="diff-line"><span class="diff-line__n">7</span><span class="diff-line__sign">+</span><span>  orderRepo.save(order);</span></div>
+      <div class="diff-line"><span class="diff-line__n">8</span><span class="diff-line__sign">+</span><span>&#125;</span></div>
+    </div>
+    <div class="code-review__controls">
+      <button type="button" class="diff-btn" data-diff-toggle="bug1" aria-pressed="false">Bug 1: Ownership</button>
+      <button type="button" class="diff-btn" data-diff-toggle="bug2" aria-pressed="false">Bug 2: Double refund</button>
+      <button type="button" class="diff-btn" data-diff-toggle="fix" aria-pressed="false">Show the fix</button>
+    </div>
+    <div class="code-review__notes">
+      <p class="diff-note" data-diff-note="bug1">
+        <strong>Bug 1 (line 3) &middot; Whose order is it?</strong> Nobody checks. Anyone who is logged in can call <code>POST /orders/42/refund</code> and refund a stranger’s order. Security people call it IDOR. The stranger calls support.
+      </p>
+      <p class="diff-note" data-diff-note="bug2">
+        <strong>Bug 2 (lines 4 to 5) &middot; What if they click twice?</strong> Two clicks, 100 milliseconds apart. Both requests pass line 4 before line 7 saves anything. You just refunded real money twice. It’s a race condition, and the customer won.
+      </p>
+      <p class="diff-note diff-note--fix" data-diff-note="fix">
+        <strong>The fix:</strong> <code>404</code> if the order doesn’t exist. <code>403</code> if it isn’t theirs. Then flip the status atomically in the database (a conditional update or a lock, plus an idempotency key) <em>before</em> you call the payment provider.
+      </p>
+    </div>
+  </div>
+
+  <RefundTwice />
+
+  <p>
+    Look at what kind of bugs these are. Nothing is misspelled. Nothing is underlined in red. They’re two questions nobody asked: <em>whose order is it?</em> and <em>what if they click twice?</em> AI answered the prompt perfectly. The prompt was “write a refund endpoint.”
+  </p>
+  <p>
+    AI wrote clean code. You’re the one who thinks about thieves and double clicks.
+  </p>
+
+  <h2 id="beyond-code-generation">Beyond code generation: typing is only the middle</h2>
+  <p>
+    PR #12 didn’t go wrong in the code. It went wrong before the code, when somebody skipped the thinking and went straight to the typing. Building with AI has three stages, and most people live in the small one:
+  </p>
+
+  <div class="scene scene--paper">
+    <p class="scene__tag">The real shape of AI-assisted engineering</p>
+    <div class="stage-bar">
+      <div class="stage-bar__item is-big">
+        <p class="stage-bar__label">Before code</p>
+        <p class="stage-bar__title">Plan first.</p>
+        <p>Challenge the design, list the edge cases, and agree on a short spec. Bugs die here for free.</p>
+      </div>
+      <div class="stage-bar__item is-mid">
+        <p class="stage-bar__label">While coding</p>
+        <p class="stage-bar__title">Draft small.</p>
+        <p>Feed it your rules and keep the diff readable. Most people start here, and stop here.</p>
+      </div>
+      <div class="stage-bar__item is-big">
+        <p class="stage-bar__label">After code</p>
+        <p class="stage-bar__title">Prove &amp; own.</p>
+        <p>Hostile tests (AI). Bug hunt in a fresh chat (AI). Read every line, then merge (you).</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Before code: think before you prompt</h3>
+  <p>
+    One question, asked before line 1 exists: <em>“Before we code <code>POST /orders/&#123;id&#125;/refund</code>, what security holes and edge cases should we handle?”</em> Both bugs are in the answer. Total cost: one sentence.
+  </p>
+
+  <h3>While coding: draft in small steps</h3>
+  <div class="scene scene--parchment">
+    <div class="compare-grid" style="margin-top: 0;">
+      <div class="compare-card compare-card--bad">
+        <p class="compare-card__label">Lazy prompt</p>
+        <p class="compare-card__title">“Write a refund endpoint.”</p>
+        <p class="compare-card__text">Ships PR #12, with two silent bugs and a lot of confidence.</p>
+      </div>
+      <div class="compare-card compare-card--good">
+        <p class="compare-card__label">Guided prompt</p>
+        <p class="compare-card__title">“Use our patterns.”</p>
+        <p class="compare-card__text">“Implement <code>/refund</code> using our auth guard, atomic status update, and <code>OrderRepo</code> pattern.” A small diff that follows the plan.</p>
+      </div>
+    </div>
+  </div>
+  <p>
+    If you can’t review a diff in five minutes, it’s too big. Nobody reads 400 lines. They scroll 400 lines, and then they type “LGTM.”
+  </p>
+
+  <h3>After code: prove it, then own it</h3>
+  <p>
+    A happy-path test proves the code works when everybody is nice. So ask AI to stop being nice:
+  </p>
+  <ul>
+    <li><code>refund_otherUsersOrder_returns403()</code></li>
+    <li><code>refund_twoClicksAtOnce_refundsOnce()</code></li>
+    <li><code>refund_unknownOrder_returns404()</code></li>
+  </ul>
+  <p>
+    Next, open a <strong>fresh</strong> chat and tell it to hunt for holes in the diff. Not the chat that wrote it. That one will defend its own work like a proud parent. Then comes the part you can’t delegate: read every line, run it, and put your name on it.
+  </p>
+  <p>
+    The new PR #12 is 18 lines, and you’ve read all 18. Go back to sleep.
+  </p>
+
+  <h2 id="the-production-ai-stack">LLMs, MCP, skills, and agents on one real ticket</h2>
+  <p>
+    Five words you hear everywhere. On a team they’re not buzzwords, they’re coworkers with job descriptions. Here they are on one ticket, <em>“login is crashing”</em>:
+  </p>
+
+  <ul class="stack-steps">
+    <li><span class="stack-steps__name">LLM</span><span><span class="stack-steps__metaphor">Thinks.</span> Reads the crash report and says line 14 can be null. Smart, and blind to your repo unless you paste it in.</span></li>
+    <li><span class="stack-steps__name">MCP</span><span><span class="stack-steps__metaphor">Connects.</span> Model Context Protocol, USB-C for AI. It reads the GitHub issue and the database schema by itself, so you can stop pasting screenshots.</span></li>
+    <li><span class="stack-steps__name">Skills</span><span><span class="stack-steps__metaphor">Follow the rules.</span> A plain Markdown file in the repo, like <code>AGENTS.md</code>: write JUnit tests, check auth on every endpoint, run <code>mvn test</code>, keep PRs small. You say it once.</span></li>
+    <li><span class="stack-steps__name">Agent</span><span><span class="stack-steps__metaphor">Runs the loop.</span> The chat box gets hands. It edits <code>LoginService.java</code>, runs the tests, reads the failure, and goes again until it’s green.</span></li>
+    <li><span class="stack-steps__name">Autonomous</span><span><span class="stack-steps__metaphor">Takes the night shift.</span> Same loop, lights off, nobody watching.</span></li>
+  </ul>
+
+  <div class="scene scene--paper">
+    <p class="scene__tag">An agent on the night shift</p>
+    <ul class="status-list" style="margin-top: 0;">
+      <li><span class="status-code status-code--warn">23:00</span> <span><strong>You assign a scoped ticket:</strong> “Upgrade 12 services to Java 21.” You close the laptop.</span></li>
+      <li><span class="status-code status-code--ok">02:14</span> <span><strong>It works:</strong> branches, edits, runs tests, opens 12 pull requests.</span></li>
+      <li><span class="status-code status-code--ok">09:00</span> <span><strong>You decide:</strong> read the diffs, approve or reject.</span></li>
+    </ul>
+  </div>
+
+  <p>
+    Everybody loves the 02:14 line. The whole thing depends on the 09:00 line. If you can’t read those diffs, you didn’t automate the work. You automated the risk. (New to these words? I explain them with one robot and one bug in <a href="/writing/are-you-learning-the-wrong-things/#the-ai-stack">Are You Learning the Wrong Things?</a>)
+  </p>
+  <p>
+    Enough theory. Two stories from my work. First a fire. Then a wizard.
+  </p>
+
+  <h2 id="java4shell">Java4Shell: finding it was $200. Fixing it was the job.</h2>
+  <p>
+    On November 17, 2026, Java had a very bad day. <strong>Java4Shell</strong> (CVE-2026-114938) is a critical bug in the JDK’s own Base64 decoder. <em>Base64.</em> The most boring code in the building. The code you’d never think to check, because it’s Java, and Java is the thing you stand on.
+  </p>
+  <p>
+    <a href="https://calif.io/java4shell" target="_blank" rel="noopener">Calif, the security firm that published it<span class="sr-only"> (opens in a new tab)</span></a>, says one researcher and an AI agent found it in about an hour and had a working exploit two hours later. The bill for the AI was under $200. (Humans deserve some credit here: a public report of the same crash had been sitting there since June.)
+  </p>
+
+  <div class="scene scene--dark">
+    <p class="scene__tag">Java4Shell, in the JDK’s Base64 decoder. Nov 17, 2026</p>
+    <p class="scene__headline">&lt;$200 of AI found a bug inside <em>Java itself.</em></p>
+    <div class="ratio-bar">
+      <div class="ratio-bar__small">1 AI run &middot; &lt;$200 &middot; a few hours</div>
+      <div class="ratio-bar__big">Emergency war room &middot; Hundreds of services &middot; Days of rollout</div>
+    </div>
+    <p class="scene__sub">Now look at the other side of the bill.</p>
+  </div>
+
+  <p>
+    A week before I told this story at the University of Jordan, my team was in it, rolling out the response across our Java systems. Not one microservice. The whole platform. It goes like this:
+  </p>
+  <ol>
+    <li><strong>Audit.</strong> Find every service, every container, every JDK version. “Is our app affected?” is a short question with a long answer.</li>
+    <li><strong>Guard.</strong> The bug is inside the JDK, not in your code, so there’s no line of yours to fix. You put temporary protection in place until the patched JDK reaches every image you run.</li>
+    <li><strong>Patch.</strong> Rebuild the images, test, roll out, and don’t break a single live customer on the way.</li>
+  </ol>
+  <p>
+    All patched! Can I go home? Then the camera pulls back, and there are hundreds more. ...Oh.
+  </p>
+  <p>
+    That’s the part of the job AI didn’t take. And remember who else has $200.
+  </p>
+
+  <h2 id="the-wizard">The Wizard: when a clever prompt is not a plan</h2>
+  <p>
+    Java4Shell was a fire. This one is slower. It’s more like aging.
+  </p>
+  <p>
+    Every app runs on a framework, and frameworks get old. A new version comes out, and your app grows glasses. Another one, a beard. Another one, a cane, and by then it stopped getting security fixes. So you upgrade one app by hand. It takes weeks, because every repo is a little different and no single script fits them all. Finally, it’s young again!
+  </p>
+  <p>
+    Then v5 comes out. And you have hundreds of apps.
+  </p>
+
+  <figure class="essay-figure">
+    <TalkPhoto
+      photo={ujPhoto}
+      alt="Mohammad Noor Abu Khlaif holding out a hand to the audience, in front of a slide that says “Writing syntax got you hired. AI writes it for free.”"
+      sizes="(min-width: 1000px) 62vw, 94vw"
+    />
+    <figcaption>On stage at IEEE SoftVerse, University of Jordan, November 2026.</figcaption>
+  </figure>
+
+  <h3>First try: just ask the AI?</h3>
+  <p>
+    Of course we all think it. Paste the repo into a chat: <em>“Upgrade this app to the new framework version.”</em> It answers right away, and it has never been more sure of anything:
+  </p>
+  <div class="scene scene--paper">
+    <p class="scene__tag">Confidence: 100%. Correct: 1 of 3.</p>
+    <ul class="status-list" style="margin-top: 0;">
+      <li><span class="status-code status-code--ok">Step 0</span> <span>Bump the version in the build file. <strong>Fine.</strong></span></li>
+      <li><span class="status-code status-code--bad">Step 1</span> <span>Run <code>fw migrate --auto</code>. <strong>Doesn’t exist.</strong></span></li>
+      <li><span class="status-code status-code--bad">Step 2</span> <span>Delete the old config. Done! <strong>Breaks login.</strong></span></li>
+    </ul>
+  </div>
+  <p>
+    <strong>A clever prompt is not a plan.</strong> The model doesn’t know your framework, your rules, or the one strange thing that makes this repo different from the last one.
+  </p>
+
+  <h3>So we built The Wizard</h3>
+  <p>
+    <strong>The Wizard</strong> is an internal AI developer platform at Expedia Group. It upgrades apps to new framework versions, safely and the same way every time, with a human in the loop or on its own. Remember the five coworkers? Here they are, employed:
+  </p>
+  <ol>
+    <li><strong>Check (MCP).</strong> Reads our docs and asks what this app needs: versions, dependencies, risky code.</li>
+    <li><strong>Upgrade (Skills).</strong> Fixed recipes for the known changes. AI only for the messy parts.</li>
+    <li><strong>Validate (Agent).</strong> Build, tests, checks. Failed? Read the error, fix it, go again.</li>
+    <li><strong>Summarize (LLM).</strong> A plain-English report: what changed, and what needs a human.</li>
+  </ol>
+
+  <div class="wizard-pr">
+    <div class="wizard-pr__head">
+      <span class="wizard-pr__status">Open</span>
+      <span>The Wizard &middot; Upgrade to framework vNext</span>
+    </div>
+    <ul class="wizard-pr__rows">
+      <li><span class="is-ok" aria-hidden="true">&#10003;</span> Dependencies upgraded</li>
+      <li><span class="is-ok" aria-hidden="true">&#10003;</span> Code changes applied</li>
+      <li><span class="is-ok" aria-hidden="true">&#10003;</span> Build green</li>
+      <li><span class="is-ok" aria-hidden="true">&#10003;</span> Tests passing</li>
+      <li class="is-human"><span aria-hidden="true">!</span> Needs a human: custom security config</li>
+    </ul>
+    <p class="wizard-pr__foot">Result: <strong>weeks down to under 1 hour per app</strong>, across hundreds of apps. The app team reviews, merges, and picks the rollout date.</p>
+  </div>
+
+  <p>
+    Weeks to under an hour is the line that sounds like magic. My favorite is the amber one. <strong>It knows what it shouldn’t touch</strong>, and it says so. That’s the difference between a tool you trust and a very confident chat window. And in either mode, a human reviews before anything merges. Always.
+  </p>
+
+  <h2 id="paid-for-judgment">Not for typing. For judgment.</h2>
+  <p>
+    Now the uncomfortable part.
+  </p>
+
+  <div class="scene scene--dark">
+    <p class="scene__headline">The Wizard can open the pull request while you sleep. <em>So what are they paying you for?</em></p>
+    <ul class="dialogue">
+      <li><b>Who builds the tools?</b> You.</li>
+      <li><b>Who decided what’s safe to automate?</b> You.</li>
+      <li><b>Who reviews the pull request?</b> You.</li>
+      <li><b>Who gets paged when it breaks?</b> You.</li>
+    </ul>
+    <p class="scene__sub">Not for typing. <strong>For judgment.</strong></p>
+  </div>
+
+  <p>
+    Still not convinced? Fine. Here’s an example that has nothing to do with code.
+  </p>
+  <p>
+    Imagine you own a bridge. A real one, over a wadi, somewhere very dusty. Every day the dust comes back, so every day you sweep it. Sunday, sweep. Monday, sweep. You had plans for this bridge. New lights. Maybe a second one, further down. They stay dashed lines on a piece of paper, and under each one you wrote the same word: <em>someday.</em>
+  </p>
+  <p>
+    Then one day you don’t sweep. You build a machine that sweeps.
+  </p>
+
+  <div class="scene scene--paper">
+    <p class="scene__tag">Your week, before and after the tool</p>
+    <div class="bridge-bars">
+      <div class="bridge-week">
+        <p class="bridge-week__title">Before: sweeping dust every day</p>
+        <div class="bridge-week__days" aria-hidden="true">
+          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 86%;"></i><span>S</span></div>
+          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 82%;"></i><span>M</span></div>
+          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 88%;"></i><span>T</span></div>
+          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 80%;"></i><span>W</span></div>
+          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 84%;"></i><span>T</span></div>
+          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 78%;"></i><span>F</span></div>
+          <div class="bridge-day"><i class="bridge-day__clean" style="--clean: 82%;"></i><span>S</span></div>
+        </div>
+        <p class="bridge-week__legend"><span><i class="is-clean"></i>Cleaning</span><span><i class="is-build"></i>Building</span></p>
+      </div>
+      <div class="bridge-week">
+        <p class="bridge-week__title">After: the tool cleans, you build</p>
+        <div class="bridge-week__days" aria-hidden="true">
+          <div class="bridge-day"><i class="bridge-day__build" style="--build: 76%;"></i><i class="bridge-day__clean" style="--clean: 14%;"></i><span>S</span></div>
+          <div class="bridge-day"><i class="bridge-day__build" style="--build: 72%;"></i><i class="bridge-day__clean" style="--clean: 14%;"></i><span>M</span></div>
+          <div class="bridge-day"><i class="bridge-day__build" style="--build: 80%;"></i><i class="bridge-day__clean" style="--clean: 12%;"></i><span>T</span></div>
+          <div class="bridge-day"><i class="bridge-day__build" style="--build: 74%;"></i><i class="bridge-day__clean" style="--clean: 14%;"></i><span>W</span></div>
+          <div class="bridge-day"><i class="bridge-day__build" style="--build: 78%;"></i><i class="bridge-day__clean" style="--clean: 12%;"></i><span>T</span></div>
+          <div class="bridge-day"><i class="bridge-day__build" style="--build: 70%;"></i><i class="bridge-day__clean" style="--clean: 14%;"></i><span>F</span></div>
+          <div class="bridge-day"><i class="bridge-day__build" style="--build: 76%;"></i><i class="bridge-day__clean" style="--clean: 12%;"></i><span>S</span></div>
+        </div>
+        <p class="bridge-week__legend"><span><i class="is-clean"></i>Tool sweeps</span><span><i class="is-build"></i>You build</span></p>
+      </div>
+    </div>
+    <p class="scene__sub">The dust didn’t stop. It’s still a desert. <strong>But now the tool cleans, and you build.</strong></p>
+  </div>
+
+  <p>
+    That’s The Wizard for me. Framework upgrades were our dust. Every month, every app. So we built the machine, and the time went to the things that used to say <em>someday</em>.
+  </p>
+  <p>
+    There’s a new model of the month every month. GPT, Claude, Gemini, Llama, DeepSeek, Mistral, next one? That reel never stops spinning, and it was never yours to stop. <strong>The model will change. You still decide.</strong>
+  </p>
+  <p>
+    So here’s your homework, and it’s only one thing. Find the dusty thing you do every single week. Build the tool that cleans it. Then use the time to build something new.
+  </p>
+
+  <div class="scene scene--dark">
+    <p class="scene__headline">What’s <em>your</em> bridge?</p>
+    <p class="scene__sub">Take your time. And keep your phone on loud. It’s still you they’ll call.</p>
+  </div>
+
+  <p>
+    Mentoring someone who’s just starting? Send them <a href="/writing/are-you-learning-the-wrong-things/">Are You Learning the Wrong Things?</a> Want to see “you decide, AI types, you check” on a real project, one commit at a time? <a href="/writing/build-your-first-website-with-ai/">We build a website from an empty folder</a>.
+  </p>
+</WritingLayout>
