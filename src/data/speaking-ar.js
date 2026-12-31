@@ -370,6 +370,6 @@ export const arabicPage = {
     channelNames: { email: 'البريد الإلكتروني', linkedin: 'LinkedIn', instagram: 'Instagram المهني', talks: 'الشرائح' },
     connect: 'كل طرق التواصل',
     updated: 'آخر تحديث',
-    updatedOn: '30 كانون الأول 2026',
+    updatedOn: '31 كانون الأول 2026',
   },
 };

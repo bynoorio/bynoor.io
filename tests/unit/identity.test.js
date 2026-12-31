@@ -102,6 +102,21 @@ describe('who Noor is', () => {
   });
 });
 
+describe('AI, speaker and trainer', () => {
+  it('says all three in the search result and the job title', () => {
+    for (const path of ['', 'speaking/', 'connect/']) {
+      expect(pages[path].title, path).toContain('AI Speaker & Trainer');
+      all(schemas(path), 'Person').filter(({ jobTitle }) => jobTitle).forEach(({ jobTitle }) => expect(jobTitle, path).toContain('AI & Tech Speaker and Trainer'));
+    }
+    for (const path of ['', 'speaking/']) {
+      const meta = (name) => pages[path].querySelector(`meta[name="${name}"], meta[property="${name}"]`).content;
+      expect(meta('description'), path).toMatch(/AI (and|&) tech speaker,? and trainer/);
+      expect(meta('og:title'), path).toMatch(/AI (& Tech )?Speaker (and|&) Trainer/);
+      expect(meta('twitter:title'), path).toBe(meta('og:title'));
+    }
+  });
+});
+
 describe('the English and Arabic speaking pages', () => {
   it('says "AI" and "Jordan" where a search result shows it', () => {
     for (const path of ['speaking/']) {

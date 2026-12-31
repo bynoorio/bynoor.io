@@ -538,7 +538,7 @@ export const shortBio =
   "Mohammad Noor Abu Khlaif is an SDE III and Expedia Group's first AI Champion, formerly at Amazon. Based in Amman, he builds AI-powered engineering platforms, teaches 18.7K+ learners on Code with Noor, and speaks on programming, software careers, engineering, and practical AI.";
 
 /** Changes whenever the words on either speaking page do. Shown on the page, and in its markup */
-export const UPDATED = '2026-12-30';
+export const UPDATED = '2026-12-31';
 
 /** The photo at the top of both pages: he is on stage, and the slide says who he is */
 export const STAGE_PHOTO = 'mohammad-noor-hi-im-noor-ieee-softverse-2026.jpg';
@@ -552,9 +552,9 @@ export const inviteLink = ({ subject, lines }) =>
 export const englishPage = {
   lang: 'en',
   url: SPEAKER_URL,
-  title: 'AI & Tech Speaker, Amman, Jordan | Mohammad Noor Abu Khlaif',
+  title: 'AI Speaker & Trainer in Jordan | Mohammad Noor Abu Khlaif',
   description:
-    'Tech speaker for conferences, engineering teams and universities in Amman, Jordan. Available for AI keynotes, talks and workshops, in English or Arabic.',
+    'AI & tech speaker and trainer for conferences, engineering teams and universities in Amman, Jordan. Available for AI keynotes & workshops in English or Arabic.',
   breadcrumb: 'Speaking & Workshops',
   heading: 'AI & Tech Speaker and Trainer in Jordan',
   lede: 'Talks and hands-on workshops on AI, programming, software careers, engineering, and leadership, for conferences, engineering teams, tech communities, universities, and students.',
@@ -647,6 +647,6 @@ export const englishPage = {
     channelNames: Object.fromEntries(organizerChannels.map(({ id, label }) => [id, label])),
     connect: 'All ways to connect',
     updated: 'Last updated',
-    updatedOn: '30 December 2026',
+    updatedOn: '31 December 2026',
   },
 };
