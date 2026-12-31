@@ -1,6 +1,6 @@
 ---
 // One talk, on /speaking/ and in Arabic on /ar/speaking/. `talk` is an entry of
-// publishedTalks, with `posts` and `photos` from talkCards() in talk-photos.js.
+// publishedTalks, with `posts`, `earlier` and `photos` from talkCards() in talk-photos.js.
 // A talk with photos takes the whole row, the older ones share one
 import Plus from "./Plus.astro";
 import TalkPhoto from "./TalkPhoto.astro";
@@ -8,8 +8,8 @@ import { talkId } from "../data/speaking.js";
 
 const { talk, lang = "en" } = Astro.props;
 const words = {
-  en: { slides: "View the slides", newTab: "(opens in a new tab)", covers: "What it covers" },
-  ar: { slides: "شاهد الشرائح", newTab: "(يفتح في نافذة جديدة)", covers: "ماذا تغطّي" },
+  en: { slides: "View the slides", newTab: "(opens in a new tab)", covers: "What it covers", also: "Also given at", comma: "," },
+  ar: { slides: "شاهد الشرائح", newTab: "(يفتح في نافذة جديدة)", covers: "ماذا تغطّي", also: "قُدّمت أيضًا في", comma: "،" },
 }[lang];
 // Titles stay in English, the language the talk was announced in
 const ltr = lang === "ar" ? { lang: "en", dir: "ltr" } : {};
@@ -25,6 +25,9 @@ const small = "(min-width: 1200px) 305px, (min-width: 900px) 27vw, 45vw";
       <a href={talk.url} target="_blank" rel="noopener" class="deck__link text-link">{words.slides}<span class="sr-only">: {talk.title} {words.newTab}</span></a>
       {talk.posts.map((post) => <a href={post.href} target="_blank" rel="noopener" class="deck__link text-link">{post[lang]}<span class="sr-only"> {words.newTab}</span></a>)}
     </p>
+    {talk.earlier.map(({ event, place, placeAr, date, when, recap }) => (
+      <p class="deck__also">{words.also} <bdi {...ltr}>{event}</bdi>{words.comma} {lang === "ar" ? placeAr : place}{words.comma} <time datetime={date}>{when[lang]}</time>.{recap && <> <a href={recap.href} target="_blank" rel="noopener" class="text-link">{recap[lang]}<span class="sr-only"> {words.newTab}</span></a></>}</p>
+    ))}
   </div>
   {talk.photos.length > 0 && (
     <figure class="deck__photos">

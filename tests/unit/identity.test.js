@@ -100,6 +100,14 @@ describe('who Noor is', () => {
       });
     }
   });
+
+  it('keeps the photos of a talk on the time they were taken, not on earlier ones', () => {
+    const events = all(schemas('speaking/'), 'Event');
+    const earlier = appearances.map(({ slides }, i) => i).filter((i) => appearances[i].slides && appearances.findIndex(({ slides }) => slides === appearances[i].slides) < i);
+    expect(earlier.length).toBeGreaterThan(0);
+    earlier.forEach((i) => expect(events[i].image, events[i].name).toBe(appearances[i].image));
+    for (const path of ['speaking/', 'ar/speaking/']) expect(pages[path].querySelectorAll('.deck__also').length, path).toBe(earlier.length);
+  });
 });
 
 describe('the English and Arabic speaking pages', () => {

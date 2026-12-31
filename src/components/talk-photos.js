@@ -35,20 +35,24 @@ export const photoSchema = ({ url, width, height }, caption, description) => ({
   about: { '@id': 'https://bynoor.io/#person' },
 });
 
-/** publishedTalks, with the photos built and what the organizer or Noor posted */
+const given = (url) => appearances.filter(({ slides }) => slides === url);
+
+/** publishedTalks, with the photos built, what the organizer or Noor posted, and the earlier times it was given */
 export const talkCards = (talks) => Promise.all(talks.map(async (talk) => ({
   ...talk,
-  posts: appearances.filter(({ slides }) => slides === talk.url).flatMap(({ proof, recap }) => [proof, recap]).filter(Boolean),
+  posts: given(talk.url).slice(0, 1).flatMap(({ proof, recap }) => [proof, recap]).filter(Boolean),
+  earlier: given(talk.url).slice(1),
   photos: await Promise.all((talk.photos ?? []).map(async ({ file, alt }, i) => ({ alt, photo: await talkPhoto(file, { large: i === 0 }) }))),
 })));
 
-/** `person` or `fullPerson`, with the photos of each talk on the event it was given at */
+/** `person` or `fullPerson`, with the photos of each talk on the event they were taken at, the newest one */
 export const withEventPhotos = async (someone) => {
   const talks = await talkCards(publishedTalks);
   return {
     ...someone,
     performerIn: someone.performerIn.map((event, i) => {
-      const photos = talks.find(({ url }) => url === appearances[i].slides)?.photos ?? [];
+      const { slides } = appearances[i];
+      const photos = given(slides)[0] === appearances[i] ? talks.find(({ url }) => url === slides)?.photos ?? [] : [];
       return photos.length > 0 ? { ...event, image: photos.map(({ photo }) => photo.url) } : event;
     }),
   };

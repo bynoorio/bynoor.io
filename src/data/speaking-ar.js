@@ -244,7 +244,7 @@ export const arabicPage = {
   faqs: [
     {
       question: 'هل يقدّم محمد نور أبو خليف محاضرات للجامعات والفعاليات الطلابية في الأردن؟',
-      answer: 'نعم. في عام 2026 قدّم ثلاث جلسات عن الذكاء الاصطناعي في عمّان: «The AI-Augmented Software Engineer: Beyond Code Generation» في IEEE SoftVerse بالجامعة الأردنية في تشرين الثاني، و«Are You Learning the Wrong Things?» مع IEEE SIGHT في جامعة العلوم التطبيقية في كانون الأول، و«Build Your First Real Website with AI: From Idea to Live URL» في جامعة الحسين التقنية (HTU) في كانون الأول. وهو متاح للجامعات وفروع IEEE الطلابية والأندية والهاكاثونات والمدارس في جميع محافظات الأردن.',
+      answer: 'نعم. في عام 2026 قدّم ثلاث جلسات عن الذكاء الاصطناعي في عمّان: «The AI-Augmented Software Engineer: Beyond Code Generation» في IEEE SoftVerse بالجامعة الأردنية في تشرين الثاني، و«Are You Learning the Wrong Things?» مع IEEE SIGHT في جامعة العلوم التطبيقية في كانون الأول، و«Build Your First Real Website with AI: From Idea to Live URL» في جامعة الحسين التقنية (HTU) في كانون الأول. وقبلها قدّم محاضرات عن المسار المهني للطلاب في الجامعة الأردنية عامي 2022 و2024، ومع Next Step في عمّان عام 2022. وهو متاح للجامعات وفروع IEEE الطلابية والأندية والهاكاثونات والمدارس في جميع محافظات الأردن.',
     },
     {
       question: 'ما خبرته مع الذكاء الاصطناعي في الشركات؟',

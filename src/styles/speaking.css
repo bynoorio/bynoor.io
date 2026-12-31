@@ -518,6 +518,14 @@
     margin: 0.4rem 0 0;
   }
 
+  .deck__also {
+    max-width: 56ch;
+    margin: 0.7rem 0 0;
+    font-size: var(--step-small);
+    line-height: 1.65;
+    color: var(--soft, var(--muted));
+  }
+
   .deck__link {
     display: inline-flex;
     align-items: center;

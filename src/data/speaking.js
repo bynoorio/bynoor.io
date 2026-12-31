@@ -494,7 +494,7 @@ export const speakerFaqs = [
   {
     question: 'Do you speak at university and student events in Jordan?',
     answer:
-      'Yes. In 2026 Mohammad Noor Abu Khlaif gave three AI sessions in Amman: "The AI-Augmented Software Engineer: Beyond Code Generation" at IEEE SoftVerse, University of Jordan, in November, "Are You Learning the Wrong Things?" with IEEE SIGHT at Applied Science University (ASU) in December, and "Build Your First Real Website with AI: From Idea to Live URL" at Al Hussein Technical University (HTU) in December. He is a University of Jordan Computer Engineering alumnus, has been teaching students programming since 2013, and is available for university events, IEEE student branches, developer clubs, schools, hackathons, and bootcamps across Jordan.',
+      'Yes. In 2026 Mohammad Noor Abu Khlaif gave three AI sessions in Amman: "The AI-Augmented Software Engineer: Beyond Code Generation" at IEEE SoftVerse, University of Jordan, in November, "Are You Learning the Wrong Things?" with IEEE SIGHT at Applied Science University (ASU) in December, and "Build Your First Real Website with AI: From Idea to Live URL" at Al Hussein Technical University (HTU) in December. Before that he gave career talks to students at the University of Jordan in 2022 and 2024, and with Next Step in Amman in 2022. He is a University of Jordan Computer Engineering alumnus, has been teaching students programming since 2013, and is available for university events, IEEE student branches, developer clubs, schools, hackathons, and bootcamps across Jordan.',
   },
   {
     question: 'What is "Are You Learning the Wrong Things?" about?',
