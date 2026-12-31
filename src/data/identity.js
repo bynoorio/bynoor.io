@@ -92,8 +92,6 @@ export const appearances = [
     organizer: 'University of Jordan',
     organizerUrl: 'https://www.ju.edu.jo',
     slides: 'https://present.bynoor.io/market/',
-    // The talk's share card, until there is a photo
-    image: 'https://present.bynoor.io/og/market.png',
     recap: {
       href: 'https://www.linkedin.com/posts/mohnoor94_what-a-blast-sharing-career-advice-with-the-activity-7202703442878836736-M2D5',
       en: 'My photos and recap on LinkedIn',
@@ -110,7 +108,7 @@ export const appearances = [
     organizer: 'University of Jordan',
     organizerUrl: 'https://www.ju.edu.jo',
     slides: 'https://present.bynoor.io/interview/',
-    // The talk's share card, until there is a photo
+    // The talk's share card. The photo of this session shows the other deck
     image: 'https://present.bynoor.io/og/interview.png',
     recap: {
       href: 'https://www.linkedin.com/posts/mohnoor94_what-a-blast-sharing-career-advice-with-the-activity-7202703442878836736-M2D5',
