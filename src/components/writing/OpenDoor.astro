@@ -1,18 +1,26 @@
 ---
 import House from './House.astro';
+import Who from './Who.astro';
 // The end of Lina's story. The reader opens the door
+const visitors = [
+  { kind: 'mom', name: 'Mom', say: 'So pretty!' },
+  { kind: 'boss', name: 'Recruiter', say: 'Who built this?' },
+  { kind: 'omar', name: 'Omar', say: 'Hey, I do ', skill: 'backend' },
+];
 ---
-<div class="scene scene--dark door is-open" data-door>
-  <p class="scene__tag">Same house. Same people outside.</p>
-  <House opens />
-  <button type="button" class="slot__lever" data-door-open hidden>Open the door</button>
-  <div class="door__after" data-door-after>
-    <p class="scene__headline">4 visitors. <em>And counting.</em></p>
-    <ul class="dialogue">
-      <li><b>Mom:</b> So pretty!</li>
-      <li><b>Recruiter:</b> Who built this?</li>
-      <li><b>Omar:</b> Hey, I do backend!</li>
-    </ul>
-    <p class="scene__sub">Campus Eats: <s>Needs backend</s> <strong>Omar is in!</strong></p>
+<div class="scene bleed slide--mist street street--day is-open" data-door>
+  <div class="street__in">
+    <p class="big">Same house. <em>Same people outside.</em></p>
+    <button type="button" class="btn btn--ink street__open" data-door-open hidden>Open the door</button>
+    <div class="street__row">
+      <div class="street__house"><House opens /></div>
+      <ul class="street__people">
+        {visitors.map(({ kind, name, say, skill }, n) => <li style={`--n:${n}`}><p class="say"><b class="sr-only">{name}: </b>{say}{skill && <><span data-my-need>{skill}</span>!</>}</p><Who kind={kind} /></li>)}
+      </ul>
+    </div>
+    <div class="street__after" data-door-after>
+      <p class="street__count"><b>4</b> <span>visitors. And counting.</span></p>
+      <p class="street__found"><span data-my-project>Campus Eats</span>: <s>Needs <span data-my-need>backend</span></s> <strong>Omar is in!</strong></p>
+    </div>
   </div>
 </div>

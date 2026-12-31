@@ -1,7 +1,10 @@
 ---
 import WritingLayout from '../../../layouts/WritingLayout.astro';
+import Chapter from '../../../components/writing/Chapter.astro';
+import LockedHouse from '../../../components/writing/LockedHouse.astro';
+import NameIt from '../../../components/writing/NameIt.astro';
+import Who from '../../../components/writing/Who.astro';
 import CommitStep from '../../../components/writing/CommitStep.astro';
-import House from '../../../components/writing/House.astro';
 import OpenDoor from '../../../components/writing/OpenDoor.astro';
 import SlotMachine from '../../../components/writing/SlotMachine.astro';
 import TalkPhoto from '../../../components/TalkPhoto.astro';
@@ -14,7 +17,9 @@ const lede =
   'We start from an empty folder and end with a link that opens on the phone in your hand. Six steps, six commits, every prompt ready to copy. You decide, AI types, you check.';
 ---
 <WritingLayout article={article} lede={lede}>
-  <h2 id="the-locked-house">It works on my laptop</h2>
+  <Chapter id="the-locked-house" tone="orange">
+    <Fragment slot="title">It works on <em>my laptop</em></Fragment>
+    <Fragment slot="art"><div class="phone"><p class="phone__url">localhost:5500</p><p class="phone__face">:(</p><p class="phone__line">This site can’t be reached.</p></div></Fragment>
   <p>
     Take out your phone. Open the best website you’ve ever built. I’ll wait.
   </p>
@@ -22,23 +27,16 @@ const lede =
     That’s how the workshop starts, before I even say my name. If a page just opened, wonderful, close this one and go show somebody. If you’re looking at your backpack instead, because the best website you’ve ever built lives in there, at <code>localhost:5500</code>, then sit down. This one is for you.
   </p>
 
-  <div class="scene scene--dark">
-    <House />
-    <p class="scene__headline">“This site can’t be reached.” <em>It lives on one laptop.</em></p>
-    <ul class="dialogue">
-      <li><b>Mom:</b> Send me the link!</li>
-      <li><b>Classmate:</b> Link?</li>
-      <li><b>Recruiter:</b> Got a link?</li>
-      <li><b>You:</b> Come to my house?</li>
-    </ul>
-    <p class="scene__sub"><strong>1 visitor. It is you.</strong></p>
-  </div>
+  <LockedHouse />
 
   <p>
     It’s not a bad website. It’s a nice house with the door locked, and you’re the only one with a key. By the end of this page, the door is open.
   </p>
+  </Chapter>
 
-  <h2 id="linas-problem">The night before the project is due</h2>
+  <Chapter id="linas-problem" tone="blue">
+    <Fragment slot="title">The night before the project is due</Fragment>
+    <Fragment slot="art"><Who kind="lina" say="Anyone?" /><Who kind="omar" say="+1" /><Who kind="mom" say="+1" /></Fragment>
   <p>
     A website needs an idea. Don’t look for a startup. Look in your group chat.
   </p>
@@ -46,11 +44,13 @@ const lede =
     It’s the night before the project is due. Lina is building Campus Eats, and she needs somebody who does backend. So she asks. One clear message. Then this happens:
   </p>
 
-  <div class="scene scene--dark" aria-label="Example class group chat flooding out Lina's message">
+  <div class="scene bleed slide--navy chat" role="group" aria-label="Example class group chat flooding out Lina's message">
+    <div class="chat__in">
+    <div class="chat__copy" aria-hidden="true"><p class="big">Lina needs a partner. <em>Nobody saw it.</em></p><p class="chat__count"><b>214</b> unread</p></div>
     <div class="chat-flood">
       <div class="chat-flood__bar">
         <span>Web Dev &middot; Section 2</span>
-        <span class="chat-flood__badge">214 unread</span>
+        <span class="sr-only">214 unread</span>
       </div>
       <ul class="chat-flood__list">
         <li class="is-lina"><b>Lina:</b> My project needs a backend person. Anyone?</li>
@@ -65,8 +65,9 @@ const lede =
         <li class="is-omar"><b>Omar:</b> +1</li>
       </ul>
     </div>
-    <p class="scene__sub"><strong>Nobody saw it.</strong> Omar does backend. Omar is in this group. Omar wrote <code>+1</code>.</p>
+    </div>
   </div>
+  <p><strong>Nobody saw it.</strong> Omar does backend. Omar is in this group. Omar wrote <code>+1</code>.</p>
 
   <p>
     They never found each other. Keep that open. We’ll come back for Omar.
@@ -74,8 +75,12 @@ const lede =
   <p>
     It’s a real problem, it’s small, and it’s yours. That’s what a first project should look like. So we build <strong>HTU Partner Finder</strong>: one page, where one card is one project. The project name, the role it needs, a short idea, who posted it, and how to reach them. Post yours, and nobody can bury it under two hundred plus-ones.
   </p>
+  <NameIt />
+  </Chapter>
 
-  <h2 id="building-not-gambling">You decide. AI types. You check.</h2>
+  <Chapter id="building-not-gambling" tone="blue">
+    <Fragment slot="title">You decide. AI types. <em>You check.</em></Fragment>
+    <Fragment slot="art"><Who kind="you" say="So how?" /><Who kind="bot" say="Ready when you are." /></Fragment>
   <p>
     We know what to build. So how? Easy. Just ask AI. Right?
   </p>
@@ -84,14 +89,16 @@ const lede =
     Who did this last night? Me too. And Lina still has no partner.
   </p>
 
-  <div class="scene scene--dark">
-    <p class="scene__headline">This is <em>building.</em></p>
-    <ol class="loop-beat">
-      <li><span class="loop-beat__word">You decide.</span></li>
-      <li class="is-ai"><span class="loop-beat__word">AI types.</span></li>
-      <li><span class="loop-beat__word">You check.</span></li>
-    </ol>
-    <p class="loop-return"><strong>Not right?</strong> Fix it. <strong>Right?</strong> Next piece. Both ways, you decide again.</p>
+  <div class="scene bleed slide--navy loop">
+    <div class="loop__in">
+      <p class="big">This is <em>building.</em></p>
+      <ol class="loop__row">
+        <li><Who kind="you" /><span>You decide.</span></li>
+        <li><Who kind="bot" /><span>AI types.</span></li>
+        <li><Who kind="you" cheer /><span>You check.</span></li>
+      </ol>
+      <p class="loop__back"><b>Not right?</b> Fix it. <b>Right?</b> Next piece. Both ways, you decide again.</p>
+    </div>
   </div>
 
   <p>
@@ -100,8 +107,11 @@ const lede =
   <p>
     There are six steps, and I won’t list them now, because that would show you the tools before the pain. Each one starts when something hurts, and ends with one save.
   </p>
+  </Chapter>
 
-  <h2 id="step-1-start"><span class="essay-step-label">Step 1</span> Where do I start? A few essentials first</h2>
+  <Chapter id="step-1-start" tone="orange" word="START">
+    <Fragment slot="title"><span class="sr-only">Step 1: </span><em>Where do I start?</em> A few essentials first</Fragment>
+    <Fragment slot="art"><Who kind="lina" say="Where do I start?" /><div class="folder">partner-finder/</div></Fragment>
   <p>
     Lina has an idea and an empty folder. First, the good news: if you’ve touched HTML, CSS, and JavaScript, and survived one database course, you know enough to build a real product. I mean it.
   </p>
@@ -151,8 +161,11 @@ $ git push -u origin main</pre>
     </div>
   </div>
   <CommitStep n={1} message="Start the project" look="empty" note="We have no website yet, and we can already undo and share. That’s the right order." />
+  </Chapter>
 
-  <h2 id="step-2-plan"><span class="essay-step-label">Step 2</span> Can AI build it now? Plan before you prompt</h2>
+  <Chapter id="step-2-plan" tone="orange" word="PLAN">
+    <Fragment slot="title"><span class="sr-only">Step 2: </span>Can AI build it now? <em>Plan before you prompt</em></Fragment>
+    <Fragment slot="art"><Who kind="lina" say="Can AI build it now?" /><Who kind="bot" say="Yes! All of it!" /></Fragment>
   <p>
     Everybody wants to skip to this moment. “Can AI build it now?” And AI always says: “Yes! All of it!”
   </p>
@@ -200,8 +213,11 @@ Ask me 3 questions first. Do not write any code yet.</pre>
     </div>
   </div>
   <CommitStep n={2} message="Write the plan" look="sketch" note="Our decisions live in SPEC.md." />
+  </Chapter>
 
-  <h2 id="step-3-build"><span class="essay-step-label">Step 3</span> I can’t click a plan: build with fake data first</h2>
+  <Chapter id="step-3-build" tone="orange" word="BUILD">
+    <Fragment slot="title"><span class="sr-only">Step 3: </span>I can’t click a plan: <em>build with fake data first</em></Fragment>
+    <Fragment slot="art"><Who kind="lina" say="I can’t click a plan." /><Who kind="bot" say="Ready when you are." /></Fragment>
   <p>
     Nice plan. But nobody can click a plan.
   </p>
@@ -240,9 +256,10 @@ Then tell me what each file does, in one line each.</pre>
     Now open <code>index.html</code>. Click the filters. Post a project. Then pick one function in <code>app.js</code> and explain it out loud. That’s the “you check” part, and it counts double when somebody is listening.
   </p>
 
-  <div class="scene scene--paper" data-file-diag>
-    <p class="scene__tag">It broke. Where do you look?</p>
-    <p class="scene__sub">AI makes one tiny fix. You press the same filter you pressed a minute ago, and the page dies. AI: “Works for me!” Think of your page as a person, then pick what hurts:</p>
+  <div class="scene bleed slide--mist files" data-file-diag>
+    <div class="files__in">
+    <p class="big">It broke. <em>Where do you look?</em></p>
+    <p>AI makes one tiny fix. You press the same filter you pressed a minute ago, and the page dies. AI: “Works for me!” Think of your page as a person, then pick what hurts:</p>
     <div class="files-diag__controls" role="group" aria-label="Choose a website symptom">
       <button type="button" class="files-diag__btn" data-target-file="html" aria-pressed="true">A word or label is wrong</button>
       <button type="button" class="files-diag__btn" data-target-file="css" aria-pressed="false">Colors or layout look broken</button>
@@ -265,6 +282,7 @@ Then tell me what each file does, in one line each.</pre>
         <p class="files-diag__desc">Filters, new posts, talking to the API. It wakes up, and when you press, it answers. Example: <code>button.onclick = showDesign;</code>.</p>
       </div>
     </div>
+    </div>
   </div>
 
   <p>
@@ -280,8 +298,11 @@ Then tell me what each file does, in one line each.</pre>
     </div>
   </div>
   <CommitStep n={3} message="Build the page with fake cards" look="raw" note="Works on click. Ugly is fine." />
+  </Chapter>
 
-  <h2 id="step-4-design"><span class="essay-step-label">Step 4</span> Is it supposed to look like that? Skills and switching AI</h2>
+  <Chapter id="step-4-design" tone="orange" word="DESIGN">
+    <Fragment slot="title"><span class="sr-only">Step 4: </span>Is it supposed to look like that? <em>Skills and switching AI</em></Fragment>
+    <Fragment slot="art"><Who kind="lina" say="It works!" /><Who kind="mom" say="Is it supposed to look like that?" /></Fragment>
   <p>
     Lina is proud. “It works!” She shows it to Mom. Mom looks at the gray boxes, and then at Lina.
   </p>
@@ -304,13 +325,17 @@ Then tell me what each file does, in one line each.</pre>
     Every new chat starts from zero. The plan is right there in the folder, but nobody told it to look. So leave a note on the door, one time. The note is called <strong><a href="https://agents.md" target="_blank" rel="noopener"><code>AGENTS.md</code><span class="sr-only"> (opens in a new tab)</span></a></strong>, and many AI tools open it by themselves before you say a word. (Claude Code reads it when the project has no <code>CLAUDE.md</code>. If you have one, add the line <code>@AGENTS.md</code> to it.)
   </p>
 
-  <div class="scene scene--dark">
-    <p class="scene__headline">AI forgets. <em>Your folder does not.</em></p>
-    <ul class="dialogue">
-      <li><b>SPEC.md:</b> About the project. What you are building, who it is for, and what you left out for now.</li>
-      <li><b>AGENTS.md:</b> For the AI. One short note telling any tool to read <code>SPEC.md</code> first and ask before adding anything new.</li>
-    </ul>
-    <p class="scene__sub">Don’t ask me which AI is the best. Ask if your folder is ready for any of them, even the one that comes out next month.</p>
+  <div class="scene bleed slide--orange notes">
+    <div class="notes__in">
+      <div>
+        <p class="big">AI forgets. <em>Your folder does not.</em></p>
+        <p class="notes__sub">Don’t ask me which AI is the best. Ask if your folder is ready for any of them, even the one that comes out next month.</p>
+      </div>
+      <ul class="notes__pair">
+        <li><b>SPEC.md</b> About the project. What you are building, who it is for, and what you left out for now.</li>
+        <li><b>AGENTS.md</b> For the AI. One short note telling any tool to read <code>SPEC.md</code> first and ask before adding anything new.</li>
+      </ul>
+    </div>
   </div>
 
   <div class="live-stack">
@@ -360,8 +385,11 @@ Describe 2 directions first, 2 lines each. I pick one. Then you build it.</pre>
     </div>
   </div>
   <CommitStep n={4} message="Redesign it with a skill" look="pin" note="Same projects. Now people want to click." />
+  </Chapter>
 
-  <h2 id="step-5-save"><span class="essay-step-label">Step 5</span> Will it be here tomorrow? Real data and MCP</h2>
+  <Chapter id="step-5-save" tone="orange" word="SAVE">
+    <Fragment slot="title"><span class="sr-only">Step 5: </span>Will it be here tomorrow? <em>Real data and MCP</em></Fragment>
+    <Fragment slot="art"><Who kind="lina" say="Will it be here tomorrow?" /><Who kind="bot" say="Define tomorrow." /></Fragment>
   <p>
     “I posted my project! Will it be here tomorrow?”
   </p>
@@ -381,21 +409,17 @@ Describe 2 directions first, 2 lines each. I pick one. Then you build it.</pre>
     A database is how everyone sees the same page. That’s the whole reason databases exist. Not for the exam.
   </p>
 
-  <div class="scene scene--paper">
-    <p class="scene__tag">Same boxes, new names</p>
-    <p class="scene__sub">If your course taught PHP and MySQL, you already know every box here. We change the name on two of them:</p>
-    <div class="compare-grid">
-      <div class="compare-card">
-        <p class="compare-card__label">Course stack</p>
-        <p class="compare-card__title">PHP + MySQL</p>
-        <p class="compare-card__text">Page: HTML, CSS, JS<br />Server: PHP you write<br />Database: MySQL</p>
-      </div>
-      <div class="compare-card compare-card--good">
-        <p class="compare-card__label">Today’s stack</p>
-        <p class="compare-card__title">Supabase API + PostgreSQL</p>
-        <p class="compare-card__text">Page: HTML, CSS, JS (unchanged)<br />Server: Supabase API (automatic)<br />Database: PostgreSQL (your SQL still works)</p>
-      </div>
-    </div>
+  <div class="scene wide boxes">
+    <p class="big">Same boxes. <em>New names.</em></p>
+    <p>If your course taught PHP and MySQL, you already know every box here. We change the name on two of them:</p>
+    <table>
+      <thead><tr><td></td><th scope="col">Your course</th><th scope="col">Today</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Page</th><td>HTML, CSS, JS</td><td>HTML, CSS, JS (unchanged)</td></tr>
+        <tr class="is-new"><th scope="row">Server</th><td>PHP you write</td><td>Supabase API (automatic)</td></tr>
+        <tr class="is-new"><th scope="row">Database</th><td>MySQL</td><td>PostgreSQL (your SQL still works)</td></tr>
+      </tbody>
+    </table>
   </div>
 
   <p>
@@ -469,15 +493,15 @@ Show me the SQL before you run it.</pre>
     Now post a card, and open the Table Editor in Supabase. There it is. A real row, in a real database, from your page. Take a second with that one. Refresh. Still there. Open it in another browser. There too.
   </p>
 
-  <div class="scene scene--paper">
-    <p class="scene__tag">Broken? Read the reply</p>
-    <p class="scene__sub">Remember the runner from step 1? It always comes back with a number, and most people never look. Open DevTools, click <strong>Network</strong>, post a card, and look:</p>
+  <div class="scene wide replies">
+    <p class="big">Broken? <em>Read the reply.</em></p>
+    <p>Remember the runner from step 1? It always comes back with a number, and most people never look. Open DevTools, click <strong>Network</strong>, post a card, and look:</p>
     <ul class="status-list">
       <li><span class="status-code status-code--ok">201</span> <span><strong>Saved.</strong> The new project row is in the database.</span></li>
       <li><span class="status-code status-code--warn">400</span> <span><strong>You sent something wrong.</strong> Check field names or missing required values.</span></li>
       <li><span class="status-code status-code--bad">404</span> <span><strong>No such table.</strong> Usually a typo between <code>listings</code> in SQL and your JavaScript.</span></li>
     </ul>
-    <p class="scene__sub">Give AI the number and the message. Not “it doesn’t work.”</p>
+    <p>Give AI the number and the message. Not “it doesn’t work.”</p>
   </div>
 
   <div class="live-stack">
@@ -490,8 +514,11 @@ Show me the SQL before you run it.</pre>
     </div>
   </div>
   <CommitStep n={5} message="Save cards in Supabase" look="saved" note="Survives a refresh, for everyone." />
+  </Chapter>
 
-  <h2 id="step-6-ship"><span class="essay-step-label">Step 6</span> Got a link? Open the door</h2>
+  <Chapter id="step-6-ship" tone="orange" word="SHIP">
+    <Fragment slot="title"><span class="sr-only">Step 6: </span>Got a link? <em>Open the door</em></Fragment>
+    <Fragment slot="art"><Who kind="lina" say="It works on my laptop!" /><Who kind="boss" say="Got a link?" /></Fragment>
   <p>
     It works, it looks good, and it remembers. On my laptop.
   </p>
@@ -535,13 +562,16 @@ $ git push</pre>
     />
     <figcaption>Building it live at Al Hussein Technical University (HTU), Amman, December 2026.</figcaption>
   </figure>
+  </Chapter>
 
-  <h2 id="six-commits">Six commits. One real site.</h2>
+  <Chapter id="six-commits" tone="orange">
+    <Fragment slot="title">Six commits. <em>One real site.</em></Fragment>
+    <Fragment slot="art"><Who kind="you" cheer /><Who kind="bot" say="Live." /><Who kind="lina" cheer /></Fragment>
   <p>
     Here’s what you really learned. It isn’t the tools. We used two AIs and a pile of new chats, and the project didn’t care. Antigravity, Claude, Supabase: the names will change. Do the same six in PHP and MySQL and they still work.
   </p>
 
-  <div class="commit-log">
+  <div class="commit-log bleed slide--navy"><div class="commit-log__in">
     <p class="commit-log__cmd">$ git log --reverse</p>
     <ol>
       <li><code>Start the project</code><span>Make undo possible first.</span></li>
@@ -551,16 +581,17 @@ $ git push</pre>
       <li><code>Save cards in Supabase</code><span>Stop being the cable.</span></li>
       <li><code>Open the door</code><span>Give people a link.</span></li>
     </ol>
-  </div>
+    <p class="big">The tool was never the goal. <em>Keep these six.</em></p>
+  </div></div>
 
-  <div class="scene scene--paper">
-    <p class="scene__tag">The real one, from the workshop</p>
-    <p class="scene__sub">We built this exact project live at HTU, and it’s all public. Read <a href={`${PROJECT.repo}/blob/main/SPEC.md`} target="_blank" rel="noopener">our SPEC.md<span class="sr-only"> (opens in a new tab)</span></a>, our one-line <a href={`${PROJECT.repo}/blob/main/AGENTS.md`} target="_blank" rel="noopener">AGENTS.md<span class="sr-only"> (opens in a new tab)</span></a>, and <a href={`${PROJECT.repo}/commits/main/`} target="_blank" rel="noopener">every commit in order<span class="sr-only"> (opens in a new tab)</span></a>. Yours won’t look the same, and it shouldn’t.</p>
+  <div class="scene wide real">
+    <p class="big">The real one, <em>from the workshop.</em></p>
+    <p>We built this exact project live at HTU, and it’s all public. Read <a href={`${PROJECT.repo}/blob/main/SPEC.md`} target="_blank" rel="noopener">our SPEC.md<span class="sr-only"> (opens in a new tab)</span></a>, our one-line <a href={`${PROJECT.repo}/blob/main/AGENTS.md`} target="_blank" rel="noopener">AGENTS.md<span class="sr-only"> (opens in a new tab)</span></a>, and <a href={`${PROJECT.repo}/commits/main/`} target="_blank" rel="noopener">every commit in order<span class="sr-only"> (opens in a new tab)</span></a>. Yours won’t look the same, and it shouldn’t.</p>
     <p class="project-links">
-      <a class="writing-btn writing-btn--pine" href={PROJECT.repo} target="_blank" rel="noopener">See the code on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
-      <a class="writing-btn writing-btn--quiet" href={PROJECT.demo} target="_blank" rel="noopener">Open the live demo<span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="btn btn--ink" href={PROJECT.repo} target="_blank" rel="noopener">See the code on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="btn btn--line" href={PROJECT.demo} target="_blank" rel="noopener">Open the live demo<span class="sr-only"> (opens in a new tab)</span></a>
     </p>
-    <p class="scene__sub">The demo’s database stays on for a few days after the workshop (29 December 2026). If the cards don’t load, I turned it off. The code is still all there.</p>
+    <p>The demo’s database stays on for a few days after the workshop (29 December 2026). If the cards don’t load, I turned it off. The code is still all there.</p>
   </div>
 
   <p>
@@ -569,13 +600,16 @@ $ git push</pre>
   <p>
     <strong>Tonight, one homework.</strong> Take an old project, even the ugly one, and put it online. Then <a href="https://www.linkedin.com/in/mohnoor94" target="_blank" rel="noopener">send me the link on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>. A link, not a screenshot.
   </p>
-  <div class="scene scene--dark">
-    <p class="scene__tag">Questions? Me first.</p>
-    <p class="scene__headline">https://<em>_</em></p>
-    <p class="scene__sub">What will <strong>you</strong> put here?</p>
+  <div class="scene bleed slide--navy address">
+    <div class="address__in">
+      <p class="big">Questions? <em>Me first.</em></p>
+      <p class="address__bar"><i aria-hidden="true"></i><span>https://<span data-my-url></span></span></p>
+      <p class="address__sub">What will <strong>you</strong> put here?</p>
+    </div>
   </div>
 
   <p>
     Next: <a href="/writing/are-you-learning-the-wrong-things/">are you learning the wrong things?</a> Ten habits, vote on each, and I keep the score. Or skip ahead to <a href="/writing/ai-augmented-software-engineer/">3:07 AM at the job</a>, when the thing AI typed is live and your phone is ringing.
   </p>
+  </Chapter>
 </WritingLayout>

@@ -1,0 +1,23 @@
+---
+// The people and the robot from the slides, drawn the same way. `say` is a
+// speech bubble. Drawings only: what they say is in the text too, or decoration
+const { kind = 'you', say, cheer = false, size, class: className } = Astro.props;
+---
+<span class:list={['who', `who--${kind}`, { 'is-cheering': cheer }, className]} style={size && `--who:${size}`} aria-hidden="true">
+  {say && <b class="say">{say}</b>}
+  {kind === 'bot' ? (
+    <svg class="who__svg" viewBox="0 0 160 192"><use href="#bot" /></svg>
+  ) : (
+    <svg class="who__svg" viewBox="-44 -142 88 144">
+      <path class="who__limb" d="M0-84V-42M0-42L-16-2M0-42L16-2" />
+      <path class="who__limb who__arms" d="M0-76L-24-52M0-76L24-52" />
+      <path class="who__limb who__up" d="M0-76L-26-104M0-76L26-104" />
+      <circle class="who__head" cx="0" cy="-103" r="17" />
+      {kind === 'you' && <><path class="who__cap" d="M-28-120L0-131L28-120L0-109Z" /><path class="who__tassel" d="M20-120V-102" /></>}
+      {kind === 'lina' && <path class="who__hair" d="M-21-82Q-26-126 0-126T21-82L14-84Q18-112 0-112T-14-84Z" />}
+      {kind === 'mom' && <><path class="who__hair" d="M-20-98Q-24-126 0-126T20-98Q14-112 0-112T-20-98Z" /><circle class="who__hair" cx="0" cy="-130" r="9" /></>}
+      {kind === 'omar' && <path class="who__hair" d="M-18-106Q-20-126 0-126T18-106Q8-114-18-106Z" />}
+      {kind === 'boss' && <><path class="who__tie" d="M-5-82H5L3-76L7-56L0-48L-7-56L-3-76Z" /><rect class="who__bag" x="14" y="-52" width="28" height="20" rx="3" /></>}
+    </svg>
+  )}
+</span>

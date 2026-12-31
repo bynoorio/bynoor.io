@@ -1,0 +1,17 @@
+---
+// One chapter of an essay: a full-width slide with its heading, then the text.
+// `word` is the step's name in letter tiles, dressed like that step in the talk
+const { id, tone = 'orange', word, body } = Astro.props;
+---
+<section class:list={['ch', body && `ch--${body}`]}>
+  <header class={`slide slide--${tone}`} data-stage>
+    <div class="slide__in">
+      <div class="slide__copy">
+        {word && <p class={`tiles tiles--${word.toLowerCase()}`} aria-hidden="true">{[...word].map((letter, n) => <span style={`--n:${n}`}>{letter}</span>)}</p>}
+        <h2 id={id}><slot name="title" /></h2>
+      </div>
+      <div class="slide__art"><slot name="art" /></div>
+    </div>
+  </header>
+  <div class="ch__body"><slot /></div>
+</section>

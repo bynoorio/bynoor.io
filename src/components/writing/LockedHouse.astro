@@ -1,0 +1,21 @@
+---
+import House from './House.astro';
+import Who from './Who.astro';
+const outside = [
+  { kind: 'mom', name: 'Mom', say: 'Send me the link!' },
+  { kind: 'omar', name: 'Classmate', say: 'Link?' },
+  { kind: 'boss', name: 'Recruiter', say: 'Got a link?' },
+];
+---
+<div class="scene bleed slide--navy street">
+  <div class="street__in">
+    <p class="big">“This site can’t be reached.” <em>It lives on one laptop.</em></p>
+    <div class="street__row">
+      <div class="street__house"><p class="say say--you"><b class="sr-only">You: </b>Come to my house?</p><House /></div>
+      <ul class="street__people">
+        {outside.map(({ kind, name, say }, n) => <li style={`--n:${n}`}><p class="say"><b class="sr-only">{name}: </b>{say}</p><Who kind={kind} /></li>)}
+      </ul>
+    </div>
+    <p class="street__count"><b>1</b> <span>visitor. It is you.</span></p>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+---
+// The bar that follows the reader, with the contents in it. Like the footer of
+// the slides, it is a small story: the site rides from the laptop to a phone, a
+// bridge gets built, or the clock goes from 3:07 to morning. `--p` is set in writing.js
+import Who from './Who.astro';
+const { world, toc } = Astro.props;
+---
+<nav class={`strip strip--${world}`} aria-label="On this page" data-strip>
+  <div class="strip__in">
+    <details class="toc__details">
+      <summary class="toc__summary">
+        <span class="toc__label">Contents</span>
+        <span class="toc__now" data-toc-now aria-hidden="true"></span>
+      </summary>
+      <ol class="toc__list" data-toc-list>
+        {toc.map(({ id, label }) => <li><a href={`#${id}`}>{label}</a></li>)}
+      </ol>
+    </details>
+    <div class="track" aria-hidden="true">
+      {world === 'trip' && <><i class="track__laptop"></i><i class="track__phone"></i></>}
+      {world === 'bridge' && <><b class="track__from">400</b><b class="track__to">2,000</b></>}
+      {world === 'night' && <><b class="track__clock" data-clock>3:07</b><i class="track__sun"></i></>}
+      <span class="track__line"><span class="track__done"></span></span>
+      {world !== 'night' && <span class="track__rider"><Who kind={world === 'trip' ? 'bot' : 'you'} /></span>}
+    </div>
+  </div>
+</nav>

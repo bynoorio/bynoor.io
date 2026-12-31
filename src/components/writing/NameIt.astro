@@ -1,0 +1,17 @@
+---
+// "Post yours": the reader's own project goes on the card, and that card is the
+// one that changes at every step. Without JavaScript it stays Lina's
+---
+<div class="scene bleed slide--orange nameit" data-nameit>
+  <div class="nameit__in">
+    <div>
+      <p class="big">So we build <em>this.</em></p>
+      <p class="nameit__sub">One card is one project. Lina’s is on it now. Put yours there, and watch it grow at every step.</p>
+      <form class="nameit__form" data-nameit-form hidden>
+        <label>Your project<input type="text" maxlength="22" placeholder="Campus Eats" autocomplete="off" data-nameit-project /></label>
+        <label>It needs<select data-nameit-need><option>backend</option><option>frontend</option><option>design</option><option>mobile</option></select></label>
+      </form>
+    </div>
+    <div class="nameit__board"><div class="lina-card lina-card--pin"><b data-my-project>Campus Eats</b><em>Needs <span data-my-need>backend</span></em><span data-my-by>Lina, frontend</span></div></div>
+  </div>
+</div>

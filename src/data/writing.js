@@ -28,6 +28,7 @@ export const PROJECT = {
 export const articles = [
   {
     slug: 'build-your-first-website-with-ai',
+    world: 'trip',
     title: 'Build Your First Real Website with AI: From Idea to Live URL',
     shortTitle: 'Build Your First Real Website with AI',
     seoTitle: 'Build a Website with AI, Step by Step | Noor Abu Khlaif',
@@ -44,7 +45,7 @@ export const articles = [
       'Build Your First Real Website with AI: six glowing commit points leading from an empty folder to a live URL.',
     kicker: 'Hands-on guide',
     audience: 'Students & builders',
-    readTime: '15 min read',
+    readTime: '16 min read',
     cta: 'Read the guide',
     datePublished: '2026-12-29',
     dateLabel: 'Dec 2026',
@@ -82,6 +83,7 @@ export const articles = [
   },
   {
     slug: 'are-you-learning-the-wrong-things',
+    world: 'bridge',
     title: 'Are You Learning the Wrong Things?',
     shortTitle: 'Are You Learning the Wrong Things?',
     seoTitle: 'What Junior Developers Need in 2026 | Noor Abu Khlaif',
@@ -131,6 +133,7 @@ export const articles = [
   },
   {
     slug: 'ai-augmented-software-engineer',
+    world: 'night',
     title: 'The AI-Augmented Software Engineer: Beyond Code Generation',
     shortTitle: 'The AI-Augmented Software Engineer',
     seoTitle: 'How to Review AI-Written Code and Own It | Noor Abu Khlaif',

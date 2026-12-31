@@ -1,0 +1,37 @@
+---
+// The first screen of each essay is the cover of its talk, and each one plays:
+// the robot carries the site to your phone, nails "Right" over "Wrong", or
+// your phone rings at 3:07
+import Who from './Who.astro';
+const { world } = Astro.props;
+---
+{world === 'trip' && (
+  <div class="cover cover--trip" aria-hidden="true">
+    <div class="laptop"><i></i><span>my laptop</span></div>
+    <div class="courier"><Who kind="bot" /><i class="parcel"></i></div>
+    <div class="phone phone--live"><p class="phone__url">github.io</p><div class="lina-card lina-card--pin"><b>Campus Eats</b><em>Omar is in!</em><span>Lina, frontend</span></div></div>
+  </div>
+)}
+{world === 'bridge' && (
+  <div class="cover cover--sign" aria-hidden="true">
+    <b class="nailed">Right</b>
+    <svg class="nailer" viewBox="-80 -196 200 200">
+      <use href="#bot" x="-80" y="-190" width="160" height="192" />
+      <g class="nailer__arm"><path class="bot-limb" d="M50-56L94-112" /><rect x="66" y="-144" width="56" height="26" rx="5" transform="rotate(24 94 -131)" /></g>
+    </svg>
+  </div>
+)}
+{world === 'night' && (
+  <div class="cover cover--call" data-call>
+    <div class="phone phone--ring">
+      <p class="phone__time">3:07</p>
+      <p class="phone__day">AM</p>
+      <p class="phone__note" data-call-note><b>PROD DOWN</b> PR #12. Paging: you</p>
+      <p class="phone__calls" data-call-buttons hidden>
+        <button type="button" class="btn btn--mint" data-call-answer>Answer</button>
+        <button type="button" class="btn btn--red" data-call-pass>Let the AI get it</button>
+      </p>
+    </div>
+    <div class="cover__bot" aria-hidden="true"><b class="say" data-call-bot>Not me.</b><Who kind="bot" /></div>
+  </div>
+)}

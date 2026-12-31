@@ -112,7 +112,7 @@ describe('/writing/<slug>/ articles', () => {
     const doc = parseDoc('writing/build-your-first-website-with-ai/index.html');
     const links = Array.from(doc.querySelectorAll('.commit-step__link a'), (a) => a.href);
     expect(links).toEqual([...Object.values(PROJECT.commits).map((sha) => `${PROJECT.repo}/commit/${sha}`), PROJECT.demo]);
-    expect(doc.querySelector(`.essay-hero a[href="${PROJECT.repo}"]`)).not.toBeNull();
+    expect(doc.querySelector(`.essay-short a[href="${PROJECT.repo}"]`)).not.toBeNull();
     expect(schemas(doc)[0].mentions.codeRepository).toBe(PROJECT.repo);
     // The story reads to the end without JavaScript
     expect(doc.querySelector('[data-door-after]').hidden).toBe(false);
