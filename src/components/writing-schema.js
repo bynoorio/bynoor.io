@@ -42,7 +42,7 @@ export function writingIndexSchemas() {
       url: WRITING_BASE,
       name: 'Writing & Guides | Mohammad Noor Abu Khlaif',
       description:
-        'Guides and essays by Mohammad Noor Abu Khlaif on building with AI, reviewing AI-written code, and starting a software career, told like his talks.',
+        'Guides and essays by Mohammad Noor Abu Khlaif on building with AI, reviewing AI-written code, and starting a software career.',
       inLanguage: 'en',
       dateModified: `${WRITING_UPDATED}T00:00:00+00:00`,
       isPartOf: { '@type': 'WebSite', '@id': `${HOME}#website`, url: HOME, name: 'bynoor.io' },
@@ -96,12 +96,12 @@ export function articleSchemas(article, { photo, wordCount }) {
       ...(wordCount && { wordCount }),
       isPartOf: { '@type': 'CollectionPage', '@id': `${WRITING_BASE}#collection`, url: WRITING_BASE },
       ...(article.talkUrl && {
-        isBasedOn: {
+        isBasedOn: (article.relatedTalks ?? [{ url: article.talkUrl, event: article.talkEvent }]).map((talk) => ({
           '@type': 'PresentationDigitalDocument',
-          '@id': `${article.talkUrl}#talk`,
+          '@id': `${talk.url}#talk`,
           name: article.title,
-          url: article.talkUrl,
-        },
+          url: talk.url,
+        })),
       }),
       ...(article.project && {
         mentions: {

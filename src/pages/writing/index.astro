@@ -17,7 +17,7 @@ const cards = await Promise.all(
 const schemas = writingIndexSchemas();
 const title = 'Writing & Guides | Mohammad Noor Abu Khlaif';
 const description =
-  'Guides and essays by Mohammad Noor Abu Khlaif on building with AI, reviewing AI-written code, and starting a software career, told like his talks.';
+  'Guides and essays by Mohammad Noor Abu Khlaif on building with AI, reviewing AI-written code, and starting a software career.';
 ---
 <BaseLayout prefix="/" active="writing" logoHref="/">
   <Fragment slot="head">
@@ -50,7 +50,7 @@ const description =
         </a>
         <h1 class="writing-hero__title">Writing</h1>
         <p class="writing-hero__lede">
-          On stage, the clicker decides when you move on. Here, you do. Stop, copy the prompt, find the bug, argue with me. Guides and essays on building with AI, reading the code it writes, and starting a software career. Most of them were a room in Amman first.
+          Three pieces from this year’s talks. One workshop: empty folder to a live link. One career essay, first told at UJ and updated at ASU. One engineering essay: how to review what AI wrote. Stop, copy a prompt, find the bug. The slides stay on present.bynoor.io.
         </p>
       </div>
     </header>
@@ -72,7 +72,11 @@ const description =
                   <a href={`/writing/${item.slug}/`}>{title}{subtitle && <><span class="sr-only">:</span> <span class="writing-card__subtitle">{subtitle}</span></>}</a>
                 </h2>
                 <p class="writing-card__excerpt">{item.excerpt}</p>
-                {item.talkEvent && (
+                {item.relatedTalks ? (
+                  <p class="writing-card__origin">
+                    Told live at {item.relatedTalks.map((talk) => talk.event).join(', then updated at ')}.
+                  </p>
+                ) : item.talkEvent && (
                   <p class="writing-card__origin">First told live: {item.talkEvent}.</p>
                 )}
                 <p class="writing-card__actions">

@@ -181,8 +181,8 @@ const cards = {
     body: `
       <div class="og-wrap">
         <p class="og-kicker">Engineering &amp; Production AI</p>
-        <h1 class="og-title">The AI-Augmented<br>Software Engineer</h1>
-        <p class="og-sub">Beyond code generation: review, The Wizard &amp; judgment</p>
+        <h1 class="og-title">How to Review<br>AI-Generated<br>Code</h1>
+        <p class="og-sub">PR #12, a seven-question checklist, The Wizard</p>
         <div class="og-card">+ PR #12<b>! No auth check</b><b>! Double refund</b><span>You still own it.</span></div>
         ${foot()}
       </div>`,

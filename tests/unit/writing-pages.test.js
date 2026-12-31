@@ -66,7 +66,10 @@ describe('/writing/<slug>/ articles', () => {
     expect(list.map((s) => s['@type'])).toEqual([article.type, 'BreadcrumbList']);
     const tech = list[0];
     expect(tech.author['@id']).toBe('https://bynoor.io/#person');
-    expect(tech.isBasedOn['@id']).toBe(`${article.talkUrl}#talk`);
+    const basedOn = Array.isArray(tech.isBasedOn) ? tech.isBasedOn : [tech.isBasedOn];
+    expect(basedOn.some((item) => item['@id'] === `${article.talkUrl}#talk`)).toBe(true);
+    expect(doc.querySelector('.essay-short .scene__tag').textContent).toBe('The short answer');
+    expect(doc.querySelector('#questions')).not.toBeNull();
 
     // TOC matches every h2 inside .essay-prose
     const tocIds = Array.from(doc.querySelectorAll('.toc__list a'), (a) => a.getAttribute('href').slice(1));
@@ -127,6 +130,9 @@ describe('/writing/<slug>/ articles', () => {
         expect(card, `${rel}#${article.talkSlug}`).not.toBeNull();
         expect(card.querySelector(`a[href="/writing/${article.slug}/"]`), `${rel} -> ${article.slug}`).not.toBeNull();
       }
+      const uj = doc.getElementById('ai-swe-2026');
+      expect(uj.querySelector('a[href="/writing/are-you-learning-the-wrong-things/"]'), `${rel} UJ career essay`).not.toBeNull();
+      expect(uj.querySelector('a[href="/writing/how-to-review-ai-generated-code/"]'), `${rel} UJ review essay`).not.toBeNull();
     }
   });
 });

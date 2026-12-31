@@ -81,7 +81,7 @@ describe('Build Output Validation', () => {
     ['writing/', 'writing'],
     ['writing/build-your-first-website-with-ai/', 'first-website'],
     ['writing/are-you-learning-the-wrong-things/', 'learn-right'],
-    ['writing/ai-augmented-software-engineer/', 'ai-swe'],
+    ['writing/how-to-review-ai-generated-code/', 'ai-swe'],
     ['press/', 'speaking'],
     ['connect/', 'connect'],
     ['technical-interview-preparation-kit/', 'interview-kit'],

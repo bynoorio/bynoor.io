@@ -2,15 +2,16 @@ import { audienceQuote, organizerQuote, workshopQuote } from './speaking.js';
 
 /**
  * Canonical registry for /writing/ and its articles.
- * Each article stands on its own; linking it to a talk is optional via talkSlug/talkUrl.
+ * Each article answers one question. talkSlug is the talk card that should
+ * link here. The career essay grew out of two talks that share a spine.
  */
 export const WRITING_BASE = 'https://bynoor.io/writing/';
-export const WRITING_UPDATED = '2026-12-29';
-export const WRITING_UPDATED_LABEL = '29 December 2026';
+export const WRITING_UPDATED = '2026-12-31';
+export const WRITING_UPDATED_LABEL = '31 December 2026';
 
 /**
- * What we built in the HTU workshop. The site is on GitHub Pages; its database
- * stays connected only for a while, so the text around `demo` has to say so.
+ * What we built in the HTU workshop. The site is on GitHub Pages. The text
+ * around `demo` should still work if the workshop database is later turned off.
  * `commits` are the real ones, by step. Step 6 has no commit of its own there.
  */
 export const PROJECT = {
@@ -44,7 +45,7 @@ export const articles = [
       'Build Your First Real Website with AI: six glowing commit points leading from an empty folder to a live URL.',
     kicker: 'Hands-on guide',
     audience: 'Students & builders',
-    readTime: '15 min read',
+    readTime: '16 min read',
     cta: 'Read the guide',
     datePublished: '2026-12-29',
     dateLabel: 'Dec 2026',
@@ -78,6 +79,29 @@ export const articles = [
       { id: 'step-5-save', label: '5. Save real data with MCP' },
       { id: 'step-6-ship', label: '6. Open the door' },
       { id: 'six-commits', label: 'Six commits. One real site.' },
+      { id: 'questions', label: 'Quick questions' },
+    ],
+    faq: [
+      {
+        q: 'Can I build a website with AI for free?',
+        a: 'Yes, for a first project. GitHub Pages is free for a public repository, Supabase has a free plan, and most AI tools have a free tier with limits. When you hit one in the middle of a step, your last commit is safe, and another AI can take over.',
+      },
+      {
+        q: 'Do I need to know how to code?',
+        a: 'You need enough to check. If you’ve touched HTML, CSS and JavaScript and survived one database course, you’re ready. AI types, but somebody has to read what it typed and say no, and that somebody is you.',
+      },
+      {
+        q: 'What is the difference between SPEC.md, AGENTS.md and SKILL.md?',
+        a: 'SPEC.md is about the project: what you’re building, for whom, and what you left out. AGENTS.md is a note to any AI that opens the folder: read the spec first, ask before adding things. SKILL.md is an expert’s playbook for one kind of work, like design.',
+      },
+      {
+        q: 'Which AI is best for building a website?',
+        a: 'The one you have open. I used Antigravity for two steps and Claude for the next two, on the same project, and the project didn’t care. Keep the decisions in your folder instead of the chat, and you can change AI any day.',
+      },
+      {
+        q: 'Is it safe to put a Supabase key in a public website?',
+        a: 'The publishable key, yes: it’s made to be public. What protects your data is the rules on the table: visitors can read and post cards, nothing else. The secret key never goes in the page or on GitHub.',
+      },
     ],
   },
   {
@@ -98,7 +122,7 @@ export const articles = [
       'Are You Learning the Wrong Things? A glowing rising bar marking what junior software engineers need in 2026.',
     kicker: 'Career & learning',
     audience: 'Students & junior engineers',
-    readTime: '13 min read',
+    readTime: '14 min read',
     cta: 'Read the essay',
     datePublished: '2026-12-29',
     dateLabel: 'Dec 2026',
@@ -106,6 +130,18 @@ export const articles = [
     talkSlug: 'learn-right',
     talkUrl: 'https://present.bynoor.io/learn-right/',
     talkEvent: 'IEEE SIGHT at Applied Science University (ASU), Amman',
+    relatedTalks: [
+      {
+        slug: 'ai-swe-2026',
+        url: 'https://present.bynoor.io/ai-swe-2026/',
+        event: 'IEEE SoftVerse, University of Jordan, Amman',
+      },
+      {
+        slug: 'learn-right',
+        url: 'https://present.bynoor.io/learn-right/',
+        event: 'IEEE SIGHT at Applied Science University (ASU), Amman',
+      },
+    ],
     heroPhoto: 'mohammad-noor-learn-right-talk-asu-amman-2026.jpg',
     heroPhotoAlt:
       'Mohammad Noor Abu Khlaif beside a slide that crosses out “Finish the full course first. Then start a real project.” as wrong.',
@@ -127,27 +163,50 @@ export const articles = [
       { id: 'ten-times-multiplier', label: 'AI is a multiplier' },
       { id: 'beyond-code', label: 'Seven ways beyond code' },
       { id: 'take-this-home', label: 'So, are you?' },
+      { id: 'questions', label: 'Quick questions' },
+    ],
+    faq: [
+      {
+        q: 'Is it still worth learning to code in 2026?',
+        a: 'Yes. AI types the syntax, so what’s left is deciding what to build, reading what came back, and proving it’s right. You can’t do any of the three without the foundation. What stopped being worth it is memorizing syntax for its own sake.',
+      },
+      {
+        q: 'Will AI replace junior developers?',
+        a: 'It replaced one proof: “my code works” isn’t enough anymore. The juniors who stand out can explain the code, use AI on purpose, and catch its mistakes. That used to be a senior’s job. Now it’s the interview.',
+      },
+      {
+        q: 'Which programming language should I learn first?',
+        a: 'One. Python, JavaScript, Java or C++ are all fine. Pick one, go deep enough to debug it and ship something with it, and add SQL. The language is not the point. Going deep is.',
+      },
+      {
+        q: 'Is it cheating to use AI for my graduation project?',
+        a: 'Check your university’s rules first. My answer: using AI is not cheating. Shipping code you can’t explain is. If somebody points at line 12 and asks why, you should have an answer.',
+      },
+      {
+        q: 'What is the difference between an LLM and an AI agent?',
+        a: 'An LLM answers you. An agent gets a goal, uses tools, reads the result, and tries again until it’s done. MCP is the plug it uses to reach your tools, and a skill is a playbook it can reuse.',
+      },
     ],
   },
   {
-    slug: 'ai-augmented-software-engineer',
-    title: 'The AI-Augmented Software Engineer: Beyond Code Generation',
-    shortTitle: 'The AI-Augmented Software Engineer',
-    seoTitle: 'How to Review AI-Written Code and Own It | Noor Abu Khlaif',
+    slug: 'how-to-review-ai-generated-code',
+    title: 'AI Wrote It. You Own It: How to Review AI-Generated Code',
+    shortTitle: 'How to Review AI-Generated Code',
+    seoTitle: 'How to Review AI-Generated Code | Noor Abu Khlaif',
     description:
-      'How to review AI-generated code before it pages you at 3 AM: a real pull request with two bugs, Java4Shell, The Wizard, and why judgment is the job.',
+      'How to review AI-generated code before it pages you at 3 AM: a pull request with two bugs, a seven-question checklist, Java4Shell, and The Wizard.',
     type: 'TechArticle',
-    question: 'What is an AI-augmented software engineer?',
+    question: 'How do you review AI-generated code?',
     answer:
-      'An engineer who lets AI do the typing and keeps the judgment. They ask what can break before any code exists, keep every change small enough to read, attack it before they merge it, and own it in production. Code generation is only the middle of the job.',
+      'Start before the code: ask what can break. Keep the change small enough to read in five minutes. Then check what AI skips quietly: who is allowed to do this, what happens if it runs twice, what happens when something is missing, and whether everything it calls exists. Attack it with hostile tests and a fresh chat, read every line, and let a human merge.',
     excerpt:
-      'AI wrote it, the test was green, and at 3:07 AM the phone rings for you. Find the two bugs in PR #12, then hear about a fire and a wizard.',
+      'The test was green, and at 3:07 AM the phone rings for you. Find the two bugs, take the checklist, and hear about a fire and a wizard.',
     card: 'ai-swe',
     cardAlt:
-      'The AI-Augmented Software Engineer: Beyond code generation, with a glowing code review line.',
-    kicker: 'Engineering & production AI',
+      'How to review AI-generated code: a pull request with a missing ownership check and a double refund.',
+    kicker: 'Engineering',
     audience: 'Software engineers & teams',
-    readTime: '9 min read',
+    readTime: '10 min read',
     cta: 'Read the essay',
     datePublished: '2026-12-29',
     dateLabel: 'Dec 2026',
@@ -161,21 +220,43 @@ export const articles = [
     heroPhotoCaption:
       'Speaking at IEEE SoftVerse, University of Jordan, Amman, November 2026',
     about: [
-      'AI-Augmented Software Engineering',
       'Code Review',
+      'AI-Generated Code',
       'Java4Shell',
       'AI Developer Platforms',
       'Model Context Protocol (MCP)',
-      'Autonomous AI Agents',
     ],
     toc: [
       { id: 'three-am', label: '3:07 AM' },
       { id: 'would-you-merge-pr-12', label: 'Would you merge PR #12?' },
-      { id: 'beyond-code-generation', label: 'Typing is only the middle' },
-      { id: 'the-production-ai-stack', label: 'Five words, one ticket' },
+      { id: 'before-while-after', label: 'Start before the code' },
+      { id: 'checklist', label: 'The seven-question checklist' },
       { id: 'java4shell', label: 'Java4Shell' },
       { id: 'the-wizard', label: 'The Wizard' },
-      { id: 'paid-for-judgment', label: 'Not for typing. For judgment.' },
+      { id: 'paid-for-judgment', label: 'Paid for judgment' },
+      { id: 'questions', label: 'Quick questions' },
+    ],
+    faq: [
+      {
+        q: 'Can AI review its own code?',
+        a: 'Not in the same chat. That one defends its own work. A fresh chat with one order, “find the holes in this diff,” finds real things. Then a human reads it, because two AIs agreeing still leaves nobody who understands what is about to ship.',
+      },
+      {
+        q: 'What bugs does AI-generated code usually have?',
+        a: 'In my experience, not typos. The ones nobody asked about: a missing check on who owns the record, two requests at the same time, a call that fails halfway, or a command that doesn’t exist. The code looks clean, and that’s the problem.',
+      },
+      {
+        q: 'How big should an AI-generated pull request be?',
+        a: 'Small enough to review in about five minutes. If AI drops 400 lines on you, send it back and ask for one piece at a time.',
+      },
+      {
+        q: 'Who is responsible when AI-generated code breaks?',
+        a: 'Whoever merged it. Production pages you, not the model. That’s also why the review is the job now, and not the boring part before it.',
+      },
+      {
+        q: 'Should an AI agent merge its own pull requests?',
+        a: 'Not where I work. The Wizard, our internal platform at Expedia Group, can prepare an upgrade on its own from start to pull request, and it says which parts need a human. A person still reviews before anything merges. Always.',
+      },
     ],
   },
 ];
@@ -190,6 +271,23 @@ export const articleBySlug = (slug) => {
 
 export const articleByTalkSlug = (talkSlug) =>
   articles.find((item) => item.talkSlug === talkSlug) ?? null;
+
+/** Talk cards can point at more than one essay when a later talk reused the spine. */
+export const articlesForTalk = (talkSlug) => {
+  const related = articles.filter((article) =>
+    article.relatedTalks?.some((talk) => talk.slug === talkSlug)
+  );
+  const primary = articleByTalkSlug(talkSlug);
+  const seen = new Set();
+  const list = [];
+  for (const article of [...related, ...(primary ? [primary] : [])]) {
+    if (!seen.has(article.slug)) {
+      seen.add(article.slug);
+      list.push(article);
+    }
+  }
+  return list;
+};
 
 /**
  * All ten habits from "Are You Learning the Wrong Things?" in exact order,

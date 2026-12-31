@@ -5,7 +5,7 @@ const ROUTES = [
   '/writing/',
   '/writing/build-your-first-website-with-ai/',
   '/writing/are-you-learning-the-wrong-things/',
-  '/writing/ai-augmented-software-engineer/',
+  '/writing/how-to-review-ai-generated-code/',
 ];
 
 for (const route of ROUTES) {
@@ -106,7 +106,7 @@ test('Post 2 grade bug reveal and 10-habit checkpoint vote work', async ({ page 
 
 test('Post 3 PR #12 diff inspector toggles bugs and fix', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/writing/ai-augmented-software-engineer/');
+  await page.goto('/writing/how-to-review-ai-generated-code/');
 
   await expect(page.locator('[data-diff-note="bug1"]')).toBeHidden();
   await page.getByRole('button', { name: 'Bug 1: Ownership' }).click();
@@ -147,7 +147,7 @@ test('grades.js gives everybody 50 until it is fixed', async ({ page }) => {
 });
 
 test('two fast clicks refund PR #12 twice, and once with the fix', async ({ page }) => {
-  await page.goto('/writing/ai-augmented-software-engineer/');
+  await page.goto('/writing/how-to-review-ai-generated-code/');
   const refund = page.getByRole('button', { name: 'Refund', exact: true });
   await refund.dblclick();
   await expect(page.locator('[data-refund-total]')).toHaveText('200 JOD');
