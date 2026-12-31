@@ -5,7 +5,7 @@ const ROUTES = [
   '/writing/',
   '/writing/build-your-first-website-with-ai/',
   '/writing/are-you-learning-the-wrong-things/',
-  '/writing/ai-augmented-software-engineer/',
+  '/writing/how-to-review-ai-generated-code/',
 ];
 
 for (const route of ROUTES) {
@@ -106,7 +106,7 @@ test('Post 2 grade bug reveal and 10-habit checkpoint vote work', async ({ page 
 
 test('Post 3 PR #12 diff inspector toggles bugs and fix', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/writing/ai-augmented-software-engineer/');
+  await page.goto('/writing/how-to-review-ai-generated-code/');
 
   await expect(page.locator('[data-diff-note="bug1"]')).toBeHidden();
   await page.getByRole('button', { name: 'Bug 1: Ownership' }).click();
@@ -147,7 +147,7 @@ test('grades.js gives everybody 50 until it is fixed', async ({ page }) => {
 });
 
 test('two fast clicks refund PR #12 twice, and once with the fix', async ({ page }) => {
-  await page.goto('/writing/ai-augmented-software-engineer/');
+  await page.goto('/writing/how-to-review-ai-generated-code/');
   const refund = page.getByRole('button', { name: 'Refund', exact: true });
   await refund.dblclick();
   await expect(page.locator('[data-refund-total]')).toHaveText('200 JOD');
@@ -162,7 +162,7 @@ test('TOC tracks active section on desktop and folds on phone', async ({ page })
   await page.evaluate(() =>
     document.getElementById('step-4-design').scrollIntoView({ behavior: 'instant' })
   );
-  await expect(page.locator('.toc__list a[aria-current]')).toHaveText('4. Design, skills, and switching AI');
+  await expect(page.locator('.toc__list a[aria-current]')).toHaveText('4. Design it with a skill');
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/writing/build-your-first-website-with-ai/');
@@ -182,4 +182,69 @@ test('a copied AI prompt keeps its line breaks', async ({ page, context }) => {
   await expect(box.getByRole('button', { name: 'Copied' })).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toContain('Partner Finder.\n\nWhat:');
+});
+
+test('the salary, the call, The Wizard and the bridge answer the reader', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/writing/are-you-learning-the-wrong-things/');
+
+  await page.locator('[data-city-input]').fill('1800');
+  await expect(page.locator('[data-city-num]')).toHaveText('1,800');
+  await expect(page.locator('[data-from="1500"]')).toHaveClass(/is-here/);
+
+  await page.goto('/writing/how-to-review-ai-generated-code/');
+
+  await page.getByRole('button', { name: 'Let the AI get it' }).click();
+  await page.getByRole('button', { name: 'Answer' }).click();
+  await expect(page.locator('[data-call-note]')).toContainText('You approved it right after lunch.');
+
+  await page.getByRole('button', { name: 'Run The Wizard' }).click();
+  await expect(page.locator('[data-fleet-line]')).toHaveText('One app needs a human.');
+  await expect(page.locator('[data-fleet] .is-human')).toHaveCount(1);
+
+  await page.getByRole('button', { name: 'Build the machine' }).click();
+  await expect(page.locator('[data-week]')).toHaveClass(/is-built/);
+});
+
+test('buttons that did their job leave, and the robot holds up the last answer', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/writing/are-you-learning-the-wrong-things/');
+  const game = page.locator('[data-writing-vote]').first();
+  await game.getByRole('button', { name: 'Right thing' }).first().click();
+  await expect(game.locator('[data-judge-board]')).toHaveText('Wrong');
+
+  await page.goto('/writing/build-your-first-website-with-ai/');
+  await page.locator('[data-door-open]').click();
+  await expect(page.locator('[data-door-open]')).toBeHidden();
+});
+
+test('every article reads to the end without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/writing/are-you-learning-the-wrong-things/');
+  await expect(page.locator('[data-why]').last()).toBeVisible();
+  await page.goto('/writing/how-to-review-ai-generated-code/');
+  await expect(page.getByText('The tool cleans.', { exact: false }).first()).toBeVisible();
+  await expect(page.locator('[data-week-build]')).toBeHidden();
+  await page.goto('/writing/build-your-first-website-with-ai/');
+  await expect(page.locator('[data-door-after]')).toBeVisible();
+  await expect(page.locator('[data-lever]')).toBeHidden();
+  await context.close();
+});
+
+test('the building: every room is a way in, and the empty one has a light switch', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/writing/');
+  const empty = page.locator('[data-yours]');
+  await expect(empty).toHaveClass(/is-dark/);
+  await empty.getByRole('button', { name: 'Turn on the light' }).click();
+  await expect(empty).not.toHaveClass(/is-dark/);
+  await expect(empty.getByRole('button', { name: 'Turn off the light' })).toBeVisible();
+
+  const call = page.locator('.floor').filter({ hasText: 'You Own It' });
+  await call.scrollIntoViewIfNeeded();
+  await expect(call).not.toHaveClass(/is-waiting/);
+  await call.locator('.window').click();
+  await expect(page).toHaveURL(/how-to-review-ai-generated-code/);
 });

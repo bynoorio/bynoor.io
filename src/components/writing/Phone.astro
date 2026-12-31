@@ -1,0 +1,9 @@
+---
+// A phone from the slides. The messages go in the slot
+const { time, day, class: className } = Astro.props;
+---
+<div class:list={['phone', className]}>
+  {time && <p class="phone__time">{time}</p>}
+  {day && <p class="phone__day">{day}</p>}
+  <slot />
+</div>

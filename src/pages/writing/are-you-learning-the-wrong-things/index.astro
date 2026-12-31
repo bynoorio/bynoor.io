@@ -1,22 +1,34 @@
 ---
 import WritingLayout from '../../../layouts/WritingLayout.astro';
+import Cast from '../../../components/writing/Cast.astro';
+import Checkpoint from '../../../components/writing/Checkpoint.astro';
 import GradeRun from '../../../components/writing/GradeRun.astro';
-import HabitCard from '../../../components/writing/HabitCard.astro';
+import Phone from '../../../components/writing/Phone.astro';
+import SalaryCity from '../../../components/writing/SalaryCity.astro';
+import StackBot from '../../../components/writing/StackBot.astro';
 import TalkPhoto from '../../../components/TalkPhoto.astro';
 import { talkPhoto } from '../../../components/talk-photos.js';
 import { memoryQuote } from '../../../data/speaking.js';
-import { allTenHabits, articleBySlug } from '../../../data/writing.js';
+import { articleBySlug } from '../../../data/writing.js';
 
 const article = articleBySlug('are-you-learning-the-wrong-things');
 const asuPhoto = await talkPhoto('mohammad-noor-talking-with-students-asu-amman-2026.jpg', { widths: [400, 800] });
-const cp0 = allTenHabits.filter((item) => item.checkpoint === 0);
-const cp1 = allTenHabits.filter((item) => item.checkpoint === 1);
-const cp2 = allTenHabits.filter((item) => item.checkpoint === 2);
+const ujPhoto = await talkPhoto('mohammad-noor-ai-writes-code-university-of-jordan-2026.jpg', { widths: [400, 800] });
 const lede =
-  'Writing syntax got you hired. Then AI started writing it for free. Here is the new junior bar, the AI buzzwords in plain words, and ten habits to vote on. Don’t trust your first answer.';
+  'Writing syntax got you hired. Then AI started writing it for free. Here is where the junior bar went, what university skips, the AI buzzwords in plain words, and ten habits you get to vote on.';
+const stack = [
+  { step: 'llm', name: 'LLMs', is: 'A brain in a chat box.' },
+  { step: 'mcp', name: 'MCP', is: 'USB-C for AI.' },
+  { step: 'skills', name: 'Skills', is: 'A playbook it can reuse.' },
+  { step: 'cli', name: 'CLI / IDE', is: 'The glass breaks.' },
+  { step: 'agent', name: 'Agents', is: 'Give it a goal, not a step.' },
+  { step: 'auto', name: 'Autonomous', is: 'Same loop. Night shift.' },
+];
 ---
 <WritingLayout article={article} lede={lede}>
-  <h2 id="the-salary-gap">Your first software engineering salary in Amman? Shout a number.</h2>
+  <h2 id="the-salary-gap">First software engineer salary in Amman? Shout a number.</h2>
+  <div class="beside">
+  <div>
   <p>
     It’s 9:00 in the morning. Payday, your first one ever. The phone buzzes on the table, and before you can open the bank app, another message lands on top of it.
   </p>
@@ -29,41 +41,18 @@ const lede =
   <p>
     If yours is around 400 JOD a month, you probably have an older friend who told you. It’s a real number. It’s also only the ground floor.
   </p>
-
-  <div class="scene scene--dark">
-    <p class="scene__tag">First salaries in Amman, in JOD a month, on Day 1</p>
-    <ul class="salary-stairs">
-      <li>
-        <div class="salary-stairs__row">
-          <span class="salary-stairs__num">350 to 550 JOD</span>
-          <span class="salary-stairs__who">Agencies and small software houses</span>
-        </div>
-        <div class="salary-stairs__bar" aria-hidden="true"><span style="--w: 28%;"></span></div>
-      </li>
-      <li>
-        <div class="salary-stairs__row">
-          <span class="salary-stairs__num">600 to 1,000 JOD</span>
-          <span class="salary-stairs__who">Local and regional tech, strong full-stack juniors</span>
-        </div>
-        <div class="salary-stairs__bar" aria-hidden="true"><span style="--w: 52%;"></span></div>
-      </li>
-      <li class="is-top">
-        <div class="salary-stairs__row">
-          <span class="salary-stairs__num">1,500 to 2,000+ JOD</span>
-          <span class="salary-stairs__who">Multinationals in Amman: Amazon, Expedia, Careem, and peers</span>
-        </div>
-        <div class="salary-stairs__bar" aria-hidden="true"><span style="--w: 100%;"></span></div>
-      </li>
-    </ul>
-    <p class="scene__sub">Same city. Same Day 1. Very different message to Mom. (Rough ranges, not a survey. Ask around.)</p>
+  </div>
+  <div class="beside__art" aria-hidden="true">
+    <Phone time="9:00" day="Payday"><p class="phone__note"><b>Mom</b> Sooo? How much??</p><p class="phone__note"><b>Your bank</b> Your salary has arrived.</p></Phone>
+  </div>
   </div>
 
+  <SalaryCity />
+
   <p>
-    For years, the way up those stairs was syntax. Learn the loops, memorize the library, pass the test, climb. It worked. <strong>Writing syntax got you hired.</strong>
+    For years, the way up those stairs was syntax. Learn the loops, memorize the library, pass the test, climb. It worked.
   </p>
-  <p>
-    <strong>AI writes it for free.</strong>
-  </p>
+  <p class="punch">Writing <s>syntax</s> got you hired. <mark>AI writes it for free.</mark></p>
   <p>
     Not cheaper. Free. The thing you stayed up until 2 AM to memorize had a price tag on it, and somebody crossed it out and wrote 0.
   </p>
@@ -77,7 +66,7 @@ const lede =
     Since I sat there, the bar moved.
   </p>
 
-  <h2 id="the-bar-moved">What a junior engineer needs in 2026</h2>
+  <h2 id="the-bar-moved">What a junior software engineer needs in 2026</h2>
   <p>
     You know the sign at the theme park: <em>you must be this tall to ride.</em> In 2023, five skills made you tall enough. Add a framework and one real project, and you stood out. That was the extra mile.
   </p>
@@ -85,36 +74,36 @@ const lede =
     Then somebody moved the sign. Same student. Same height. Too short.
   </p>
 
-  <div class="scene scene--paper">
-    <p class="scene__tag">You must be this tall to get hired</p>
-    <div class="compare-grid">
-      <div class="compare-card">
-        <p class="compare-card__label">2023</p>
-        <p class="compare-card__title">Five skills got you hired</p>
-        <ul class="bar-col__list">
-          <li class="is-new">Extra mile: Frameworks &amp; real projects</li>
-        </ul>
-        <p class="bar-col__line">2023 hired line</p>
-        <ul class="bar-col__list">
-          <li class="is-base">One language</li>
-          <li class="is-base">Problem solving (DSA)</li>
-          <li class="is-base">OOP</li>
-          <li class="is-base">Databases</li>
-          <li class="is-base">Soft skills</li>
-        </ul>
-      </div>
-      <div class="compare-card compare-card--good">
-        <p class="compare-card__label">2026</p>
-        <p class="compare-card__title">Bonus became baseline</p>
-        <p class="bar-col__line">2026 hired line</p>
-        <ul class="bar-col__list">
-          <li class="is-new">Prove it’s right</li>
-          <li class="is-new">Explain it out loud</li>
-          <li class="is-new">Use AI on purpose</li>
-          <li class="is-base">Now expected: Frameworks &amp; real projects</li>
-          <li class="is-base">Foundation: Language, DSA, OOP, DB, Soft skills</li>
-        </ul>
-      </div>
+  <div class="bar wide">
+    <p class="bar__sign">You must be this tall to get hired</p>
+    <div class="bar__col">
+      <Cast kind="you" />
+      <p class="bar__line">2023 hired line</p>
+      <ul>
+        <li>Soft skills</li>
+        <li>Databases</li>
+        <li>OOP</li>
+        <li>Problem solving (DSA)</li>
+        <li>One language</li>
+      </ul>
+      <p class="bar__year">2023</p>
+      <p class="bar__note">Five skills got you hired. Frameworks and real projects were the extra mile.</p>
+    </div>
+    <div class="bar__col bar__col--now">
+      <p class="bar__line">2026 hired line</p>
+      <ul>
+        <li class="is-new">Prove it’s right</li>
+        <li class="is-new">Explain it out loud</li>
+        <li class="is-new">Use AI on purpose</li>
+        <li class="is-moved">Frameworks &amp; real projects</li>
+        <li>Soft skills</li>
+        <li>Databases</li>
+        <li>OOP</li>
+        <li>Problem solving (DSA)</li>
+        <li>One language</li>
+      </ul>
+      <p class="bar__year">2026</p>
+      <p class="bar__note">The bonus became the baseline.</p>
     </div>
   </div>
 
@@ -125,20 +114,30 @@ const lede =
     Now look at your to-do app. AI can scaffold one in an afternoon, so having one stopped being special. What closes the gap is the three at the top. They used to be what we expected from seniors. Now they’re waiting for you at the door.
   </p>
 
-  <div class="scene scene--dark">
-    <p class="scene__headline">AI wrote it. It works. Now they ask: <em>Why?</em></p>
-    <p class="scene__sub">Working code used to be the proof. Now it’s only the start of the conversation.</p>
+  <div class="act act--pine why">
+    <div class="act__in">
+      <p class="why__set">AI wrote it. It works. Now they ask:</p>
+      <p class="why__word">Why?</p>
+      <p>Working code used to be the proof. Now it’s only the start of the conversation.</p>
+    </div>
   </div>
 
-  <div class="checkpoint" data-writing-vote>
-    <h3 class="checkpoint__title">Checkpoint 0: Wrong thing, or right thing?</h3>
-    <p class="checkpoint__sub">We stop three times for this game. On stage, people shout. Here, you click. Ten habits, one score at the end, and nobody can see you guessing.</p>
-    <ol class="habit-list">
-      {cp0.map((habit) => <HabitCard habit={habit} />)}
-    </ol>
-  </div>
+  <Checkpoint n={0} title="Wrong thing, or right thing?">
+    We stop three times for this game. On stage, people shout. Here, you click. Ten habits, one score at the end, and nobody can see you guessing.
+  </Checkpoint>
+
+  <figure class="essay-figure">
+    <TalkPhoto
+      photo={ujPhoto}
+      alt="Mohammad Noor Abu Khlaif holding out a hand to the audience, in front of a slide that says “Writing syntax got you hired. AI writes it for free.”"
+      sizes="(min-width: 1000px) 800px, 94vw"
+    />
+    <figcaption>On stage at IEEE SoftVerse, University of Jordan, November 2026.</figcaption>
+  </figure>
 
   <h2 id="what-university-skips">What university skips: Git, APIs, and SQL for real</h2>
+  <div class="beside">
+  <div>
   <p>
     Take out your transcript. Programming, A. Data structures, A minus. OOP, B plus. Databases, A. Four years of hard work, and I mean it: respect it. That’s your foundation.
   </p>
@@ -148,6 +147,11 @@ const lede =
   <p>
     Keep looking.
   </p>
+  </div>
+  <div class="beside__art" aria-hidden="true">
+    <div class="transcript"><b>Official transcript</b><span>Programming <i>A</i></span><span>Data structures <i>A-</i></span><span>OOP <i>B+</i></span><span>Databases <i>A</i></span><span class="is-gone">Git <i>?</i></span></div>
+  </div>
+  </div>
 
   <h3>1. Git, GitHub, and pull requests</h3>
   <p>
@@ -159,7 +163,7 @@ const lede =
   <p>
     Git is on your laptop. <strong>GitHub</strong> is the team’s shared home, and a <strong>pull request</strong> is the gate in front of it. Now picture a robot standing at that gate, very proud of itself, holding 200 lines it wrote in one minute. You read four of them:
   </p>
-  <pre class="code-snippet">+ function login(user) &#123;
+  <pre class="code-snippet" role="region" aria-label="The login function being changed, as a diff" tabindex="0">+ function login(user) &#123;
 +   // check the password later
 +   return true;
 + &#125;</pre>
@@ -174,14 +178,12 @@ const lede =
   <p>
     You order <code>POST /login</code>, and this waiter always comes back with a number:
   </p>
-  <div class="scene scene--paper">
-    <ul class="status-list" style="margin-top: 0;">
-      <li><span class="status-code status-code--ok">200</span> <span><strong>OK.</strong> Enjoy your meal.</span></li>
-      <li><span class="status-code status-code--warn">401</span> <span><strong>Who are you?</strong> He shakes his head and doesn’t even go to the kitchen.</span></li>
-      <li><span class="status-code status-code--warn">404</span> <span><strong>Not here.</strong> It’s not on the menu.</span></li>
-      <li><span class="status-code status-code--bad">500</span> <span><strong>We broke it.</strong> The kitchen is on fire, and it’s not your fault.</span></li>
-    </ul>
-  </div>
+  <ul class="replies wide">
+    <li class="is-ok"><b>200</b> <span><strong>OK.</strong> Enjoy your meal.</span></li>
+    <li class="is-warn"><b>401</b> <span><strong>Who are you?</strong> He shakes his head and doesn’t even go to the kitchen.</span></li>
+    <li class="is-warn"><b>404</b> <span><strong>Not here.</strong> It’s not on the menu.</span></li>
+    <li class="is-bad"><b>500</b> <span><strong>We broke it.</strong> The kitchen is on fire, and it’s not your fault.</span></li>
+  </ul>
   <p>
     Learn to read the waiter, because AI eats at the same restaurant. When a model or an agent touches a real app, there’s usually an API carrying the plates.
   </p>
@@ -201,23 +203,25 @@ const lede =
   <p>
     Read this one out loud, in one breath, in your best thought-leader voice:
   </p>
-  <div class="scene scene--parchment">
-    <p class="scene__tag">AI Guru. Founder. Visionary. Awake at 4 AM.</p>
-    <p style="margin: 0; color: var(--ink); font-style: italic;">“Thrilled to announce my <strong>autonomous</strong> multi-<strong>agent</strong> system: powered by <strong>LLMs</strong>, connected with <strong>MCP</strong>, loaded with <strong>Skills</strong>. Agree?”</p>
-    <p class="scene__sub" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--line);"><strong>See translation:</strong> “I made a to-do app.” It doesn’t work yet. Mom likes this.</p>
+  <div class="guru wide">
+    <div class="guru__post">
+      <p class="guru__who"><b>AI Guru</b> Founder. Visionary. Awake at 4 AM.</p>
+      <p>“Thrilled to announce my <strong>autonomous</strong> multi-<strong>agent</strong> system: powered by <strong>LLMs</strong>, connected with <strong>MCP</strong>, loaded with <strong>Skills</strong>. Agree?”</p>
+    </div>
+    <p class="guru__means"><span>See translation:</span> “I made a to-do app.” <small>It doesn’t work yet. Mom likes this.</small></p>
   </div>
   <p>
     Every day you hear those five words like they’re magic. They’re not. Let’s take them one at a time, with one robot and one bug.
   </p>
 
-  <ul class="stack-steps">
-    <li><span class="stack-steps__name">LLMs</span><span><span class="stack-steps__metaphor">A brain in a chat box.</span> Gemini, Claude, ChatGPT. It knows the answer. Then it tries to touch your project and hits the glass. So who does the running? You. Copy, paste, copy, paste. Be honest: that was you last night.</span></li>
-    <li><span class="stack-steps__name">MCP</span><span><span class="stack-steps__metaphor">USB-C for AI.</span> One standard plug (Model Context Protocol) between AI and your real tools: GitHub, your database, your docs. Now it can see PR #12 by itself, and your hands are free.</span></li>
-    <li><span class="stack-steps__name">Skills</span><span><span class="stack-steps__metaphor">A playbook it can reuse.</span> Write tests. Check the login. Match our style. You repeat it in every single chat. Write it once, in <code>SKILL.md</code> or <code>AGENTS.md</code>. “Yes, chef.”</span></li>
-    <li><span class="stack-steps__name">CLI / IDE</span><span><span class="stack-steps__metaphor">The glass breaks.</span> Not a sixth buzzword, just the half-step out of the browser. Claude Code, Antigravity, Cursor: the robot moves into your project. Can I edit this file? Yes. Can I run the tests? Yes. Can I blink? ...Yes. <strong>For most juniors, this is the sweet spot today.</strong></span></li>
-    <li><span class="stack-steps__name">Agents</span><span><span class="stack-steps__metaphor">Give it a goal, not a step.</span> “Make the tests pass.” It edits, runs, reads the error, and tries again. 9 of 12. 11 of 12. 12 of 12. That loop is what makes it an agent.</span></li>
-    <li><span class="stack-steps__name">Autonomous</span><span><span class="stack-steps__metaphor">Same loop. Night shift.</span> 23:00, you give it ticket #12 and go to sleep. 02:14, the tests fail and it fixes them. 04:40, it opens PR #12. Good morning. <strong>You still read every line.</strong></span></li>
-  </ul>
+  <ol class="stack wide">
+    <li><StackBot step={stack[0].step} /><div><h3 class="stack__name" id={`stack-${stack[0].step}`}>{stack[0].name}</h3><p class="stack__is">{stack[0].is}</p><p>A large language model: Gemini, Claude, ChatGPT. It knows the answer. Then it tries to touch your project and hits the glass. So who does the running? You. Copy, paste, copy, paste. Be honest: that was you last night.</p></div></li>
+    <li><StackBot step={stack[1].step} /><div><h3 class="stack__name" id={`stack-${stack[1].step}`}>{stack[1].name}</h3><p class="stack__is">{stack[1].is}</p><p>The Model Context Protocol, one standard plug between AI and your real tools: GitHub, your database, your docs. Now it can see PR #12 by itself, and your hands are free.</p></div></li>
+    <li><StackBot step={stack[2].step} /><div><h3 class="stack__name" id={`stack-${stack[2].step}`}>{stack[2].name}</h3><p class="stack__is">{stack[2].is}</p><p>Write tests. Check the login. Match our style. You repeat it in every single chat. Write it once, in <code>SKILL.md</code> or <code>AGENTS.md</code>. “Yes, chef.”</p></div></li>
+    <li><StackBot step={stack[3].step} /><div><h3 class="stack__name" id={`stack-${stack[3].step}`}>{stack[3].name}</h3><p class="stack__is">{stack[3].is}</p><p>Not a sixth buzzword, just the half-step out of the browser. Claude Code, Antigravity, Cursor: the robot moves into your project. Can I edit this file? Yes. Can I run the tests? Yes. Can I blink? ...Yes. <strong>For most juniors, this is the sweet spot today.</strong></p></div></li>
+    <li><StackBot step={stack[4].step} /><div><h3 class="stack__name" id={`stack-${stack[4].step}`}>{stack[4].name}</h3><p class="stack__is">{stack[4].is}</p><p>“Make the tests pass.” It edits, runs, reads the error, and tries again. 9 of 12. 11 of 12. 12 of 12. That loop is what makes it an agent.</p></div></li>
+    <li><StackBot step={stack[5].step} /><div><h3 class="stack__name" id={`stack-${stack[5].step}`}>{stack[5].name}</h3><p class="stack__is">{stack[5].is}</p><p>23:00, you give it ticket #12 and go to sleep. 02:14, the tests fail and it fixes them. 04:40, it opens PR #12. Good morning. <strong>You still read every line.</strong></p></div></li>
+  </ol>
 
   <p>
     You don’t need all of it tonight. Own the base. Use a chat and an AI editor today. Add MCP and skills when your work asks for them. Before the last two there’s a gate, and it doesn’t open on a date. It opens on a question: <strong>can you catch its mistakes?</strong>
@@ -255,18 +259,15 @@ const lede =
     That’s the muscle: <strong>read before you write.</strong> To train it, once a week, open one file you didn’t write and explain what it does in five lines. Out loud. Yes, your roommate will ask questions. Good.
   </p>
 
-  <div class="checkpoint" data-writing-vote>
-    <h3 class="checkpoint__title">Checkpoint 1: Four more habits</h3>
-    <p class="checkpoint__sub">Careful. At least one of these is half true, and that’s the trap.</p>
-    <ol class="habit-list">
-      {cp1.map((habit) => <HabitCard habit={habit} />)}
-    </ol>
-  </div>
+  <Checkpoint n={1} title="Four more habits">
+    Careful. At least one of these is half true, and that’s the trap.
+  </Checkpoint>
 
   <h2 id="ten-times-multiplier">AI is a multiplier. What are you handing it?</h2>
   <p>
     AI doesn’t replace your habits. It gives you ten of them.
   </p>
+  <div class="tens wide" aria-hidden="true">{Array.from({ length: 10 }, (_, n) => <span style={`--n:${n}`}><b>Tomorrow.</b><Cast kind="you" /></span>)}</div>
   <p>
     Bring “I will start tomorrow” and you get ten tomorrows. Bring a strong foundation and you get something to stand on. Bring paste and pray and you get a very tall pile, with a student somewhere under it.
   </p>
@@ -277,25 +278,22 @@ const lede =
     What does 10x garbage look like? Beautiful, actually. You type one line: <em>“Build a sign-up site. 100 seats.”</em> Fifteen minutes later it’s done and it looks great. You drop the link in the WhatsApp group. Then Day 1 arrives.
   </p>
 
-  <div class="scene scene--paper">
-    <p class="scene__tag">Built in 15 minutes. Broken on Day 1.</p>
-    <div class="compare-grid">
-      <div class="compare-card compare-card--bad">
-        <p class="compare-card__label">One lazy prompt</p>
-        <ul class="bar-col__list">
-          <li><strong>The list</strong> is open to everyone. Your number. Her number. Everyone’s number.</li>
-          <li><strong>The seats:</strong> two people click at the same second, and it says yes to both. 140 people. 100 seats.</li>
-          <li><strong>The launch:</strong> 280 clicks at once. Dead. The robot: “It works on my laptop.”</li>
-        </ul>
-      </div>
-      <div class="compare-card compare-card--good">
-        <p class="compare-card__label">Now rewind, and do it right</p>
-        <ul class="bar-col__list">
-          <li><strong>Before code:</strong> “Wait. What can break on Day 1?” Admins only. Stop at 100. Make a queue. Three rules, zero lines of code.</li>
-          <li><strong>While coding:</strong> it drops 400 lines on you. Send it back. One piece at a time. 18 lines. You can read 18 lines.</li>
-          <li><strong>After code:</strong> open a fresh chat and tell it to attack. Then you read all 18, and <em>you</em> merge.</li>
-        </ul>
-      </div>
+  <div class="days wide">
+    <div class="days__bad">
+      <h3>Built in 15 minutes. Broken on Day 1.</h3>
+      <ul>
+        <li><strong>The list</strong> is open to everyone. Your number. Her number. Everyone’s number.</li>
+        <li><strong>The seats:</strong> two people click at the same second, and it says yes to both. 140 people. 100 seats.</li>
+        <li><strong>The launch:</strong> 280 clicks at once. Dead. The robot: “It works on my laptop.”</li>
+      </ul>
+    </div>
+    <div class="days__good">
+      <h3>Now rewind, and do it right.</h3>
+      <ul>
+        <li><strong>Before code:</strong> “Wait. What can break on Day 1?” Admins only. Stop at 100. Make a queue. Three rules, zero lines of code.</li>
+        <li><strong>While coding:</strong> it drops 400 lines on you. Send it back. One piece at a time. 18 lines. You can read 18 lines.</li>
+        <li><strong>After code:</strong> open a fresh chat and tell it to attack. Then you read all 18, and <em>you</em> merge.</li>
+      </ul>
     </div>
   </div>
 
@@ -303,39 +301,17 @@ const lede =
     Most people think AI is a machine that types code. Typing is the small box in the middle. The 10x is in what you ask <strong>before</strong> it and what you check <strong>after</strong> it.
   </p>
 
-  <div class="scene scene--dark">
-    <p class="scene__tag">The rule. Read it slowly.</p>
-    <p class="scene__headline">AI wrote it. <em>You own it.</em></p>
-    <ul class="dialogue">
-      <li><b>Demo day:</b> “It crashed. Why?”</li>
-      <li><b>Interview:</b> “Explain line 12.”</li>
-      <li><b>3:07 AM, first job:</b> “The site is down.”</li>
-      <li><b>The robot:</b> “Not me. Bye!”</li>
-    </ul>
-    <p class="scene__sub">Every call is for you.</p>
-  </div>
+  <p>
+    So what does it look like when nobody rewinds? A real pull request, two silent bugs, and a phone that rings at 3:07 AM. That one is a whole other room: <a href="/writing/how-to-review-ai-generated-code/">how to review AI-generated code before it pages you</a>.
+  </p>
 
-  <figure class="essay-figure">
-    <TalkPhoto
-      photo={asuPhoto}
-      alt="Mohammad Noor Abu Khlaif leaning on the lectern and talking with a student in the front row."
-      sizes="(min-width: 1000px) 62vw, 94vw"
-    />
-    <figcaption>Talking with students at IEEE SIGHT, Applied Science University (ASU), Amman, December 2026.</figcaption>
-  </figure>
-
-  <div class="checkpoint" data-writing-vote>
-    <h3 class="checkpoint__title">Checkpoint 2: The last four</h3>
-    <p class="checkpoint__sub">The last one sounds the most honest. That’s all I’ll say.</p>
-    <ol class="habit-list">
-      {cp2.map((habit) => <HabitCard habit={habit} />)}
-    </ol>
-    <p class="vote-score" data-writing-score="You got {right} of {total}." hidden></p>
-  </div>
+  <Checkpoint n={2} title="The last four" last>
+    The last one sounds the most honest. That’s all I’ll say.
+  </Checkpoint>
 
   <h2 id="beyond-code">Seven ways to use AI beyond code</h2>
   <p>
-    Close the editor for a minute. You don’t need a job to practice this mindset, and you don’t need code either. Here are seven ways I actually use AI outside it. Counting from 0. Obviously.
+    Close the editor for a minute. You don’t need a job to practice this mindset, and you don’t need code either. Counting from 0. Obviously.
   </p>
 
   <h3>0. Let it teach you anything</h3>
@@ -359,7 +335,7 @@ const lede =
   <p>
     “Give me project ideas” gets you eight sticky notes and zero plan. It’s not a vending machine. Treat it like a co-founder at a whiteboard and let it ask <em>you</em>:
   </p>
-  <ul>
+  <ul class="plain-steps">
     <li><strong>Narrow.</strong> Which <em>one</em> local problem hurts most right now? Free tutoring for kids nearby.</li>
     <li><strong>Flip.</strong> What if nobody had to install anything? It runs on WhatsApp.</li>
     <li><strong>Stress.</strong> Why would they quit by week 2? Weekly reminder, same tutor.</li>
@@ -417,6 +393,15 @@ const lede =
     <li><em>“Attack our project like a hacker.”</em> Better you find the open <code>GET /api/users</code> than a stranger finds everyone’s phone number.</li>
   </ul>
 
+  <figure class="essay-figure">
+    <TalkPhoto
+      photo={asuPhoto}
+      alt="Mohammad Noor Abu Khlaif leaning on the lectern and talking with a student in the front row."
+      sizes="(min-width: 1000px) 800px, 94vw"
+    />
+    <figcaption>Talking with students at IEEE SIGHT, Applied Science University (ASU), Amman, December 2026.</figcaption>
+  </figure>
+
   <h2 id="take-this-home">So, are you learning the wrong things?</h2>
   <p>
     It’s 9:00 again. Payday. The phone buzzes, and Mom is already typing.
@@ -441,6 +426,6 @@ const lede =
   </div>
 
   <p>
-    Want to use all five on something real tonight? <a href="/writing/build-your-first-website-with-ai/">Build your first website with AI</a>, from an empty folder to a link you can send to Mom. Want to see what the job looks like after you get it? That one starts <a href="/writing/ai-augmented-software-engineer/">at 3:07 AM</a>.
+    Want to use all five on something real tonight? <a href="/writing/build-your-first-website-with-ai/">Build your first website with AI</a>, from an empty folder to a link you can send to Mom. She’s been asking.
   </p>
 </WritingLayout>

@@ -9,6 +9,7 @@
  */
 import { chromium } from '@playwright/test';
 import sharp from 'sharp';
+import { readFileSync } from 'node:fs';
 import { mkdir, readFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
 import { tree } from '../src/data/kit-page.js';
@@ -18,6 +19,30 @@ const OUT = join(ROOT, 'public/og');
 const WIDTH = 1200;
 const HEIGHT = 630;
 const HOST = 'http://cards.test';
+
+/** The drawings of /writing/, taken from their components, so a card never drifts from its page */
+const drawing = (file, start) => {
+  const source = readFileSync(join(ROOT, 'src/components/writing', file), 'utf8');
+  const from = source.indexOf('<svg', source.indexOf(start));
+  return source.slice(from, source.indexOf(`\n${file === 'Cast.astro' ? '' : ')}'}`, source.indexOf('</svg>', from)));
+};
+const cast = drawing('Cast.astro', '{defs ?').replace(/<\/svg>[^]*/, '</svg>').replace(/\{\/\*[^]*?\*\/\}/g, '');
+const art = (name) => cast + drawing('Room.astro', `art === '${name}'`);
+/** /writing/ is a building, so its card is three of its floors */
+const floors = () => cast + Object.entries({ door: 205, signs: 88, call: 232 }).map(([name, top]) =>
+  drawing('Room.astro', `art === '${name}'`).replace('viewBox="0 0 760 560"', `viewBox="0 ${top} 760 232"`)).join('');
+const cover = (picture, title, sub, css = '') => ({
+  styles: ['writing.css'],
+  quality: 74, // flat drawings hold up, and the whole site has a size budget
+  css: `
+    .writing { position: absolute; inset: 0; color: var(--ink-on-pine); background: var(--surface-pine-abyss); }
+    .writing .room { position: absolute; right: 0; top: 0; width: 664px; height: ${HEIGHT}px; border-left: 12px solid #d9cba6; }
+    .og-title { position: absolute; left: 56px; top: 56px; width: 470px; margin: 0; font: 600 72px/0.98 var(--font-display); letter-spacing: -0.045em; }
+    .og-sub { position: absolute; left: 56px; bottom: 118px; width: 440px; margin: 0; font-size: 30px; line-height: 1.3; color: #ecd495; }
+    .writing .foot { inset: auto auto 46px 56px; gap: 24px; font-size: 25px; }
+    .writing .foot b { order: -1; font-size: 34px; }${css}`,
+  body: `<div class="writing">${picture}<h1 class="og-title">${title}</h1><p class="og-sub">${sub}</p>${foot('Noor Abu Khlaif')}</div>`,
+});
 
 const foot = (left = 'Mohammad Noor Abu Khlaif') =>
   `<footer class="foot"><span>${left}</span><b>bynoor.io</b></footer>`;
@@ -106,87 +131,10 @@ const cards = {
       </div>`,
   },
 
-  writing: {
-    styles: ['writing.css'],
-    css: `
-      .og-wrap { position: absolute; inset: 0; background: radial-gradient(640px 420px at 84% 40%, rgba(236, 212, 149, 0.2), transparent 72%), var(--surface-pine-abyss); }
-      .og-kicker { position: absolute; left: 64px; top: 72px; margin: 0; font-size: 26px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ecd495; }
-      .og-title { position: absolute; left: 64px; top: 122px; margin: 0; font: 600 132px/0.96 var(--font-display); letter-spacing: -0.04em; color: var(--ink-on-pine); }
-      .og-sub { position: absolute; left: 64px; top: 300px; max-width: 720px; margin: 0; font-size: 36px; line-height: 1.35; color: var(--ink-on-pine-soft); }
-      .og-dots { position: absolute; right: 78px; top: 148px; display: grid; gap: 28px; }
-      .og-dots i { display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff3d2; box-shadow: 0 0 28px rgba(236, 212, 149, 0.85); }
-      .og-dots::before { content: ''; position: absolute; left: 10px; top: 11px; bottom: 11px; width: 2px; background: rgba(236, 212, 149, 0.45); }`,
-    body: `
-      <div class="og-wrap">
-        <p class="og-kicker">Essays &amp; Guides</p>
-        <h1 class="og-title">Writing</h1>
-        <p class="og-sub">Practical guides on building with AI, engineering judgment, and growing a tech career.</p>
-        <div class="og-dots"><i></i><i></i><i></i><i></i></div>
-        ${foot()}
-      </div>`,
-  },
-
-  'first-website': {
-    styles: ['writing.css'],
-    css: `
-      .og-wrap { position: absolute; inset: 0; background: radial-gradient(620px 420px at 84% 48%, rgba(236, 212, 149, 0.2), transparent 72%), var(--surface-pine-abyss); }
-      .og-kicker { position: absolute; left: 64px; top: 64px; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ecd495; }
-      .og-title { position: absolute; left: 64px; top: 112px; max-width: 790px; margin: 0; font: 600 84px/0.98 var(--font-display); letter-spacing: -0.035em; color: var(--ink-on-pine); }
-      .og-sub { position: absolute; left: 64px; top: 388px; max-width: 720px; margin: 0; font-size: 30px; line-height: 1.35; color: #ecd495; }
-      .og-commits { position: absolute; right: 64px; top: 132px; display: grid; gap: 22px; font: 600 22px/1 var(--font-mono); color: var(--ink-on-pine-soft); }
-      .og-commits span { display: flex; align-items: center; gap: 14px; }
-      .og-commits i { width: 16px; height: 16px; border-radius: 50%; background: #fff3d2; box-shadow: 0 0 22px rgba(236, 212, 149, 0.85); }`,
-    body: `
-      <div class="og-wrap">
-        <p class="og-kicker">Hands-On Guide</p>
-        <h1 class="og-title">Build Your First<br>Real Website<br>with AI</h1>
-        <p class="og-sub">From empty folder to live URL in six commits</p>
-        <div class="og-commits">
-          <span><i></i>start</span><span><i></i>plan</span><span><i></i>build</span><span><i></i>design</span><span><i></i>save</span><span><i></i>ship</span>
-        </div>
-        ${foot()}
-      </div>`,
-  },
-
-  'learn-right': {
-    styles: ['writing.css'],
-    css: `
-      .og-wrap { position: absolute; inset: 0; background: radial-gradient(620px 420px at 84% 48%, rgba(236, 212, 149, 0.2), transparent 72%), var(--surface-pine-abyss); }
-      .og-kicker { position: absolute; left: 64px; top: 64px; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ecd495; }
-      .og-title { position: absolute; left: 64px; top: 112px; max-width: 780px; margin: 0; font: 600 88px/0.98 var(--font-display); letter-spacing: -0.035em; color: var(--ink-on-pine); }
-      .og-sub { position: absolute; left: 64px; top: 392px; max-width: 720px; margin: 0; font-size: 30px; line-height: 1.35; color: #ecd495; }
-      .og-bars { position: absolute; right: 64px; bottom: 138px; display: flex; align-items: flex-end; gap: 20px; height: 290px; }
-      .og-bars i { display: block; width: 46px; border-radius: 8px 8px 0 0; background: rgba(236, 212, 149, 0.28); }
-      .og-bars i.is-top { background: #fff3d2; box-shadow: 0 0 40px rgba(236, 212, 149, 0.55); }`,
-    body: `
-      <div class="og-wrap">
-        <p class="og-kicker">Career &amp; Learning</p>
-        <h1 class="og-title">Are You<br>Learning the<br>Wrong Things?</h1>
-        <p class="og-sub">The 2026 junior bar, 10 habits &amp; AI beyond code</p>
-        <div class="og-bars"><i style="height: 28%;"></i><i style="height: 54%;"></i><i class="is-top" style="height: 100%;"></i></div>
-        ${foot()}
-      </div>`,
-  },
-
-  'ai-swe': {
-    styles: ['writing.css'],
-    css: `
-      .og-wrap { position: absolute; inset: 0; background: radial-gradient(620px 420px at 84% 48%, rgba(236, 212, 149, 0.2), transparent 72%), var(--surface-pine-abyss); }
-      .og-kicker { position: absolute; left: 64px; top: 64px; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ecd495; }
-      .og-title { position: absolute; left: 64px; top: 112px; max-width: 780px; margin: 0; font: 600 76px/1.02 var(--font-display); letter-spacing: -0.035em; color: var(--ink-on-pine); }
-      .og-sub { position: absolute; left: 64px; top: 386px; max-width: 720px; margin: 0; font-size: 30px; line-height: 1.35; color: #ecd495; }
-      .og-card { position: absolute; right: 64px; top: 158px; width: 320px; padding: 24px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(236, 212, 149, 0.35); font: 600 22px/1.6 var(--font-mono); color: #9ae6b4; }
-      .og-card b { display: block; color: #ffb8b8; }
-      .og-card span { display: block; margin-top: 12px; color: #fff3d2; font-family: var(--font-body); font-size: 20px; }`,
-    body: `
-      <div class="og-wrap">
-        <p class="og-kicker">Engineering &amp; Production AI</p>
-        <h1 class="og-title">The AI-Augmented<br>Software Engineer</h1>
-        <p class="og-sub">Beyond code generation: review, The Wizard &amp; judgment</p>
-        <div class="og-card">+ PR #12<b>! No auth check</b><b>! Double refund</b><span>You still own it.</span></div>
-        ${foot()}
-      </div>`,
-  },
+  writing: cover(floors(), 'Writing', 'Guides on building with AI. Every one was a room in Amman first.', '.writing .room { height: 202px; } .writing .room--signs { top: 214px; } .writing .room--call { top: 428px; } .writing { background: linear-gradient(90deg, var(--surface-pine-abyss) 536px, #d9cba6 0); }'),
+  'first-website': cover(art('door'), 'Build Your First Real Website with AI', 'An empty folder, six commits, and a live link'),
+  'learn-right': cover(art('signs'), 'Are You Learning the Wrong Things?', 'What a junior engineer needs in 2026'),
+  'review-ai-code': cover(art('call').replace('xMidYMax', 'xMaxYMax'), 'AI Wrote It. You Own It.', 'How to review AI-generated code'),
 };
 
 const page = ({ styles, css, body, script = '' }) => `<!DOCTYPE html>
@@ -229,7 +177,7 @@ try {
     if (card.ready) await tab.waitForSelector(card.ready);
     const { size } = await sharp(await tab.screenshot())
       .resize(WIDTH, HEIGHT)
-      .jpeg({ quality: 88, mozjpeg: true, chromaSubsampling: '4:4:4' })
+      .jpeg({ quality: card.quality ?? 88, mozjpeg: true, chromaSubsampling: '4:4:4' })
       .toFile(join(OUT, `${name}.jpg`));
     console.log(`public/og/${name}.jpg  ${Math.round(size / 1024)}KB`);
   }

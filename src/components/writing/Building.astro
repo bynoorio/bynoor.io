@@ -1,0 +1,43 @@
+---
+// The parts of the building on /writing/ that are not somebody's room: the roof,
+// the shop on the street, and the room that is still dark. `yours` answers its
+// own light switch, everything else is still. Same rules as Room.astro
+const { part } = Astro.props;
+---
+{part === 'roof' && (
+  <svg class="roof" viewBox="0 0 760 190" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <path d="M96 150V54M66 78H126M74 64H118M82 50H110" stroke="#8fa397" stroke-width="5" stroke-linecap="round" fill="none" />
+    <path d="M168 160L186 118" stroke="#8fa397" stroke-width="7" /><path d="M148 96Q168 138 218 128Z" fill="#d8d2c6" /><path d="M183 113L206 86" stroke="#8fa397" stroke-width="4" /><circle cx="207" cy="84" r="5" fill="#ecc866" />
+    <path d="M512 160V136M588 160V136M618 160V136M694 160V136" stroke="#5d6d62" stroke-width="7" /><rect x="502" y="66" width="96" height="72" rx="6" fill="#e9e2d2" /><path d="M560 66H592Q598 66 598 72V132Q598 138 592 138H560Z" fill="#8d8a78" opacity=".5" /><path d="M502 88H598M502 114H598" stroke="#a9a38f" stroke-width="3" /><rect x="534" y="58" width="32" height="9" rx="3" fill="#a9a38f" />
+    <rect x="608" y="66" width="96" height="72" rx="6" fill="#e9e2d2" /><path d="M666 66H698Q704 66 704 72V132Q704 138 698 138H666Z" fill="#8d8a78" opacity=".5" /><path d="M608 88H704M608 114H704" stroke="#a9a38f" stroke-width="3" /><rect x="640" y="58" width="32" height="9" rx="3" fill="#a9a38f" />
+    <path d="M250 160V74M470 160V74" stroke="#6b4a26" stroke-width="7" /><path d="M250 80Q360 100 470 80" fill="none" stroke="#cfc4ad" stroke-width="2.500" />
+    <path d="M276 84L300 88V130H276Z" fill="#b8483c" /><path d="M316 90L330 86H354L368 91L364 106L356 102V136H328V102L320 106Z" fill="#64a681" /><path d="M384 91H418L422 140H406L401 108L396 140H380Z" fill="#6d878e" /><path d="M432 88L452 85V118H432Z" fill="#e0a93c" />
+    <path d="M36 160Q32 134 46 130Q44 116 52 112L56 120H64L68 112Q76 116 74 130Q80 146 78 160Z" fill="#14201a" /><path d="M78 156Q96 154 92 138" fill="none" stroke="#14201a" stroke-width="6" stroke-linecap="round" /><circle cx="55" cy="126" r="2.400" fill="#ffd982" /><circle cx="65" cy="126" r="2.400" fill="#ffd982" />
+    <rect y="156" width="760" height="34" fill="#b5a681" /><rect y="156" width="760" height="8" fill="#d9cba6" /><path d="M0 178H760" stroke="#7d7050" stroke-width="3" opacity=".6" />
+  </svg>
+)}
+{part === 'yours' && (
+  <svg class="room room--yours" viewBox="0 0 760 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="yours-wall" gradientUnits="userSpaceOnUse" cx="380" cy="120" r="520"><stop offset="0" stop-color="#ffe7ab" /><stop offset=".25" stop-color="#d9b86e" /><stop offset=".6" stop-color="#7c8058" /><stop offset="1" stop-color="#2c4636" /></radialGradient>
+      <linearGradient id="yours-beam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff3d2" stop-opacity=".55" /><stop offset="1" stop-color="#fff3d2" stop-opacity="0" /></linearGradient>
+    </defs>
+    <rect width="760" height="460" fill="url(#yours-wall)" /><rect y="372" width="760" height="88" fill="#8a6536" /><rect y="364" width="760" height="8" fill="#4e3a1d" opacity=".55" />
+    <rect x="196" y="74" width="368" height="206" rx="4" fill="#0f1d16" /><rect x="206" y="84" width="348" height="186" fill="#fffdf6" /><text x="380" y="166" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="46" letter-spacing="-1.500" fill="#1c1605">Your topic</text><text x="380" y="218" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="46" letter-spacing="-1.500" fill="#8a6414">goes here.</text>
+    <path d="M380 0V24" stroke="#23382c" stroke-width="5" /><path d="M318 62Q324 26 380 22Q436 26 442 62Z" fill="#1f5038" /><ellipse cx="380" cy="63" rx="62" ry="8" fill="#fff8e2" /><path d="M322 64L180 372H580L438 64Z" fill="url(#yours-beam)" />
+    <path d="M640 372V270H700V372" fill="none" stroke="#4b3115" stroke-width="11" /><path d="M626 254H714L706 274H634Z" fill="#7d5427" /><path d="M668 254V222L656 208" fill="none" stroke="#14201a" stroke-width="5" stroke-linecap="round" /><circle cx="653" cy="205" r="7" fill="#14201a" />
+    <g fill="#1f4f38"><path d="M56 330H136V378H56ZM176 330H256V378H176ZM296 330H376V378H296ZM416 330H496V378H416Z" /><path d="M48 384H144V400H48ZM168 384H264V400H168ZM288 384H384V400H288ZM408 384H504V400H408Z" fill="#2f6a49" /></g><path d="M58 400V446M134 400V446M178 400V446M254 400V446M298 400V446M374 400V446M418 400V446M494 400V446" stroke="#14201a" stroke-width="7" stroke-linecap="round" />
+  </svg>
+)}
+{part === 'shop' && (
+  <svg class="shop" viewBox="0 0 760 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><radialGradient id="shop-in" gradientUnits="userSpaceOnUse" cx="300" cy="210" r="330"><stop offset="0" stop-color="#ffe7ab" /><stop offset=".6" stop-color="#d9a955" /><stop offset="1" stop-color="#8a6530" /></radialGradient></defs>
+    <rect x="40" y="26" width="680" height="58" rx="5" fill="#0f1d16" /><text x="380" y="66" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="35" letter-spacing="-.800" fill="#ffe9b5">Interview kit, open all night</text>
+    <rect x="52" y="104" width="470" height="244" fill="#4b3115" /><rect x="64" y="116" width="446" height="220" fill="url(#shop-in)" />
+    <path d="M284 176L190 226M284 176L378 226M190 226L144 280M190 226L236 280M378 226L332 280M378 226L424 280" stroke="#4b3115" stroke-width="6" /><g fill="#1f5038"><circle cx="284" cy="172" r="21" /><circle cx="190" cy="226" r="21" /><circle cx="378" cy="226" r="21" /><circle cx="144" cy="284" r="21" /><circle cx="236" cy="284" r="21" /><circle cx="332" cy="284" r="21" /><circle cx="424" cy="284" r="21" /></g>
+    <g font-family="var(--font-body)" font-weight="700" font-size="20" fill="#fffdf6" text-anchor="middle"><text x="284" y="179">4</text><text x="190" y="233">2</text><text x="378" y="233">6</text><text x="144" y="291">1</text><text x="236" y="291">3</text><text x="332" y="291">5</text><text x="424" y="291">7</text></g>
+    <rect x="566" y="110" width="128" height="250" fill="#4b3115" /><rect x="576" y="120" width="108" height="240" fill="#2f6a49" /><rect x="590" y="136" width="80" height="108" fill="#ffe7ab" /><g transform="rotate(-5 630 190)"><rect x="596" y="172" width="68" height="34" rx="4" fill="#fffdf6" /><text x="630" y="196" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="20" fill="#98322f">Open</text></g><circle cx="670" cy="268" r="6" fill="#ecc866" />
+    <path d="M40 96H720L744 140H16Z" fill="#fffdf6" /><path d="M40 96H108L88 140H16ZM176 96H244L234 140H161ZM312 96H380V140H307ZM448 96H516L526 140H453ZM584 96H652L672 140H599Z" fill="#1f5038" /><path d="M16 140H744" stroke="#0f1d16" stroke-width="3" opacity=".3" />
+    <path d="M0 360H760V400H0Z" fill="#8f8467" /><path d="M0 360H760V368H0Z" fill="#cbbd98" /><path d="M52 336L20 400H560L510 336Z" fill="#ffe9b0" opacity=".28" />
+  </svg>
+)}

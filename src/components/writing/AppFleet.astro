@@ -1,0 +1,27 @@
+---
+// "Frameworks get old", from the talk. The reader runs The Wizard over the
+// fleet. App names are made up. Only a demo, so it needs JavaScript
+const apps = ['orders', 'payments', 'login', 'search', 'billing', 'gateway', 'stock', 'checkout', 'reports', 'shipping', 'catalog', 'pricing', 'admin', 'ledger', 'profile', 'alerts', 'refunds', 'invites'];
+---
+<div class="act act--pine fleet" data-fleet hidden>
+  <div class="act__in fleet__in">
+    <div class="fleet__copy">
+      <p class="act__line" data-fleet-line>Frameworks <em>get old.</em></p>
+      <p data-fleet-sub>Hundreds of apps on old versions. Weeks to upgrade one by hand.</p>
+      <button type="button" class="writing-btn writing-btn--lit" data-fleet-run>Run The Wizard</button>
+      <svg class="wizard" viewBox="-90 -284 226 290" aria-hidden="true">
+        <path class="bot-limb" d="M-44-48L-66-28M44-48L70-72M-20-14V0M20-14V0" /><path class="wizard__wand" d="M62-62L104-122" /><path class="wizard__star" d="M106-146L112-130L129-124L112-118L106-102L100-118L83-124L100-130Z" />
+        <use href="#bot-body" /><path class="wizard__hat" d="M-52-150Q-22-186-8-262Q6-276 30-258Q18-246 24-226Q32-184 52-150Z" /><ellipse class="wizard__hat" cx="0" cy="-149" rx="78" ry="13" /><path class="wizard__band" d="M-43-164Q0-150 44-164" />
+      </svg>
+    </div>
+    <ul class="fleet__grid" aria-hidden="true">
+      {apps.map((name, n) => (
+        <li data-human={name === 'login' ? '' : undefined}>
+          <svg viewBox="-80 -152 160 182"><rect class="app-face" x="-72" y="-144" width="144" height="144" rx="24" /><g class="app-eyes"><circle cx="-28" cy="-92" r="9" /><circle cx="28" cy="-92" r="9" /></g><path class="app-young" d="M-26-60Q0-36 26-60" />
+            <g class="app-old">{n % 3 !== 0 && <><circle cx="-28" cy="-92" r="21" /><circle cx="28" cy="-92" r="21" /><path d="M-7-92H7" /></>}{n % 2 === 0 ? <path class="app-beard" d="M-52-66Q-54 2 0 22Q54 2 52-66Q30-40 0-52Q-30-40-52-66Z" /> : <path d="M-22-48Q0-62 22-48" />}</g></svg>
+          <b>{name}</b>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

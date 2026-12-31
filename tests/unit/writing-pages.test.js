@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { JSDOM } from 'jsdom';
-import { articles, articleUrl, PROJECT, WRITING_BASE } from '../../src/data/writing.js';
+import { articles, articleUrl, PROJECT, talkUrl, WRITING_BASE } from '../../src/data/writing.js';
 
 const readDist = (relPath) => readFileSync(resolve(__dirname, '../../dist', relPath), 'utf-8');
 const parseDoc = (relPath) => new JSDOM(readDist(relPath)).window.document;
@@ -63,10 +63,12 @@ describe('/writing/<slug>/ articles', () => {
 
     // Structured data
     const list = schemas(doc);
-    expect(list.map((s) => s['@type'])).toEqual([article.type, 'BreadcrumbList']);
+    expect(list.map((s) => s['@type'])).toEqual([article.type, 'BreadcrumbList', 'FAQPage']);
     const tech = list[0];
     expect(tech.author['@id']).toBe('https://bynoor.io/#person');
-    expect(tech.isBasedOn['@id']).toBe(`${article.talkUrl}#talk`);
+    expect(tech.isBasedOn.map((talk) => talk['@id'])).toEqual(article.talks.map(({ slug }) => `${talkUrl(slug)}#talk`));
+    // Every deck it grew out of is one click away
+    for (const { slug } of article.talks) expect(doc.querySelector(`.essay-open a[href="${talkUrl(slug)}"]`)).not.toBeNull();
 
     // TOC matches every h2 inside .essay-prose
     const tocIds = Array.from(doc.querySelectorAll('.toc__list a'), (a) => a.getAttribute('href').slice(1));
@@ -87,14 +89,28 @@ describe('/writing/<slug>/ articles', () => {
     expect(tech.abstract).toBe(article.answer);
     expect(doc.querySelector('.essay-hero a[rel="author"]').textContent).toBe('Mohammad Noor Abu Khlaif');
 
+    // Every question in the data is a heading on the page, with the same words under it
+    const asked = Array.from(doc.querySelectorAll('.faq__item'), (item) => [item.querySelector('h3').textContent, item.querySelector('p').textContent]);
+    expect(asked).toEqual(article.faq.map(({ q, a }) => [q, a]));
+    expect(list[2].mainEntity.map((item) => [item.name, item.acceptedAnswer.text])).toEqual(asked);
+
+    // The other articles are one click away, and the main heading says what the search was for
+    for (const other of articles.filter(({ slug }) => slug !== article.slug)) {
+      expect(doc.querySelector(`.essay-next a[href="/writing/${other.slug}/"]`)).not.toBeNull();
+    }
+    const ids = Array.from(doc.querySelectorAll('[id]'), (el) => el.id);
+    expect(ids.filter((id, n) => ids.indexOf(id) !== n)).toEqual([]);
+
     // Progressive enhancement: no-JS shows explanations and hides interactive pick buttons
     doc.querySelectorAll('[data-why]').forEach((el) => expect(el.hidden).toBe(false));
     doc.querySelectorAll('[data-pick]').forEach((el) => expect(el.hidden).toBe(true));
     doc.querySelectorAll('[data-diff-note]').forEach((el) => expect(el.hidden).toBe(false));
 
     // What somebody in the room said about this talk, word for word
-    const said = doc.querySelector('.room__words').textContent;
-    for (const text of article.quote.paragraphs) expect(said).toContain(text.replace(/\[\[|\]\]/g, ''));
+    const said = Array.from(doc.querySelectorAll('.voice__words'), (words) => words.textContent).join(' ');
+    for (const quote of article.quotes) {
+      for (const text of quote.paragraphs) expect(said).toContain(text.replace(/\[\[|\]\]/g, ''));
+    }
 
     // All internal links under /writing/ resolve to built files
     doc.querySelectorAll('main a[href^="/writing/"]').forEach((a) => {
@@ -108,11 +124,19 @@ describe('/writing/<slug>/ articles', () => {
     expect(doc.querySelectorAll('[data-writing-vote] .habit-card')).toHaveLength(10);
   });
 
+  it('answers one question per page, and none twice', () => {
+    const questions = articles.flatMap(({ question, faq }) => [question, ...faq.map(({ q }) => q)]);
+    expect(new Set(questions).size).toBe(questions.length);
+    // Every talk belongs to exactly one article
+    const talks = articles.flatMap((article) => article.talks.map(({ slug }) => slug));
+    expect(new Set(talks).size).toBe(talks.length);
+  });
+
   it('links the guide to the workshop repo, its live demo and the real commit of each step', () => {
     const doc = parseDoc('writing/build-your-first-website-with-ai/index.html');
-    const links = Array.from(doc.querySelectorAll('.commit-step__link a'), (a) => a.href);
+    const links = Array.from(doc.querySelectorAll('.commit-step__note a'), (a) => a.href);
     expect(links).toEqual([...Object.values(PROJECT.commits).map((sha) => `${PROJECT.repo}/commit/${sha}`), PROJECT.demo]);
-    expect(doc.querySelector(`.essay-hero a[href="${PROJECT.repo}"]`)).not.toBeNull();
+    expect(doc.querySelector(`.essay-open a[href="${PROJECT.repo}"]`)).not.toBeNull();
     expect(schemas(doc)[0].mentions.codeRepository).toBe(PROJECT.repo);
     // The story reads to the end without JavaScript
     expect(doc.querySelector('[data-door-after]').hidden).toBe(false);
@@ -123,9 +147,11 @@ describe('/writing/<slug>/ articles', () => {
     for (const rel of ['speaking/index.html', 'ar/speaking/index.html']) {
       const doc = parseDoc(rel);
       for (const article of articles) {
-        const card = doc.getElementById(article.talkSlug);
-        expect(card, `${rel}#${article.talkSlug}`).not.toBeNull();
-        expect(card.querySelector(`a[href="/writing/${article.slug}/"]`), `${rel} -> ${article.slug}`).not.toBeNull();
+        for (const { slug } of article.talks) {
+          const card = doc.getElementById(slug);
+          expect(card, `${rel}#${slug}`).not.toBeNull();
+          expect(card.querySelector(`a[href="/writing/${article.slug}/"]`), `${rel}#${slug} -> ${article.slug}`).not.toBeNull();
+        }
       }
     }
   });

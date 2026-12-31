@@ -1,23 +1,28 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ShareCard from '../../components/ShareCard.astro';
+import Building from '../../components/writing/Building.astro';
+import Cast from '../../components/writing/Cast.astro';
+import Room from '../../components/writing/Room.astro';
 import TalkPhoto from '../../components/TalkPhoto.astro';
 import { talkPhoto } from '../../components/talk-photos.js';
 import { writingIndexSchemas } from '../../components/writing-schema.js';
 import { articles, WRITING_BASE } from '../../data/writing.js';
 import '../../styles/writing.css';
 
-const cards = await Promise.all(
+// Every piece was a talk in a room in Amman, so the page is a building at night,
+// one lit room for each, from the roof down to the street
+const floors = await Promise.all(
   articles.map(async (article) => ({
     ...article,
-    photo: await talkPhoto(article.heroPhoto, { large: true, widths: [800, 1200] }),
+    photo: await talkPhoto(article.heroPhoto, { large: true, widths: [400, 800] }),
   }))
 );
 
 const schemas = writingIndexSchemas();
-const title = 'Writing & Guides | Mohammad Noor Abu Khlaif';
+const title = 'Writing: Guides on Building with AI | Noor Abu Khlaif';
 const description =
-  'Guides and essays by Mohammad Noor Abu Khlaif on building with AI, reviewing AI-written code, and starting a software career, told like his talks.';
+  'Guides and essays by Mohammad Noor Abu Khlaif: build a website with AI, review AI-generated code, and what junior engineers need in 2026.';
 ---
 <BaseLayout prefix="/" active="writing" logoHref="/">
   <Fragment slot="head">
@@ -28,9 +33,9 @@ const description =
     <link rel="canonical" href={WRITING_BASE} />
     <ShareCard
       card="writing"
-      alt="Writing and Guides by Mohammad Noor Abu Khlaif: practical essays on building with AI, engineering judgment, and software careers."
-      title="Writing & Guides"
-      description="Practical guides and essays on building with AI, engineering judgment, and growing a tech career."
+      alt="Writing by Mohammad Noor Abu Khlaif: guides on building with AI, reviewing AI-generated code, and starting a software career."
+      title="Writing"
+      description="Guides and essays on building with AI, reviewing AI-generated code, and starting a software career. Every one was a talk in Amman first."
       type="website"
       also={['https://bynoor.io/speaking/', 'https://present.bynoor.io']}
     />
@@ -41,77 +46,73 @@ const description =
     <a href="#main-content" class="skip-nav">Skip to main content</a>
   </Fragment>
 
-  <main id="main-content" class="writing">
-    <header class="writing-hero">
-      <div class="writing-hero__inner">
+  <main id="main-content" class="writing block">
+    <Cast defs />
+    <header class="block__top block__row">
+      <div class="block__sky">
         <a href="/" class="writing-back">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
           Back to bynoor.io
         </a>
-        <h1 class="writing-hero__title">Writing</h1>
-        <p class="writing-hero__lede">
-          On stage, the clicker decides when you move on. Here, you do. Stop, copy the prompt, find the bug, argue with me. Guides and essays on building with AI, reading the code it writes, and starting a software career. Most of them were a room in Amman first.
-        </p>
+        <h1 class="block__title">Writing <span>on building with AI, and the job after</span></h1>
+        <p class="block__lede">Every piece here was a room in Amman first, full of people who argued back. The lights are still on. Pick a room.</p>
       </div>
+      <Building part="roof" />
     </header>
 
-    <section class="writing-index" aria-label="Articles and reference guides">
-      <div class="writing-index__inner">
-        <ul class="writing-grid">
-          {cards.map((item, i) => {
-            const [title, subtitle] = item.title.split(': ');
-            return (
-            <li class="writing-card">
-              <div>
-                <p class="writing-card__meta">
-                  <span class="writing-card__kicker">{item.kicker}</span>
-                  <time datetime={item.datePublished}>{item.dateLabel}</time>
-                  <span>{item.readTime}</span>
-                </p>
-                <h2 class="writing-card__title">
-                  <a href={`/writing/${item.slug}/`}>{title}{subtitle && <><span class="sr-only">:</span> <span class="writing-card__subtitle">{subtitle}</span></>}</a>
-                </h2>
-                <p class="writing-card__excerpt">{item.excerpt}</p>
-                {item.talkEvent && (
-                  <p class="writing-card__origin">First told live: {item.talkEvent}.</p>
-                )}
-                <p class="writing-card__actions">
-                  <a href={`/writing/${item.slug}/`} class="writing-btn writing-btn--pine">
-                    {item.cta}
-                    <span aria-hidden="true">&rarr;</span>
-                  </a>
-                </p>
+    <ul class="floors">
+      {floors.map((item, i) => {
+        const [name, subtitle] = item.title.split(': ');
+        return (
+          <li class="floor block__row" data-floor>
+            <div class="floor__about">
+              <h2 class="floor__title">
+                <a href={`/writing/${item.slug}/`}>{name}{subtitle && <><span class="sr-only">:</span> <span class="floor__subtitle">{subtitle}</span></>}</a>
+              </h2>
+              <p class="floor__excerpt">{item.excerpt}</p>
+              <p class="floor__go">
+                <a href={`/writing/${item.slug}/`} class="writing-btn writing-btn--lit">{item.cta}<span class="sr-only">: {item.shortTitle}</span></a>
+                <span>{item.readTime}</span>
+              </p>
+              <div class="floor__told">
+                <TalkPhoto photo={item.photo} alt={item.heroPhotoAlt} sizes="112px" first={i === 0} />
+                <p>First told live at {item.talks[0].event}, <time datetime={item.talks[0].date}>{item.talks[0].when}</time>.</p>
               </div>
-              <a href={`/writing/${item.slug}/`} class="writing-card__media" tabindex="-1" aria-hidden="true">
-                <TalkPhoto
-                  photo={item.photo}
-                  alt={item.heroPhotoAlt}
-                  sizes="(min-width: 820px) 40vw, 92vw"
-                  first={i === 0}
-                />
-              </a>
-            </li>
-            );
-          })}
-        </ul>
+            </div>
+            <div class="floor__wall"><a href={`/writing/${item.slug}/`} class="window" tabindex="-1" aria-hidden="true"><Room art={item.art} /></a></div>
+          </li>
+        );
+      })}
 
-        <aside class="writing-guide-strip" aria-labelledby="reference-guide-heading">
-          <div>
-            <h2 id="reference-guide-heading" class="writing-guide-strip__title">Technical Interview Preparation Kit</h2>
-            <p class="writing-guide-strip__text">
-              My coding interview cheat sheets on one page: 7 steps to solve a problem, sorting, searching, trees, graphs, bit manipulation, and SOLID design principles.
-            </p>
-          </div>
-          <a href="/technical-interview-preparation-kit/" class="writing-btn writing-btn--quiet">Open the kit</a>
-        </aside>
+      <li class="floor floor--yours block__row" data-yours>
+        <div class="floor__about">
+          <h2 class="floor__title">This room is empty. Is it yours?</h2>
+          <p class="floor__excerpt">I give talks and hands-on workshops on AI, programming and careers, in Arabic or English, for universities, communities and teams. You bring the people. I’ll bring the robot.</p>
+          <p class="floor__go">
+            <a href="/speaking/" class="writing-btn writing-btn--lit">Invite me to your room</a>
+            <button type="button" class="writing-btn writing-btn--line" data-switch aria-pressed="true" hidden>Turn off the light</button>
+          </p>
+        </div>
+        <div class="floor__wall"><div class="window"><Building part="yours" /></div></div>
+      </li>
 
-        <p class="writing-guide-strip__note">
-          Looking for the original interactive slide decks? They live on{' '}
-          <a href="https://present.bynoor.io" target="_blank" rel="noopener">present.bynoor.io<span class="sr-only"> (opens in a new tab)</span></a>.
-          To invite me to speak or run a hands-on workshop, visit my{' '}
-          <a href="/speaking/">speaking page</a>.
-        </p>
-      </div>
-    </section>
+      <li class="floor floor--shop block__row">
+        <div class="floor__about">
+          <h2 class="floor__title"><a href="/technical-interview-preparation-kit/">Technical Interview Preparation Kit</a></h2>
+          <p class="floor__excerpt">My coding interview cheat sheets on one page: 7 steps to solve a problem, sorting, searching, trees, graphs, bit manipulation, and SOLID.</p>
+          <p class="floor__go"><a href="/technical-interview-preparation-kit/" class="writing-btn writing-btn--lit">Open the kit</a></p>
+        </div>
+        <div class="floor__wall"><Building part="shop" /></div>
+      </li>
+    </ul>
+
+    <p class="block__street"><span>Looking for the slides? They live on <a href="https://present.bynoor.io" target="_blank" rel="noopener">present.bynoor.io<span class="sr-only"> (opens in a new tab)</span></a>.</span></p>
   </main>
+
+  <Fragment slot="post">
+    <script>
+      import { initBuilding } from '../../scripts/writing.js';
+      initBuilding();
+    </script>
+  </Fragment>
 </BaseLayout>

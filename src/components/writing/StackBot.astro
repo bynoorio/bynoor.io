@@ -1,0 +1,15 @@
+---
+// The robot at each step of the AI stack: behind glass, plugged in, with a
+// playbook, out of the glass, in a loop, and on the night shift
+const { step } = Astro.props;
+---
+<svg class="stack-bot" viewBox="0 0 220 170" aria-hidden="true">
+  <path class="stack-bot__floor" d="M4 162H216" />
+  {step === 'auto' && <><rect class="stack-bot__night" x="24" y="8" width="172" height="154" rx="12" /><path class="stack-bot__moon" d="M172 26A17 17 0 1 0 184 54A20 20 0 0 1 172 26Z" /></>}
+  {step === 'agent' && <path class="stack-bot__cable" d="M46 132A72 72 0 1 1 174 132M174 132L184 112M174 132L154 124" />}
+  <svg x={step === 'skills' ? 28 : 56} y="34" width="108" height="129" viewBox="0 0 160 192"><use href="#bot" /></svg>
+  {step === 'llm' && <><rect class="stack-bot__glass" x="44" y="14" width="132" height="148" rx="10" /><path class="stack-bot__shine" d="M60 52L86 26M60 74L106 28" /></>}
+  {step === 'mcp' && <><path class="stack-bot__cable" d="M158 84Q178 84 178 64V52" /><rect class="stack-bot__plug" x="160" y="20" width="36" height="32" rx="6" /><path class="stack-bot__cable" d="M171 20V8M185 20V8" /></>}
+  {step === 'skills' && <g class="stack-bot__book"><path d="M130 84Q152 72 172 84Q192 72 214 84V140Q192 128 172 140Q152 128 130 140Z" /><path d="M172 84V140M142 98L162 95M142 112L162 109M182 95L202 98M182 109L202 112" /></g>}
+  {step === 'cli' && <path class="stack-bot__shards" d="M40 20L62 44L36 58ZM182 26L196 60L168 48ZM30 96L52 108L34 128ZM188 100L206 112L190 132ZM92 6L112 14L96 26Z" />}
+</svg>

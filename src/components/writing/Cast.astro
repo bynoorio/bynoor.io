@@ -1,0 +1,93 @@
+---
+// The people and the robot from the slides on present.bynoor.io, in this site's
+// light. `defs` puts the drawings on the page once, and everybody else points at
+// them. `say` is a speech bubble. Decoration: what matters is in the text too.
+// Colors that change with the background are variables, set in writing.css
+const { defs = false, kind = 'you', say, class: className } = Astro.props;
+---
+{defs ? (
+  <svg class="cast-defs" width="0" height="0" aria-hidden="true">
+    <symbol id="bot" viewBox="-80 -190 160 192">
+      <path class="bot-limb" d="M-44-48L-66-28M44-48L70-76M-20-14V-4M20-14V-4M0-150V-166" />
+      <use href="#bot-body" />
+    </symbol>
+    <g id="bot-body">
+      <circle cx="0" cy="-174" r="17" fill="#ffd982" opacity="0.28" /><circle class="bot-core" cx="0" cy="-174" r="9" />
+      <rect class="bot-shell" x="-65" y="-122" width="14" height="30" rx="7" /><rect class="bot-shell" x="51" y="-122" width="14" height="30" rx="7" />
+      <rect class="bot-shell" x="-56" y="-150" width="112" height="84" rx="26" />
+      <path d="M20-148H30A24 24 0 0 1 54-124V-92A24 24 0 0 1 30-68H-10Q34-84 20-148Z" fill="#1b2a22" opacity="0.1" />
+      <rect class="bot-face" x="-43" y="-137" width="86" height="58" rx="19" />
+      <path d="M-34-122Q-30-131-18-131H4Q-22-126-30-104Q-35-110-34-122Z" fill="#fff" opacity="0.13" />
+      <circle cx="-18" cy="-111" r="14" fill="#ffd982" opacity="0.2" /><circle cx="18" cy="-111" r="14" fill="#ffd982" opacity="0.2" />
+      <rect class="bot-core" x="-24" y="-119" width="12" height="16" rx="6" /><rect class="bot-core" x="12" y="-119" width="12" height="16" rx="6" />
+      <path class="bot-smile" d="M-9-94Q0-87 9-94" />
+      <path class="bot-shell" d="M-30-62H30Q46-62 46-46V-30Q46-12 28-12H-28Q-46-12-46-30V-46Q-46-62-30-62Z" />
+      <path d="M14-60H30Q44-60 44-46V-30Q44-14 28-14H0Q24-26 14-60Z" fill="#1b2a22" opacity="0.1" />
+      <circle cx="0" cy="-37" r="14" fill="#ffd982" opacity="0.3" /><circle class="bot-core" cx="0" cy="-37" r="8" />
+    </g>
+
+    {/* Everybody stands on y=212. The right side is away from the lamp, so it is darker */}
+    <g id="legs"><path d="M50 146V202M70 146V202" fill="none" stroke="var(--legs, #22382d)" stroke-width="15" stroke-linecap="round" /><path d="M36 212Q36 200 49 200H57V212ZM63 212V200H71Q84 200 84 212Z" fill="var(--shoes, #14201a)" /></g>
+    <g id="face"><circle cx="52" cy="44" r="2.7" fill="#2a1a12" /><circle cx="68" cy="44" r="2.7" fill="#2a1a12" /><path d="M54.500 53Q60 58 65.500 53" fill="none" stroke="#2a1a12" stroke-width="2.4" stroke-linecap="round" /><circle cx="46" cy="51" r="4" fill="#d9694a" opacity="0.28" /><circle cx="74" cy="51" r="4" fill="#d9694a" opacity="0.28" /></g>
+
+    <symbol id="lina" viewBox="0 0 120 216">
+      <path d="M60 14C32 14 32 42 32 60C32 80 26 92 24 104Q42 110 60 108Q78 110 96 104C94 92 88 80 88 60C88 42 88 14 60 14Z" fill="#5a2f1c" />
+      <use href="#legs" />
+      <path d="M39 84Q27 104 31 130M81 84Q95 100 90 128" fill="none" stroke="#c98f2c" stroke-width="13" stroke-linecap="round" /><circle cx="31" cy="137" r="7" fill="#e2ad84" /><circle cx="90" cy="135" r="7" fill="#d29b72" />
+      <path d="M60 72C42 72 35 82 34 96L28 158Q60 168 92 158L86 96C85 82 78 72 60 72Z" fill="#e0a93c" /><path d="M60 72C78 72 85 82 86 96L92 158Q76 163 60 163Q72 120 60 72Z" fill="#8a5410" opacity="0.28" />
+      <path d="M30 140L28 158Q60 168 92 158L90 140Q60 150 30 140Z" fill="#1f4f38" />
+      <path d="M52 60H68V74Q60 82 52 74Z" fill="#cf9870" /><circle cx="60" cy="43" r="21" fill="#e8b78f" /><use href="#face" />
+      <path d="M37 50Q34 18 60 18Q86 18 83 50Q80 34 66 29Q52 38 41 37Q38 42 37 50Z" fill="#6d3b24" />
+    </symbol>
+    <symbol id="mom" viewBox="0 0 120 216">
+      <circle cx="60" cy="13" r="12" fill="#4a3228" /><path d="M50 188V204M70 188V204" stroke="#d6a27c" stroke-width="10" /><path d="M36 212Q36 201 48 201H57V212ZM63 212V201H72Q84 201 84 212Z" fill="var(--shoes, #14201a)" />
+      <path d="M39 84Q26 104 32 128" fill="none" stroke="#9c3a31" stroke-width="13" stroke-linecap="round" /><circle cx="32" cy="135" r="7" fill="#dfa982" />
+      <path d="M60 71C41 71 35 82 34 96L22 184Q60 198 98 184L86 96C85 82 79 71 60 71Z" fill="#b8483c" /><path d="M60 71C79 71 85 82 86 96L98 184Q80 191 62 191Q76 130 60 71Z" fill="#5d1713" opacity="0.3" />
+      <path d="M81 85Q98 100 84 114" fill="none" stroke="#a63f34" stroke-width="13" stroke-linecap="round" /><rect x="66" y="96" width="16" height="27" rx="4" fill="#0f1d16" transform="rotate(-14 74 110)" /><rect x="68.500" y="99" width="11" height="20" rx="2" fill="#ffe9b5" transform="rotate(-14 74 110)" /><circle cx="83" cy="116" r="7" fill="#d29b72" />
+      <path d="M52 60H68V74Q60 82 52 74Z" fill="#c9946c" /><circle cx="60" cy="43" r="21" fill="#e2b08a" /><use href="#face" />
+      <path d="M36 50Q32 17 60 17Q88 17 84 50Q82 34 60 30Q38 34 36 50Z" fill="#573c30" /><path d="M46 22Q38 28 38 42Q44 32 54 29Q46 26 46 22Z" fill="#a3958a" />
+      <path d="M44 78Q60 92 76 78L74 88Q60 98 46 88Z" fill="#ecd495" />
+    </symbol>
+    <symbol id="omar" viewBox="0 0 120 216">
+      <path d="M32 84Q22 86 22 100V132Q22 142 34 142H86Q98 142 98 132V100Q98 86 88 84Z" fill="#1c3a2c" /><use href="#legs" />
+      <path d="M39 84Q26 104 31 130M81 84Q94 104 89 130" fill="none" stroke="#4c8b69" stroke-width="13.500" stroke-linecap="round" /><circle cx="31" cy="137" r="7" fill="#c98f66" /><circle cx="89" cy="137" r="7" fill="#b57d56" />
+      <path d="M60 72C41 72 35 83 34 97L32 154Q60 162 88 154L86 97C85 83 79 72 60 72Z" fill="#64a681" /><path d="M60 72C79 72 85 83 86 97L88 154Q74 158 62 158Q74 116 60 72Z" fill="#123524" opacity="0.26" />
+      <path d="M44 126H76L80 146H40Z" fill="#3f7a5a" /><path d="M54 80V100M66 80V96" stroke="#fffdf6" stroke-width="2.600" stroke-linecap="round" />
+      <path d="M52 60H68V74Q60 82 52 74Z" fill="#b27c55" /><circle cx="60" cy="43" r="21" fill="#cf9a70" /><use href="#face" />
+      <path d="M38 42Q30 32 38 26Q38 14 50 16Q58 8 68 14Q80 12 82 24Q92 32 82 42Q80 32 72 31Q60 36 50 31Q40 34 38 42Z" fill="#2b1b14" />
+      <path d="M41 74Q60 92 79 74" fill="none" stroke="#1c1605" stroke-width="5" stroke-linecap="round" /><rect x="36" y="69" width="9" height="14" rx="4.500" fill="#ecc866" transform="rotate(20 40 76)" /><rect x="75" y="69" width="9" height="14" rx="4.500" fill="#ecc866" transform="rotate(-20 80 76)" />
+    </symbol>
+    <symbol id="you" viewBox="0 0 120 216">
+      <use href="#legs" />
+      <path d="M39 84Q26 104 31 130M81 84Q94 104 89 130" fill="none" stroke="var(--coat-shade, #23523a)" stroke-width="13" stroke-linecap="round" /><circle cx="31" cy="137" r="7" fill="#dba67c" /><circle cx="89" cy="137" r="7" fill="#c98f66" />
+      <path d="M60 72C41 72 35 83 34 97L32 154Q60 162 88 154L86 97C85 83 79 72 60 72Z" fill="var(--coat, #2f6a49)" /><path d="M60 72C79 72 85 83 86 97L88 154Q74 158 62 158Q74 116 60 72Z" fill="#0d2015" opacity="0.2" />
+      <path d="M50 73L60 92L70 73Q60 80 50 73Z" fill="#fffdf6" /><path d="M60 92V156" stroke="#0d2015" stroke-opacity="0.3" stroke-width="2.500" />
+      <path d="M52 60H68V73Q60 80 52 73Z" fill="#c08a62" /><circle cx="60" cy="43" r="21" fill="#dfab82" /><use href="#face" />
+      <path d="M39 42Q38 26 48 25H72Q82 26 81 42Q78 33 60 33Q42 33 39 42Z" fill="#33211a" />
+      <path d="M42 18V28Q60 36 78 28V18Z" fill="var(--cap-shade, #a5761c)" /><path d="M60 2L98 16L60 30L22 16Z" fill="var(--cap, #cf9a2e)" /><path d="M60 16L90 20V36" fill="none" stroke="var(--cap-shade, #a5761c)" stroke-width="2.800" /><circle cx="90" cy="38" r="4" fill="var(--cap-shade, #a5761c)" />
+    </symbol>
+    <symbol id="boss" viewBox="0 0 120 216">
+      <use href="#legs" />
+      <path d="M39 84Q26 104 31 130M81 84Q94 104 90 132" fill="none" stroke="#4d646b" stroke-width="13.500" stroke-linecap="round" /><circle cx="31" cy="137" r="7" fill="#e2b08a" />
+      <path d="M60 72C40 72 34 83 33 97L30 158Q60 166 90 158L87 97C86 83 80 72 60 72Z" fill="#6d878e" /><path d="M60 72C80 72 86 83 87 97L90 158Q74 162 62 162Q74 116 60 72Z" fill="#16262b" opacity="0.28" />
+      <path d="M47 73L60 108L73 73Q60 80 47 73Z" fill="#fffdf6" /><path d="M56 80H64L62 88L66 104L60 112L54 104L58 88Z" fill="#cf9a2e" />
+      <path d="M84 138V146M96 138V146M84 138H96" fill="none" stroke="#7a4a10" stroke-width="3.500" /><rect x="72" y="144" width="38" height="28" rx="4" fill="#a8752b" /><path d="M72 156H110" stroke="#6b4512" stroke-width="2.500" /><circle cx="90" cy="136" r="7" fill="#d29b72" />
+      <path d="M52 60H68V73Q60 80 52 73Z" fill="#c9946c" /><circle cx="60" cy="43" r="21" fill="#e8bd98" /><use href="#face" />
+      <path d="M38 40Q34 18 60 18Q86 18 82 40Q80 28 70 26Q56 34 44 28Q39 32 38 40Z" fill="#d8d2c6" /><path d="M43 43H57M63 43H77M57 43H63" fill="none" stroke="#1c1605" stroke-width="2" /><circle cx="52" cy="44" r="7" fill="none" stroke="#1c1605" stroke-width="2.200" /><circle cx="68" cy="44" r="7" fill="none" stroke="#1c1605" stroke-width="2.200" />
+    </symbol>
+    <symbol id="noor" viewBox="0 0 120 216">
+      <use href="#legs" />
+      <path d="M39 84Q26 104 31 130" fill="none" stroke="#1b2320" stroke-width="13.500" stroke-linecap="round" /><circle cx="31" cy="137" r="7" fill="#dba67c" />
+      <path d="M60 72C40 72 34 83 33 97L32 154Q60 162 88 154L87 97C86 83 80 72 60 72Z" fill="#27322d" /><path d="M60 72C80 72 86 83 87 97L88 154Q74 158 62 158Q74 116 60 72Z" fill="#000" opacity="0.25" />
+      <path d="M50 73L60 86L70 73Q60 80 50 73Z" fill="#fffdf6" /><path d="M52 60H68V73Q60 80 52 73Z" fill="#c08a62" /><circle cx="60" cy="43" r="21" fill="#dfab82" /><use href="#face" />
+      <path d="M39 46Q40 66 60 66Q80 66 81 46Q78 53 72 52Q60 47 48 52Q42 53 39 46ZM54 54Q60 59 66 54Q66 60 60 60Q54 60 54 54Z" fill="#231813" fill-rule="evenodd" />
+      <path d="M38 42Q34 16 60 17Q86 16 82 42Q80 31 72 29Q58 33 47 29Q40 32 38 42Z" fill="#231813" />
+      <path d="M81 86Q100 96 80 78" fill="none" stroke="#1b2320" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" /><circle cx="78" cy="74" r="7" fill="#dba67c" /><path d="M78 76L70 62" stroke="#8fa397" stroke-width="5" stroke-linecap="round" /><circle cx="69" cy="60" r="6" fill="#14201a" />
+    </symbol>
+  </svg>
+) : (
+  <span class:list={['who', `who--${kind}`, className]} aria-hidden="true">
+    {say && <b class="say">{say}</b>}
+    <svg viewBox={kind === 'bot' ? '0 0 160 192' : '0 0 120 216'}><use href={`#${kind}`} /></svg>
+  </span>
+)}

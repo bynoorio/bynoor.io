@@ -48,8 +48,8 @@
 
 - [Writing & Guides](https://bynoor.io/writing/): Guides and essays on building with AI, reviewing AI-written code, and starting a software career.
 - [Build Your First Real Website with AI: From Idea to Live URL](https://bynoor.io/writing/build-your-first-website-with-ai/): Step-by-step guide from an empty folder to a live URL in six commits using Git, GitHub, SPEC.md, AGENTS.md, design skills, Supabase with MCP, and GitHub Pages.
-- [Are You Learning the Wrong Things?](https://bynoor.io/writing/are-you-learning-the-wrong-things/): What junior software engineers need in 2026: Git, APIs, SQL, the AI stack in plain words, ten habits to test yourself on, and seven ways to use AI beyond code.
-- [The AI-Augmented Software Engineer: Beyond Code Generation](https://bynoor.io/writing/ai-augmented-software-engineer/): Engineering deep dive on reviewing AI-written code (PR #12), Java4Shell, building The Wizard at scale, and why teams pay engineers for judgment.
+- [Are You Learning the Wrong Things?](https://bynoor.io/writing/are-you-learning-the-wrong-things/): What a junior software engineer needs in 2026: rough first salaries in Amman, Git, APIs and SQL, the AI stack (LLMs, MCP, skills, agents) in plain words, and ten habits to test yourself on. From the December 2026 talk of the same name.
+- [AI Wrote It. You Own It: How to Review AI-Generated Code](https://bynoor.io/writing/how-to-review-ai-generated-code/): A pull request with two hidden bugs (missing ownership check, double refund), a seven-question review checklist with a pull request template, and two stories from production: Java4Shell and The Wizard. From the November 2026 talk The AI-Augmented Software Engineer.
 
 ## Published Talks & Slide Decks (present.bynoor.io)
 

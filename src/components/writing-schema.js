@@ -1,6 +1,6 @@
 import { photoSchema } from './talk-photos.js';
 import { PERSON_ID, person } from '../data/identity.js';
-import { articles, articleUrl, WRITING_BASE, WRITING_UPDATED } from '../data/writing.js';
+import { articles, articleUrl, talkUrl, WRITING_BASE, WRITING_UPDATED } from '../data/writing.js';
 
 const HOME = 'https://bynoor.io/';
 const authorRef = {
@@ -8,6 +8,8 @@ const authorRef = {
   '@id': PERSON_ID,
   name: person.name,
   url: person.url,
+  jobTitle: 'Software Development Engineer III',
+  worksFor: { '@type': 'Organization', name: 'Expedia Group' },
 };
 
 /**
@@ -40,7 +42,7 @@ export function writingIndexSchemas() {
       '@type': 'CollectionPage',
       '@id': `${WRITING_BASE}#collection`,
       url: WRITING_BASE,
-      name: 'Writing & Guides | Mohammad Noor Abu Khlaif',
+      name: 'Writing: Guides on Building with AI, by Mohammad Noor Abu Khlaif',
       description:
         'Guides and essays by Mohammad Noor Abu Khlaif on building with AI, reviewing AI-written code, and starting a software career, told like his talks.',
       inLanguage: 'en',
@@ -92,17 +94,18 @@ export function articleSchemas(article, { photo, wordCount }) {
       author: authorRef,
       publisher: authorRef,
       image: [ogImageUrl, heroSchema],
-      about: article.about,
+      about: article.about.map((name) => ({ '@type': 'Thing', name })),
+      audience: { '@type': 'Audience', audienceType: article.audience },
+      isAccessibleForFree: true,
+      mainEntityOfPage: url,
       ...(wordCount && { wordCount }),
       isPartOf: { '@type': 'CollectionPage', '@id': `${WRITING_BASE}#collection`, url: WRITING_BASE },
-      ...(article.talkUrl && {
-        isBasedOn: {
-          '@type': 'PresentationDigitalDocument',
-          '@id': `${article.talkUrl}#talk`,
-          name: article.title,
-          url: article.talkUrl,
-        },
-      }),
+      isBasedOn: article.talks.map(({ slug, title }) => ({
+        '@type': 'PresentationDigitalDocument',
+        '@id': `${talkUrl(slug)}#talk`,
+        name: title ?? article.title,
+        url: talkUrl(slug),
+      })),
       ...(article.project && {
         mentions: {
           '@type': 'SoftwareSourceCode',
@@ -126,6 +129,17 @@ export function articleSchemas(article, { photo, wordCount }) {
         { '@type': 'ListItem', position: 2, name: 'Writing', item: WRITING_BASE },
         { '@type': 'ListItem', position: 3, name: article.shortTitle, item: url },
       ],
+    },
+    // The same questions and answers that close the page, word for word
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#questions`,
+      isPartOf: { '@id': `${url}#article` },
+      mainEntity: article.faq.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
     },
   ].map((schema) => ({ '@context': 'https://schema.org', ...schema }));
 }

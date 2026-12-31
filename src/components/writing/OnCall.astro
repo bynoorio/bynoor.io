@@ -1,0 +1,28 @@
+---
+import Cast from './Cast.astro';
+import Phone from './Phone.astro';
+// 3:07 AM. It keeps ringing until the reader takes the call
+---
+<div class="act act--night oncall" data-call>
+  <div class="act__in oncall__in">
+    <div>
+      <p class="act__line">AI wrote it. <em>You own it.</em></p>
+      <ul class="oncall__calls">
+        <li><b>Demo day:</b> “It crashed. Why?”</li>
+        <li><b>Interview:</b> “Explain line 12.”</li>
+        <li><b>3:07 AM, first job:</b> “The site is down.”</li>
+      </ul>
+      <p class="oncall__for">Every call is for you.</p>
+    </div>
+    <div class="oncall__scene">
+      <Phone time="3:07" class="phone--ring">
+        <p class="phone__note" data-call-note><b>PROD DOWN</b> PR #12. Paging: you</p>
+        <p class="phone__calls" data-call-buttons hidden>
+          <button type="button" class="is-answer" data-call-answer>Answer</button>
+          <button type="button" class="is-pass" data-call-pass>Let the AI get it</button>
+        </p>
+      </Phone>
+      <div class="oncall__bot"><p class="say say--bot"><b class="sr-only">The robot: </b><span data-call-bot>Not me. Bye!</span></p><Cast kind="bot" /></div>
+    </div>
+  </div>
+</div>
