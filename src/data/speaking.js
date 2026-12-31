@@ -332,6 +332,13 @@ export const publishedTalks = [
     dateLabel: 'May 2024',
     audience: 'CS Students & Early-Career Developers',
     place: 'University of Jordan, Amman',
+    photoCaption: 'Mohammad Noor Abu Khlaif speaking to engineering students at the University of Jordan, Amman, May 2024',
+    photos: [
+      {
+        file: 'mohammad-noor-tech-job-market-talk-university-of-jordan-2024.jpg',
+        alt: 'Mohammad Noor Abu Khlaif talking to a full classroom, beside a slide that says “Required Basics (Takeaways)”',
+      },
+    ],
     summary:
       'Frontend, backend, and the core fundamentals that get engineers hired across local software houses, regional startups, and multinational companies.',
     about: [
