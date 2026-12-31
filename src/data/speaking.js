@@ -498,6 +498,11 @@ export const speakerFaqs = [
       'He is a Software Development Engineer III at Expedia Group, where he created The Wizard, an internal AI developer platform that turned major Java upgrades from weeks of work into hours. He was named Expedia Group’s first GitHub Copilot Champion (2024) and first AI Champion (2026), and has trained hundreds of engineers on AI-assisted development.',
   },
   {
+    question: 'Do you run corporate AI workshops for companies in Amman and the Gulf?',
+    answer:
+      'Yes. Mohammad Noor Abu Khlaif is available for corporate AI workshops in Amman, across Jordan, and in the Gulf, including the UAE, Saudi Arabia, and Qatar, or online, in English or Arabic. For software teams, a workshop can run on your own repositories with GitHub Copilot, Claude, Codex, and Cursor. For everyone else, there is a practical AI workshop whose basic version needs no programming. The workshops draw on his work inside Expedia Group, where he is the first AI Champion (2026) and has trained hundreds of engineers on AI-assisted development. Send your team’s size, roles, and goals to hi@bynoor.io, and the workshop is planned around them.',
+  },
+  {
     question: 'What topics can you present or run workshops on?',
     answer:
       'Programming for beginners (Python, C++, Java), problem solving, Git and teamwork, the tech job market, CVs and technical interviews, choosing a career path, communication and student leadership, side projects, and teaching online. For engineering teams: platform engineering and high-scale SDKs, API design, modern Java and Kotlin, engineering leadership and hiring, and AI, from AI-augmented software engineering to Model Context Protocol (MCP) servers, autonomous agents, and hands-on workshops with GitHub Copilot, Claude, Codex, and Cursor. If your event needs something close to these, ask.',
@@ -533,7 +538,7 @@ export const shortBio =
   "Mohammad Noor Abu Khlaif is an SDE III and Expedia Group's first AI Champion, formerly at Amazon. Based in Amman, he builds AI-powered engineering platforms, teaches 18.7K+ learners on Code with Noor, and speaks on programming, software careers, engineering, and practical AI.";
 
 /** Changes whenever the words on either speaking page do. Shown on the page, and in its markup */
-export const UPDATED = '2026-12-29';
+export const UPDATED = '2026-12-30';
 
 /** The photo at the top of both pages: he is on stage, and the slide says who he is */
 export const STAGE_PHOTO = 'mohammad-noor-hi-im-noor-ieee-softverse-2026.jpg';
@@ -547,12 +552,12 @@ export const inviteLink = ({ subject, lines }) =>
 export const englishPage = {
   lang: 'en',
   url: SPEAKER_URL,
-  title: 'AI & Tech Speaker in Jordan | Mohammad Noor Abu Khlaif',
+  title: 'AI & Tech Speaker, Amman, Jordan | Mohammad Noor Abu Khlaif',
   description:
-    'Invite Mohammad Noor Abu Khlaif for AI, software & career talks & workshops in Amman or online: student events, meetups, conferences & teams. Arabic & English.',
+    'Tech speaker for conferences, engineering teams and universities in Amman, Jordan. Available for AI keynotes, talks and workshops, in English or Arabic.',
   breadcrumb: 'Speaking & Workshops',
   heading: 'AI & Tech Speaker and Trainer in Jordan',
-  lede: 'Talks and hands-on workshops on AI, programming, software careers, engineering, and leadership, for students, universities, tech communities, conferences, and engineering teams.',
+  lede: 'Talks and hands-on workshops on AI, programming, software careers, engineering, and leadership, for conferences, engineering teams, tech communities, universities, and students.',
   where: 'Amman, Jordan, or online. In English or Arabic.',
   photo: {
     alt: 'Mohammad Noor Abu Khlaif walking on stage with a microphone, in front of a slide that says “Hi, I’m Noor. Software engineer at Expedia Group.”',
@@ -642,6 +647,6 @@ export const englishPage = {
     channelNames: Object.fromEntries(organizerChannels.map(({ id, label }) => [id, label])),
     connect: 'All ways to connect',
     updated: 'Last updated',
-    updatedOn: '29 December 2026',
+    updatedOn: '30 December 2026',
   },
 };
