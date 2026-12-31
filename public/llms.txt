@@ -38,9 +38,10 @@
 
 ## Events and Independent References
 
-- Al Hussein Technical University (HTU), Amman, December 2026: "Build Your First Real Website with AI: From Idea to Live URL" ([slides](https://present.bynoor.io/first-website/))
+- Al Hussein Technical University (HTU), Amman, December 2026: "Build Your First Real Website with AI: From Idea to Live URL" ([slides](https://present.bynoor.io/first-website/), [his photos and recap](https://www.linkedin.com/posts/mohnoor94_ai-softwareengineering-jordantech-activity-7544445613657198592-L3No))
 - IEEE SIGHT at Applied Science University (ASU), Amman, December 2026: "Are You Learning the Wrong Things?" ([video by the organizer](https://www.instagram.com/reel/Dhac3mKMQDF/), [his photos and recap](https://www.linkedin.com/posts/mohnoor94_ai-softwareengineering-jordantech-activity-7542936262660296704-QqhM))
 - IEEE SoftVerse, IEEE Computer Society, University of Jordan, November 2026: "The AI-Augmented Software Engineer: Beyond Code Generation" ([announcement by the organizer](https://www.linkedin.com/posts/ieee-computer-society-uj-3bb5a3258_softverse-ieeecs-universityofjordan-activity-7529962150593880066-QUN3), [his photos and recap](https://www.linkedin.com/posts/mohnoor94_ai-softwareengineering-jordantech-activity-7532113864289579010-Kx5u))
+- University of Jordan, Amman, May 2024: "Cracking the Tech Job Market" and "Cracking the Tech Job Interview", for computer and mechatronics engineering students ([his photos and recap](https://www.linkedin.com/posts/mohnoor94_what-a-blast-sharing-career-advice-with-the-activity-7202703442878836736-M2D5))
 - TEDxYouth@Amman, November 2011: a talk on new methods in math, given as a 17-year-old student ([video on the TEDxYouth channel](https://www.youtube.com/watch?v=r1UMTUTHRE4))
 
 ## Published Talks & Slide Decks (present.bynoor.io)
@@ -50,8 +51,8 @@
 - [Build Your First Real Website with AI: From Idea to Live URL](https://present.bynoor.io/first-website/) (Dec 2026, for students at Al Hussein Technical University (HTU), Amman): Build a real website with AI, live: plan it, build it, design it, save the data, and put it online with GitHub Pages.
 - [Are You Learning the Wrong Things?](https://present.bynoor.io/learn-right/) (Dec 2026, IEEE SIGHT at Applied Science University (ASU), Amman): Use AI like an engineer. Build skills and solutions that actually matter. Covers what a junior engineer needs in 2026, the basics university skips (Git and pull requests, APIs, one language with SQL), the AI stack (LLMs, MCP, skills, agents), and ten habits the room votes on.
 - [The AI-Augmented Software Engineer: Beyond Code Generation](https://present.bynoor.io/ai-swe-2026/) (Nov 2026, University of Jordan, Amman): How to stay valuable when writing code becomes free, covering the AI stack (LLMs, MCP, Skills, Agents, Autonomous workflows), engineering judgment, and The Wizard.
-- [Cracking the Tech Job Market](https://present.bynoor.io/market/) (May 2024): Frontend, backend, and the fundamentals that get engineers hired across local companies, startups, and multinationals.
-- [Cracking the Tech Job Interview](https://present.bynoor.io/interview/) (May 2024): Preparation roadmap from university through graduation and offer day (LinkedIn, CVs, internships, DSA, communication).
+- [Cracking the Tech Job Market](https://present.bynoor.io/market/) (May 2024, University of Jordan, Amman): Frontend, backend, and the fundamentals that get engineers hired across local companies, startups, and multinationals.
+- [Cracking the Tech Job Interview](https://present.bynoor.io/interview/) (May 2024, University of Jordan, Amman): Preparation roadmap from university through graduation and offer day (LinkedIn, CVs, internships, DSA, communication).
 - [The New Java](https://present.bynoor.io/java/) (Apr 2021): Modern Java features from Java 9 through 13 (JShell, JPMS modules, type inference, container awareness, String/File APIs).
 
 ## Core Capabilities
@@ -68,7 +69,7 @@
 - **Aura (`https://aura.bynoor.io`):** AI financial intelligence platform monitoring 152+ YouTube finance channels, scoring 6,825+ calls across 957+ stocks using Cloudflare Workers, Claude Sonnet 5.5, TypeSafe Jev calibration, FastAPI (Python 3.13) on Google Cloud Run, Supabase Postgres, and Next.js 16.
 - **Nebula (`https://nebula.bynoor.io/`, AI catalog: `https://nebula.bynoor.io/llms.txt`, repo `https://github.com/bynoorio/nebula`):** Bilingual English and Arabic library of evidence-backed startup teardowns and failure playbooks built with Astro 7 SSG and Cloudflare Workers.
 - **areej.io (`https://areej.io/`):** Personal site for Areej Amer, a platform and observability leader. Mohammad Noor Abu Khlaif did the brand strategy, design, copywriting, build and launch in 2026 (React 19, TypeScript, Vite 8, GSAP, Lenis, Cal.com, Cloudflare Workers). How it was made: https://areej.io/noise-to-signal
-- **HireFound (`https://mohnoor94.github.io/hire-found/`):** Client site for Yasmin Blasi, a career matchmaker in MENA, still in the making (the link is a preview), with dual employer/candidate paths and WhatsApp-first contact.
+- **HireFound (`https://hirefound.com/`):** Personal site for Yasmin Blasi, a TEDx speaker, workshop trainer and recruiter in Jordan, and founder of the recruitment agency HireFound. Mohammad Noor Abu Khlaif did the design, the words and the code in 2026 (Next.js, React, Three.js, Cal.com, GitHub Pages). How it was made: https://hirefound.com/finding-the-seat/
 
 ## Career Highlights
 
