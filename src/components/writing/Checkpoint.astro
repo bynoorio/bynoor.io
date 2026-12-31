@@ -1,0 +1,32 @@
+---
+import { allTenHabits } from '../../data/writing.js';
+// "Wrong thing, or right thing?" The room shouts, the reader clicks, and the
+// robot holds up the answer. Without JavaScript the answers are simply there
+const { n, title, last = false } = Astro.props;
+const habits = allTenHabits.filter((item) => item.checkpoint === n);
+---
+<div class="act act--lamp checkpoint" data-writing-vote>
+  <div class="act__in checkpoint__in">
+    <div class="checkpoint__game">
+      <h3 class="act__line">{title}</h3>
+      <p class="checkpoint__sub"><slot /></p>
+      <ol class="habit-list">
+        {habits.map((habit) => (
+          <li class="habit-card" data-right={String(habit.right)}>
+            <p class="habit-card__claim">“{habit.claim}”</p>
+            <div class="habit-card__pick" data-pick hidden>
+              <button type="button" data-says="false">Wrong<span class="sr-only"> thing</span></button>
+              <button type="button" data-says="true">Right<span class="sr-only"> thing</span></button>
+            </div>
+            <p class="habit-card__why" data-why><b>{habit.right ? 'Right.' : 'Wrong.'}</b> {habit.why}{habit.ps && <span class="habit-card__ps">{habit.ps}</span>}</p>
+          </li>
+        ))}
+      </ol>
+      {last && <p class="vote-score" data-writing-score="You got {right} of {total}." hidden></p>}
+    </div>
+    <div class="judge" data-judge aria-hidden="true">
+      <span class="judge__board" data-judge-board>Wrong or right?</span>
+      <svg viewBox="-130 -200 260 202"><path class="bot-limb" d="M-44-48L-84-206M44-48L84-206M-20-14V0M20-14V0M0-150V-166" /><use href="#bot-body" /></svg>
+    </div>
+  </div>
+</div>

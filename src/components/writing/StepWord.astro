@@ -1,0 +1,11 @@
+---
+// The name of a step, with its letters in the look of that step, as on stage:
+// empty boxes, a blueprint, raw buttons, pinned notes, server racks, phones
+import Cast from './Cast.astro';
+const { n, say, reply, by = 'bot' } = Astro.props;
+const word = ['Start', 'Plan', 'Build', 'Design', 'Save', 'Ship'][n - 1];
+---
+<div class={`step-word step-word--${n}`} role="img" aria-label={`Step ${n} of 6: ${word}`}>
+  <span class="step-word__tiles">{word.toUpperCase().split('').map((letter, i) => <i style={`--i:${i}`}>{letter}</i>)}</span>
+  <span class="step-word__talk"><Cast kind="lina" say={say} />{reply && <Cast kind={by} say={reply} />}</span>
+</div>

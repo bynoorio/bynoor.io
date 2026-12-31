@@ -1,7 +1,6 @@
 export const SPEAKER_URL = 'https://bynoor.io/speaking/';
 export const CAL_BASE = 'https://cal.com/mohammad-noor';
 export const EMAIL = 'hi@bynoor.io';
-export const RESUME_HREF = '/mohammad-noor-abu-khlaif-software-engineer-resume.pdf';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/mohnoor94';
 export const INSTAGRAM_URL = 'https://www.instagram.com/bynoor.io';
 export const PRESENT_URL = 'https://present.bynoor.io';
@@ -254,7 +253,7 @@ export const publishedTalks = [
   {
     title: 'Are You Learning the Wrong Things?',
     url: 'https://present.bynoor.io/learn-right/',
-    datePublished: '2026-12',
+    datePublished: '2026-12-19',
     dateLabel: 'Dec 2026',
     audience: 'Students',
     place: 'IEEE SIGHT at Applied Science University (ASU), Amman',
@@ -332,6 +331,14 @@ export const publishedTalks = [
     datePublished: '2024-05-30',
     dateLabel: 'May 2024',
     audience: 'CS Students & Early-Career Developers',
+    place: 'University of Jordan, Amman',
+    photoCaption: 'Mohammad Noor Abu Khlaif speaking to engineering students at the University of Jordan, Amman, May 2024',
+    photos: [
+      {
+        file: 'mohammad-noor-tech-job-market-talk-university-of-jordan-2024.jpg',
+        alt: 'Mohammad Noor Abu Khlaif talking to a full classroom, beside a slide that says “Required Basics (Takeaways)”',
+      },
+    ],
     summary:
       'Frontend, backend, and the core fundamentals that get engineers hired across local software houses, regional startups, and multinational companies.',
     about: [
@@ -355,6 +362,7 @@ export const publishedTalks = [
     datePublished: '2024-05-30',
     dateLabel: 'May 2024',
     audience: 'University Students & Candidates',
+    place: 'University of Jordan, Amman',
     summary:
       'A practical preparation roadmap from early university through graduation and offer day covering LinkedIn, CVs, internships, data structures, algorithms, and communication.',
     about: [
@@ -496,7 +504,7 @@ export const speakerFaqs = [
   {
     question: 'What is his experience with AI in real companies?',
     answer:
-      'He is a Software Development Engineer III at Expedia Group, where he created The Wizard, an internal AI developer platform that turned major Java upgrades from weeks of work into hours. He was named Expedia Group’s first GitHub Copilot Champion (2024) and first AI Champion (2026), and has trained hundreds of engineers on AI-assisted development.',
+      'He is a Software Development Engineer III at Expedia Group, where he created The Wizard, an internal AI developer platform that turned major Java upgrades from weeks of work into under 1 hour per app. He was named Expedia Group’s first GitHub Copilot Champion (2024) and first AI Champion (2026), and has trained hundreds of engineers on AI-assisted development.',
   },
   {
     question: 'What topics can you present or run workshops on?',
@@ -534,7 +542,7 @@ export const shortBio =
   "Mohammad Noor Abu Khlaif is an SDE III and Expedia Group's first AI Champion, formerly at Amazon. Based in Amman, he builds AI-powered engineering platforms, teaches 18.7K+ learners on Code with Noor, and speaks on programming, software careers, engineering, and practical AI.";
 
 /** Changes whenever the words on either speaking page do. Shown on the page, and in its markup */
-export const UPDATED = '2026-12-29';
+export const UPDATED = '2026-12-31';
 
 /** The photo at the top of both pages: he is on stage, and the slide says who he is */
 export const STAGE_PHOTO = 'mohammad-noor-hi-im-noor-ieee-softverse-2026.jpg';
@@ -561,7 +569,7 @@ export const englishPage = {
   },
   about: [
     shortBio,
-    'At Expedia Group he created The Wizard, an internal AI platform that turned major Java upgrades from weeks of work into hours, and he has trained hundreds of engineers on AI-assisted development. He studied Computer Engineering at the University of Jordan, and from 2013 to 2017 he taught C++ there as a volunteer, to classes of about 150 students.',
+    'At Expedia Group he created The Wizard, an internal AI platform that turned major Java upgrades from weeks of work into under 1 hour per app, and he has trained hundreds of engineers on AI-assisted development. He studied Computer Engineering at the University of Jordan, and from 2013 to 2017 he taught C++ there as a volunteer, to classes of about 150 students.',
   ],
   facts: quickFacts,
   studentTopics,
@@ -609,7 +617,6 @@ export const englishPage = {
     facts: 'Speaker quick facts',
     copyBio: 'Copy the bio',
     bioCopied: 'Bio copied',
-    resume: 'View resume',
     talks: 'Talks I Have Given',
     talksIntro: 'The three newest are about AI, all given in Amman in 2026. I can give any of these again, fitted to the people in your room. The slides are all on present.bynoor.io.',
     early: 'And an early one:',
@@ -644,6 +651,6 @@ export const englishPage = {
     channelNames: Object.fromEntries(organizerChannels.map(({ id, label }) => [id, label])),
     connect: 'All ways to connect',
     updated: 'Last updated',
-    updatedOn: '29 December 2026',
+    updatedOn: '31 December 2026',
   },
 };

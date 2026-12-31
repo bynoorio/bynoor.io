@@ -1,5 +1,3 @@
-import { RESUME_HREF } from './work-with-me.js';
-
 /**
  * Where a mistyped address was probably going. `words` are what people write in
  * the address, and `go` is the button that takes them there. The ones with a
@@ -10,8 +8,8 @@ export const lostPages = [
   { name: 'Interview prep kit', star: true, go: 'Open the interview prep kit', href: '/technical-interview-preparation-kit/', words: ['interview', 'preparation', 'prep', 'technical', 'coding', 'cheatsheet', 'leetcode', 'kit', 'dsa'] },
   { name: 'Work with me', star: true, go: 'Work with me', href: '/connect/', words: ['connect', 'contact', 'booking', 'book', 'hire', 'email', 'meeting', 'consulting'] },
   { name: 'Projects', star: true, go: 'See my projects', href: '/#projects', words: ['projects', 'project', 'portfolio'] },
-  { name: 'Resume', star: true, go: 'Open my resume', href: RESUME_HREF, words: ['resume', 'cv'] },
   { name: 'Press kit', go: 'Open the press kit', href: '/press/', words: ['press', 'media', 'bio', 'headshot', 'photos'] },
+  { name: 'Resume', go: 'Ask for my resume', href: '/resume/', words: ['resume', 'cv'] },
   { name: 'Journey', go: 'See my journey', href: '/#journey', words: ['journey', 'about', 'career', 'experience'] },
   { name: 'Learn with me', go: 'Learn with me', href: '/#teach', words: ['learn', 'teach', 'courses', 'course', 'youtube'] },
 ];
@@ -26,7 +24,7 @@ export const stars = [{ name: 'Home', href: '/' }, ...lostPages.filter(({ star }
  * across the page, in from the left when it runs down a phone. The last is the
  * missing page's.
  */
-export const drift = { across: [52, 34, 58, 40, 60, 44, 26], down: [26, 16, 34, 20, 36, 22, 40] };
+export const drift = { across: [52, 34, 58, 40, 60, 26], down: [26, 16, 34, 20, 36, 40] };
 export const ROW = 48; // height of a row on a phone
 
 /** A star's place in either drawing: one unit is a column, or a pixel */

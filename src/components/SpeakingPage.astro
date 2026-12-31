@@ -20,7 +20,6 @@ import {
   organizerQuote,
   workshopQuote,
   publishedTalks,
-  RESUME_HREF,
   SPEAKER_URL,
   STAGE_PHOTO,
   talkId,
@@ -71,6 +70,8 @@ const schemas = await speakingSchemas(page, { talks, photo, other });
     <link rel="alternate" hreflang="en" href={SPEAKER_URL} />
     <link rel="alternate" hreflang="ar" href={ARABIC_URL} />
     <link rel="alternate" hreflang="x-default" href={SPEAKER_URL} />
+    <link rel="alternate" type="text/plain" href="https://present.bynoor.io/llms.txt" title="All talks by Mohammad Noor Abu Khlaif, as plain text" />
+    <link rel="alternate" type="text/plain" href="https://present.bynoor.io/llms-full.txt" title="All talks by Mohammad Noor Abu Khlaif, full text" />
     <ShareCard card="speaking" type="profile" {...share} />
     <slot name="head" />
 
@@ -129,7 +130,6 @@ const schemas = await speakingSchemas(page, { talks, photo, other });
           {page.about.slice(1).map((text) => <p>{text}</p>)}
           <div class="speaking__actions">
             <button type="button" class="speaking__cta speaking__cta--pine" data-copy-bio={words.bioCopied} hidden>{words.copyBio}</button>
-            <a href={RESUME_HREF} target="_blank" rel="noopener" class="speaking__cta speaking__cta--quiet">{words.resume}</a>
           </div>
         </div>
         <dl class="who__facts" aria-label={words.facts}>

@@ -4,12 +4,11 @@
 const { quote } = Astro.props;
 const pieces = (text) => text.split(/\[\[|\]\]/);
 ---
-<figure class="room">
-  <p class="room__kicker">From the room</p>
-  <blockquote class="room__words">
+<figure class="voice">
+  <blockquote class="voice__words">
     {quote.paragraphs.map((text) => <p>{pieces(text).map((piece, n) => n % 2 ? <mark>{piece}</mark> : piece)}</p>)}
   </blockquote>
-  <figcaption class="room__by">
+  <figcaption class="voice__by">
     <a href={quote.profile} target="_blank" rel="noopener">{quote.name}<span class="sr-only"> on LinkedIn (opens in a new tab)</span></a>
     <span>{quote.role}</span>
     <span>{quote.context}</span>

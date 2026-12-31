@@ -1,20 +1,23 @@
 ---
-// localhost, drawn as a house. `opens` is the same house after git push: the
-// reader opens the door. Without JavaScript it is already open
-const { opens = false } = Astro.props;
+// localhost, drawn as a house. Six windows upstairs, one for every commit:
+// `lit` of them have the light on. `opens` is the same house after git push,
+// where the reader opens the door. Without JavaScript it is already open
+const { opens = false, lit = 0 } = Astro.props;
 ---
-<svg class:list={['house', { 'is-open': opens }]} viewBox="0 30 640 530" aria-hidden="true">
-  <path class="house__roof" d="M20 214L320 40L620 214Z" />
-  <rect class="house__sign" x="190" y="128" width="260" height="58" rx="10" />
-  <text class="house__name house__name--old" x="320" y="167" text-anchor="middle">localhost</text>
-  {opens && <text class="house__name house__name--new" x="320" y="167" text-anchor="middle">github.io</text>}
-  <rect class="house__wall" x="60" y="214" width="520" height="342" />
-  <rect class="house__room" x="92" y="246" width="316" height="310" />
-  <path class="house__line" d="M212 470H396M232 470V552M378 470V552" />
-  <rect class="house__screen" x="246" y="376" width="122" height="84" rx="8" />
-  <path class="house__text" d="M268 402H330M268 424H346" />
-  <svg x="104" y="396" width="128" height="157" viewBox="0 0 160 196"><use href="#bot" /></svg>
-  <rect class="house__glow" x="444" y="330" width="106" height="226" />
-  <g class="house__door"><rect x="444" y="330" width="106" height="226" rx="4" /><circle cx="530" cy="446" r="7" /></g>
-  <g class="house__lock"><rect x="475" y="416" width="44" height="36" rx="6" /><path d="M484 416V404A13 13 0 0 1 510 404V416" /></g>
+<svg class:list={['house', { 'house--opens': opens }]} viewBox="0 10 640 600" aria-hidden="true">
+  <path class="house__beam" d="M444 380L550 380L720 608H330Z" />
+  <path class="house__roof" d="M20 176L320 20L620 176Z" />
+  <rect class="house__wall" x="60" y="176" width="520" height="430" />
+  <rect class="house__sign" x="196" y="98" width="248" height="56" rx="8" />
+  <text class="house__name house__name--old" x="320" y="137" text-anchor="middle">localhost</text>
+  {opens && <text class="house__name house__name--new" x="320" y="137" text-anchor="middle">github.io</text>}
+  {[0, 1, 2, 3, 4, 5].map((n) => <g class:list={['house__window', { 'is-lit': n < lit }]} style={`--n:${n}`}><rect x={90 + n * 80} y="204" width="58" height="84" rx="4" /><path d={`M${119 + n * 80} 204V288M${90 + n * 80} 246H${148 + n * 80}`} /></g>)}
+  <rect class="house__room" x="92" y="318" width="316" height="288" />
+  <path class="house__line" d="M212 520H396M232 520V604M378 520V604" />
+  <rect class="house__screen" x="250" y="432" width="118" height="80" rx="8" />
+  <path class="house__text" d="M270 458H330M270 480H346" />
+  <svg x="104" y="448" width="132" height="158" viewBox="0 0 160 192"><use href="#bot" /></svg>
+  <rect class="house__glow" x="444" y="380" width="106" height="226" />
+  <g class="house__door"><rect x="444" y="380" width="106" height="226" rx="3" /><circle cx="530" cy="496" r="7" /></g>
+  <g class="house__lock"><rect x="475" y="466" width="44" height="36" rx="6" /><path d="M484 466V454A13 13 0 0 1 510 454V466" /></g>
 </svg>

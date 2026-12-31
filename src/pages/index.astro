@@ -51,10 +51,19 @@ const projects = [
   },
   {
     "@type": "WebSite",
+    "@id": "https://hirefound.com/#website",
     name: "HireFound",
-    url: "https://mohnoor94.github.io/hire-found/",
-    description: "Client site, still in the making, for Yasmin Blasi, a career matchmaker in MENA, with a path each for employers and job seekers.",
+    url: "https://hirefound.com/",
+    description: "Client site for Yasmin Blasi, a TEDx speaker and founder of HireFound in Jordan. Mohammad Noor Abu Khlaif did the design, the words and the code.",
     creator,
+    about: { "@type": "Person", "@id": "https://hirefound.com/#person", name: "Yasmin Blasi", url: "https://hirefound.com/" },
+    subjectOf: {
+      "@type": "Article",
+      "@id": "https://hirefound.com/finding-the-seat/#article",
+      headline: "Finding the seat: how hirefound.com was made",
+      url: "https://hirefound.com/finding-the-seat/",
+      author: creator,
+    },
   },
 ];
 const projectList = {
@@ -114,7 +123,7 @@ const projectList = {
     "name": "Mohammad Noor Abu Khlaif | Engineer, Tech Speaker & Trainer",
     "description": "Mohammad Noor Abu Khlaif: Software Engineer (Expedia Group, ex-Amazon), tech speaker, workshop trainer, and educator. Talks at present.bynoor.io. Connect on LinkedIn (linkedin.com/in/mohnoor94) and professional Instagram @bynoor.io.",
     "url": "https://bynoor.io",
-    "dateModified": "2026-12-29T00:00:00+00:00",
+    "dateModified": "2026-12-31T00:00:00+00:00",
     "significantLink": [
       "https://bynoor.io/speaking/",
       "https://bynoor.io/writing/",
@@ -124,7 +133,8 @@ const projectList = {
       "https://bynoor.io/connect/",
       "https://cal.com/mohammad-noor",
       "https://www.youtube.com/@CodeWithNoor",
-      "https://areej.io/noise-to-signal"
+      "https://areej.io/noise-to-signal",
+      "https://hirefound.com/finding-the-seat/"
     ]
   }
   </script>
@@ -160,7 +170,7 @@ const projectList = {
           "@id": "https://present.bynoor.io/first-website/#talk",
           "name": "Build Your First Real Website with AI: From Idea to Live URL",
           "url": "https://present.bynoor.io/first-website/",
-          "datePublished": "2026-12-27",
+          "datePublished": "2026-12-29",
           "inLanguage": "en",
           "description": "Build a real website with AI, live: plan it, build it, design it, save the data, and put it online with GitHub Pages. Made for students at Al Hussein Technical University (HTU) in Amman.",
           "author": { "@id": "https://bynoor.io/#person" },
@@ -183,7 +193,7 @@ const projectList = {
           "@id": "https://present.bynoor.io/learn-right/#talk",
           "name": "Are You Learning the Wrong Things?",
           "url": "https://present.bynoor.io/learn-right/",
-          "datePublished": "2026-12",
+          "datePublished": "2026-12-19",
           "inLanguage": "en",
           "description": "Use AI like an engineer. Build skills and solutions that actually matter. Delivered in Amman with IEEE SIGHT at Applied Science University (ASU).",
           "author": { "@id": "https://bynoor.io/#person" },
@@ -415,7 +425,7 @@ const projectList = {
       <p>Building & leading AI-powered developer platforms. SDE III at Expedia Group (ex-Amazon). Based in Amman, Jordan. 14+ years building software, 14+ years teaching it.</p>
       
       <h2>About</h2>
-      <p>I build AI-powered tools that help engineers move faster. I created The Wizard, an internal AI developer platform that turned major Java upgrades from weeks of work into hours. Named Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026).</p>
+      <p>I build AI-powered tools that help engineers move faster. I created The Wizard, an internal AI developer platform that turned major Java upgrades from weeks of work into under 1 hour per app. Named Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026).</p>
       <p>Open to select Senior Software Engineer and Staff Software Engineer opportunities in Jordan, Gulf/GCC, Europe, and remote. Also available for technical consulting and AI platform advisory.</p>
       
       <h2>Skills & Technologies</h2>
@@ -449,8 +459,8 @@ const projectList = {
         <li><a href="https://present.bynoor.io/first-website/">Build Your First Real Website with AI: From Idea to Live URL</a> (Dec 2026, for students at Al Hussein Technical University (HTU), Amman)</li>
         <li><a href="https://present.bynoor.io/learn-right/">Are You Learning the Wrong Things?</a> (Dec 2026, IEEE SIGHT at Applied Science University (ASU), Amman)</li>
         <li><a href="https://present.bynoor.io/ai-swe-2026/">The AI-Augmented Software Engineer: Beyond Code Generation</a> (Nov 2026, University of Jordan, Amman)</li>
-        <li><a href="https://present.bynoor.io/market/">Cracking the Tech Job Market</a> (May 2024)</li>
-        <li><a href="https://present.bynoor.io/interview/">Cracking the Tech Job Interview</a> (May 2024)</li>
+        <li><a href="https://present.bynoor.io/market/">Cracking the Tech Job Market</a> (May 2024, University of Jordan, Amman)</li>
+        <li><a href="https://present.bynoor.io/interview/">Cracking the Tech Job Interview</a> (May 2024, University of Jordan, Amman)</li>
         <li><a href="https://present.bynoor.io/java/">The New Java</a> (Apr 2021)</li>
       </ul>
 
@@ -503,7 +513,6 @@ const projectList = {
 
             <div class="hero__actions">
               <a href="https://cal.com/mohammad-noor" target="_blank" rel="noopener" class="hero__btn hero__btn--primary" aria-label="Book a conversation with Mohammad Noor Abu Khlaif on Cal.com">Book a conversation</a>
-              <a href="/mohammad-noor-abu-khlaif-software-engineer-resume.pdf" target="_blank" rel="noopener" class="hero__btn hero__btn--secondary hero__resume-link" aria-label="View Resume of Mohammad Noor Abu Khlaif (PDF)">View Resume</a>
             </div>
 
             <p class="hero__reassurance">

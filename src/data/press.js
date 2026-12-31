@@ -11,13 +11,12 @@ import {
   INSTAGRAM_URL,
   LINKEDIN_URL,
   PRESENT_URL,
-  RESUME_HREF,
   UPDATED,
 } from './speaking.js';
 import { YOUTUBE_URL } from './identity.js';
 
 export const PRESS_URL = 'https://bynoor.io/press/';
-export { CAL_BASE, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, PRESENT_URL, RESUME_HREF, UPDATED, YOUTUBE_URL };
+export { CAL_BASE, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, PRESENT_URL, UPDATED, YOUTUBE_URL };
 
 export const pressPhotos = [
   {
@@ -93,7 +92,7 @@ export const pressBios = [
     label: 'Short bio',
     hint: 'Event pages, Instagram and LinkedIn posts',
     paragraphs: [
-      'Mohammad Noor Abu Khlaif helps engineers use AI well, without losing the fundamentals. He is a Senior Software Engineer and the first AI Champion at Expedia Group, where he created The Wizard, an AI platform that cut major Java upgrades from weeks to hours, and has trained hundreds of engineers in AI-assisted development. He has helped hire dozens of engineers at Amazon and Expedia Group, and teaches programming in Arabic to more than 18,000 subscribers on Code with Noor.',
+      'Mohammad Noor Abu Khlaif helps engineers use AI well, without losing the fundamentals. He is a Senior Software Engineer and the first AI Champion at Expedia Group, where he created The Wizard, an AI platform that cut major Java upgrades from weeks to under 1 hour per app, and has trained hundreds of engineers in AI-assisted development. He has helped hire dozens of engineers at Amazon and Expedia Group, and teaches programming in Arabic to more than 18,000 subscribers on Code with Noor.',
     ],
   },
   {
@@ -101,7 +100,7 @@ export const pressBios = [
     label: 'Full bio',
     hint: 'Conference programs and podcasts',
     paragraphs: [
-      'Mohammad Noor Abu Khlaif is a Senior Software Engineer at Expedia Group and a speaker on AI, software engineering and tech careers. He created The Wizard, an internal AI platform that cut major Java upgrades from weeks to hours, and has trained hundreds of engineers in AI-assisted development. In 2026 he was named Expedia Group’s first AI Champion. He previously worked at Amazon and Wiley, and has helped hire dozens of engineers at Amazon and Expedia Group.',
+      'Mohammad Noor Abu Khlaif is a Senior Software Engineer at Expedia Group and a speaker on AI, software engineering and tech careers. He created The Wizard, an internal AI platform that cut major Java upgrades from weeks to under 1 hour per app, and has trained hundreds of engineers in AI-assisted development. In 2026 he was named Expedia Group’s first AI Champion. He previously worked at Amazon and Wiley, and has helped hire dozens of engineers at Amazon and Expedia Group.',
       'Teaching came first. Noor began in 2013 as a volunteer at the University of Jordan, where he studied Computer Engineering, teaching groups of about 150 students. Today, more than 18,000 people subscribe to his Arabic YouTube channel, Code with Noor. Based in Amman, he gives talks and hands-on workshops in Arabic and English.',
     ],
   },

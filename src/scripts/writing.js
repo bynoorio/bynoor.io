@@ -22,6 +22,44 @@ export function initWriting() {
   initDoor(announce);
   initGradeRun();
   initRefund(announce);
+  initCity();
+  initCall(announce);
+  initFleet(announce);
+  initBridge(announce);
+  initScenes();
+}
+
+/** The building on /writing/: a room lights up when the reader gets to it, and the
+    empty one has a switch. Without this, every light is on */
+export function initBuilding() {
+  const floors = document.querySelectorAll('[data-floor], [data-yours]');
+  const empty = document.querySelector('[data-yours]');
+  const button = empty?.querySelector('[data-switch]');
+  if (button) {
+    const set = (on) => {
+      empty.classList.toggle('is-dark', !on);
+      button.setAttribute('aria-pressed', String(on));
+      button.textContent = on ? 'Turn off the light' : 'Turn on the light';
+    };
+    button.hidden = false;
+    button.addEventListener('click', () => set(empty.classList.contains('is-dark')));
+    set(false);
+  }
+  if (calm() || !('IntersectionObserver' in window)) return;
+  const watch = new IntersectionObserver(
+    (entries) =>
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        target.classList.remove('is-waiting');
+        watch.unobserve(target);
+      }),
+    { threshold: 0.35 }
+  );
+  floors.forEach((floor) => {
+    if (floor === empty) return;
+    floor.classList.add('is-waiting');
+    watch.observe(floor);
+  });
 }
 
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -187,6 +225,107 @@ function initRefund(announce) {
     reset.addEventListener('click', start);
     root.hidden = false;
   });
+}
+
+/** Shout a number, and stand on that building */
+function initCity() {
+  document.querySelectorAll('[data-city]').forEach((root) => {
+    const input = root.querySelector('[data-city-input]');
+    const num = root.querySelector('[data-city-num]');
+    const towers = Array.from(root.querySelectorAll('[data-from]'));
+    const stand = () => {
+      const value = Number(input.value);
+      num.textContent = value.toLocaleString('en-US');
+      const here = towers.findLast((tower) => Number(tower.dataset.from) <= value) ?? towers[0];
+      towers.forEach((tower) => tower.classList.toggle('is-here', tower === here));
+    };
+    root.querySelector('[data-city-ask]').hidden = false;
+    root.classList.add('is-live');
+    input.addEventListener('input', stand);
+    stand();
+  });
+}
+
+/** 3:07 AM. It keeps ringing until the reader takes the call */
+function initCall(announce) {
+  document.querySelectorAll('[data-call]').forEach((root) => {
+    const get = (name) => root.querySelector(`[data-call-${name}]`);
+    const [note, buttons, answer, pass, bot] = ['note', 'buttons', 'answer', 'pass', 'bot'].map(get);
+    buttons.hidden = false;
+    pass.addEventListener('click', () => {
+      bot.textContent = 'Not me. Bye!';
+      root.classList.add('is-gone');
+      pass.hidden = true;
+      answer.focus({ preventScroll: true });
+      announce('The robot: Not me. Bye! It is still ringing.');
+    });
+    answer.addEventListener('click', () => {
+      root.classList.add('is-answered');
+      note.textContent = 'PR #12. Eight lines. Refunds. You approved it right after lunch.';
+      note.tabIndex = -1;
+      note.focus({ preventScroll: true });
+      buttons.hidden = true;
+      announce(note.textContent);
+    });
+  });
+}
+
+/** The Wizard goes over the fleet, and leaves one app to a human */
+function initFleet(announce) {
+  document.querySelectorAll('[data-fleet]').forEach((root) => {
+    const [line, sub, run] = ['line', 'sub', 'run'].map((name) => root.querySelector(`[data-fleet-${name}]`));
+    const apps = Array.from(root.querySelectorAll('li'));
+    const old = [line.innerHTML, sub.textContent];
+    root.hidden = false;
+    run.addEventListener('click', () => {
+      if (run.getAttribute('aria-disabled') === 'true') return;
+      run.setAttribute('aria-disabled', 'true');
+      apps.forEach((app) => app.classList.remove('is-new', 'is-human'));
+      [line.innerHTML, sub.textContent] = old;
+      const step = calm() ? 0 : 120;
+      apps.forEach((app, n) =>
+        setTimeout(() => app.classList.add('human' in app.dataset ? 'is-human' : 'is-new'), step * (n + 1))
+      );
+      setTimeout(() => {
+        line.innerHTML = 'One app <em>needs a human.</em>';
+        sub.textContent = 'Login has a custom security config. The Wizard knows what it shouldn’t touch, and it says so. That one is yours.';
+        run.textContent = 'Run it again';
+        run.removeAttribute('aria-disabled');
+        announce(`${line.textContent} ${sub.textContent}`);
+      }, step * (apps.length + 2));
+    });
+  });
+}
+
+/** The same bridge and the same week, before and after the machine */
+function initBridge(announce) {
+  document.querySelectorAll('[data-week]').forEach((root) => {
+    const build = root.querySelector('[data-week-build]');
+    root.classList.remove('is-built');
+    build.hidden = false;
+    build.addEventListener('click', () => {
+      const built = root.classList.toggle('is-built');
+      build.textContent = built ? 'Sweep by hand again' : 'Build the machine';
+      announce(built ? 'The tool cleans. You build.' : 'You sweep. Every day.');
+    });
+  });
+}
+
+/** Each scene plays once, when the reader gets to it. Without this, it just stands there */
+function initScenes() {
+  const main = document.querySelector('.writing');
+  if (!main || calm() || !('IntersectionObserver' in window)) return;
+  const watch = new IntersectionObserver(
+    (entries) =>
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        target.classList.add('is-in');
+        watch.unobserve(target);
+      }),
+    { rootMargin: '0px 0px -15% 0px' }
+  );
+  main.classList.add('is-staged');
+  main.querySelectorAll('.act, .step-word, .commit-step, .bar, .tens, .stack li').forEach((el) => watch.observe(el));
 }
 
 function initToc() {
@@ -414,6 +553,10 @@ function initHabitCheckpoints(announce) {
         answered += 1;
         if (matched) correct += 1;
         announce(why.textContent.trim());
+        const judge = card.closest('[data-writing-vote]').querySelector('[data-judge]');
+        judge.querySelector('[data-judge-board]').textContent = isRightHabit ? 'Right' : 'Wrong';
+        judge.classList.toggle('is-right', isRightHabit);
+        judge.classList.toggle('is-wrong', !isRightHabit);
 
         if (scoreEl) {
           scoreEl.hidden = false;

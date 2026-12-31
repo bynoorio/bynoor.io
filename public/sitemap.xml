@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bynoor.io/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bynoor.io/profile-pic.webp</image:loc>
     </image:image>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://bynoor.io/speaking/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://bynoor.io/speaking/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://bynoor.io/ar/speaking/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bynoor.io/speaking/"/>
@@ -22,10 +22,10 @@
       <image:loc>https://bynoor.io/_astro/mohammad-noor-hi-im-noor-ieee-softverse-2026.DvPry2Bi_Zeqxnt.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bynoor.io/_astro/mohammad-noor-first-website-workshop-htu-amman-2026.9OePKKRZ_1p4PO0.jpg</image:loc>
+      <image:loc>https://bynoor.io/_astro/mohammad-noor-first-website-workshop-htu-amman-2026.s08l1cF2_2nMbkx.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bynoor.io/_astro/mohammad-noor-presenting-first-website-htu-amman-2026.zbGXH-4Z_1vXqt1.jpg</image:loc>
+      <image:loc>https://bynoor.io/_astro/mohammad-noor-presenting-first-website-htu-amman-2026.DtitDyzG_xmlsE.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://bynoor.io/_astro/mohammad-noor-students-group-htu-amman-2026.D5uSLtob_Z1GTkPc.jpg</image:loc>
@@ -47,11 +47,14 @@
     </image:image>
     <image:image>
       <image:loc>https://bynoor.io/_astro/mohammad-noor-opening-ai-talk-university-of-jordan-2026.Bw80LGdF_14ezFt.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bynoor.io/_astro/mohammad-noor-tech-job-market-talk-university-of-jordan-2024.BIT5938c_2qFpnP.jpg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bynoor.io/ar/speaking/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://bynoor.io/speaking/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://bynoor.io/ar/speaking/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bynoor.io/speaking/"/>
@@ -59,10 +62,10 @@
       <image:loc>https://bynoor.io/_astro/mohammad-noor-hi-im-noor-ieee-softverse-2026.DvPry2Bi_Zeqxnt.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bynoor.io/_astro/mohammad-noor-first-website-workshop-htu-amman-2026.9OePKKRZ_1p4PO0.jpg</image:loc>
+      <image:loc>https://bynoor.io/_astro/mohammad-noor-first-website-workshop-htu-amman-2026.s08l1cF2_2nMbkx.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bynoor.io/_astro/mohammad-noor-presenting-first-website-htu-amman-2026.zbGXH-4Z_1vXqt1.jpg</image:loc>
+      <image:loc>https://bynoor.io/_astro/mohammad-noor-presenting-first-website-htu-amman-2026.DtitDyzG_xmlsE.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://bynoor.io/_astro/mohammad-noor-students-group-htu-amman-2026.D5uSLtob_Z1GTkPc.jpg</image:loc>
@@ -85,10 +88,13 @@
     <image:image>
       <image:loc>https://bynoor.io/_astro/mohammad-noor-opening-ai-talk-university-of-jordan-2026.Bw80LGdF_14ezFt.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://bynoor.io/_astro/mohammad-noor-tech-job-market-talk-university-of-jordan-2024.BIT5938c_2qFpnP.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://bynoor.io/writing/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bynoor.io/_astro/mohammad-noor-first-website-workshop-htu-amman-2026.9OePKKRZ_1p4PO0.jpg</image:loc>
     </image:image>
@@ -101,7 +107,7 @@
   </url>
   <url>
     <loc>https://bynoor.io/writing/build-your-first-website-with-ai/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bynoor.io/_astro/mohammad-noor-first-website-workshop-htu-amman-2026.9OePKKRZ_1p4PO0.jpg</image:loc>
     </image:image>
@@ -111,27 +117,30 @@
   </url>
   <url>
     <loc>https://bynoor.io/writing/are-you-learning-the-wrong-things/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bynoor.io/_astro/mohammad-noor-learn-right-talk-asu-amman-2026.l5BWaGzj_tSfxb.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://bynoor.io/_astro/mohammad-noor-talking-with-students-asu-amman-2026.BTaAtt1L_Z1n5bbd.jpg</image:loc>
     </image:image>
-  </url>
-  <url>
-    <loc>https://bynoor.io/writing/ai-augmented-software-engineer/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image>
-      <image:loc>https://bynoor.io/_astro/mohammad-noor-ai-software-engineer-talk-university-of-jordan-2026.CqGjAc9D_Z2izIhe.jpg</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://bynoor.io/_astro/mohammad-noor-ai-writes-code-university-of-jordan-2026.C2ZW_x2y_Z1tHwDp.jpg</image:loc>
     </image:image>
   </url>
   <url>
+    <loc>https://bynoor.io/writing/how-to-review-ai-generated-code/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://bynoor.io/_astro/mohammad-noor-ai-software-engineer-talk-university-of-jordan-2026.CqGjAc9D_Z2izIhe.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bynoor.io/_astro/mohammad-noor-opening-ai-talk-university-of-jordan-2026.Bw80LGdF_14ezFt.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://bynoor.io/connect/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://bynoor.io/technical-interview-preparation-kit/</loc>

@@ -22,7 +22,6 @@ This document gives detailed context, written by his own website, about **Mohamm
 - **Presentations & Slide Decks:** https://present.bynoor.io (plain text for AI: https://present.bynoor.io/llms.txt)
 - **Speaking, Workshops & Connect Page:** https://bynoor.io/connect/
 - **Book a 30-Minute Intro Call:** https://cal.com/mohammad-noor (shortlink: https://bynoor.io/cal)
-- **Resume (PDF):** https://bynoor.io/cv
 - **YouTube (Code with Noor):** https://www.youtube.com/@CodeWithNoor
 - **GitHub Personal Profile:** https://github.com/mohnoor94
 - **GitHub Organizations:** https://github.com/bynoorio (Product Lab), https://github.com/GoBanana-io (AI Agent Tooling)
@@ -41,12 +40,27 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
 ## Writing & Guides (bynoor.io/writing/)
 
 - **Index:** https://bynoor.io/writing/
-- **Build Your First Real Website with AI: From Idea to Live URL:** https://bynoor.io/writing/build-your-first-website-with-ai/ (step-by-step guide from an empty folder to a live URL using Git, GitHub, SPEC.md, AGENTS.md, design skills, Supabase with MCP, and GitHub Pages).
+- **Build Your First Real Website with AI: From Idea to Live URL:** https://bynoor.io/writing/build-your-first-website-with-ai/ (step-by-step guide from an empty folder to a live URL in six commits, with every prompt and command. From the December 2026 workshop at Al Hussein Technical University (HTU), Amman).
   - **How do you build a real website with AI?** Work in six small steps and save each one with Git: start a repository, write a short SPEC.md, build an ugly version with fake data, redesign it with a skill, save real data in Supabase, and publish it on GitHub Pages. In every step you decide, AI types, and you check.
-- **Are You Learning the Wrong Things?:** https://bynoor.io/writing/are-you-learning-the-wrong-things/ (career and learning essay covering the 2026 junior bar, Git, APIs, SQL, the AI stack in plain words, ten habits to test yourself on, and seven ways to use AI beyond code).
+  - **Can I build a website with AI for free?** Yes, for a first project. GitHub Pages is free for a public repository, Supabase has a free plan, and most AI tools have a free tier with limits. When you hit one in the middle of a step, your last commit is safe, and another AI can take over.
+  - **Do I need to know how to code?** You need enough to check. If you’ve touched HTML, CSS and JavaScript and survived one database course, you’re ready. AI types, but somebody has to read what it typed and say no, and that somebody is you.
+  - **What is the difference between SPEC.md, AGENTS.md and SKILL.md?** SPEC.md is about the project: what you’re building, for whom, and what you left out. AGENTS.md is a note to any AI that opens the folder: read the spec first, ask before adding things. SKILL.md is an expert’s playbook for one kind of work, like design.
+  - **Which AI is best for building a website?** The one you have open. I used Antigravity for two steps and Claude for the next two, on the same project, and the project didn’t care. Keep the decisions in your folder instead of the chat, and you can change AI any day.
+  - **Is it safe to put a Supabase key in a public website?** The publishable key, yes: it’s made to be public. What protects your data is the rules on the table (Row Level Security): visitors can read and post cards, nothing else. The secret key never goes in the page or on GitHub.
+- **Are You Learning the Wrong Things?:** https://bynoor.io/writing/are-you-learning-the-wrong-things/ (what a junior software engineer needs in 2026, the AI stack in plain words, and ten habits to test yourself on. From the December 2026 talk of the same name at Applied Science University (ASU), Amman).
   - **What should a junior software engineer learn in 2026?** The old foundation still counts: one language, problem solving, OOP, databases, and soft skills. Add what university usually skips: Git and pull requests, APIs, and SQL inside a real app. Then the new part: use AI on purpose, explain the result out loud, and prove it’s right. Memorizing syntax is the wrong thing.
-- **The AI-Augmented Software Engineer: Beyond Code Generation:** https://bynoor.io/writing/ai-augmented-software-engineer/ (engineering deep dive on reviewing AI-written code, Java4Shell, building The Wizard at scale, and why teams pay engineers for judgment).
-  - **What is an AI-augmented software engineer?** An engineer who lets AI do the typing and keeps the judgment. They ask what can break before any code exists, keep every change small enough to read, attack it before they merge it, and own it in production. Code generation is only the middle of the job.
+  - **Is it still worth learning to code in 2026?** Yes. AI types the syntax, so what’s left is deciding what to build, reading what came back, and proving it’s right. You can’t do any of the three without the foundation. What stopped being worth it is memorizing syntax for its own sake.
+  - **Will AI replace junior developers?** It replaced one proof: “my code works” isn’t enough anymore. The juniors who stand out can explain the code, use AI on purpose, and catch its mistakes. That used to be a senior’s job. Now it’s the interview.
+  - **Which programming language should I learn first?** One. Python, JavaScript, Java or C++ are all fine. Pick one, go deep enough to debug it and ship something with it, and add SQL. The language is not the point. Going deep is.
+  - **Is it cheating to use AI for my graduation project?** Check your university’s rules first. My answer: using AI is not cheating. Shipping code you can’t explain is. If somebody points at line 12 and asks why, you should have an answer.
+  - **What is the difference between an LLM and an AI agent?** An LLM answers you. An agent gets a goal, uses tools, reads the result, and tries again until it’s done. MCP is the plug it uses to reach your tools, and a skill is a playbook it can reuse.
+- **AI Wrote It. You Own It: How to Review AI-Generated Code:** https://bynoor.io/writing/how-to-review-ai-generated-code/ (a pull request with two hidden bugs, a seven-question checklist with a pull request template, Java4Shell and The Wizard. From the November 2026 talk The AI-Augmented Software Engineer at the University of Jordan, Amman).
+  - **How do you review AI-generated code?** Start before the code: ask what can break. Keep the change small enough to read in five minutes. Then check what AI skips quietly: who is allowed to do this, what happens if it runs twice, what happens when something is missing, and whether everything it calls exists. Attack it with hostile tests and a fresh chat, read every line, and let a human merge.
+  - **Can AI review its own code?** Not in the same chat. That one defends its own work. A fresh chat with one order, “find the holes in this diff,” finds real things. Then a human reads it, because two AIs agreeing still leaves nobody who understands what is about to ship.
+  - **What bugs does AI-generated code usually have?** In my experience, not typos. The ones nobody asked about: a missing check on who owns the record, two requests at the same time, a call that fails halfway, or a command that doesn’t exist. The code looks clean, and that’s the problem.
+  - **How big should an AI-generated pull request be?** Small enough to review in about five minutes. If AI drops 400 lines on you, send it back and ask for one piece at a time.
+  - **Who is responsible when AI-generated code breaks?** Whoever merged it. Production pages you, not the model. That’s also why the review is the job now, and not the boring part before it.
+  - **Should an AI agent merge its own pull requests?** Not where I work. The Wizard, our internal platform at Expedia Group, can prepare an upgrade on its own from start to pull request, and it says which parts need a human. A person still reviews before anything merges. Always.
 
 ## Published Talks & Presentations (present.bynoor.io)
 
@@ -55,6 +69,7 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
 ### 1. Build Your First Real Website with AI: From Idea to Live URL
 - **URL:** https://present.bynoor.io/first-website/
 - **Plain text:** https://present.bynoor.io/first-website/index.md
+- **Recap:** https://www.linkedin.com/posts/mohnoor94_ai-softwareengineering-jordantech-activity-7544445613657198592-L3No
 - **Date:** December 2026
 - **Audience:** Students at Al Hussein Technical University (HTU), Amman
 - **Language:** English slides
@@ -104,6 +119,7 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
 - **URL:** https://present.bynoor.io/market/
 - **Plain text:** https://present.bynoor.io/market/index.md
 - **Date:** May 2024
+- **Venue:** University of Jordan, Amman
 - **Audience:** Computer science and engineering students, bootcamp graduates, junior developers
 - **Key Sections & Takeaways:**
   - Software engineering interview basics, soft skills, and core CS foundations.
@@ -115,6 +131,7 @@ Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at E
 - **URL:** https://present.bynoor.io/interview/
 - **Plain text:** https://present.bynoor.io/interview/index.md
 - **Date:** May 2024
+- **Venue:** University of Jordan, Amman
 - **Audience:** University students (freshman through senior year) and software engineering candidates
 - **Companion Guide:** https://bynoor.io/technical-interview-preparation-kit/
 - **Key Sections & Takeaways:**
@@ -184,7 +201,7 @@ Event organizers and engineering leaders can book Mohammad Noor Abu Khlaif for c
 - **Aura (https://aura.bynoor.io):** His own product, live now. Listens to 152+ YouTube finance channels, picks out every stock call they make and scores how strong it is: 6,825+ calls across 957+ stocks so far. Built with Cloudflare Workers, Claude Sonnet 5.5, TypeSafe Jev, Python 3.13, FastAPI, Google Cloud Run, Supabase and Next.js 16.
 - **Nebula (https://nebula.bynoor.io/):** His own product, live now, with its code at https://github.com/bynoorio/nebula. Stories of 340+ startups from MENA, Asia and beyond: the problem, how the company made money and what went wrong, with cited sources and a summary in Arabic. Built with Astro 7, TypeScript and Cloudflare Workers.
 - **areej.io (https://areej.io/):** Personal site for Areej Amer, a platform and observability leader. Mohammad Noor Abu Khlaif did the brand strategy, design, copywriting, build and launch in 2026. Built with React 19, TypeScript, Vite 8, GSAP, Lenis, Cal.com and Cloudflare Workers. How it was made: https://areej.io/noise-to-signal
-- **HireFound (preview: https://mohnoor94.github.io/hire-found/):** Client site for Yasmin Blasi, a career matchmaker in MENA, still in the making. A path each for employers and job seekers, a vacancy board, service tiers and WhatsApp-first contact. Built with HTML, CSS and JavaScript on GitHub Pages, with AI assistance.
+- **HireFound (https://hirefound.com/):** Personal site for Yasmin Blasi, a TEDx speaker, workshop trainer and recruiter in Jordan, and founder of the recruitment agency HireFound. Mohammad Noor Abu Khlaif did the design, the words and the code in 2026. One 3D room that rearranges as you scroll, with booking built in. Built with Next.js, React, Three.js, Cal.com and GitHub Pages. How it was made: https://hirefound.com/finding-the-seat/
 
 ## Verified Career Timeline & Credentials
 

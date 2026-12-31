@@ -71,7 +71,7 @@ describe('Hero Section', () => {
   it('renders the hairline editorial proof rail', () => {
     const rail = document.querySelector('#hero .hero__rail');
     expect(rail).not.toBeNull();
-    expect(rail.textContent).toContain('Weeks → Hours');
+    expect(rail.textContent).toContain('Weeks → Under 1 Hour');
     expect(rail.textContent).toContain('100s upskilled');
     expect(rail.textContent).toContain('18.7K learners');
     expect(document.querySelector('#hero').textContent).not.toContain('EG Wizard');
@@ -109,7 +109,7 @@ describe('Highlights Section', () => {
     const proofs = Array.from(document.querySelectorAll('#highlights .value__proof'));
     expect(document.querySelector('#highlights details, #highlights [hidden]')).toBeNull();
     expect(proofs.map((proof) => text(proof.querySelector('.value__figure')))).toEqual([
-      '50+ weeks', 'Weeks → hours', 'Under 1 month',
+      '50+ weeks', 'Weeks → under 1 hour', 'Under 1 month',
       '15 min', '0 incidents', '3+ years',
       '18.7K learners', '100s trained', '1st AI Champion', 'Tens hired', 'MIT',
     ]);
@@ -198,7 +198,7 @@ describe('Projects Section', () => {
     expect(hrefs('aura')).toEqual(['https://aura.bynoor.io']);
     expect(hrefs('nebula')).toEqual(['https://nebula.bynoor.io', 'https://github.com/bynoorio/nebula']);
     expect(hrefs('areej')).toEqual(['https://areej.io/', 'https://areej.io/noise-to-signal']);
-    expect(hrefs('hirefound')).toEqual(['https://mohnoor94.github.io/hire-found/']);
+    expect(hrefs('hirefound')).toEqual(['https://hirefound.com/', 'https://hirefound.com/finding-the-seat/']);
 
     document.querySelectorAll('#projects .rooms a').forEach((a) => {
       expect(a.getAttribute('target')).toBe('_blank');
@@ -238,7 +238,7 @@ describe('Projects Section', () => {
       'writing/index.html',
       'writing/build-your-first-website-with-ai/index.html',
       'writing/are-you-learning-the-wrong-things/index.html',
-      'writing/ai-augmented-software-engineer/index.html',
+      'writing/how-to-review-ai-generated-code/index.html',
     ].map((file) => readFileSync(resolve(__dirname, '../../dist', file), 'utf-8'));
     const llmsTxt = readFileSync(resolve(__dirname, '../../dist/llms.txt'), 'utf-8');
     const llmsFullTxt = readFileSync(resolve(__dirname, '../../dist/llms-full.txt'), 'utf-8');
@@ -423,6 +423,8 @@ describe('SEO', () => {
       'https://present.bynoor.io/interview/',
       'https://present.bynoor.io/java/',
     ]);
+    expect(talks.itemListElement[0].item.datePublished).toBe('2026-12-29');
+    expect(talks.itemListElement[1].item.datePublished).toBe('2026-12-19');
 
     const connectDoc = new JSDOM(
       readFileSync(resolve(__dirname, '../../dist/connect/index.html'), 'utf-8')
@@ -449,7 +451,7 @@ describe('SEO', () => {
     expect(techArticle.isRelatedTo).toContain('https://present.bynoor.io/interview/');
   });
 
-  it('says who made areej.io, for whom, and where the story is', () => {
+  it('says who made each client site, for whom, and where the story is', () => {
     const schemas = Array.from(document.querySelectorAll('script[type="application/ld+json"]'), (s) => JSON.parse(s.textContent));
     const projects = schemas.find((s) => s['@id'] === 'https://bynoor.io/#projects');
     expect(projects['@type']).toBe('ItemList');
@@ -475,10 +477,26 @@ describe('SEO', () => {
       },
     });
 
-    // The story is about a site he made, not about him
-    const story = 'https://areej.io/noise-to-signal';
-    expect(schemas.find((s) => s['@type'] === 'ProfilePage').significantLink).toContain(story);
-    expect(schemas[0].sameAs).not.toContain(story);
+    // The ids hirefound.com gives itself, its owner and the story
+    expect(items[3]).toMatchObject({
+      '@type': 'WebSite',
+      '@id': 'https://hirefound.com/#website',
+      url: 'https://hirefound.com/',
+      about: { '@type': 'Person', '@id': 'https://hirefound.com/#person', name: 'Yasmin Blasi', url: 'https://hirefound.com/' },
+      subjectOf: {
+        '@type': 'Article',
+        '@id': 'https://hirefound.com/finding-the-seat/#article',
+        headline: 'Finding the seat: how hirefound.com was made',
+        url: 'https://hirefound.com/finding-the-seat/',
+        author: { '@id': 'https://bynoor.io/#person' },
+      },
+    });
+
+    // The stories are about sites he made, not about him
+    ['https://areej.io/noise-to-signal', 'https://hirefound.com/finding-the-seat/'].forEach((story) => {
+      expect(schemas.find((s) => s['@type'] === 'ProfilePage').significantLink).toContain(story);
+      expect(schemas[0].sameAs).not.toContain(story);
+    });
   });
 
   it('includes rel="me" identity links and markdown llms alternates', () => {
@@ -673,7 +691,9 @@ describe('Work With Me Section', () => {
       expect(need.querySelectorAll('.need__see a').length).toBeGreaterThan(0);
     });
     expect(section().querySelector('a[href="/speaking/"]')).not.toBeNull();
-    expect(section().querySelector('a[href="/mohammad-noor-abu-khlaif-software-engineer-resume.pdf"]')).not.toBeNull();
+    const resume = section().querySelector('a[href="mailto:hi@bynoor.io?subject=Resume%20request"]');
+    expect(resume?.textContent).toBe('Ask for my resume');
+    expect(resume.hasAttribute('target')).toBe(false);
   });
 
   it('works without scripts: a finished sentence, a call and a started email', () => {
@@ -724,9 +744,8 @@ describe('Standalone Connect Page & Shortlinks', () => {
     expect(redirects).toContain('/cal');
     expect(redirects).toContain('https://cal.com/mohammad-noor');
     expect(redirects).toContain('/meet');
-    expect(redirects).toContain('/cv');
-    expect(redirects).toContain('/resume');
-    expect(redirects).toContain('/mohammad-noor-abu-khlaif-software-engineer-resume.pdf');
+    expect(redirects).toMatch(/^\/cv\s+\/resume\/\s+302$/m);
+    expect(redirects).not.toContain('.pdf');
   });
 });
 

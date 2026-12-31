@@ -6,7 +6,7 @@ import { CAL_BASE, EMAIL, needs, channels, messageLink } from "../data/work-with
 const { standalone = false, prefix = "" } = Astro.props;
 const Heading = standalone ? "h1" : "h2";
 const NeedHeading = standalone ? "h2" : "h3";
-const isExternal = (href) => href.startsWith("http") || href.endsWith(".pdf");
+const isExternal = (href) => href.startsWith("http");
 const resolveHref = (href) => (href.startsWith("#") ? `${prefix}${href}` : href);
 ---
 <section

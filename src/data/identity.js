@@ -33,11 +33,16 @@ export const appearances = [
     organizer: 'Al Hussein Technical University (HTU)',
     organizerUrl: 'https://www.htu.edu.jo',
     slides: 'https://present.bynoor.io/first-website/',
+    recap: {
+      href: 'https://www.linkedin.com/posts/mohnoor94_ai-softwareengineering-jordantech-activity-7544445613657198592-L3No',
+      en: 'My photos and recap on LinkedIn',
+      ar: 'صور وملخّص على LinkedIn',
+    },
   },
   {
     event: 'IEEE SIGHT at Applied Science University (ASU)',
     session: 'Are You Learning the Wrong Things?',
-    date: '2026-12',
+    date: '2026-12-23',
     when: { en: 'December 2026', ar: 'كانون الأول 2026' },
     place: 'Applied Science University, Amman',
     placeAr: 'جامعة العلوم التطبيقية، عمّان',
@@ -72,6 +77,41 @@ export const appearances = [
     },
     recap: {
       href: 'https://www.linkedin.com/posts/mohnoor94_ai-softwareengineering-jordantech-activity-7532113864289579010-Kx5u',
+      en: 'My photos and recap on LinkedIn',
+      ar: 'صور وملخّص على LinkedIn',
+    },
+  },
+  // One session for computer and mechatronics engineering students, with both decks
+  {
+    event: 'University of Jordan',
+    session: 'Cracking the Tech Job Market',
+    date: '2024-05-30',
+    when: { en: 'May 2024', ar: 'أيار 2024' },
+    place: 'University of Jordan, Amman',
+    placeAr: 'الجامعة الأردنية، عمّان',
+    organizer: 'University of Jordan',
+    organizerUrl: 'https://www.ju.edu.jo',
+    slides: 'https://present.bynoor.io/market/',
+    recap: {
+      href: 'https://www.linkedin.com/posts/mohnoor94_what-a-blast-sharing-career-advice-with-the-activity-7202703442878836736-M2D5',
+      en: 'My photos and recap on LinkedIn',
+      ar: 'صور وملخّص على LinkedIn',
+    },
+  },
+  {
+    event: 'University of Jordan',
+    session: 'Cracking the Tech Job Interview',
+    date: '2024-05-30',
+    when: { en: 'May 2024', ar: 'أيار 2024' },
+    place: 'University of Jordan, Amman',
+    placeAr: 'الجامعة الأردنية، عمّان',
+    organizer: 'University of Jordan',
+    organizerUrl: 'https://www.ju.edu.jo',
+    slides: 'https://present.bynoor.io/interview/',
+    // The talk's share card. The photo of this session shows the other deck
+    image: 'https://present.bynoor.io/og/interview.png',
+    recap: {
+      href: 'https://www.linkedin.com/posts/mohnoor94_what-a-blast-sharing-career-advice-with-the-activity-7202703442878836736-M2D5',
       en: 'My photos and recap on LinkedIn',
       ar: 'صور وملخّص على LinkedIn',
     },
@@ -123,7 +163,7 @@ export const person = {
     height: 400,
     caption: 'Mohammad Noor Abu Khlaif',
   },
-  jobTitle: 'Software Development Engineer III',
+  jobTitle: 'Software Development Engineer III, Tech Speaker & Workshop Trainer',
   description:
     'Software engineer (SDE III) at Expedia Group, formerly at Amazon, and a bilingual Arabic and English speaker on AI, software engineering and tech careers, based in Amman, Jordan. Expedia Group’s first GitHub Copilot Champion (2024) and first AI Champion (2026). Teaches programming in Arabic on YouTube as Code with Noor.',
   worksFor: { '@type': 'Organization', name: 'Expedia Group', url: 'https://www.expediagroup.com' },
@@ -145,19 +185,24 @@ export const person = {
   ],
   // No `offers`: nobody has said what a ticket cost. Photos from a talk are
   // added by withEventPhotos() in talk-photos.js
-  performerIn: appearances.map(({ event, session, date, place, organizer, organizerUrl, image, proof, slides }) => ({
-    '@type': 'Event',
-    name: event,
-    description: `Talk: ${session}`,
-    startDate: date,
-    endDate: date,
-    eventStatus: 'https://schema.org/EventScheduled',
-    ...(image && { image }),
-    location: { '@type': 'Place', name: place, address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' } },
-    organizer: { '@type': 'Organization', name: organizer, ...(organizerUrl && { url: organizerUrl }) },
-    performer: { '@type': 'Person', '@id': PERSON_ID, name: 'Mohammad Noor Abu Khlaif', url: 'https://bynoor.io/' },
-    url: proof?.href ?? slides,
-  })),
+  performerIn: appearances.map(({ event, session, date, place, organizer, organizerUrl, image, proof, slides }) => {
+    const slug = slides && new URL(slides).pathname.replaceAll('/', '');
+    return {
+      '@type': 'Event',
+      ...(slug && { '@id': `https://bynoor.io/speaking/#event-${slug}` }),
+      name: event,
+      description: `Talk: ${session}`,
+      startDate: date,
+      endDate: date,
+      eventStatus: 'https://schema.org/EventScheduled',
+      ...(image && { image }),
+      location: { '@type': 'Place', name: place, address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' } },
+      organizer: { '@type': 'Organization', name: organizer, ...(organizerUrl && { url: organizerUrl }) },
+      performer: { '@type': 'Person', '@id': PERSON_ID, name: 'Mohammad Noor Abu Khlaif', url: 'https://bynoor.io/' },
+      ...(slides && { workFeatured: { '@id': `${slides}#talk` } }),
+      url: proof?.href ?? slides,
+    };
+  }),
 };
 
 /** Everything else the homepage says about him */

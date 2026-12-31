@@ -32,12 +32,20 @@ describe('who Noor is', () => {
     for (const path of ['', 'speaking/', 'ar/speaking/', 'connect/']) {
       const events = all(schemas(path), 'Event');
       expect(events.map(({ name }) => name), path).toEqual(appearances.map(({ event }) => event));
-      events.forEach((event) => {
+      events.forEach((event, i) => {
         expect(event.endDate, path).toBe(event.startDate);
         expect(event.eventStatus, path).toBe('https://schema.org/EventScheduled');
         expect(event.performer, path).toMatchObject({ '@id': person['@id'], name: person.name });
         expect(event.organizer.url, `${path} ${event.name}`).toMatch(/^https:\/\//);
         expect(event, path).not.toHaveProperty('offers');
+        const { slides } = appearances[i];
+        if (slides) {
+          expect(event['@id'], `${path} ${event.name}`).toBe(`https://bynoor.io/speaking/#event-${talkId(slides)}`);
+          expect(event.workFeatured, `${path} ${event.name}`).toEqual({ '@id': `${slides}#talk` });
+        } else {
+          expect(event, `${path} ${event.name}`).not.toHaveProperty('@id');
+          expect(event, `${path} ${event.name}`).not.toHaveProperty('workFeatured');
+        }
         const images = [event.image].flat();
         images.forEach((image) => {
           expect(image, `${path} ${event.name}`).toMatch(/^https:/);
@@ -165,5 +173,15 @@ describe('the English and Arabic speaking pages', () => {
 
   it('can be reached from the speaking page', () => {
     for (const href of ['/ar/speaking/']) expect(pages['speaking/'].querySelector(`main a[href="${href}"]`), href).not.toBeNull();
+  });
+
+  it('links to present.bynoor.io llms.txt and llms-full.txt as plain-text alternates', () => {
+    for (const path of ['speaking/', 'ar/speaking/']) {
+      const alternates = Array.from(pages[path].querySelectorAll('head link[rel="alternate"][type="text/plain"]'), (l) => [l.getAttribute('href'), l.getAttribute('title')]);
+      expect(alternates, path).toEqual([
+        ['https://present.bynoor.io/llms.txt', 'All talks by Mohammad Noor Abu Khlaif, as plain text'],
+        ['https://present.bynoor.io/llms-full.txt', 'All talks by Mohammad Noor Abu Khlaif, full text'],
+      ]);
+    }
   });
 });

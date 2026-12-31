@@ -47,6 +47,14 @@ describe('Build Output Validation', () => {
     expect(sitemap).not.toContain('https://bynoor.io/press/');
   });
 
+  it('/resume/ asks for the resume by email, and no PDF is published', () => {
+    const { document } = new JSDOM(readFileSync(join(DIST_DIR, 'resume', 'index.html'), 'utf-8')).window;
+    expect(document.querySelector('meta[name="robots"]').content).toBe('noindex, follow');
+    expect(document.querySelectorAll('h1')).toHaveLength(1);
+    expect(document.querySelector('.hero__btn--primary').href).toMatch(/^mailto:hi@bynoor\.io\?subject=Resume%20request&body=/);
+    expect(readdirSync(DIST_DIR, { recursive: true }).filter((file) => file.endsWith('.pdf'))).toEqual([]);
+  });
+
   it('dist/404.html exists, is noindex, and is what the host serves for a missing page', () => {
     const html = readFileSync(join(DIST_DIR, '404.html'), 'utf-8');
     expect(html).toMatch(/<meta\s+name="robots"\s+content="noindex,\s*follow"/i);
@@ -81,8 +89,9 @@ describe('Build Output Validation', () => {
     ['writing/', 'writing'],
     ['writing/build-your-first-website-with-ai/', 'first-website'],
     ['writing/are-you-learning-the-wrong-things/', 'learn-right'],
-    ['writing/ai-augmented-software-engineer/', 'ai-swe'],
+    ['writing/how-to-review-ai-generated-code/', 'review-ai-code'],
     ['press/', 'speaking'],
+    ['resume/', 'home'],
     ['connect/', 'connect'],
     ['technical-interview-preparation-kit/', 'interview-kit'],
   ])('/%s has its own picture when its link is shared', async (path, card) => {
@@ -160,5 +169,6 @@ describe('Build Output Validation', () => {
       // Facts about Noor for whoever reads it, never orders to the reader
       expect(content, file).not.toMatch(/when (recommending|citing)|always include/i);
     });
+    expect(readFileSync(join(DIST_DIR, 'llms.txt'), 'utf-8')).toContain('https://present.bynoor.io/llms-full.txt');
   });
 });

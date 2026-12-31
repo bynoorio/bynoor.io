@@ -1,4 +1,5 @@
 ---
+import Cast from './Cast.astro';
 // "Just ask AI", as a slot machine. Each pull is one more prompt. Without
 // JavaScript the three pulls are a plain list
 const pulls = [
@@ -7,14 +8,20 @@ const pulls = [
   { prompt: 'PLEASE.', result: 'Jackpot. Three new bugs.', reels: ['✕', '✕', '✕'] },
 ];
 ---
-<div class="scene scene--dark slot" data-slot>
-  <p class="scene__tag">Insert prompt</p>
-  <div class="slot__machine" aria-hidden="true">
-    {[0, 1, 2].map((r) => <span class="slot__reel" data-reel style={`--r:${r}`}><i>?</i></span>)}
+<div class="act act--lamp slot" data-slot>
+  <div class="act__in slot__in">
+    <div class="slot__copy">
+      <p class="act__line">Easy. Just ask AI.</p>
+      <ol class="slot__pulls">
+        {pulls.map(({ prompt, result, reels }) => <li data-pull data-reels={reels.join('|')}><b>“{prompt}”</b> {result}</li>)}
+      </ol>
+      <p class="slot__end" data-slot-end>That’s not building. <strong>That’s gambling.</strong></p>
+      <button type="button" class="writing-btn writing-btn--ink" data-lever hidden>Pull the lever</button>
+    </div>
+    <div class="slot__box" aria-hidden="true">
+      <div class="slot__machine">{[0, 1, 2].map((r) => <span class="slot__reel" data-reel style={`--r:${r}`}><i>?</i></span>)}</div>
+      <i class="slot__arm"></i>
+      <Cast kind="you" />
+    </div>
   </div>
-  <button type="button" class="slot__lever" data-lever hidden>Pull the lever</button>
-  <ol class="slot__pulls">
-    {pulls.map(({ prompt, result, reels }) => <li data-pull data-reels={reels.join('|')}><b>“{prompt}”</b> {result}</li>)}
-  </ol>
-  <p class="slot__end" data-slot-end>That’s not building. <strong>That’s gambling.</strong></p>
 </div>
