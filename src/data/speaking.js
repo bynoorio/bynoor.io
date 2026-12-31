@@ -552,9 +552,9 @@ export const inviteLink = ({ subject, lines }) =>
 export const englishPage = {
   lang: 'en',
   url: SPEAKER_URL,
-  title: 'AI & Tech Speaker & Trainer in Jordan | Noor Abu Khlaif',
+  title: 'AI/Tech Speaker & Trainer, Jordan | Mohammad Noor Abu Khlaif',
   description:
-    'Mohammad Noor Abu Khlaif, AI & tech speaker and trainer for conferences, engineering teams & universities. Offers AI keynotes & workshops in English or Arabic.',
+    'AI & tech speaker and trainer for conferences, engineering teams and universities in Amman, Jordan. Available for AI keynotes & workshops in English or Arabic.',
   breadcrumb: 'Speaking & Workshops',
   heading: 'AI & Tech Speaker and Trainer in Jordan',
   lede: 'Talks and hands-on workshops on AI, programming, software careers, engineering, and leadership, for conferences, engineering teams, tech communities, universities, and students.',
