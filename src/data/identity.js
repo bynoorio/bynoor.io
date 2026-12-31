@@ -33,6 +33,11 @@ export const appearances = [
     organizer: 'Al Hussein Technical University (HTU)',
     organizerUrl: 'https://www.htu.edu.jo',
     slides: 'https://present.bynoor.io/first-website/',
+    recap: {
+      href: 'https://www.linkedin.com/posts/mohnoor94_ai-softwareengineering-jordantech-activity-7544445613657198592-L3No',
+      en: 'My photos and recap on LinkedIn',
+      ar: 'صور وملخّص على LinkedIn',
+    },
   },
   {
     event: 'IEEE SIGHT at Applied Science University (ASU)',
