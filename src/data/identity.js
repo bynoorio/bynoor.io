@@ -20,7 +20,9 @@ const contact = (contactType, url, more = {}) => ({
  * Events Noor has spoken at. `proof` is a page somebody else published about
  * it; leave it out until there is one, and never link a page that is not about
  * the event. `recap` is Noor's own post about it. Both must open without an
- * account. Each was over in a day, so `date` is also when it ended.
+ * account. Each was over in a day, so `date` is also when it ended. Newest
+ * first: a talk's card is about the first entry with its slides, and lists the
+ * others as earlier times it was given.
  */
 export const appearances = [
   {
@@ -94,8 +96,8 @@ export const appearances = [
     slides: 'https://present.bynoor.io/market/',
     recap: {
       href: 'https://www.linkedin.com/posts/mohnoor94_what-a-blast-sharing-career-advice-with-the-activity-7202703442878836736-M2D5',
-      en: 'My photos and recap on LinkedIn',
-      ar: 'صور وملخّص على LinkedIn',
+      en: 'My May 2024 photos and recap on LinkedIn',
+      ar: 'صور وملخّص أيار 2024 على LinkedIn',
     },
   },
   {
@@ -112,8 +114,40 @@ export const appearances = [
     image: 'https://present.bynoor.io/og/interview.png',
     recap: {
       href: 'https://www.linkedin.com/posts/mohnoor94_what-a-blast-sharing-career-advice-with-the-activity-7202703442878836736-M2D5',
-      en: 'My photos and recap on LinkedIn',
-      ar: 'صور وملخّص على LinkedIn',
+      en: 'My May 2024 photos and recap on LinkedIn',
+      ar: 'صور وملخّص أيار 2024 على LinkedIn',
+    },
+  },
+  {
+    event: 'Technology Career Path by Next Step',
+    session: 'Cracking the Tech Job Market',
+    date: '2022-11-06',
+    when: { en: 'November 2022', ar: 'تشرين الثاني 2022' },
+    place: 'Seed Hub, Amman',
+    placeAr: 'Seed Hub، عمّان',
+    organizer: 'Next Step (بادر و ساهم)',
+    organizerUrl: 'https://baderjo.org/',
+    slides: 'https://present.bynoor.io/market/',
+    recap: {
+      href: 'https://www.linkedin.com/posts/mohnoor94_tech-job-students-activity-6996846556133883906-FmuY',
+      en: 'My 2022 photos and recap on LinkedIn',
+      ar: 'صور وملخّص 2022 على LinkedIn',
+    },
+  },
+  {
+    event: 'Tech Day 4',
+    session: 'Cracking the Tech Job Interview',
+    date: '2022-10',
+    when: { en: 'October 2022', ar: 'تشرين الأول 2022' },
+    place: 'University of Jordan, Amman',
+    placeAr: 'الجامعة الأردنية، عمّان',
+    organizer: 'University of Jordan',
+    organizerUrl: 'https://www.ju.edu.jo',
+    slides: 'https://present.bynoor.io/interview/',
+    recap: {
+      href: 'https://www.linkedin.com/posts/mohnoor94_tech-job-students-activity-6996846556133883906-FmuY',
+      en: 'My 2022 photos and recap on LinkedIn',
+      ar: 'صور وملخّص 2022 على LinkedIn',
     },
   },
   {

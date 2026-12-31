@@ -100,6 +100,16 @@ describe('who Noor is', () => {
       });
     }
   });
+
+  it('keeps each photo on the event it was taken at, and lists the earlier times a talk was given', () => {
+    // The file names end with the year
+    all(schemas('speaking/'), 'Event').forEach(({ name, startDate, image }) => {
+      [image].flat().filter((url) => url.startsWith('https://bynoor.io/')).forEach((url) => expect(url, name).toContain(`-${startDate.slice(0, 4)}.`));
+    });
+    const earlier = appearances.filter(({ slides }, i) => slides && appearances.findIndex((a) => a.slides === slides) < i);
+    expect(earlier.length).toBeGreaterThan(0);
+    for (const path of ['speaking/', 'ar/speaking/']) expect(pages[path].querySelectorAll('.deck__also').length, path).toBe(earlier.length);
+  });
 });
 
 describe('the English and Arabic speaking pages', () => {

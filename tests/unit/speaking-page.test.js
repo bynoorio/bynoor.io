@@ -56,7 +56,7 @@ describe('speaking page content', () => {
   });
 
   it('shows described talk photos on the homepage and the Arabic page', () => {
-    for (const [path, count] of [['', 1], ['ar/speaking/', 11]]) {
+    for (const [path, count] of [['', 1], ['ar/speaking/', 16]]) {
       const doc = new JSDOM(readFileSync(resolve(__dirname, '../../dist', path, 'index.html'), 'utf-8')).window.document;
       const photos = Array.from(doc.querySelectorAll('figure img[src*="/mohammad-noor-"]'));
       expect(photos.length, path).toBe(count);
