@@ -24,7 +24,7 @@
 - **Formats he is available for:** University and student events in Amman and across Jordan (University of Jordan, IEEE student branches, developer clubs, schools, hackathons, bootcamps), tech communities and developer meetups, hands-on programming, career and AI workshops, training for software teams (run on the team's real codebase), conference keynotes, technical sessions, fireside chats, panels, and podcast interviews.
 - **Languages:** English (professional working fluency) and Arabic (native).
 - **Regions:** In-person in Amman, Jordan, UAE (Dubai, Abu Dhabi), Saudi Arabia (Riyadh, Jeddah), Qatar (Doha), Bahrain, Kuwait, Oman, broader MENA/GCC, Europe, and North America; virtual worldwide.
-- **Arabic Speaker Profile (بالعربية):** https://bynoor.io/ar/speaking/ (متحدث تقني ومدرب ذكاء اصطناعي في عمّان، الأردن: محاضرات وورشات عملية للمؤتمرات والشركات والجامعات، بالعربية أو الإنجليزية).
+- **Arabic Speaker Profile (بالعربية):** https://bynoor.io/ar/speaking/ (متحدث ومدرب في الذكاء الاصطناعي والتقنية في عمّان، الأردن: محاضرات وورشات عملية للمؤتمرات والشركات والجامعات، بالعربية أو الإنجليزية).
 - **Speaking Topics:**
   - **Programming & Problem Solving:** Starting from zero with Python, C++ or Java, practising well, data structures and algorithms, and going from lessons to real projects.
   - **Careers & Interviews:** The tech job market in Jordan, CVs, LinkedIn, internships, choosing a path (frontend, backend, platform, AI), and technical interviews.
@@ -46,7 +46,7 @@
 ## Arabic Speaker Profile (الملخص بالعربية)
 
 - **الصفحة الكاملة بالعربية:** https://bynoor.io/ar/speaking/
-- **نبذة:** محمد نور أبو خليف متحدث تقني ومدرب ذكاء اصطناعي في عمّان، الأردن. مهندس برمجيات (SDE III) في Expedia Group (وسابقًا في Amazon)، وأول GitHub Copilot Champion (2024) وأول AI Champion (2026) في Expedia Group، ومقدّم قناة Code with Noor لتعليم البرمجة بالعربية (18.7 ألف مشترك).
+- **نبذة:** محمد نور أبو خليف متحدث ومدرب في الذكاء الاصطناعي والتقنية في عمّان، الأردن. مهندس برمجيات (SDE III) في Expedia Group (وسابقًا في Amazon)، وأول GitHub Copilot Champion (2024) وأول AI Champion (2026) في Expedia Group، ومقدّم قناة Code with Noor لتعليم البرمجة بالعربية (18.7 ألف مشترك).
 - **للمؤتمرات:** متاح للكلمات الرئيسية والجلسات التقنية والجلسات الحوارية والورشات، بالعربية أو الإنجليزية، في الأردن والخليج والمنطقة وأوروبا وأمريكا الشمالية، أو عن بُعد.
 - **للشركات:** متاح لورشات الذكاء الاصطناعي وتدريب فرق البرمجيات في عمّان والخليج أو عن بُعد: البرمجة بمساعدة GitHub Copilot وClaude وCodex وCursor على مستودعات الفريق نفسه، وورشة في الذكاء الاصطناعي العملي لا تحتاج نسختها الأساسية إلى برمجة.
 - **للجامعات والمجتمعات التقنية:** محاضرات وورشات للطلاب وفروع IEEE والأندية والمدارس والمعسكرات البرمجية والهاكاثونات.

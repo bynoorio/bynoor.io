@@ -105,13 +105,13 @@ describe('who Noor is', () => {
 describe('AI, speaker and trainer', () => {
   it('says all three in the search result and the job title', () => {
     for (const path of ['', 'speaking/', 'connect/']) {
-      expect(pages[path].title, path).toContain('AI Speaker & Trainer');
+      expect(pages[path].title, path).toContain('AI & Tech Speaker & Trainer');
       all(schemas(path), 'Person').filter(({ jobTitle }) => jobTitle).forEach(({ jobTitle }) => expect(jobTitle, path).toContain('AI & Tech Speaker and Trainer'));
     }
     for (const path of ['', 'speaking/']) {
       const meta = (name) => pages[path].querySelector(`meta[name="${name}"], meta[property="${name}"]`).content;
       expect(meta('description'), path).toMatch(/AI (and|&) tech speaker,? and trainer/);
-      expect(meta('og:title'), path).toMatch(/AI (& Tech )?Speaker (and|&) Trainer/);
+      expect(meta('og:title'), path).toMatch(/AI & Tech Speaker (and|&) Trainer/);
       expect(meta('twitter:title'), path).toBe(meta('og:title'));
     }
   });
@@ -139,12 +139,12 @@ describe('the English and Arabic speaking pages', () => {
       const inOrder = (text, expected) => expect(expected.map((word) => text.indexOf(word)), text).toEqual(expected.map((word) => text.indexOf(word)).filter((at) => at >= 0).sort((a, b) => a - b));
       inOrder(meta('description'), words.slice(0, 3));
       [doc.querySelector('.speaking__lede').textContent, meta('og:description'), meta('twitter:description')].forEach((text) => inOrder(text, words));
-      expect(doc.title, path).toContain(path === 'speaking/' ? 'Mohammad Noor Abu Khlaif' : 'محمد نور أبو خليف');
+      expect(doc.title, path).toContain(path === 'speaking/' ? 'Noor Abu Khlaif' : 'محمد نور أبو خليف');
     }
-    // "متحدث" alone can be read as a spokesperson
+    // "متحدث" alone can be read as a spokesperson, and he speaks and trains on both AI and tech
     const arabic = pages['ar/speaking/'];
     [arabic.title, arabic.querySelector('meta[name="description"]').content, arabic.querySelector('meta[property="og:title"]').content].forEach((text) =>
-      expect(text).toContain('متحدث تقني ومدرب ذكاء اصطناعي'));
+      expect(text).toMatch(/متحدث ومدرب .*(ذكاء اصطناعي وتقنية|الذكاء الاصطناعي والتقنية)/));
   });
 
   it('answers companies in both languages, and conference organizers in Arabic', () => {
