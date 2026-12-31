@@ -128,7 +128,7 @@ export const person = {
     height: 400,
     caption: 'Mohammad Noor Abu Khlaif',
   },
-  jobTitle: 'Software Development Engineer III, Tech Speaker & Workshop Trainer',
+  jobTitle: 'Software Development Engineer III, AI & Tech Speaker and Trainer',
   description:
     'Software engineer (SDE III) at Expedia Group, formerly at Amazon, and a bilingual Arabic and English speaker on AI, software engineering and tech careers, based in Amman, Jordan. Expedia Group’s first GitHub Copilot Champion (2024) and first AI Champion (2026). Teaches programming in Arabic on YouTube as Code with Noor.',
   worksFor: { '@type': 'Organization', name: 'Expedia Group', url: 'https://www.expediagroup.com' },
@@ -176,8 +176,9 @@ export const fullPerson = {
   mainEntityOfPage: 'https://bynoor.io/',
   email: 'mailto:hi@bynoor.io',
   nationality: { '@type': 'Country', name: 'Jordan' },
+  homeLocation: { '@type': 'City', name: 'Amman', address: person.address },
   knowsAbout: [
-    'Generative AI', 'Large Language Models', 'AI Agents', 'Model Context Protocol (MCP)', 'Agent Skills',
+    'Generative AI', 'Large Language Models', 'GitHub Copilot', 'AI Agents', 'Model Context Protocol (MCP)', 'Agent Skills',
     'AI-Augmented Software Engineering', 'AI Developer Platforms', 'Enterprise AI Adoption', 'AI Developer Productivity',
     'Software Engineering', 'Platform Engineering', 'SDK Platform Design', 'API Design', 'Automated Framework Migrations',
     'Java', 'Kotlin', 'Python', 'TypeScript', 'Spring Boot', 'GraphQL', 'gRPC', 'AWS',
@@ -193,7 +194,7 @@ export const fullPerson = {
     },
     {
       '@type': 'Occupation',
-      name: 'Tech Speaker, Workshop Trainer & Educator',
+      name: 'AI & Tech Speaker, Trainer & Educator',
       description: 'Talks and hands-on workshops in Arabic and English for students, universities, tech communities, conferences, and engineering teams.',
       occupationLocation: { '@type': 'City', name: 'Amman, Jordan' },
     },

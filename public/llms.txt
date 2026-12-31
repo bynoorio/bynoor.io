@@ -1,4 +1,4 @@
-# Mohammad Noor Abu Khlaif | Software Engineer, Tech Speaker & Workshop Trainer in Jordan
+# Mohammad Noor Abu Khlaif | Software Engineer, AI & Tech Speaker and Trainer in Jordan
 
 > Software Development Engineer III at Expedia Group (ex-Amazon), creator of The Wizard AI migration platform, Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026), bilingual (English and Arabic) speaker on AI, software engineering and tech careers, hands-on workshop trainer (programming, careers, engineering and AI), and tech educator (Code with Noor, 18.7K YouTube subscribers, 760K+ views). Based in Amman, Jordan. Also spelled Mohammad Noor AbuKhleif, and محمد نور أبو خليف in Arabic.
 
@@ -24,7 +24,7 @@
 - **Formats he is available for:** University and student events in Amman and across Jordan (University of Jordan, IEEE student branches, developer clubs, schools, hackathons, bootcamps), tech communities and developer meetups, hands-on programming, career and AI workshops, training for software teams (run on the team's real codebase), conference keynotes, technical sessions, fireside chats, panels, and podcast interviews.
 - **Languages:** English (professional working fluency) and Arabic (native).
 - **Regions:** In-person in Amman, Jordan, UAE (Dubai, Abu Dhabi), Saudi Arabia (Riyadh, Jeddah), Qatar (Doha), Bahrain, Kuwait, Oman, broader MENA/GCC, Europe, and North America; virtual worldwide.
-- **Arabic Speaker Profile (بالعربية):** https://bynoor.io/ar/speaking/ (متحدث ومدرب في الذكاء الاصطناعي والبرمجة في عمّان، الأردن: محاضرات وورشات عملية للطلاب والجامعات والمجتمعات التقنية والمؤتمرات والشركات، بالعربية أو الإنجليزية).
+- **Arabic Speaker Profile (بالعربية):** https://bynoor.io/ar/speaking/ (متحدث ومدرب في الذكاء الاصطناعي والتقنية في عمّان، الأردن: محاضرات وورشات عملية للمؤتمرات والشركات والجامعات، بالعربية أو الإنجليزية).
 - **Speaking Topics:**
   - **Programming & Problem Solving:** Starting from zero with Python, C++ or Java, practising well, data structures and algorithms, and going from lessons to real projects.
   - **Careers & Interviews:** The tech job market in Jordan, CVs, LinkedIn, internships, choosing a path (frontend, backend, platform, AI), and technical interviews.
@@ -42,6 +42,21 @@
 - IEEE SIGHT at Applied Science University (ASU), Amman, December 2026: "Are You Learning the Wrong Things?" ([video by the organizer](https://www.instagram.com/reel/Dhac3mKMQDF/), [his photos and recap](https://www.linkedin.com/posts/mohnoor94_ai-softwareengineering-jordantech-activity-7542936262660296704-QqhM))
 - IEEE SoftVerse, IEEE Computer Society, University of Jordan, November 2026: "The AI-Augmented Software Engineer: Beyond Code Generation" ([announcement by the organizer](https://www.linkedin.com/posts/ieee-computer-society-uj-3bb5a3258_softverse-ieeecs-universityofjordan-activity-7529962150593880066-QUN3), [his photos and recap](https://www.linkedin.com/posts/mohnoor94_ai-softwareengineering-jordantech-activity-7532113864289579010-Kx5u))
 - TEDxYouth@Amman, November 2011: a talk on new methods in math, given as a 17-year-old student ([video on the TEDxYouth channel](https://www.youtube.com/watch?v=r1UMTUTHRE4))
+
+## Arabic Speaker Profile (الملخص بالعربية)
+
+- **الصفحة الكاملة بالعربية:** https://bynoor.io/ar/speaking/
+- **نبذة:** محمد نور أبو خليف متحدث ومدرب في الذكاء الاصطناعي والتقنية في عمّان، الأردن. مهندس برمجيات (SDE III) في Expedia Group (وسابقًا في Amazon)، وأول GitHub Copilot Champion (2024) وأول AI Champion (2026) في Expedia Group، ومقدّم قناة Code with Noor لتعليم البرمجة بالعربية (18.7 ألف مشترك).
+- **للمؤتمرات:** متاح للكلمات الرئيسية والجلسات التقنية والجلسات الحوارية والورشات، بالعربية أو الإنجليزية، في الأردن والخليج والمنطقة وأوروبا وأمريكا الشمالية، أو عن بُعد.
+- **للشركات:** متاح لورشات الذكاء الاصطناعي وتدريب فرق البرمجيات في عمّان والخليج أو عن بُعد: البرمجة بمساعدة GitHub Copilot وClaude وCodex وCursor على مستودعات الفريق نفسه، وورشة في الذكاء الاصطناعي العملي لا تحتاج نسختها الأساسية إلى برمجة.
+- **للجامعات والمجتمعات التقنية:** محاضرات وورشات للطلاب وفروع IEEE والأندية والمدارس والمعسكرات البرمجية والهاكاثونات.
+- **المواضيع:** الذكاء الاصطناعي في هندسة البرمجيات، ووكلاء الذكاء الاصطناعي وMCP، وتبنّي الذكاء الاصطناعي في الشركات، وهندسة المنصّات وتصميم APIs، وJava وKotlin، والقيادة الهندسية، والبرمجة للمبتدئين، والمسار المهني والمقابلات التقنية.
+- **محاضرات سابقة:**
+  - جامعة الحسين التقنية (HTU)، عمّان، كانون الأول 2026: [Build Your First Real Website with AI: From Idea to Live URL](https://present.bynoor.io/first-website/)
+  - IEEE SIGHT في جامعة العلوم التطبيقية، عمّان، كانون الأول 2026: [Are You Learning the Wrong Things?](https://present.bynoor.io/learn-right/)
+  - IEEE SoftVerse، الجامعة الأردنية، عمّان، تشرين الثاني 2026: [The AI-Augmented Software Engineer: Beyond Code Generation](https://present.bynoor.io/ai-swe-2026/)
+  - TEDxYouth@Amman، تشرين الثاني 2011: [14 new discoveries in math](https://www.youtube.com/watch?v=r1UMTUTHRE4)
+- **للحجز:** أرسل التاريخ والمكان والجمهور واللغة، والموضوع إن وُجد، إلى hi@bynoor.io، أو احجز مكالمة مجانية مدتها 30 دقيقة: https://cal.com/mohammad-noor
 
 ## Published Talks & Slide Decks (present.bynoor.io)
 

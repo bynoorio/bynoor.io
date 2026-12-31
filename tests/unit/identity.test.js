@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'fs';
 import { resolve } from 'path';
 import { JSDOM } from 'jsdom';
-import { appearances, person } from '../../src/data/identity.js';
+import { appearances, fullPerson, person } from '../../src/data/identity.js';
 import { arabicPage, arabicTalks } from '../../src/data/speaking-ar.js';
 import { englishPage, habits, publishedTalks, studentTopics, talkId, teamTopics, workshops } from '../../src/data/speaking.js';
 
@@ -102,6 +102,23 @@ describe('who Noor is', () => {
   });
 });
 
+describe('AI, speaker and trainer', () => {
+  it('says all three, with his full name, in the search result and the job title', () => {
+    for (const path of ['', 'speaking/', 'connect/']) {
+      expect(pages[path].title, path).toMatch(/AI( & |\/)Tech Speaker( &|,) Trainer/);
+      expect(pages[path].title, path).toContain(person.name);
+      all(schemas(path), 'Person').filter(({ jobTitle }) => jobTitle).forEach(({ jobTitle }) => expect(jobTitle, path).toContain('AI & Tech Speaker and Trainer'));
+    }
+    expect(pages[''].title).toContain('Engineer');
+    for (const path of ['', 'speaking/']) {
+      const meta = (name) => pages[path].querySelector(`meta[name="${name}"], meta[property="${name}"]`).content;
+      expect(meta('description'), path).toMatch(/AI (and|&) tech speaker,? and trainer/);
+      expect(meta('og:title'), path).toMatch(/AI & Tech Speaker (and|&) Trainer/);
+      expect(meta('twitter:title'), path).toBe(meta('og:title'));
+    }
+  });
+});
+
 describe('the English and Arabic speaking pages', () => {
   it('says "AI" and "Jordan" where a search result shows it', () => {
     for (const path of ['speaking/']) {
@@ -111,6 +128,49 @@ describe('the English and Arabic speaking pages', () => {
         expect(text, path).toContain('Jordan');
       }
     }
+  });
+
+  it('names conferences and teams before universities and students, in the search result, the opening line and the share text', () => {
+    const order = {
+      'speaking/': ['conferences', 'engineering teams', 'universities', 'students'],
+      'ar/speaking/': ['للمؤتمرات', 'والشركات', 'والجامعات', 'والطلاب'],
+    };
+    for (const [path, words] of Object.entries(order)) {
+      const doc = pages[path];
+      const meta = (name) => doc.querySelector(`meta[name="${name}"], meta[property="${name}"]`).content;
+      const inOrder = (text, expected) => expect(expected.map((word) => text.indexOf(word)), text).toEqual(expected.map((word) => text.indexOf(word)).filter((at) => at >= 0).sort((a, b) => a - b));
+      inOrder(meta('description'), words.slice(0, 3));
+      [doc.querySelector('.speaking__lede').textContent, meta('og:description'), meta('twitter:description')].forEach((text) => inOrder(text, words));
+      expect(doc.title, path).toContain(path === 'speaking/' ? 'Mohammad Noor Abu Khlaif' : 'محمد نور أبو خليف');
+    }
+    // "متحدث" alone can be read as a spokesperson, and he speaks and trains on both AI and tech
+    const arabic = pages['ar/speaking/'];
+    [arabic.title, arabic.querySelector('meta[name="description"]').content, arabic.querySelector('meta[property="og:title"]').content].forEach((text) =>
+      expect(text).toMatch(/متحدث ومدرب .*(ذكاء اصطناعي وتقنية|الذكاء الاصطناعي والتقنية)/));
+  });
+
+  it('answers companies in both languages, and conference organizers in Arabic', () => {
+    const questions = (path) => all(schemas(path), 'Question').map(({ name }) => name);
+    expect(questions('speaking/')).toContain('Do you run corporate AI workshops for companies in Amman and the Gulf?');
+    expect(questions('ar/speaking/')).toEqual(expect.arrayContaining(['هل يقدّم ورشات ذكاء اصطناعي للشركات في عمّان والخليج؟', 'كيف أحجز متحدثًا تقنيًا لمؤتمر في الأردن؟']));
+  });
+
+  it('says where he studied, worked and lives, and that he knows GitHub Copilot, on both pages', () => {
+    for (const path of ['speaking/', 'ar/speaking/']) {
+      const { mainEntity } = schemas(path).find((s) => s['@type'] === 'ProfilePage');
+      expect(mainEntity.alumniOf, path).toEqual(fullPerson.alumniOf);
+      expect(mainEntity.homeLocation, path).toMatchObject({ '@type': 'City', name: 'Amman', address: { addressCountry: 'JO' } });
+      expect(mainEntity.knowsAbout, path).toContain('GitHub Copilot');
+    }
+  });
+
+  it('gives AI readers the same Arabic profile in both files, with every event and how to book', () => {
+    const [short, full] = ['llms.txt', 'llms-full.txt'].map((file) =>
+      readFileSync(resolve(__dirname, '../../dist', file), 'utf-8').split('\n## ').find((part) => part.startsWith('Arabic Speaker Profile'))?.trim());
+    expect(short).toBeTruthy();
+    expect(full).toBe(short);
+    ['**للمؤتمرات:** متاح', '**للشركات:** متاح', 'hi@bynoor.io', 'https://cal.com/mohammad-noor', 'https://bynoor.io/ar/speaking/'].forEach((text) => expect(short).toContain(text));
+    appearances.forEach(({ session, slides, proof }) => expect(short).toContain(`[${session}](${slides ?? proof.href})`));
   });
 
   it('has one heading, its own address, and a title and description that fit', () => {

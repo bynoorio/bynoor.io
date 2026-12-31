@@ -30,7 +30,13 @@ export async function speakingSchemas(page, { talks, photo, other }) {
       primaryImageOfPage: image,
       speakable: { '@type': 'SpeakableSpecification', cssSelector: ['#speaking-heading', '.speaking__lede', '[data-bio]'] },
       significantLink: [LINKEDIN_URL, INSTAGRAM_URL, PRESENT_URL, CAL_BASE, `${HOME}connect/`, other.url, YOUTUBE_URL],
-      mainEntity: { ...(await withEventPhotos(person)), knowsAbout: fullPerson.knowsAbout, hasOccupation: fullPerson.hasOccupation },
+      mainEntity: {
+        ...(await withEventPhotos(person)),
+        homeLocation: fullPerson.homeLocation,
+        knowsAbout: fullPerson.knowsAbout,
+        hasOccupation: fullPerson.hasOccupation,
+        alumniOf: fullPerson.alumniOf,
+      },
     },
     {
       '@type': 'Service',

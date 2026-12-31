@@ -112,7 +112,7 @@ describe('speaking page content', () => {
     const topics = [...studentTopics, ...workshops, ...teamTopics];
     expect(topics.filter(({ title }) => /\bAI\b/.test(title)).length).toBeLessThan(topics.length / 2);
     const top = `${page.title} ${page.querySelector('meta[name="description"]').content} ${page.querySelector('h1').textContent}`;
-    ['Speaker', 'Trainer', 'Jordan', 'Mohammad Noor Abu Khlaif', 'student events', 'workshops', 'Arabic'].forEach((word) => expect(top).toContain(word));
+    ['Speaker', 'Trainer', 'Jordan', 'Mohammad Noor Abu Khlaif', 'Tech Speaker', 'AI keynotes', 'conferences', 'engineering teams', 'universities', 'workshops', 'Arabic'].forEach((word) => expect(top).toContain(word));
     ['متحدث', 'مدرب', 'الأردن', 'محمد نور أبو خليف'].forEach((word) => expect(text).toContain(word));
   });
 
