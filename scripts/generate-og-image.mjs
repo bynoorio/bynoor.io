@@ -105,6 +105,88 @@ const cards = {
         ${foot()}
       </div>`,
   },
+
+  writing: {
+    styles: ['writing.css'],
+    css: `
+      .og-wrap { position: absolute; inset: 0; background: radial-gradient(640px 420px at 84% 40%, rgba(236, 212, 149, 0.2), transparent 72%), var(--surface-pine-abyss); }
+      .og-kicker { position: absolute; left: 64px; top: 72px; margin: 0; font-size: 26px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ecd495; }
+      .og-title { position: absolute; left: 64px; top: 122px; margin: 0; font: 600 132px/0.96 var(--font-display); letter-spacing: -0.04em; color: var(--ink-on-pine); }
+      .og-sub { position: absolute; left: 64px; top: 300px; max-width: 720px; margin: 0; font-size: 36px; line-height: 1.35; color: var(--ink-on-pine-soft); }
+      .og-dots { position: absolute; right: 78px; top: 148px; display: grid; gap: 28px; }
+      .og-dots i { display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff3d2; box-shadow: 0 0 28px rgba(236, 212, 149, 0.85); }
+      .og-dots::before { content: ''; position: absolute; left: 10px; top: 11px; bottom: 11px; width: 2px; background: rgba(236, 212, 149, 0.45); }`,
+    body: `
+      <div class="og-wrap">
+        <p class="og-kicker">Essays &amp; Guides</p>
+        <h1 class="og-title">Writing</h1>
+        <p class="og-sub">Practical guides on building with AI, engineering judgment, and growing a tech career.</p>
+        <div class="og-dots"><i></i><i></i><i></i><i></i></div>
+        ${foot()}
+      </div>`,
+  },
+
+  'first-website': {
+    styles: ['writing.css'],
+    css: `
+      .og-wrap { position: absolute; inset: 0; background: radial-gradient(620px 420px at 84% 48%, rgba(236, 212, 149, 0.2), transparent 72%), var(--surface-pine-abyss); }
+      .og-kicker { position: absolute; left: 64px; top: 64px; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ecd495; }
+      .og-title { position: absolute; left: 64px; top: 112px; max-width: 790px; margin: 0; font: 600 84px/0.98 var(--font-display); letter-spacing: -0.035em; color: var(--ink-on-pine); }
+      .og-sub { position: absolute; left: 64px; top: 388px; max-width: 720px; margin: 0; font-size: 30px; line-height: 1.35; color: #ecd495; }
+      .og-commits { position: absolute; right: 64px; top: 132px; display: grid; gap: 22px; font: 600 22px/1 var(--font-mono); color: var(--ink-on-pine-soft); }
+      .og-commits span { display: flex; align-items: center; gap: 14px; }
+      .og-commits i { width: 16px; height: 16px; border-radius: 50%; background: #fff3d2; box-shadow: 0 0 22px rgba(236, 212, 149, 0.85); }`,
+    body: `
+      <div class="og-wrap">
+        <p class="og-kicker">Hands-On Guide</p>
+        <h1 class="og-title">Build Your First<br>Real Website<br>with AI</h1>
+        <p class="og-sub">From empty folder to live URL in six commits</p>
+        <div class="og-commits">
+          <span><i></i>start</span><span><i></i>plan</span><span><i></i>build</span><span><i></i>design</span><span><i></i>save</span><span><i></i>ship</span>
+        </div>
+        ${foot()}
+      </div>`,
+  },
+
+  'learn-right': {
+    styles: ['writing.css'],
+    css: `
+      .og-wrap { position: absolute; inset: 0; background: radial-gradient(620px 420px at 84% 48%, rgba(236, 212, 149, 0.2), transparent 72%), var(--surface-pine-abyss); }
+      .og-kicker { position: absolute; left: 64px; top: 64px; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ecd495; }
+      .og-title { position: absolute; left: 64px; top: 112px; max-width: 780px; margin: 0; font: 600 88px/0.98 var(--font-display); letter-spacing: -0.035em; color: var(--ink-on-pine); }
+      .og-sub { position: absolute; left: 64px; top: 392px; max-width: 720px; margin: 0; font-size: 30px; line-height: 1.35; color: #ecd495; }
+      .og-bars { position: absolute; right: 64px; bottom: 138px; display: flex; align-items: flex-end; gap: 20px; height: 290px; }
+      .og-bars i { display: block; width: 46px; border-radius: 8px 8px 0 0; background: rgba(236, 212, 149, 0.28); }
+      .og-bars i.is-top { background: #fff3d2; box-shadow: 0 0 40px rgba(236, 212, 149, 0.55); }`,
+    body: `
+      <div class="og-wrap">
+        <p class="og-kicker">Career &amp; Learning</p>
+        <h1 class="og-title">Are You<br>Learning the<br>Wrong Things?</h1>
+        <p class="og-sub">The 2026 junior bar, 10 habits &amp; AI beyond code</p>
+        <div class="og-bars"><i style="height: 28%;"></i><i style="height: 54%;"></i><i class="is-top" style="height: 100%;"></i></div>
+        ${foot()}
+      </div>`,
+  },
+
+  'ai-swe': {
+    styles: ['writing.css'],
+    css: `
+      .og-wrap { position: absolute; inset: 0; background: radial-gradient(620px 420px at 84% 48%, rgba(236, 212, 149, 0.2), transparent 72%), var(--surface-pine-abyss); }
+      .og-kicker { position: absolute; left: 64px; top: 64px; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ecd495; }
+      .og-title { position: absolute; left: 64px; top: 112px; max-width: 780px; margin: 0; font: 600 76px/1.02 var(--font-display); letter-spacing: -0.035em; color: var(--ink-on-pine); }
+      .og-sub { position: absolute; left: 64px; top: 386px; max-width: 720px; margin: 0; font-size: 30px; line-height: 1.35; color: #ecd495; }
+      .og-card { position: absolute; right: 64px; top: 158px; width: 320px; padding: 24px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(236, 212, 149, 0.35); font: 600 22px/1.6 var(--font-mono); color: #9ae6b4; }
+      .og-card b { display: block; color: #ffb8b8; }
+      .og-card span { display: block; margin-top: 12px; color: #fff3d2; font-family: var(--font-body); font-size: 20px; }`,
+    body: `
+      <div class="og-wrap">
+        <p class="og-kicker">Engineering &amp; Production AI</p>
+        <h1 class="og-title">The AI-Augmented<br>Software Engineer</h1>
+        <p class="og-sub">Beyond code generation: review, The Wizard &amp; judgment</p>
+        <div class="og-card">+ PR #12<b>! No auth check</b><b>! Double refund</b><span>You still own it.</span></div>
+        ${foot()}
+      </div>`,
+  },
 };
 
 const page = ({ styles, css, body, script = '' }) => `<!DOCTYPE html>

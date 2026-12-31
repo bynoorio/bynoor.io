@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ShareCard from '../../components/ShareCard.astro';
+import TalkPhoto from '../../components/TalkPhoto.astro';
+import { talkPhoto } from '../../components/talk-photos.js';
+import { writingIndexSchemas } from '../../components/writing-schema.js';
+import { articles, WRITING_BASE } from '../../data/writing.js';
+import '../../styles/writing.css';
+
+const cards = await Promise.all(
+  articles.map(async (article) => ({
+    ...article,
+    photo: await talkPhoto(article.heroPhoto, { large: true, widths: [800, 1200] }),
+  }))
+);
+
+const schemas = writingIndexSchemas();
+const title = 'Writing & Guides | Mohammad Noor Abu Khlaif';
+const description =
+  'Long-form guides and essays by Mohammad Noor Abu Khlaif on building with AI, software engineering judgment, and growing a tech career.';
+---
+<BaseLayout prefix="/" active="writing" logoHref="/">
+  <Fragment slot="head">
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Mohammad Noor Abu Khlaif" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href={WRITING_BASE} />
+    <ShareCard
+      card="writing"
+      alt="Writing and Guides by Mohammad Noor Abu Khlaif: practical essays on building with AI, engineering judgment, and software careers."
+      title="Writing & Guides"
+      description="Practical guides and essays on building with AI, engineering judgment, and growing a tech career."
+      type="website"
+      also={['https://bynoor.io/speaking/', 'https://present.bynoor.io']}
+    />
+    {schemas.map((schema) => <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />)}
+  </Fragment>
+
+  <Fragment slot="pre">
+    <a href="#main-content" class="skip-nav">Skip to main content</a>
+  </Fragment>
+
+  <main id="main-content" class="writing">
+    <header class="writing-hero">
+      <div class="writing-hero__inner">
+        <a href="/" class="writing-back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+          Back to bynoor.io
+        </a>
+        <p class="writing-hero__kicker">Essays &amp; guides</p>
+        <h1 class="writing-hero__title">Writing</h1>
+        <p class="writing-hero__lede">
+          Full guides and essays on building real software with AI, reviewing code like an engineer, and navigating a tech career. Some started as talks or live workshops in Amman. Every piece is written to stand on its own.
+        </p>
+      </div>
+    </header>
+
+    <section class="writing-index" aria-label="Articles and reference guides">
+      <div class="writing-index__inner">
+        <ul class="writing-grid">
+          {cards.map((item, i) => (
+            <li class="writing-card">
+              <div>
+                <p class="writing-card__meta">
+                  <span class="writing-card__kicker">{item.kicker}</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <time datetime={item.datePublished}>{item.dateLabel}</time>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>{item.readTime}</span>
+                </p>
+                <h2 class="writing-card__title">
+                  <a href={`/writing/${item.slug}/`}>{item.title}</a>
+                </h2>
+                <p class="writing-card__excerpt">{item.excerpt}</p>
+                {item.talkEvent && (
+                  <p class="writing-card__origin">From the session at {item.talkEvent}.</p>
+                )}
+                <p class="writing-card__actions">
+                  <a href={`/writing/${item.slug}/`} class="writing-btn writing-btn--pine">
+                    {item.cta}
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </p>
+              </div>
+              <a href={`/writing/${item.slug}/`} class="writing-card__media" tabindex="-1" aria-hidden="true">
+                <TalkPhoto
+                  photo={item.photo}
+                  alt={item.heroPhotoAlt}
+                  sizes="(min-width: 820px) 40vw, 92vw"
+                  first={i === 0}
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <aside class="writing-guide-strip" aria-labelledby="reference-guide-heading">
+          <div>
+            <p class="writing-guide-strip__kicker">Reference guide</p>
+            <h2 id="reference-guide-heading" class="writing-guide-strip__title">Technical Interview Preparation Kit</h2>
+            <p class="writing-guide-strip__text">
+              My coding interview cheat sheets on one page: 7 steps to solve a problem, sorting, searching, trees, graphs, bit manipulation, and SOLID design principles.
+            </p>
+          </div>
+          <a href="/technical-interview-preparation-kit/" class="writing-btn writing-btn--quiet">Open the kit</a>
+        </aside>
+
+        <p class="writing-guide-strip__note">
+          Looking for the original interactive slide decks? They live on{' '}
+          <a href="https://present.bynoor.io" target="_blank" rel="noopener">present.bynoor.io<span class="sr-only"> (opens in a new tab)</span></a>.
+          To invite me to speak or run a hands-on workshop, visit my{' '}
+          <a href="/speaking/">speaking page</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

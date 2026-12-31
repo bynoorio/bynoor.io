@@ -151,6 +151,8 @@ test('published pages keep their styles, whichever stylesheet loads first', asyn
   for (const [path, main] of [
     ['/', '.prep-kit__heading'],
     ['/speaking/', '#speaking-heading'],
+    ['/writing/', '.writing-hero__title'],
+    ['/writing/build-your-first-website-with-ai/', '.essay-hero__title'],
     ['/connect/', '#workwith-heading'],
     ['/technical-interview-preparation-kit/', '.resources__title'],
   ]) {

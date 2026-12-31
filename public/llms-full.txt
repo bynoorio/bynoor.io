@@ -17,6 +17,7 @@ This document gives detailed context, written by his own website, about **Mohamm
 - **Professional Instagram:** @bynoor.io (https://www.instagram.com/bynoor.io)
 - **Speaker Profile (Students, Universities, Tech Communities, Conferences & Team Workshops):** https://bynoor.io/speaking/
 - **Speaker Profile in Arabic:** https://bynoor.io/ar/speaking/
+- **Writing & Guides:** https://bynoor.io/writing/
 - **Personal Website:** https://bynoor.io/
 - **Presentations & Slide Decks:** https://present.bynoor.io (plain text for AI: https://present.bynoor.io/llms.txt)
 - **Speaking, Workshops & Connect Page:** https://bynoor.io/connect/
@@ -35,6 +36,13 @@ Mohammad Noor Abu Khlaif is an SDE III and Expedia Group's first AI Champion, fo
 
 ### Extended Bio (150 words)
 Mohammad Noor Abu Khlaif (bynoor.io) is a Software Development Engineer III at Expedia Group (ex-Amazon) in Amman, Jordan, specializing in AI-powered developer platforms, autonomous agentic workflows, Model Context Protocol (MCP) integrations, and high-scale SDK systems. He created and led The Wizard, an internal AI developer platform that turned major Java upgrades from weeks of work into hours, becoming his team's three-year strategic roadmap. Named Expedia Group's first GitHub Copilot Champion (2024), 2024 Engineering Productivity MVP, and first AI Champion (2026), Noor has trained hundreds of engineers on AI-assisted development. Previously at Amazon, he built multi-marketplace systems and architected the Kayl TypeScript library. Teaching since 2013 on his YouTube channel Code with Noor (18.7K subscribers, 760K+ views), he gives talks and hands-on workshops in English and Arabic, for students, universities, tech communities, conferences, and engineering teams, on AI, programming, software careers, engineering, and leadership. Talks live at present.bynoor.io. Connect via LinkedIn (https://www.linkedin.com/in/mohnoor94) and professional Instagram @bynoor.io (https://www.instagram.com/bynoor.io).
+
+## Writing & Guides (bynoor.io/writing/)
+
+- **Index:** https://bynoor.io/writing/
+- **Build Your First Real Website with AI: From Idea to Live URL:** https://bynoor.io/writing/build-your-first-website-with-ai/ (step-by-step guide from an empty folder to a live URL using Git, GitHub, SPEC.md, AGENTS.md, design skills, Supabase with MCP, and GitHub Pages).
+- **Are You Learning the Wrong Things?:** https://bynoor.io/writing/are-you-learning-the-wrong-things/ (career and learning essay covering the 2026 junior bar, Git, APIs, SQL, the AI stack in plain words, ten habits to test yourself on, and seven ways to use AI beyond code).
+- **The AI-Augmented Software Engineer: Beyond Code Generation:** https://bynoor.io/writing/ai-augmented-software-engineer/ (engineering deep dive on reviewing AI-written code, Java4Shell, building The Wizard at scale, and why teams pay engineers for judgment).
 
 ## Published Talks & Presentations (present.bynoor.io)
 
